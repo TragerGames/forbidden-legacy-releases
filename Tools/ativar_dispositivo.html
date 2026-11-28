@@ -714,7 +714,7 @@ function adIdiomaEscolhido() {
   return AD_IDIOMAS.some(function (i) { return i[0] === l; }) ? l : 'pt';
 }
 
-var AD_RE_CODIGO = /^FL-PLAYER(?:(?:PC|AND|MAC|LNX)(?:-[0-9A-F]{4}){3}|(?:-[0-9A-F]{4}){4})$/;
+var AD_RE_CODIGO = /^FL-PLAYER(?:(?:PC|AND|MAC|LNX|IOS)(?:-[0-9A-F]{4}){3}|(?:-[0-9A-F]{4}){4})$/;
 var AD_RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function adTx(k, vars) {

@@ -2385,7 +2385,7 @@ async function stripePagar(currency) {
     alert(isEN ? 'Please enter your Player Code.' : 'Informe seu Código do Jogador.');
     document.getElementById('input-codigo')?.focus(); return;
   }
-  if (!/^FL-PLAYER(?:PC|AND|MAC|LNX)?(?:-[0-9A-F]{4}){3,4}$/i.test(codigo)) {
+  if (!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(codigo)) {
     alert(isEN
       ? 'Invalid Player Code. Copy it exactly from the game (Options → Activation).\nEx: FL-PLAYERPC-XXXX-XXXX-XXXX (PC) or FL-PLAYERAND-XXXX-XXXX-XXXX (Android)'
       : 'Código inválido. Copie diretamente do jogo (Opções → Ativação).\nEx: FL-PLAYERPC-XXXX-XXXX-XXXX (PC) ou FL-PLAYERAND-XXXX-XXXX-XXXX (Android)');
@@ -2736,7 +2736,7 @@ function abrirModalPagamento() {
     alert(isEN ? 'Please enter your Player Code.' : 'Informe seu Código do Jogador.');
     document.getElementById('input-codigo')?.focus(); return;
   }
-  if (!/^FL-PLAYER(?:PC|AND|MAC|LNX)?(?:-[0-9A-F]{4}){3,4}$/i.test(codigo)) {
+  if (!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(codigo)) {
     alert(isEN
       ? 'Invalid Player Code. Copy it exactly from the game (Options → Activation).\nEx: FL-PLAYERPC-XXXX-XXXX-XXXX (PC) or FL-PLAYERAND-XXXX-XXXX-XXXX (Android)'
       : 'Código inválido. Copie diretamente do jogo (Opções → Ativação).\nEx: FL-PLAYERPC-XXXX-XXXX-XXXX (PC) ou FL-PLAYERAND-XXXX-XXXX-XXXX (Android)');
@@ -2943,7 +2943,7 @@ async function pixPagar() {
     document.getElementById('input-codigo').focus();
     return;
   }
-  if (!/^FL-PLAYER(?:PC|AND|MAC|LNX)?(?:-[0-9A-F]{4}){3,4}$/i.test(codigo.trim())) {
+  if (!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(codigo.trim())) {
     alert(isEn
       ? 'Invalid Player Code. Copy it exactly from the game (Options → Activation). Ex: FL-PLAYERPC-XXXX-XXXX-XXXX (PC) or FL-PLAYERAND-XXXX-XXXX-XXXX (Android)'
       : 'Código do Jogador inválido. Copie-o diretamente do jogo (Opções → Ativação). Ex: FL-PLAYERPC-XXXX-XXXX-XXXX (PC) ou FL-PLAYERAND-XXXX-XXXX-XXXX (Android)');

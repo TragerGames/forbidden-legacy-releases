@@ -2261,7 +2261,7 @@ function formData(){
   };
 }
 function validate(d){
-  if(!/^FL-PLAYER(?:PC|AND|MAC|LNX)?(?:-[0-9A-F]{4}){3,4}$/i.test(d.codigo_jogo)){alert(t('Confira o Código do Jogador.','Check the Player Code.'));return false;}
+  if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(d.codigo_jogo)){alert(t('Confira o Código do Jogador.','Check the Player Code.'));return false;}
   if(!d.email||!d.email.includes('@')){alert(t('Informe um email válido.','Enter a valid email.'));return false;}
   if(!d.nome){alert(t('Informe seu nome.','Enter your name.'));return false;}
   if(!d.dispositivo){alert(t('Selecione o dispositivo.','Select your device.'));return false;}
@@ -2580,6 +2580,7 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
     {cru:'FLPLAYERMAC', fmt:'FL-PLAYERMAC', grupos:3, disp:''},
     {cru:'FLPLAYERLNX', fmt:'FL-PLAYERLNX', grupos:3, disp:'Linux'},
     {cru:'FLPLAYERPC',  fmt:'FL-PLAYERPC',  grupos:3, disp:'Windows'},
+    {cru:'FLPLAYERIOS', fmt:'FL-PLAYERIOS', grupos:3, disp:'iPhone/iPad'},
     {cru:'FLPLAYER',    fmt:'FL-PLAYER',    grupos:4, disp:''}
   ];
   function achaPrefixo(cru){
