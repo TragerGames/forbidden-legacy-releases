@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/cartas_runtime.json",
-  "versao": "1795879316",
+  "versao": "1796037379",
   "cartas": [
     {
       "nome": "30,000-Year White Turtle",
@@ -24469,10 +24469,10 @@
       "nivel": "4",
       "atk": "1700",
       "def": "1600",
-      "desc_pt": "EFEITO: Quando este card for Invocado: invoque 1 monstro FIEND aleatório do seu DECK para o campo. Esse monstro pode atacar mesmo no turno 1.",
-      "desc_en": "EFFECT: When this card is summoned: Summon 1 random FIEND monster from your DECK to the field. That monster can attack even on turn 1.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này được triệu hồi: triệu hồi 1 quái thú FIEND ngẫu nhiên từ DECK của bạn lên sân. Quái thú đó có thể tấn công ngay cả ở lượt 1.",
-      "desc_es": "EFECTO: Cuando esta carta sea invocada: invoca 1 monstruo FIEND aleatorio de tu DECK al campo. Ese monstruo puede atacar incluso en el turno 1."
+      "desc_pt": "EFEITO: Quando este card for Invocado: invoque 1 monstro FIEND de Nível 4 ou menos aleatório do seu DECK para o campo. Esse monstro pode atacar mesmo no turno 1.",
+      "desc_en": "EFFECT: When this card is summoned: Summon 1 random Level 4 or lower FIEND monster from your DECK to the field. That monster can attack even on turn 1.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này được triệu hồi: triệu hồi 1 quái thú FIEND Cấp 4 trở xuống ngẫu nhiên từ DECK của bạn lên sân. Quái thú đó có thể tấn công ngay cả ở lượt 1.",
+      "desc_es": "EFECTO: Cuando esta carta sea invocada: invoca 1 monstruo FIEND de Nivel 4 o menos aleatorio de tu DECK al campo. Ese monstruo puede atacar incluso en el turno 1."
     },
     {
       "nome": "Shield & Sword",
