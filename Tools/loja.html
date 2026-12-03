@@ -1606,8 +1606,8 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
           <div class="pay-icon">⬡</div>
           <div>
             <div class="pay-name">PIX</div>
-            <div class="pay-sub" data-lang="pt">Instantâneo · via Efí Bank</div>
-            <div class="pay-sub" data-lang="en">Instant · via Efí Bank</div><div class="pay-sub" data-lang="es">Instantáneo · vía Efí Bank</div><div class="pay-sub" data-lang="vi">Tức thì · qua Efí Bank</div>
+            <div class="pay-sub" data-lang="pt">Instantâneo · via Mercado Pago</div>
+            <div class="pay-sub" data-lang="en">Instant · via Mercado Pago</div><div class="pay-sub" data-lang="es">Instantáneo · vía Mercado Pago</div><div class="pay-sub" data-lang="vi">Tức thì · qua Mercado Pago</div>
           </div>
           <span class="pay-tag">Brasil</span>
         </div>
@@ -1706,8 +1706,8 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
       <div class="pay-choice-icon">⬡</div>
       <div>
         <div class="pay-choice-label">PIX</div>
-        <div class="pay-choice-sub" data-lang="pt">Instantâneo · via Efí Bank</div>
-        <div class="pay-choice-sub" data-lang="en">Instant · via Efí Bank</div><div class="pay-choice-sub" data-lang="es">Instantáneo · vía Efí Bank</div><div class="pay-choice-sub" data-lang="vi">Tức thì · qua Efí Bank</div>
+        <div class="pay-choice-sub" data-lang="pt">Instantâneo · via Mercado Pago</div>
+        <div class="pay-choice-sub" data-lang="en">Instant · via Mercado Pago</div><div class="pay-choice-sub" data-lang="es">Instantáneo · vía Mercado Pago</div><div class="pay-choice-sub" data-lang="vi">Tức thì · qua Mercado Pago</div>
       </div>
       <div class="pay-choice-price" id="pay-choice-pix-price"></div>
     </button>
@@ -2046,10 +2046,10 @@ function applyRegionMode(){
          'Compras aún no activas. Muy pronto.','Chưa mở mua hàng. Sắp có.');
   const ntEl=document.getElementById('payment-note');
   if(ntEl) ntEl.textContent = showBrPay
-    ? t4('PIX via Efí Bank. Código enviado por email após confirmação.',
-          'PIX via Efí Bank. Code sent by email after confirmation.',
-          'PIX vía Efí Bank. Código enviado por correo tras la confirmación.',
-          'PIX qua Efí Bank. Mã gửi qua email sau khi xác nhận.')
+    ? t4('PIX via Mercado Pago. Código enviado por email após confirmação.',
+          'PIX via Mercado Pago. Code sent by email after confirmation.',
+          'PIX vía Mercado Pago. Código enviado por correo tras la confirmación.',
+          'PIX qua Mercado Pago. Mã gửi qua email sau khi xác nhận.')
     : t4('Cartão internacional via Stripe em USD. Código enviado por email.',
          'International card via Stripe in USD. Code sent by email after confirmation.',
          'Tarjeta internacional vía Stripe en USD. Código enviado por correo.',
