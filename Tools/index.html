@@ -1589,8 +1589,8 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
         <div class="price-amount">R$&thinsp;39,90</div>
         <div class="price-souls-badge" data-lang="pt">+500 Souls de bônus</div>
         <div class="price-souls-badge" data-lang="en">+500 bonus Souls</div><div class="price-souls-badge" data-lang="es">+500 Souls de bono</div><div class="price-souls-badge" data-lang="vi">+500 Souls thưởng</div>
-        <div class="price-note" data-lang="pt">Parcelável · via Asaas</div>
-        <div class="price-note" data-lang="en">Installments available · via Asaas</div><div class="price-note" data-lang="es">A plazos · vía Asaas</div><div class="price-note" data-lang="vi">Trả góp · qua Asaas</div>
+        <div class="price-note" data-lang="pt">Cartão de crédito · via Mercado Pago</div>
+        <div class="price-note" data-lang="en">Credit card · via Mercado Pago</div><div class="price-note" data-lang="es">Tarjeta de crédito · vía Mercado Pago</div><div class="price-note" data-lang="vi">Thẻ tín dụng · qua Mercado Pago</div>
       </div>
       <div class="price-block" id="price-card-intl-block" style="display:none">
         <div class="price-method" data-lang="pt">Cartão de Crédito</div>
@@ -2232,7 +2232,7 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
       <div class="pay-method-price">R$ 39,90</div>
     </button>
 
-    <!-- Cartão BR (Asaas) — apenas Brasil -->
+    <!-- Cartão BR (Mercado Pago; endpoint asaas_checkout.php) — apenas Brasil -->
     <button id="pay-opt-card-br" class="pay-method-btn pay-method-usd" onclick="fecharModalPagamento();asaasPagar()" style="display:none;border-color:rgba(80,180,120,.35)">
       <div class="pay-method-icon">💳</div>
       <div class="pay-method-info">
@@ -3039,7 +3039,7 @@ let _pixPollTimer = null;
 let _pixLicKey    = null;
 
 // Abre o modal (chamado pelo botão PAGAR COM PIX)
-// ── Cartão de Crédito BR via Asaas ───────────────────────────────────────────
+// ── Cartão de Crédito BR via Mercado Pago (endpoint asaas_checkout.php) ───────────────────────────────────────────
 async function asaasPagar() {
   const codigo      = (document.getElementById('input-codigo')?.value    ?? '').trim();
   const email       = (document.getElementById('input-email')?.value     ?? '').trim();
