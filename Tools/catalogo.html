@@ -1329,6 +1329,12 @@ window.setLang = setLang;
     onde:['Onde conseguir','Where to get it','Dónde conseguirla','Nhận ở đâu'],
     boosters:['Boosters da loja','Shop boosters','Boosters de la tienda','Booster cửa hàng'],
     duelistas:['Duelistas que soltam','Duelists who drop it','Duelistas que la sueltan','Đấu thủ rơi ra'],
+    dSombrio:['Duelistas do Torneio Sombrio que soltam','Shadow Tournament duelists who drop it','Duelistas del Torneo Sombrío que la sueltan','Đấu thủ Giải Bóng Tối rơi ra'],
+    dEvento:['Duelistas de evento que soltam','Event duelists who drop it','Duelistas de evento que la sueltan','Đấu thủ sự kiện rơi ra'],
+    notaEvento:['Esses duelistas soltam a carta no Free Duel quando um evento temporário os libera e na Torre Infinita, mesmo fora do evento.',
+                'These duelists drop the card in Free Duel when a limited-time event unlocks them, and in the Infinite Tower even outside the event.',
+                'Estos duelistas sueltan la carta en el Free Duel cuando un evento temporal los libera y en la Torre Infinita, incluso fuera del evento.',
+                'Các đấu thủ này rơi thẻ trong Free Duel khi sự kiện có thời hạn mở khóa họ, và trong Tháp Vô Tận kể cả ngoài sự kiện.'],
     souls:['Souls','Souls','Souls','Souls'],
     sem:['Esta carta não está em booster nem no drop de duelistas — em geral são prêmios, cartas de evento encerrado ou material só de fusão.',
          'This card is not in any booster or duelist drop — usually prizes, cards from a closed event, or fusion-only material.',
@@ -1338,6 +1344,10 @@ window.setLang = setLang;
              '<b>Shadow Tournament exclusive.</b> Not in shop boosters or the regular Championship — only in the secret event’s prize.',
              '<b>Exclusiva del Torneo Sombrío.</b> No sale en boosters de la tienda ni en el Championship común — solo en la premiación del evento secreto.',
              '<b>Độc quyền Giải Bóng Tối.</b> Không có trong booster cửa hàng hay Championship thường — chỉ ở phần thưởng sự kiện bí mật.'],
+    sombrioDrop:['<b>Exclusiva do Torneio Sombrio.</b> Não sai em booster da loja nem no Championship comum — vem da premiação do evento secreto e do drop dos duelistas abaixo.',
+                 '<b>Shadow Tournament exclusive.</b> Not in shop boosters or the regular Championship — it comes from the secret event’s prize and from the drops of the duelists below.',
+                 '<b>Exclusiva del Torneo Sombrío.</b> No sale en boosters de la tienda ni en el Championship común — viene de la premiación del evento secreto y del drop de los duelistas de abajo.',
+                 '<b>Độc quyền Giải Bóng Tối.</b> Không có trong booster cửa hàng hay Championship thường — đến từ phần thưởng sự kiện bí mật và từ drop của các đấu thủ bên dưới.'],
     travada:['<b>Travada até você derrotar o duelista dela na campanha.</b> Depois disso entra normalmente nos pools de booster, drop e prêmio.',
              '<b>Locked until you beat its duelist in the campaign.</b> After that it enters the booster, drop and prize pools normally.',
              '<b>Bloqueada hasta que derrotes a su duelista en la campaña.</b> Después entra normalmente en los pools de booster, drop y premio.',
@@ -1372,6 +1382,9 @@ window.setLang = setLang;
     x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1"/></svg>'
   };
   window.catOrigemDe=function(nome){ return (ORIG&&ORIG.cartas[nome])||null; };
+  /* "Drop de duelista" vale para o drop comum (n) e para o dos duelistas de
+     evento e do Torneio Sombrio (e). */
+  function catTemOrigem(o,v){ return !!(o&&(o[v]||(v==='n'&&o.e))); }
 
   /* estatisticas por raridade */
   function stats(){
@@ -1409,7 +1422,7 @@ window.setLang = setLang;
     vals.forEach(function(v,i){
       var b=document.createElement('button');
       b.className='cat-chip'+(filtroOrigem===v?' active':'');
-      var n=v?cartas.filter(function(c){var o=catOrigemDe(c.nome); return o&&o[v]}).length:cartas.length;
+      var n=v?cartas.filter(function(c){return catTemOrigem(catOrigemDe(c.nome),v)}).length:cartas.length;
       b.innerHTML=rot[i]+' <span style="font-size:9.5px;opacity:.7">'+n+'</span>';
       b.onclick=function(){ filtroOrigem=v; filtroBooster=filtroNpc=null; montarOrigem(); render(); pills(); };
       row.appendChild(b);
@@ -1435,9 +1448,9 @@ window.setLang = setLang;
   window.catPassaExtra=function(c){
     if(!ORIG) return true;
     var o=catOrigemDe(c.nome);
-    if(filtroOrigem && !(o&&o[filtroOrigem])) return false;
+    if(filtroOrigem && !catTemOrigem(o,filtroOrigem)) return false;
     if(filtroBooster!==null && !(o&&o.b&&o.b.indexOf(filtroBooster)>=0)) return false;
-    if(filtroNpc!==null && !(o&&o.n&&o.n.indexOf(filtroNpc)>=0)) return false;
+    if(filtroNpc!==null && !(o&&(o.n||[]).concat(o.e||[]).indexOf(filtroNpc)>=0)) return false;
     return true;
   };
 
@@ -1455,7 +1468,7 @@ window.setLang = setLang;
     var h='<div class="cat-origem"><div class="cat-origem-tit">'+T.onde[i]+'</div>';
     if(!o) return h+'<p class="cat-sem-origem">'+T.sem[i]+'</p></div>';
     var k=0;
-    if(o.x==='sombrio') h+='<div class="cat-aviso">'+ICO.x+'<div>'+T.sombrio[i]+'</div></div>';
+    if(o.x==='sombrio') h+='<div class="cat-aviso">'+ICO.x+'<div>'+(o.e?T.sombrioDrop:T.sombrio)[i]+'</div></div>';
     else if(o.x&&o.x.indexOf('npc:')===0) h+='<div class="cat-aviso">'+ICO.x+'<div>'+T.travada[i]+'</div></div>';
     if(o.b&&o.b.length){
       h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.b+' '+T.boosters[i]+'</div><div class="cat-tags">';
@@ -1472,13 +1485,27 @@ window.setLang = setLang;
            's" onclick="catVerNpc('+ni+')">'+p.nome+'<span class="seta">→</span></button>'; });
       h+='</div></div>';
     }
+    /* Duelistas de evento e do Torneio Sombrio (data/origens.json, "e"):
+       o Sombrio primeiro, depois os de evento temporario. */
+    if(o.e&&o.e.length){
+      [['sb',T.dSombrio],['',T.dEvento]].forEach(function(g){
+        var ids=o.e.filter(function(ni){ var p=ORIG.npcs[ni]; return p&&(g[0]?p.sb:!p.sb); });
+        if(!ids.length) return;
+        h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.n+' '+g[1][i]+'</div><div class="cat-tags">';
+        ids.forEach(function(ni){ var p=ORIG.npcs[ni];
+          h+='<button class="cat-tag npc evento" style="--atraso:'+(k++*0.04)+
+             's" onclick="catVerNpc('+ni+')">'+p.nome+'<span class="seta">→</span></button>'; });
+        h+='</div></div>';
+      });
+      h+='<p class="cat-sem-origem" style="margin-top:6px">'+T.notaEvento[i]+'</p>';
+    }
     /* ORDEM: primeiro de onde a carta vem PRONTA (exclusiva, booster,
        duelista, bonus Custom), e so entao "tambem sai por fusao" — fusao
        e um caminho a mais, nunca a resposta de "onde consigo esta carta". */
     if(o.cs) h+='<div class="cat-aviso" style="background:rgba(90,180,150,.06);border-color:rgba(90,180,150,.26);color:#9fd4bf">'+
       ICO.x+'<div>'+T.custom[i]+'</div></div>';
     if(o.f){
-      var soFusao = !o.b && !o.n && !o.cs;
+      var soFusao = !o.b && !o.n && !o.e && !o.cs;
       h+='<div class="cat-aviso fusao" style="margin-top:11px;margin-bottom:0">'+ICO.f+'<div>'+
          T.fusao[i]+(soFusao?(' '+T.soFusao[i]):'')+'</div></div>';
     }
