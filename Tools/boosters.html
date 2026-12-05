@@ -1690,8 +1690,9 @@ function isEn() { return document.body.classList.contains('en'); }
     return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
   }
 
-  /* ORDEM DOS AZULEJOS (pedido do Felipe, 2026-09-24): temporario NO AR primeiro,
-     depois os EM BREVE, depois os temporarios encerrados e por ultimo os fixos.
+  /* ORDEM DOS AZULEJOS (pedido do Felipe, 2026-09-24; Trager, 2026-12-05: o
+     EM BREVE "tem que aparecer ... o primeiro da lista"): os EM BREVE primeiro,
+     depois o temporario NO AR, depois os temporarios encerrados e por ultimo os fixos.
      Decidido pelo ESTADO de cada um (dynamicState), nao por listas de id, e
      refeito a cada renderTiles: quando um pacote muda de estado com a pagina
      aberta, ele muda de lugar junto. Sort estavel: dentro de cada grupo vale a
@@ -1700,9 +1701,9 @@ function isEn() { return document.body.classList.contains('en'); }
     if (!b.evento) return 3;
     const dyn = dynamicState(b);
     const ribbon = dyn ? dyn.ribbon : RIBBON_OVERRIDES[b.id];
-    if (ribbon && ribbon.classe === 'em-breve') return 1;
+    if (ribbon && ribbon.classe === 'em-breve') return 0;
     if (ribbon && ribbon.classe === 'expirado') return 2;
-    return 0;
+    return 1;
   }
   function ordenarBoosters() {
     boostersData = boostersData.slice().sort((a, b) => grupoDeOrdem(a) - grupoDeOrdem(b));
