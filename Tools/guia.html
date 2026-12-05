@@ -568,7 +568,46 @@ function gjTx(k, vars) {
   return s;
 }
 function gjEsc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function gjLang(obj) { var l = langAtual(); return (obj && (obj[l] || obj.en || obj.pt)) || ''; }
+function gjLang(obj) { var l = langAtual(); return gjHorarios((obj && (obj[l] || obj.en || obj.pt)) || '', l); }
+/* Horarios de Brasilia do guia no fuso de quem le (igual ao jogo, horario_local.gd):
+   {RESET_BR} = proxima meia-noite de Brasilia; {FECHA_SEMANA_BR} = segunda 00:00 de
+   Brasilia, com o dia. Os dois saem "as HH:MM (em 6h12)". */
+function gjHorarios(s, l) {
+  s = String(s);
+  if (s.indexOf('{RESET_BR}') < 0 && s.indexOf('{FECHA_SEMANA_BR}') < 0) return s;
+  var agora = Date.now(), DIA = 86400000, BR = -3 * 3600000, d = new Date(agora);
+  var reset = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 3, 0, 0);
+  if (reset <= agora) reset += DIA;
+  var fecha = reset;
+  while (new Date(fecha + BR).getUTCDay() !== 1) fecha += DIA;
+  function hora(t) {
+    var x = new Date(t), h = x.getHours(), m = ('0' + x.getMinutes()).slice(-2);
+    if (l === 'en') return (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM');
+    return ('0' + h).slice(-2) + ':' + m;
+  }
+  function falta(t) {
+    var sg = Math.max(0, Math.floor((t - agora) / 1000));
+    if (sg >= 86400) return Math.floor(sg / 86400) + 'd ' + Math.floor((sg % 86400) / 3600) + 'h';
+    if (sg >= 3600) return Math.floor(sg / 3600) + 'h' + ('0' + Math.floor((sg % 3600) / 60)).slice(-2);
+    if (sg >= 60) return Math.floor(sg / 60) + ' min';
+    return sg + ' s';
+  }
+  function frase(t) {
+    var a = hora(t), b = falta(t);
+    if (l === 'en') return 'at ' + a + ' (in ' + b + ')';
+    if (l === 'vi') return 'lúc ' + a + ' (còn ' + b + ')';
+    if (l === 'es') return 'a las ' + a + ' (en ' + b + ')';
+    return 'às ' + a + ' (em ' + b + ')';
+  }
+  var dias = {
+    pt: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
+    en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    vi: ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'],
+    es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+  };
+  var dia = (dias[l] || dias.pt)[new Date(fecha).getDay()];
+  return s.split('{RESET_BR}').join(frase(reset)).split('{FECHA_SEMANA_BR}').join(dia + ' ' + frase(fecha));
+}
 /* Busca sem acento e sem maiuscula: "codigo" acha "Código". */
 function gjNorm(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 
@@ -690,7 +729,7 @@ window.addEventListener('hashchange', function () {
   if (GJ.topicos.some(function (t) { return t.id === id; }) && id !== GJ.atual) gjAbrir(id, true);
 });
 
-fetch('data/guia.json?v=20261118', { cache: 'no-cache' })
+fetch('data/guia.json?v=20261205', { cache: 'no-cache' })
   .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(function (d) {
     GJ.topicos = (d && d.topicos) || [];
