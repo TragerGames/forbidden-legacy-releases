@@ -1572,6 +1572,17 @@ function isEn() { return document.body.classList.contains('en'); }
   /* Pacote fora da loja com evento ja marcado no painel (lancamento novo ou
      reedicao de um encerrado): EM BREVE com a contagem ate a abertura. */
   function dynamicState(b) {
+    /* PACOTE QUE AINDA NAO ESTREOU (Trager, 2026-12-05: "a imagem do booster com
+       ele travado e em breve pode aparecer la. Mas as cartas nao"). O exportador
+       do jogo manda "em_breve" + "estreia_utc" (UTC) e o pacote SEM cartas e sem
+       descricao: aqui ele fica EM BREVE, travado (sem clique, sem detalhe), com a
+       contagem ate a estreia. Vence tudo, ate o painel: o arquivo nao tem cartas
+       para mostrar. Na estreia, exportar de novo tira o "em_breve". */
+    if (b.em_breve) {
+      const estreia = Date.parse(String(b.estreia_utc || '').trim().replace(' ', 'T') + (/[zZ]$/.test(String(b.estreia_utc || '').trim()) ? '' : 'Z'));
+      return { ribbon: { texto_pt: 'EM BREVE', texto_en: 'COMING SOON', classe: 'em-breve' }, locked: true,
+        countdownModo: (estreia > agoraMs()) ? 'starts' : null, alvoMs: estreia };
+    }
     const estado = estadoSemAgendado(b);
     const abre = AGENDADOS_BOOSTER[b.id];
     if (b.evento && abre && abre > agoraMs() && !TRAVA_LANCAMENTO.includes(b.id)) {
