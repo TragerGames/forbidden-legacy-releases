@@ -1018,6 +1018,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
     <button type="button" role="tab" data-aba="regras" aria-selected="false" onclick="mostrarSecao('regras')"><span data-lang="pt">Punições e chances</span><span data-lang="en">Punishments & odds</span><span data-lang="es">Castigos y probabilidades</span><span data-lang="vi">Hình phạt và tỉ lệ</span></button>
     <button type="button" role="tab" data-aba="custo" aria-selected="false" onclick="mostrarSecao('custo')"><span data-lang="pt">Custo e risco</span><span data-lang="en">Cost & risk</span><span data-lang="es">Costo y riesgo</span><span data-lang="vi">Chi phí và rủi ro</span></button>
     <button type="button" role="tab" data-aba="premios" aria-selected="false" onclick="mostrarSecao('premios')"><span data-lang="pt">Prêmios</span><span data-lang="en">Prizes</span><span data-lang="es">Premios</span><span data-lang="vi">Phần thưởng</span></button>
+    <button type="button" role="tab" data-aba="especiais" aria-selected="false" onclick="mostrarSecao('especiais')"><span data-lang="pt">Duelistas especiais</span><span data-lang="en">Special duelists</span><span data-lang="es">Duelistas especiales</span><span data-lang="vi">Đấu thủ đặc biệt</span></button>
     <button type="button" role="tab" data-aba="sombrio" aria-selected="false" onclick="mostrarSecao('sombrio')"><span data-lang="pt">Torneio Sombrio</span><span data-lang="en">Shadow Tournament</span><span data-lang="es">Torneo Sombrío</span><span data-lang="vi">Giải đấu Bóng Tối</span></button>
   </nav>
 
@@ -1376,6 +1377,46 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
   </div>
 
     </div>
+
+  <div class="painel" data-painel="especiais" hidden>
+<!-- DUELISTAS ESPECIAIS (2026-12-05, pedido do Trager): os chefes do Championship
+     que nao aparecem na campanha. Decks em data/decks-sombrio.json, gerado por
+     Tools/exportar_decks_sombrio_site.py (ler_especiais) no repo do jogo. -->
+  <div class="reveal" style="margin-top:64px" id="especiais">
+    <div class="section-label" data-lang="pt">Fora da campanha</div><div class="section-label" data-lang="en">Outside the campaign</div><div class="section-label" data-lang="es">Fuera de la campaña</div><div class="section-label" data-lang="vi">Ngoài cốt truyện</div>
+    <h2 class="section-title" data-lang="pt">Duelistas especiais</h2><h2 class="section-title" data-lang="en">Special duelists</h2><h2 class="section-title" data-lang="es">Duelistas especiales</h2><h2 class="section-title" data-lang="vi">Đấu thủ đặc biệt</h2>
+    <p class="section-sub" data-lang="pt">Eles não aparecem na história, então o jogo não mostra os decks deles com o seu progresso. Eles podem ser o chefe final do Championship Normal e voltam como duelistas de evento no Free Duel. Toque em um deles para ver o deck completo.</p><p class="section-sub" data-lang="en">They do not appear in the story, so the game does not reveal their decks as you progress. They can be the final boss of the Normal Championship and return as event duelists in Free Duel. Tap one to see the full deck.</p><p class="section-sub" data-lang="es">No aparecen en la historia, así que el juego no muestra sus mazos con tu progreso. Pueden ser el jefe final del Championship Normal y vuelven como duelistas de evento en el Free Duel. Toca uno para ver el mazo completo.</p><p class="section-sub" data-lang="vi">Họ không xuất hiện trong cốt truyện, nên game không hiển thị bộ bài của họ theo tiến độ của bạn. Họ có thể là trùm cuối của Championship Thường và trở lại làm đấu thủ sự kiện trong Free Duel. Chạm vào một người để xem toàn bộ bộ bài.</p>
+    <div class="sombrio-grid stagger">
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('zane_truesdale')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('zane_truesdale')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · Championship</span><span class="sombrio-etapa" data-lang="en">Boss · Championship</span><span class="sombrio-etapa" data-lang="es">Jefe · Championship</span><span class="sombrio-etapa" data-lang="vi">Trùm · Championship</span>
+        <img src="img/torneio/zane-truesdale.webp" alt="Zane Truesdale" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Zane Truesdale</div>
+          <div class="sombrio-papel" data-lang="pt">Chefe e duelista de evento</div><div class="sombrio-papel" data-lang="en">Boss and event duelist</div><div class="sombrio-papel" data-lang="es">Jefe y duelista de evento</div><div class="sombrio-papel" data-lang="vi">Trùm và đấu thủ sự kiện</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('axel_brodie')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('axel_brodie')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · Championship</span><span class="sombrio-etapa" data-lang="en">Boss · Championship</span><span class="sombrio-etapa" data-lang="es">Jefe · Championship</span><span class="sombrio-etapa" data-lang="vi">Trùm · Championship</span>
+        <img src="img/torneio/axel-brodie.webp" alt="Axel Brodie" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Axel Brodie</div>
+          <div class="sombrio-papel" data-lang="pt">Chefe e duelista de evento</div><div class="sombrio-papel" data-lang="en">Boss and event duelist</div><div class="sombrio-papel" data-lang="es">Jefe y duelista de evento</div><div class="sombrio-papel" data-lang="vi">Trùm và đấu thủ sự kiện</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('camula')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('camula')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · Championship</span><span class="sombrio-etapa" data-lang="en">Boss · Championship</span><span class="sombrio-etapa" data-lang="es">Jefe · Championship</span><span class="sombrio-etapa" data-lang="vi">Trùm · Championship</span>
+        <img src="img/torneio/camula.webp" alt="Camula" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Camula</div>
+          <div class="sombrio-papel" data-lang="pt">Chefe e duelista de evento</div><div class="sombrio-papel" data-lang="en">Boss and event duelist</div><div class="sombrio-papel" data-lang="es">Jefe y duelista de evento</div><div class="sombrio-papel" data-lang="vi">Trùm và đấu thủ sự kiện</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+    </div>
+  </div>
+  </div>
 
   <div class="painel" data-painel="sombrio" hidden>
 <!-- TORNEIO SOMBRIO -->
@@ -1905,7 +1946,7 @@ window.mostrarSecao = mostrarSecao;
   function buscar() {
     if (cache) return Promise.resolve(cache);
     if (!carregando) {
-      carregando = fetch('data/decks-sombrio.json')
+      carregando = fetch('data/decks-sombrio.json?v=20261205b')
         .then(function (r) { return r.json(); })
         .then(function (d) { cache = d; return d; });
     }
