@@ -24,11 +24,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forbidden Legacy — Torre Infinita</title>
-<meta name="description" content="Torre Infinita do Forbidden Legacy: ranking semanal e mensal ao vivo, prêmios do Altar, pote do mês e como funciona cada andar.">
+<meta name="description" content="Torre Infinita do Forbidden Legacy: ranking semanal e mensal ao vivo, prêmios de cada período, pote do mês e todas as regras.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://forbiddenlegacy.com.br/torre.html">
 <meta property="og:title" content="Forbidden Legacy — Torre Infinita">
-<meta property="og:description" content="Quem está subindo mais alto na Torre Infinita, os prêmios da semana e do mês e o pote do mês. Ao vivo.">
+<meta property="og:description" content="Quem subiu mais alto na Torre Infinita, os prêmios da semana e do mês e o pote. Atualizado ao vivo.">
 <meta property="og:image" content="https://forbiddenlegacy.com.br/img/og-forbidden-legacy.jpg">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -1080,96 +1080,90 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
   .rk-pulso::after,.rk-esq{animation:none}
   .rk-modo,.rk-lin{transition:none}
 }
-
-/* ═══════ TORRE INFINITA (2026-12-05, pedido do Trager) ═══════
-   Pagina dedicada: Altar ao vivo (torre.php?acao=ranking, GET publico) +
-   o texto do guia do jogo (data/guia.json, topico "torre"). */
-body.fl2 .page-hero[data-arte="torre-infinita"]{background:linear-gradient(180deg,rgba(9,8,11,.55) 0%,rgba(9,8,11,.78) 60%,var(--fl-fundo) 100%),url(img/hero/fundo-torre-infinita.webp) center 35%/cover no-repeat,var(--fl-fundo)!important}
-@media (max-width:760px){body.fl2 .page-hero[data-arte="torre-infinita"]{background-image:linear-gradient(180deg,rgba(9,8,11,.55) 0%,rgba(9,8,11,.8) 60%,var(--fl-fundo) 100%),url(img/hero/fundo-torre-infinita-mob.webp)!important}}
-.tr-hero-atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
-.tr-atalho{display:inline-flex;align-items:center;padding:10px 18px;border:1px solid rgba(232,184,64,.4);border-radius:99px;color:var(--gold-light);text-decoration:none;font-size:13px;font-weight:600;background:rgba(9,8,11,.45);transition:background .2s,border-color .2s}
-.tr-atalho:hover{background:rgba(232,184,64,.12);border-color:var(--gold)}
-.tr-ancora{position:relative;top:-90px}
-.tr-centro{text-align:center}
-.tr-espaco{margin-top:70px}
-.tr-resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:34px 0 54px}
-.tr-resumo-item{border:1px solid var(--border);border-radius:14px;background:var(--rk-card);padding:16px 14px;text-align:center;min-width:0}
-.tr-resumo-item b{display:block;font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;color:var(--gold-light);line-height:1}
-.tr-resumo-item span{display:block;margin-top:6px;font-size:12.5px;color:var(--rk-sub);line-height:1.4}
-.tr-modos{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tr-modos.com-evento{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rk-modo[hidden]{display:none!important}
-.tr-faixa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;margin:0 0 20px;padding:14px 18px;border:1px solid rgba(232,184,64,.3);border-radius:14px;background:linear-gradient(90deg,rgba(232,184,64,.08),rgba(232,184,64,.02))}
-.tr-faixa-rot{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rk-sub)}
-.tr-faixa-valor{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;color:var(--gold-light);line-height:1.05;font-variant-numeric:tabular-nums}
-.tr-faixa-sub{font-size:12.5px;color:var(--rk-sub)}
-.tr-faixa.evento{border-color:rgba(95,168,224,.4);background:linear-gradient(90deg,rgba(95,168,224,.1),rgba(95,168,224,.02))}
-.tr-faixa.evento .tr-faixa-valor{color:#a9d4f5}
-.tr-ev-desc{flex-basis:100%;font-size:13px;color:var(--text-body);line-height:1.6}
-.tr-grade{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
-.tr-col-premios{position:sticky;top:96px}
-.tr-bt-sec{display:inline-flex;align-items:center;padding:12px 20px;border:1px solid rgba(232,184,64,.4);border-radius:14px;color:var(--gold-light);text-decoration:none;font-weight:600;font-size:14px;background:rgba(232,184,64,.05);transition:background .2s,border-color .2s}
-.tr-bt-sec:hover{background:rgba(232,184,64,.12);border-color:var(--gold)}
-.tr-mais{display:block;width:100%;padding:13px;background:transparent;border:0;border-top:1px solid var(--rk-linha);color:var(--gold-light);font:600 13px inherit;cursor:pointer}
-.tr-mais:hover{background:rgba(232,184,64,.06)}
-.tr-bloco-tit{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rk-sub);margin:0 0 10px}
-.tr-pote{border:1px solid rgba(232,184,64,.45);border-radius:16px;padding:18px;margin-bottom:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(232,184,64,.14),rgba(232,184,64,.02) 70%),var(--rk-card);text-align:center}
-.tr-pote-rot{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rk-sub)}
-.tr-pote-valor{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:1px;color:var(--gold-light);line-height:1.1;font-variant-numeric:tabular-nums}
-.tr-pote-valor img{width:34px;height:34px}
-.tr-pote-div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.tr-pote-div div{border:1px solid var(--border);border-radius:10px;padding:8px 4px;font-size:11.5px;color:var(--rk-sub)}
-.tr-pote-div b{display:block;color:var(--rk-texto);font-size:15px;font-variant-numeric:tabular-nums}
-.tr-pote-nota{font-size:12px;color:var(--rk-sub);margin-top:10px;line-height:1.5}
-.tr-premios{display:flex;flex-direction:column;gap:10px}
-.tr-premio{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:14px;background:var(--rk-card);padding:12px;min-width:0}
-.tr-premio.p1{border-color:rgba(232,184,64,.5)}
-.tr-premio-faixa{flex:0 0 auto;min-width:58px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--gold-light);line-height:1}
-.tr-premio-faixa small{display:block;font-family:inherit;font-size:10px;letter-spacing:1.4px;color:var(--rk-sub);margin-top:3px;text-transform:uppercase}
-.tr-premio-img{flex:0 0 auto;width:54px;height:79px;border-radius:5px;object-fit:cover;background:#1d1720;cursor:zoom-in}
-.tr-premio-ico{flex:0 0 auto;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:rgba(232,184,64,.1);font-size:22px}
-.tr-premio-ico img{width:34px;height:34px}
-.tr-premio-txt{min-width:0}
-.tr-premio-nome{color:var(--rk-texto);font-weight:600;font-size:14px;line-height:1.3}
-.tr-premio-det{color:var(--rk-sub);font-size:12.5px;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
-.tr-sem-premio{border:1px dashed var(--border);border-radius:14px;padding:16px;color:var(--rk-sub);font-size:13px;line-height:1.55}
-.tr-tabela .rk-cab,.tr-tabela .rk-lin{grid-template-columns:52px minmax(0,1fr) 84px 120px}
-.tr-tabela .rk-lin.premiado{background:linear-gradient(90deg,rgba(232,184,64,.07),transparent 60%)}
-.tr-andar{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--gold-light);text-align:right;font-variant-numeric:tabular-nums}
-.tr-quando{text-align:right;font-size:12px;color:var(--rk-sub);font-variant-numeric:tabular-nums}
-.tr-selo{display:inline-block;margin-left:6px;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;padding:2px 7px;border-radius:99px;border:1px solid rgba(155,89,182,.55);color:#d6a8ec;vertical-align:middle}
-.tr-selo.premio{border-color:rgba(232,184,64,.5);color:var(--gold-light)}
-.tr-guia-sub{text-align:center;color:var(--rk-sub);font-size:13.5px;margin:-4px 0 26px}
-.tr-guia{columns:2;column-gap:14px}
-.tr-card{border:1px solid var(--border);border-radius:16px;background:var(--rk-card);padding:18px 20px;min-width:0;break-inside:avoid;margin:0 0 14px;display:inline-block;width:100%}
-.tr-card.largo{column-span:all}
-.tr-card h3{font-family:'Sora',sans-serif;font-size:16px;color:var(--gold-light);margin:0 0 10px;letter-spacing:.2px}
-.tr-card p{color:var(--text-body);font-size:13.5px;line-height:1.7;margin:0 0 8px}
-.tr-card p:last-child{margin-bottom:0}
-.tr-card ol{margin:0 0 8px 18px;color:var(--text-body);font-size:13.5px;line-height:1.7}
-.tr-card .tr-def{display:flex;gap:8px}
-.tr-card .tr-def b{color:var(--rk-texto);white-space:nowrap}
-.tr-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
-.tr-bt{text-decoration:none;margin:0!important}
-.tr-zoom{position:fixed;inset:0;z-index:300;background:rgba(5,4,7,.88);display:grid;place-items:center;padding:20px;cursor:zoom-out}
-.tr-zoom img{max-width:min(420px,90vw);max-height:86vh;border-radius:10px}
-.tr-zoom[hidden]{display:none}
-@media (max-width:960px){
-  .tr-grade{grid-template-columns:1fr}
-  .tr-col-premios{position:static}
-}
-@media (max-width:760px){
-  .tr-resumo{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
-  .tr-resumo-item b{font-size:26px}
-  .tr-modos,.tr-modos.com-evento{grid-template-columns:1fr}
-  .tr-guia{columns:1}
-  .tr-tabela .rk-cab,.tr-tabela .rk-lin{grid-template-columns:40px minmax(0,1fr) 64px;gap:8px;padding:0 12px}
-  .tr-tabela .tr-quando{display:none}
-  .tr-pote-valor{font-size:36px}
-}
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261113a">
+<style>
+/* ══ TORRE INFINITA (2026-12-05) — por cima do visual do ranking (rk-) ══ */
+body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(180deg, rgba(9, 8, 11, .55) 0%, rgba(9, 8, 11, .8) 60%, var(--fl-fundo) 100%), url(img/hero/torre-infinita.webp) center 35% / cover no-repeat, var(--fl-fundo) !important; }
+@media (max-width: 760px) {
+  body.fl2 .page-hero[data-arte="torre-infinita"] { background-image: linear-gradient(180deg, rgba(9, 8, 11, .55) 0%, rgba(9, 8, 11, .8) 60%, var(--fl-fundo) 100%), url(img/hero/torre-infinita-mob.webp) !important; }
+}
+.tw-modos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tw-modos.com-evento{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rk-modo[hidden]{display:none!important}
+.tw-h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;letter-spacing:1.4px;color:var(--rk-texto);margin:30px 0 14px}
+.tw-nota{font-size:12px;color:var(--rk-sub);line-height:1.6}
+.tw-nota a{color:var(--gold-light)}
+.tw-nota a:hover{text-decoration:underline}
+
+.tw-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+.tw-bloco{border:1px solid var(--rk-linha);border-radius:16px;background:var(--rk-card);padding:18px 20px;min-width:0}
+.tw-rot{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rk-sub)}
+.tw-contagem{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:1px;line-height:1.05;color:var(--gold-light);
+  margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.tw-pote-total{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:1px;line-height:1.05;color:var(--rk-texto);margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.tw-pote-total small{font-size:18px;color:var(--gold-light);margin-left:6px;letter-spacing:1.5px}
+.tw-divisao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tw-divisao div{border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.025);border:1px solid var(--rk-linha);min-width:0}
+.tw-divisao b{display:block;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1.5px;font-weight:400}
+.tw-divisao span{display:block;color:var(--rk-texto);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw-divisao i{font-style:normal;font-size:11px;color:var(--rk-sub)}
+.tw-divisao .d1 b{color:var(--rk-ouro)}.tw-divisao .d2 b{color:var(--rk-prata)}.tw-divisao .d3 b{color:var(--rk-bronze)}
+.tw-sem-pote{color:var(--rk-sub);font-size:13px;line-height:1.7;margin-top:8px}
+
+.tw-premios{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tw-premio{display:flex;gap:14px;align-items:center;border:1px solid var(--rk-linha);border-radius:16px;background:var(--rk-card);padding:14px;min-width:0}
+.tw-premio.topo{border-color:rgba(232,184,64,.45);box-shadow:0 24px 50px -34px rgba(232,184,64,.55)}
+.tw-premio-arte{flex:0 0 auto;width:78px;aspect-ratio:59/86;border-radius:6px;overflow:hidden;background:#1d1720;display:grid;place-items:center;
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.8)}
+.tw-premio-arte img{width:100%;height:100%;object-fit:cover;display:block}
+.tw-premio-arte svg{width:34px;height:34px;color:var(--gold-light)}
+.tw-premio-txt{min-width:0}
+.tw-faixa{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;line-height:1;color:var(--rk-texto)}
+.tw-premio.topo .tw-faixa{color:var(--rk-ouro)}
+.tw-premio-tipo{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rk-sub);margin-top:6px}
+.tw-premio-nome{color:var(--rk-texto);font-weight:600;font-size:13.5px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+.tw-premio-nome a:hover{color:var(--gold-light)}
+
+.tw-tabela .rk-cab,.tw-tabela .rk-lin{grid-template-columns:52px minmax(0,1fr) 92px 120px}
+.tw-equipe{display:inline-block;margin-left:6px;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;
+  color:#b98ad6;border:1px solid rgba(185,138,214,.45);border-radius:99px;padding:1px 7px;vertical-align:2px}
+.tw-quando{color:var(--rk-sub);font-size:12px;text-align:right}
+
+.tw-evento{position:relative;border:1px solid rgba(185,138,214,.45);border-radius:18px;padding:20px 22px;margin:-8px 0 22px;
+  background:radial-gradient(circle at 0 0,rgba(155,89,182,.18),transparent 60%),var(--rk-card)}
+.tw-evento[hidden]{display:none}
+.tw-evento-selo{display:inline-block;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:#d6b4ec;
+  border:1px solid rgba(185,138,214,.5);border-radius:99px;padding:3px 10px}
+.tw-evento-nome{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1.2px;line-height:1.05;color:var(--rk-texto);margin:10px 0 6px}
+.tw-evento-desc{font-size:13.5px;line-height:1.7;color:var(--text-body);white-space:pre-line}
+.tw-evento-fatos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px;color:var(--rk-sub)}
+.tw-evento-fatos b{color:var(--rk-texto);font-weight:600}
+
+.tw-regras{margin-top:40px}
+.tw-regra{border:1px solid var(--rk-linha);border-radius:14px;background:var(--rk-card);margin-bottom:10px;overflow:hidden}
+.tw-regra summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:var(--rk-texto);font-weight:600;font-size:14.5px}
+.tw-regra summary::-webkit-details-marker{display:none}
+.tw-regra summary::after{content:"+";font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;color:var(--gold-light);flex:0 0 auto}
+.tw-regra[open] summary::after{content:"–"}
+.tw-regra summary:focus-visible{outline:2px solid var(--gold-light);outline-offset:-2px}
+.tw-regra-corpo{padding:0 18px 16px;font-size:13.5px;line-height:1.75;color:var(--text-body)}
+.tw-regra-corpo p{margin:0 0 8px}
+.tw-regra-corpo ol{margin:0 0 8px 20px}
+.tw-regra-corpo b{color:var(--rk-texto)}
+.tw-guia-link{margin-top:14px}
+
+@media (max-width:760px){
+  .tw-topo{grid-template-columns:1fr}
+  .tw-modos,.tw-modos.com-evento{grid-template-columns:1fr}
+  .tw-tabela .rk-cab,.tw-tabela .rk-lin{grid-template-columns:40px minmax(0,1fr) 64px}
+  .tw-col-quando{display:none}
+  .tw-contagem,.tw-pote-total{font-size:36px}
+  .tw-premios{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body class="fl2">
 
@@ -1208,111 +1202,92 @@ body.fl2 .page-hero[data-arte="torre-infinita"]{background:linear-gradient(180de
   <a href="https://discord.gg/forbidden-legacy" target="_blank" class="mobile-discord-bar">💬 Discord</a>
 </div>
 
+<!-- HERO -->
 <section class="page-hero" data-arte="torre-infinita">
-  <div class="rk-hero-vivo"><span class="rk-pulso" id="tr-pulso-hero"></span><span data-lang="pt">Altar ao vivo</span><span data-lang="en">Live Altar</span><span data-lang="es">Altar en vivo</span><span data-lang="vi">Bệ thờ trực tiếp</span></div>
+  <div class="rk-hero-vivo"><span class="rk-pulso" id="rk-pulso-hero"></span><span data-lang="pt">Ao vivo</span><span data-lang="en">Live</span><span data-lang="es">En vivo</span><span data-lang="vi">Trực tiếp</span></div>
   <h1 class="page-hero-title" data-lang="pt">Torre Infinita</h1><h1 class="page-hero-title" data-lang="en">Infinite Tower</h1><h1 class="page-hero-title" data-lang="es">Torre Infinita</h1><h1 class="page-hero-title" data-lang="vi">Tháp Vô Tận</h1>
-  <div class="page-hero-sub" data-lang="pt">Um duelo por andar · até a primeira derrota</div><div class="page-hero-sub" data-lang="en">One duel per floor · until your first loss</div><div class="page-hero-sub" data-lang="es">Un duelo por piso · hasta la primera derrota</div><div class="page-hero-sub" data-lang="vi">Mỗi tầng một trận · đến khi thua trận đầu tiên</div>
-  <p class="page-hero-desc" data-lang="pt">Suba o mais alto que conseguir. O andar mais alto da semana e do mês vale prêmio no Altar dos Prêmios, e o ranking abaixo é o mesmo do jogo, atualizado sozinho.</p><p class="page-hero-desc" data-lang="en">Climb as high as you can. The highest floor of the week and of the month earns prizes at the Prize Altar, and the leaderboard below is the same as in the game, updated on its own.</p><p class="page-hero-desc" data-lang="es">Sube lo más alto que puedas. El piso más alto de la semana y del mes gana premios en el Altar de Premios, y el ranking de abajo es el mismo del juego, actualizado solo.</p><p class="page-hero-desc" data-lang="vi">Leo càng cao càng tốt. Tầng cao nhất của tuần và của tháng nhận thưởng tại Bệ Thờ Phần Thưởng, và bảng xếp hạng bên dưới giống hệt trong game, tự cập nhật.</p>
-  <div class="tr-hero-atalhos">
-    <a href="#altar" class="tr-atalho"><span data-lang="pt">Ranking e prêmios</span><span data-lang="en">Leaderboard and prizes</span><span data-lang="es">Ranking y premios</span><span data-lang="vi">Xếp hạng và phần thưởng</span></a>
-    <a href="#como-funciona" class="tr-atalho"><span data-lang="pt">Como funciona</span><span data-lang="en">How it works</span><span data-lang="es">Cómo funciona</span><span data-lang="vi">Cách hoạt động</span></a>
-  </div>
+  <div class="page-hero-sub" data-lang="pt">Ranking semanal e mensal · prêmios · pote do mês · regras</div><div class="page-hero-sub" data-lang="en">Weekly and monthly ranking · prizes · monthly pot · rules</div><div class="page-hero-sub" data-lang="es">Ranking semanal y mensual · premios · bote del mes · reglas</div><div class="page-hero-sub" data-lang="vi">Xếp hạng tuần và tháng · phần thưởng · quỹ tháng · luật chơi</div>
+  <p class="page-hero-desc" data-lang="pt">Um duelo por andar, cada vitória sobe um andar e a corrida acaba na primeira derrota. O andar mais alto que você alcançar vale no Altar dos Prêmios. Esta página mostra o ranking como está agora e se atualiza sozinha.</p><p class="page-hero-desc" data-lang="en">One duel per floor: every win takes you up a floor and the run ends at the first loss. The highest floor you reach counts at the Prize Altar. This page shows the ranking as it stands right now and updates on its own.</p><p class="page-hero-desc" data-lang="es">Un duelo por piso: cada victoria sube un piso y la carrera termina en la primera derrota. El piso más alto que alcances cuenta en el Altar de Premios. Esta página muestra el ranking tal como está ahora y se actualiza sola.</p><p class="page-hero-desc" data-lang="vi">Mỗi tầng một trận đấu: mỗi chiến thắng lên một tầng và lượt leo kết thúc ở thất bại đầu tiên. Tầng cao nhất bạn đạt được sẽ tính ở Bàn thờ Phần thưởng. Trang này hiển thị bảng xếp hạng hiện tại và tự cập nhật.</p>
 </section>
 
 <main>
 <div class="rk-wrap">
 
-  <!-- RESUMO RAPIDO -->
-  <div class="tr-resumo">
-    <div class="tr-resumo-item"><b>500</b><span data-lang="pt">Souls ou 1 Ticket da Torre por entrada</span><span data-lang="en">Souls or 1 Tower Ticket per entry</span><span data-lang="es">Souls o 1 Ticket de la Torre por entrada</span><span data-lang="vi">Souls hoặc 1 Vé Tháp mỗi lượt</span></div>
-    <div class="tr-resumo-item"><b>3</b><span data-lang="pt">corridas por dia</span><span data-lang="en">runs per day</span><span data-lang="es">recorridos por día</span><span data-lang="vi">lượt leo mỗi ngày</span></div>
-    <div class="tr-resumo-item"><b>10</b><span data-lang="pt">andares por chefe</span><span data-lang="en">floors per boss</span><span data-lang="es">pisos por jefe</span><span data-lang="vi">tầng mỗi trùm</span></div>
-    <div class="tr-resumo-item"><b>50/30/20</b><span data-lang="pt">% do pote do mês para o top 3</span><span data-lang="en">% of the monthly pot to the top 3</span><span data-lang="es">% del pozo del mes para el top 3</span><span data-lang="vi">% quỹ tháng cho top 3</span></div>
-  </div>
+  <!-- Evento da Torre (aparece so' com evento no ar ou agendado) -->
+  <div class="tw-evento" id="tw-evento" hidden></div>
 
-  <!-- ALTAR -->
-  <div id="altar" class="tr-ancora"></div>
-  <div class="section-label" data-lang="pt">Altar dos Prêmios</div><div class="section-label" data-lang="en">Prize Altar</div><div class="section-label" data-lang="es">Altar de Premios</div><div class="section-label" data-lang="vi">Bệ Thờ Phần Thưởng</div>
-  <h2 class="section-title tr-centro" data-lang="pt">Ranking e premiação</h2><h2 class="section-title tr-centro" data-lang="en">Leaderboard and prizes</h2><h2 class="section-title tr-centro" data-lang="es">Ranking y premiación</h2><h2 class="section-title tr-centro" data-lang="vi">Xếp hạng và phần thưởng</h2>
-
-  <div class="rk-modos tr-modos" role="tablist" aria-label="Altar" id="tr-modos">
-    <button class="rk-modo" type="button" role="tab" id="tr-modo-semanal" aria-controls="tr-painel" aria-selected="true" data-periodo="semanal">
-      <span class="rk-modo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>
+  <div class="rk-modos tw-modos" role="tablist" aria-label="Torre" id="tw-modos">
+    <button class="rk-modo" type="button" role="tab" id="tw-modo-semanal" aria-controls="tw-painel" aria-selected="true" data-modo="semanal">
+      <span class="rk-modo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M7 13h4v4H7z"/></svg></span>
       <span>
         <span class="rk-modo-nome"><span data-lang="pt">Semanal</span><span data-lang="en">Weekly</span><span data-lang="es">Semanal</span><span data-lang="vi">Tuần</span></span>
-        <span class="rk-modo-desc" data-lang="pt">Fecha toda segunda, 00:00 de Brasília</span><span class="rk-modo-desc" data-lang="en">Closes every Monday, 00:00 Brasília time</span><span class="rk-modo-desc" data-lang="es">Cierra cada lunes, 00:00 de Brasilia</span><span class="rk-modo-desc" data-lang="vi">Đóng mỗi thứ Hai, 00:00 giờ Brasília</span>
+        <span class="rk-modo-desc" data-lang="pt">Fecha toda segunda, 00:00 de Brasília</span><span class="rk-modo-desc" data-lang="en">Closes every Monday, 00:00 Brasília time</span><span class="rk-modo-desc" data-lang="es">Cierra cada lunes, 00:00 de Brasilia</span><span class="rk-modo-desc" data-lang="vi">Chốt mỗi thứ Hai, 00:00 giờ Brasília</span>
       </span>
     </button>
-    <button class="rk-modo" type="button" role="tab" id="tr-modo-mensal" aria-controls="tr-painel" aria-selected="false" data-periodo="mensal">
+    <button class="rk-modo" type="button" role="tab" id="tw-modo-mensal" aria-controls="tw-painel" aria-selected="false" data-modo="mensal">
       <span class="rk-modo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
       <span>
         <span class="rk-modo-nome"><span data-lang="pt">Mensal</span><span data-lang="en">Monthly</span><span data-lang="es">Mensual</span><span data-lang="vi">Tháng</span></span>
-        <span class="rk-modo-desc" data-lang="pt">Fecha no dia 1 · com o pote do mês</span><span class="rk-modo-desc" data-lang="en">Closes on the 1st · with the monthly pot</span><span class="rk-modo-desc" data-lang="es">Cierra el día 1 · con el pozo del mes</span><span class="rk-modo-desc" data-lang="vi">Đóng ngày 1 · kèm quỹ tháng</span>
+        <span class="rk-modo-desc" data-lang="pt">Fecha no dia 1 · vale o pote do mês</span><span class="rk-modo-desc" data-lang="en">Closes on the 1st · the monthly pot is at stake</span><span class="rk-modo-desc" data-lang="es">Cierra el día 1 · se juega el bote del mes</span><span class="rk-modo-desc" data-lang="vi">Chốt vào ngày 1 · tranh quỹ tháng</span>
       </span>
     </button>
-    <button class="rk-modo" type="button" role="tab" id="tr-modo-evento" aria-controls="tr-painel" aria-selected="false" data-periodo="evento" hidden>
+    <button class="rk-modo" type="button" role="tab" id="tw-modo-evento" aria-controls="tw-painel" aria-selected="false" data-modo="evento" hidden>
       <span class="rk-modo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
       <span>
         <span class="rk-modo-nome"><span data-lang="pt">Evento</span><span data-lang="en">Event</span><span data-lang="es">Evento</span><span data-lang="vi">Sự kiện</span></span>
-        <span class="rk-modo-desc" id="tr-evento-nome"></span>
+        <span class="rk-modo-desc" id="tw-modo-evento-desc"></span>
       </span>
       <span class="rk-modo-selo" data-lang="pt">No ar</span><span class="rk-modo-selo" data-lang="en">Live</span><span class="rk-modo-selo" data-lang="es">En vivo</span><span class="rk-modo-selo" data-lang="vi">Đang diễn ra</span>
     </button>
   </div>
 
-  <section class="rk-painel" id="tr-painel" role="tabpanel">
+  <section class="rk-painel" id="tw-painel" role="tabpanel">
     <div class="rk-estado">
-      <span class="rk-estado-vivo"><span class="rk-pulso" id="tr-pulso"></span><span id="tr-estado">…</span></span>
-      <button class="rk-atualizar" type="button" id="tr-atualizar"><span data-lang="pt">Atualizar agora</span><span data-lang="en">Refresh now</span><span data-lang="es">Actualizar ahora</span><span data-lang="vi">Cập nhật ngay</span></button>
+      <span class="rk-estado-vivo"><span class="rk-pulso" id="tw-pulso"></span><span id="tw-estado">…</span></span>
+      <span id="tw-periodo"></span>
     </div>
-    <div id="tr-faixa"></div>
-    <div class="tr-grade">
-      <div class="tr-col-premios">
-        <div id="tr-pote"></div>
-        <div class="tr-bloco-tit" data-lang="pt">O que cada posição ganha</div><div class="tr-bloco-tit" data-lang="en">What each position wins</div><div class="tr-bloco-tit" data-lang="es">Lo que gana cada posición</div><div class="tr-bloco-tit" data-lang="vi">Phần thưởng theo thứ hạng</div>
-        <div id="tr-premios"></div>
+
+    <div class="tw-topo">
+      <div class="tw-bloco tw-relogio">
+        <div class="tw-rot" id="tw-rot-fecha"></div>
+        <div class="tw-contagem" id="tw-contagem">—</div>
+        <div class="tw-nota" id="tw-fecha-em"></div>
       </div>
-      <div class="tr-col-ranking">
-        <div class="rk-podio" id="tr-podio"></div>
-        <div class="rk-ferramentas">
-          <label class="rk-busca">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="tr-busca" autocomplete="off" spellcheck="false">
-          </label>
-          <span class="rk-contagem" id="tr-contagem"></span>
-        </div>
-        <div class="rk-tabela tr-tabela" id="tr-tabela"></div>
-      </div>
+      <div class="tw-bloco tw-pote" id="tw-pote-box"></div>
     </div>
+
+    <h2 class="tw-h2"><span data-lang="pt">Prêmios</span><span data-lang="en">Prizes</span><span data-lang="es">Premios</span><span data-lang="vi">Phần thưởng</span></h2>
+    <div class="tw-premios" id="tw-premios"></div>
+
+    <h2 class="tw-h2"><span data-lang="pt">Ranking agora</span><span data-lang="en">Ranking right now</span><span data-lang="es">Ranking ahora</span><span data-lang="vi">Bảng xếp hạng hiện tại</span></h2>
+    <div class="rk-podio" id="tw-podio" hidden></div>
+    <div class="rk-ferramentas">
+      <label class="rk-busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="tw-busca" autocomplete="off" spellcheck="false">
+      </label>
+      <span class="rk-contagem" id="tw-quantos"></span>
+    </div>
+    <div class="rk-tabela tw-tabela" id="tw-tabela"></div>
+
     <div class="rk-regra">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-      <p data-lang="pt">Vale o <b>andar mais alto</b> de cada jogador no período; no empate, fica na frente <b>quem chegou antes</b>. Para entrar no ranking, a conta precisa estar <b>vinculada ao Save na Nuvem</b> e com internet ao começar a corrida. A faixa de cima leva também os prêmios das faixas de baixo. Os prêmios chegam no jogo, na janela PRÊMIOS DA TORRE.</p>
-      <p data-lang="en">Each player's <b>highest floor</b> in the period counts; on a tie, <b>whoever got there first</b> ranks higher. To be on the leaderboard, your account must be <b>linked to Cloud Save</b> and online when the run starts. Higher tiers also get the prizes of the tiers below. Prizes arrive in the game, in the TOWER PRIZES window.</p>
-      <p data-lang="es">Cuenta el <b>piso más alto</b> de cada jugador en el período; en empate, queda delante <b>quien llegó primero</b>. Para entrar en el ranking, la cuenta debe estar <b>vinculada al Guardado en la Nube</b> y con internet al empezar el recorrido. La franja de arriba también recibe los premios de las franjas de abajo. Los premios llegan en el juego, en la ventana PREMIOS DE LA TORRE.</p>
-      <p data-lang="vi">Tính <b>tầng cao nhất</b> của mỗi người chơi trong kỳ; nếu bằng nhau, <b>ai đến trước</b> xếp trên. Để vào bảng xếp hạng, tài khoản phải <b>liên kết Lưu trữ Đám mây</b> và có internet khi bắt đầu lượt leo. Hạng trên nhận cả phần thưởng của các hạng dưới. Phần thưởng được gửi trong game, ở cửa sổ PHẦN THƯỞNG THÁP.</p>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v5h1"/></svg>
+      <span data-lang="pt">Vale o <b>andar mais alto</b> do período; no empate, fica na frente <b>quem chegou antes</b>. Para entrar no ranking, a conta precisa estar <b>vinculada ao Save na Nuvem</b> e com internet ao começar a corrida. O site mostra o Top 100.</span>
+      <span data-lang="en">Your <b>highest floor</b> in the period counts; on a tie, <b>whoever got there first</b> ranks higher. To be ranked, the account must be <b>linked to Cloud Save</b> and online when the run starts. The site shows the Top 100.</span>
+      <span data-lang="es">Cuenta el <b>piso más alto</b> del período; en el empate, queda delante <b>quien llegó antes</b>. Para entrar al ranking, la cuenta debe estar <b>vinculada al Guardado en la Nube</b> y con internet al empezar la carrera. El sitio muestra el Top 100.</span>
+      <span data-lang="vi">Tính <b>tầng cao nhất</b> trong kỳ; nếu hòa, <b>ai đến trước</b> xếp trên. Để được xếp hạng, tài khoản phải <b>liên kết Lưu trữ Đám mây</b> và có mạng khi bắt đầu lượt leo. Trang hiển thị Top 100.</span>
     </div>
   </section>
 
-  <!-- COMO FUNCIONA (texto do guia do jogo) -->
-  <div id="como-funciona" class="tr-ancora"></div>
-  <div class="section-label tr-espaco" data-lang="pt">Guia da Torre</div><div class="section-label tr-espaco" data-lang="en">Tower guide</div><div class="section-label tr-espaco" data-lang="es">Guía de la Torre</div><div class="section-label tr-espaco" data-lang="vi">Hướng dẫn Tháp</div>
-  <h2 class="section-title tr-centro" data-lang="pt">Como funciona</h2><h2 class="section-title tr-centro" data-lang="en">How it works</h2><h2 class="section-title tr-centro" data-lang="es">Cómo funciona</h2><h2 class="section-title tr-centro" data-lang="vi">Cách hoạt động</h2>
-  <p class="tr-guia-sub" data-lang="pt">O mesmo texto do guia do jogo (botão ?), sempre atualizado junto com ele.</p><p class="tr-guia-sub" data-lang="en">The same text as the in-game guide (? button), always updated with it.</p><p class="tr-guia-sub" data-lang="es">El mismo texto de la guía del juego (botón ?), siempre actualizado con ella.</p><p class="tr-guia-sub" data-lang="vi">Cùng nội dung với hướng dẫn trong game (nút ?), luôn cập nhật theo.</p>
-  <div class="tr-guia" id="tr-guia"><div class="rk-carga"><div class="rk-lin"><span class="rk-esq" style="width:60%"></span></div></div></div>
-
-  <div class="tr-cta">
-    <a class="tr-bt-sec" href="guia.html#torre"><span data-lang="pt">Abrir no guia do jogo</span><span data-lang="en">Open in the game guide</span><span data-lang="es">Abrir en la guía del juego</span><span data-lang="vi">Mở trong hướng dẫn</span></a>
-    <a class="tr-bt-sec" href="ranking.html"><span data-lang="pt">Ranking do PVP e do Championship</span><span data-lang="en">PVP and Championship leaderboard</span><span data-lang="es">Ranking del PVP y del Championship</span><span data-lang="vi">Xếp hạng PVP và Championship</span></a>
-    <a class="btn-primary tr-bt" href="index.html#comprar"><span data-lang="pt">☥ Seja Founder</span><span data-lang="en">☥ Become a Founder</span><span data-lang="es">☥ Sé Founder</span><span data-lang="vi">☥ Trở thành Founder</span></a>
-  </div>
+  <!-- Regras: vem do mesmo guia.json do Guia do jogo (fonte unica) -->
+  <section class="tw-regras" id="tw-regras">
+    <h2 class="tw-h2"><span data-lang="pt">Como funciona a Torre</span><span data-lang="en">How the Tower works</span><span data-lang="es">Cómo funciona la Torre</span><span data-lang="vi">Cách Tháp hoạt động</span></h2>
+    <div id="tw-regras-corpo"><div class="rk-vazio" id="tw-regras-carga">…</div></div>
+    <p class="tw-nota tw-guia-link"><a href="guia.html#torre" data-lang="pt">Ver o Guia do jogo completo →</a><a href="guia.html#torre" data-lang="en">See the full Game guide →</a><a href="guia.html#torre" data-lang="es">Ver la Guía del juego completa →</a><a href="guia.html#torre" data-lang="vi">Xem toàn bộ Hướng dẫn trò chơi →</a></p>
+  </section>
 
 </div>
 </main>
-
-
-<div class="tr-zoom" id="tr-zoom" hidden><img src="" alt=""></div>
-
-<!-- FOOTER -->
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
@@ -1514,141 +1489,155 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 })();
 </script>
 <script>
-/* ══ TORRE INFINITA (2026-12-05, pedido do Trager) ═══════════════════════
-   Altar dos Premios ao vivo + guia da Torre.
-   - Ranking e premios: GET publico /pagar/torre.php?acao=ranking&periodo=
-     semanal|mensal (|evento&evento_id=), o MESMO calculo do Altar do jogo
-     (torre_lib.php: andar mais alto, empate = quem chegou antes, top 100,
-     premios do painel admin_torre.php, pote do mes). Cache de 30 s no servidor,
-     limite de 60 pedidos por IP a cada 5 min: a pagina pede a cada 45 s e para
-     com a aba escondida.
-   - Evento da Torre: GET /pagar/torre.php?acao=eventos (no ar + proximo).
-   - "Como funciona": topico "torre" de data/guia.json (fonte unica: guia do
-     jogo, Tools/exportar_guia_site.py). Nao escrever regra da Torre aqui. */
+/* ══ TORRE INFINITA AO VIVO (2026-12-05) ═══════════════════════════════════
+   Fonte: /pagar/torre.php (backend por FTP), a mesma API publica que o Altar
+   dos Premios do jogo usa:
+   - ?acao=ranking&periodo=semanal|mensal  -> Top 100, premios, pote (mensal)
+   - ?acao=ranking&periodo=evento&evento_id=<id> -> ranking do evento
+   - ?acao=eventos -> evento no ar e o proximo agendado
+   O servidor guarda 30 s em cache; a pagina pergunta de novo a cada 60 s e
+   para com a aba escondida. Falha de rede nunca apaga o que ja esta na tela.
+   Regras: data/guia.json, topico "torre" (o mesmo texto do Guia do jogo). */
 (function () {
   var API = '/pagar/torre.php';
-  var INTERVALO = 45000;
-  var POTE_MES = [0.50, 0.30, 0.20];
-  var POTE_EVENTO = [0.60, 0.25, 0.15];
-  var COSMETICOS = 'https://pvp.forbiddenlegacy.com.br/cosmeticos/';
-  /* ordem dos nomes que o servidor manda: [pt, en, vi, es] */
-  var IDX_NOME = { pt: 0, en: 1, vi: 2, es: 3 };
+  var INTERVALO = 60000;
+  var DIVISAO = { mensal: [50, 30, 20], evento: [60, 25, 15] };
+  var IDX_NOME = { pt: 0, en: 1, vi: 2, es: 3 }; // ordem dos nomes de premio no servidor
 
   var T = {
     conferido:   { pt: 'Conferido há {t}', en: 'Checked {t} ago', es: 'Comprobado hace {t}', vi: 'Đã kiểm tra {t} trước' },
     conferidoJa: { pt: 'Conferido agora', en: 'Checked just now', es: 'Comprobado ahora', vi: 'Vừa kiểm tra' },
+    agora:       { pt: 'agora', en: 'just now', es: 'ahora', vi: 'vừa xong' },
     carregando:  { pt: 'Carregando…', en: 'Loading…', es: 'Cargando…', vi: 'Đang tải…' },
-    falha:       { pt: 'Sem conexão com o Altar. Tentando de novo…', en: "Can't reach the Altar. Retrying…", es: 'Sin conexión con el Altar. Reintentando…', vi: 'Không kết nối được Bệ thờ. Đang thử lại…' },
-    falhaVelho:  { pt: 'Sem conexão agora: mostrando o último ranking carregado', en: 'No connection right now: showing the last loaded ranking', es: 'Sin conexión ahora: mostrando el último ranking cargado', vi: 'Hiện mất kết nối: đang hiển thị bảng xếp hạng đã tải gần nhất' },
+    falha:       { pt: 'Sem conexão com a Torre. Tentando de novo…', en: "Can't reach the Tower. Retrying…", es: 'Sin conexión con la Torre. Reintentando…', vi: 'Không kết nối được Tháp. Đang thử lại…' },
+    falhaVelho:  { pt: 'Sem conexão agora — mostrando o último ranking carregado', en: 'No connection right now — showing the last loaded ranking', es: 'Sin conexión ahora — mostrando el último ranking cargado', vi: 'Hiện mất kết nối — đang hiển thị bảng xếp hạng đã tải gần nhất' },
     pausado:     { pt: 'Pausado com a aba em segundo plano', en: 'Paused while the tab is in the background', es: 'En pausa con la pestaña en segundo plano', vi: 'Tạm dừng khi thẻ ở chế độ nền' },
-    fechaSem:    { pt: 'O ranking semanal fecha em', en: 'The weekly ranking closes in', es: 'El ranking semanal cierra en', vi: 'Bảng xếp hạng tuần đóng sau' },
-    fechaMes:    { pt: 'O ranking do mês fecha em', en: 'The monthly ranking closes in', es: 'El ranking del mes cierra en', vi: 'Bảng xếp hạng tháng đóng sau' },
-    fechaEv:     { pt: 'O evento termina em', en: 'The event ends in', es: 'El evento termina en', vi: 'Sự kiện kết thúc sau' },
-    apurando:    { pt: 'Evento encerrado: apurando as últimas corridas', en: 'Event over: counting the last runs', es: 'Evento terminado: contando los últimos recorridos', vi: 'Sự kiện đã kết thúc: đang tính các lượt cuối' },
-    fechaEm:     { pt: '{d} · no seu horário', en: '{d} · your local time', es: '{d} · en tu horario', vi: '{d} · theo giờ của bạn' },
-    preTemp:     { pt: 'Pré-temporada: este período não tem prêmios.', en: 'Pre-season: this period has no prizes.', es: 'Pretemporada: este período no tiene premios.', vi: 'Tiền mùa giải: kỳ này không có phần thưởng.' },
-    semPremios:  { pt: 'Os prêmios deste período ainda vão ser anunciados. Fique de olho no Discord.', en: 'The prizes for this period will be announced soon. Keep an eye on Discord.', es: 'Los premios de este período se anunciarán pronto. Atento al Discord.', vi: 'Phần thưởng kỳ này sẽ sớm được công bố. Hãy theo dõi Discord.' },
-    poteMes:     { pt: 'Pote do mês', en: 'Monthly pot', es: 'Pozo del mes', vi: 'Quỹ tháng' },
-    poteEv:      { pt: 'Pote do evento', en: 'Event pot', es: 'Pozo del evento', vi: 'Quỹ sự kiện' },
-    poteNota:    { pt: 'Cada entrada paga com Souls põe 50 Souls no pote. No fechamento, o pote é dividido entre o top 3, além dos prêmios abaixo.', en: 'Each entry paid with Souls adds 50 Souls to the pot. When it closes, the pot is split among the top 3, on top of the prizes below.', es: 'Cada entrada pagada con Souls suma 50 Souls al pozo. Al cierre, el pozo se reparte entre el top 3, además de los premios de abajo.', vi: 'Mỗi lượt vào trả bằng Souls góp 50 Souls vào quỹ. Khi đóng, quỹ được chia cho top 3, cộng thêm phần thưởng bên dưới.' },
-    lugar:       { pt: '{n}º', en: '{n}', es: '{n}º', vi: 'Hạng {n}' },
-    faixa1:      { pt: '{a}º', en: '#{a}', es: '{a}º', vi: 'Hạng {a}' },
-    faixaN:      { pt: '{a}º–{b}º', en: '#{a}–{b}', es: '{a}º–{b}º', vi: 'Hạng {a}–{b}' },
-    lugarRot:    { pt: 'lugar', en: 'place', es: 'lugar', vi: '' },
-    lugaresRot:  { pt: 'lugares', en: 'places', es: 'lugares', vi: '' },
-    tipo_carta:  { pt: 'Carta', en: 'Card', es: 'Carta', vi: 'Lá bài' },
-    tipo_arte:   { pt: 'Full Art', en: 'Full Art', es: 'Full Art', vi: 'Full Art' },
-    tipo_moldura:{ pt: 'Moldura', en: 'Frame', es: 'Marco', vi: 'Khung' },
-    tipo_avatar: { pt: 'Avatar', en: 'Avatar', es: 'Avatar', vi: 'Ảnh đại diện' },
-    tipo_titulo: { pt: 'Título', en: 'Title', es: 'Título', vi: 'Danh hiệu' },
-    tipo_souls:  { pt: 'Souls', en: 'Souls', es: 'Souls', vi: 'Souls' },
-    tipo_stars:  { pt: 'Stars', en: 'Stars', es: 'Stars', vi: 'Stars' },
-    tipo_avatar_escolha: { pt: 'Avatar à sua escolha: você escolhe a imagem e manda ao suporte com o seu código de jogador.', en: 'Avatar of your choice: pick the image and send it to support with your player code.', es: 'Avatar a tu elección: eliges la imagen y la envías al soporte con tu código de jugador.', vi: 'Ảnh đại diện tự chọn: chọn hình và gửi cho hỗ trợ kèm mã người chơi.' },
-    posicao:     { pt: 'Pos.', en: 'Pos.', es: 'Pos.', vi: 'Hạng' },
+    periodo:     { pt: '{a} até {b} (Brasília)', en: '{a} to {b} (Brasília time)', es: '{a} hasta {b} (Brasilia)', vi: '{a} đến {b} (giờ Brasília)' },
+    fechaSem:    { pt: 'A semana fecha em', en: 'The week closes in', es: 'La semana cierra en', vi: 'Tuần chốt sau' },
+    fechaMes:    { pt: 'O mês fecha em', en: 'The month closes in', es: 'El mes cierra en', vi: 'Tháng chốt sau' },
+    fechaEv:     { pt: 'O evento acaba em', en: 'The event ends in', es: 'El evento termina en', vi: 'Sự kiện kết thúc sau' },
+    fechaEm:     { pt: 'Fecha {d}, no horário do seu aparelho.', en: 'Closes {d}, in your device time.', es: 'Cierra el {d}, en la hora de tu dispositivo.', vi: 'Chốt lúc {d}, theo giờ thiết bị của bạn.' },
+    fechou:      { pt: 'Fechando…', en: 'Closing…', es: 'Cerrando…', vi: 'Đang chốt…' },
+    pote:        { pt: 'Pote do mês', en: 'Monthly pot', es: 'Bote del mes', vi: 'Quỹ tháng' },
+    poteEv:      { pt: 'Pote do evento', en: 'Event pot', es: 'Bote del evento', vi: 'Quỹ sự kiện' },
+    poteRegra:   { pt: 'Cada entrada paga com Souls põe 50 Souls no pote (até {max}). No fechamento: {a}% para o 1º, {b}% para o 2º e {c}% para o 3º.', en: 'Every entry paid with Souls adds 50 Souls to the pot (up to {max}). At the close: {a}% to 1st, {b}% to 2nd and {c}% to 3rd.', es: 'Cada entrada pagada con Souls pone 50 Souls en el bote (hasta {max}). Al cierre: {a}% para el 1º, {b}% para el 2º y {c}% para el 3º.', vi: 'Mỗi lượt vào trả bằng Souls góp 50 Souls vào quỹ (tối đa {max}). Khi chốt: {a}% cho hạng 1, {b}% cho hạng 2 và {c}% cho hạng 3.' },
+    semPote:     { pt: 'O ranking semanal não tem pote: ele paga os prêmios abaixo. O pote é do ranking mensal (50% / 30% / 20% para o Top 3).', en: 'The weekly ranking has no pot: it pays the prizes below. The pot belongs to the monthly ranking (50% / 30% / 20% to the Top 3).', es: 'El ranking semanal no tiene bote: paga los premios de abajo. El bote es del ranking mensual (50% / 30% / 20% para el Top 3).', vi: 'Bảng tuần không có quỹ: chỉ trả các phần thưởng bên dưới. Quỹ thuộc bảng tháng (50% / 30% / 20% cho Top 3).' },
+    premioSem:   { pt: 'Prêmios da semana', en: 'Weekly prizes', es: 'Premios de la semana', vi: 'Phần thưởng tuần' },
+    semPremio:   { pt: 'Os prêmios deste período ainda não foram anunciados.', en: 'The prizes for this period have not been announced yet.', es: 'Los premios de este período aún no se anunciaron.', vi: 'Phần thưởng kỳ này chưa được công bố.' },
+    faixa1:      { pt: '{a}', en: '{a}', es: '{a}', vi: '{a}' },
+    faixaN:      { pt: '{a} ao {b}', en: '{a} to {b}', es: '{a} al {b}', vi: '{a} đến {b}' },
+    tCarta:      { pt: 'Carta exclusiva', en: 'Exclusive card', es: 'Carta exclusiva', vi: 'Thẻ độc quyền' },
+    tMoldura:    { pt: 'Moldura', en: 'Frame', es: 'Marco', vi: 'Khung' },
+    tAvatar:     { pt: 'Avatar', en: 'Avatar', es: 'Avatar', vi: 'Ảnh đại diện' },
+    tTitulo:     { pt: 'Título', en: 'Title', es: 'Título', vi: 'Danh hiệu' },
+    tSouls:      { pt: 'Souls', en: 'Souls', es: 'Souls', vi: 'Souls' },
+    tStars:      { pt: 'Stars', en: 'Stars', es: 'Stars', vi: 'Stars' },
+    tOutro:      { pt: 'Prêmio', en: 'Prize', es: 'Premio', vi: 'Phần thưởng' },
+    posicao:     { pt: 'Pos.', en: 'Rank', es: 'Pos.', vi: 'Hạng' },
     jogadorCol:  { pt: 'Jogador', en: 'Player', es: 'Jugador', vi: 'Người chơi' },
     andarCol:    { pt: 'Andar', en: 'Floor', es: 'Piso', vi: 'Tầng' },
-    quandoCol:   { pt: 'Chegou em', en: 'Reached', es: 'Llegó el', vi: 'Đạt lúc' },
-    andarRot:    { pt: 'andar', en: 'floor', es: 'piso', vi: 'tầng' },
+    quandoCol:   { pt: 'Alcançado', en: 'Reached', es: 'Alcanzado', vi: 'Đạt được' },
+    andar:       { pt: 'andar', en: 'floor', es: 'piso', vi: 'tầng' },
+    ha:          { pt: 'há {t}', en: '{t} ago', es: 'hace {t}', vi: '{t} trước' },
     equipe:      { pt: 'Equipe', en: 'Staff', es: 'Equipo', vi: 'Đội ngũ' },
-    premiado:    { pt: 'Prêmio', en: 'Prize', es: 'Premio', vi: 'Thưởng' },
-    podioVazio:  { pt: 'livre', en: 'open', es: 'libre', vi: 'trống' },
-    vazioT:      { pt: 'Ninguém subiu ainda neste período', en: 'Nobody has climbed yet this period', es: 'Nadie ha subido aún en este período', vi: 'Chưa ai leo trong kỳ này' },
-    vazio:       { pt: 'A primeira corrida vencida já coloca você no topo.', en: 'Your first won floor already puts you on top.', es: 'El primer piso ganado ya te pone arriba.', vi: 'Tầng thắng đầu tiên đã đưa bạn lên đầu.' },
-    falhaT:      { pt: 'Não foi possível carregar o ranking', en: 'The ranking could not be loaded', es: 'No se pudo cargar el ranking', vi: 'Không tải được bảng xếp hạng' },
-    falhaTxt:    { pt: 'Tentando de novo sozinho em alguns segundos.', en: 'Retrying on its own in a few seconds.', es: 'Reintentando solo en unos segundos.', vi: 'Sẽ tự thử lại sau vài giây.' },
-    nadaBuscaT:  { pt: 'Ninguém com esse nome', en: 'No one with that name', es: 'Nadie con ese nombre', vi: 'Không có ai tên như vậy' },
-    nadaBusca:   { pt: 'Confira a grafia. O ranking mostra os 100 primeiros.', en: 'Check the spelling. The leaderboard shows the top 100.', es: 'Revisa la ortografía. El ranking muestra los 100 primeros.', vi: 'Kiểm tra lại chính tả. Bảng hiển thị 100 người đầu.' },
-    busca:       { pt: 'Buscar jogador', en: 'Search player', es: 'Buscar jugador', vi: 'Tìm người chơi' },
-    jogadores:   { pt: '{n} no ranking', en: '{n} on the leaderboard', es: '{n} en el ranking', vi: '{n} trên bảng xếp hạng' },
-    mostrarTodos:{ pt: 'Mostrar todos ({n})', en: 'Show all ({n})', es: 'Mostrar todos ({n})', vi: 'Hiển thị tất cả ({n})' },
-    mostrarMenos:{ pt: 'Mostrar só os 25 primeiros', en: 'Show only the top 25', es: 'Mostrar solo los 25 primeros', vi: 'Chỉ hiển thị 25 người đầu' },
-    mostrando:   { pt: 'Mostrando {a} de {b}', en: 'Showing {a} of {b}', es: 'Mostrando {a} de {b}', vi: 'Hiển thị {a} / {b}' },
-    guiaErro:    { pt: 'Não foi possível carregar o guia agora. Ele também está no jogo, no botão ?.', en: 'The guide could not be loaded right now. It is also in the game, under the ? button.', es: 'No se pudo cargar la guía ahora. También está en el juego, en el botón ?.', vi: 'Chưa tải được hướng dẫn. Bạn cũng có thể xem trong game, ở nút ?.' }
+    equipeDica:  { pt: 'Equipe do jogo', en: 'Game staff', es: 'Equipo del juego', vi: 'Đội ngũ trò chơi' },
+    buscar:      { pt: 'Buscar jogador', en: 'Search player', es: 'Buscar jugador', vi: 'Tìm người chơi' },
+    jogadores:   { pt: 'Top {n}', en: 'Top {n}', es: 'Top {n}', vi: 'Top {n}' },
+    mostrando:   { pt: 'mostrando {a} de {b}', en: 'showing {a} of {b}', es: 'mostrando {a} de {b}', vi: 'hiển thị {a} / {b}' },
+    vazioT:      { pt: 'Ninguém subiu ainda', en: 'Nobody has climbed yet', es: 'Nadie ha subido aún', vi: 'Chưa có ai leo' },
+    vazio:       { pt: 'O ranking começa com a primeira corrida do período.', en: 'The ranking starts with the first run of the period.', es: 'El ranking empieza con la primera carrera del período.', vi: 'Bảng xếp hạng bắt đầu từ lượt leo đầu tiên của kỳ.' },
+    nadaBuscaT:  { pt: 'Nenhum jogador encontrado', en: 'No player found', es: 'Ningún jugador encontrado', vi: 'Không tìm thấy người chơi' },
+    nadaBusca:   { pt: 'Confira o nome (a busca olha o Top 100).', en: 'Check the name (the search looks at the Top 100).', es: 'Revisa el nombre (la búsqueda mira el Top 100).', vi: 'Kiểm tra lại tên (chỉ tìm trong Top 100).' },
+    falhaT:      { pt: 'Ranking indisponível', en: 'Ranking unavailable', es: 'Ranking no disponible', vi: 'Bảng xếp hạng không khả dụng' },
+    falhaTxt:    { pt: 'Não deu para carregar agora. A página tenta de novo sozinha.', en: "Couldn't load it right now. The page will retry on its own.", es: 'No se pudo cargar ahora. La página lo intentará de nuevo sola.', vi: 'Hiện không tải được. Trang sẽ tự thử lại.' },
+    podioVazio:  { pt: 'vago', en: 'open', es: 'libre', vi: 'trống' },
+    evNoAr:      { pt: 'Evento da Torre no ar', en: 'Tower event live', es: 'Evento de la Torre en vivo', vi: 'Sự kiện Tháp đang diễn ra' },
+    evProx:      { pt: 'Próximo evento da Torre', en: 'Next Tower event', es: 'Próximo evento de la Torre', vi: 'Sự kiện Tháp tiếp theo' },
+    evComeca:    { pt: 'Começa em <b>{t}</b>', en: 'Starts in <b>{t}</b>', es: 'Empieza en <b>{t}</b>', vi: 'Bắt đầu sau <b>{t}</b>' },
+    evAcaba:     { pt: 'Acaba em <b>{t}</b>', en: 'Ends in <b>{t}</b>', es: 'Termina en <b>{t}</b>', vi: 'Kết thúc sau <b>{t}</b>' },
+    evEntradas:  { pt: '<b>{n}</b> entradas por dia (não gasta as 3 da Torre)', en: '<b>{n}</b> entries per day (does not use the 3 Tower runs)', es: '<b>{n}</b> entradas por día (no gasta las 3 de la Torre)', vi: '<b>{n}</b> lượt vào mỗi ngày (không tính 3 lượt của Tháp)' },
+    evFiltro:    { pt: 'Filtro de monstros: <b>{f}</b>', en: 'Monster filter: <b>{f}</b>', es: 'Filtro de monstruos: <b>{f}</b>', vi: 'Bộ lọc quái thú: <b>{f}</b>' },
+    evPote:      { pt: 'Pote: <b>{n} Souls</b>', en: 'Pot: <b>{n} Souls</b>', es: 'Bote: <b>{n} Souls</b>', vi: 'Quỹ: <b>{n} Souls</b>' },
+    evAba:       { pt: 'Até {d}', en: 'Until {d}', es: 'Hasta el {d}', vi: 'Đến {d}' },
+    regrasFalha: { pt: 'Não deu para carregar as regras agora. Elas estão no Guia do jogo.', en: "Couldn't load the rules right now. They are in the Game guide.", es: 'No se pudieron cargar las reglas ahora. Están en la Guía del juego.', vi: 'Hiện không tải được luật chơi. Xem trong Hướng dẫn trò chơi.' }
   };
-
   function idioma() { return document.documentElement.getAttribute('data-lang-ativo') || 'pt'; }
-  function tr(k, vars) {
-    var s = (T[k] && (T[k][idioma()] || T[k].en)) || k;
-    if (vars) Object.keys(vars).forEach(function (a) { s = s.split('{' + a + '}').join(vars[a]); });
+  function tr(chave, vars) {
+    var s = (T[chave] || {})[idioma()] || (T[chave] || {}).en || chave;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
     return s;
   }
   function locale() { return ({ pt: 'pt-BR', en: 'en-US', es: 'es-ES', vi: 'vi-VN' })[idioma()] || 'pt-BR'; }
+  function ordinal(n) {
+    var l = idioma();
+    if (l === 'en') { var r = n % 100, s = (r >= 11 && r <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th'; return n + s; }
+    if (l === 'vi') return '#' + n;
+    return n + 'º';
+  }
   function num(n) { return Number(n || 0).toLocaleString(locale()); }
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
-  }
-  function nomeServidor(lista) {
-    if (!Array.isArray(lista)) return String(lista || '');
-    return String(lista[IDX_NOME[idioma()]] || lista[1] || lista[0] || '');
-  }
-  function falta(seg) {
-    seg = Math.max(0, Math.floor(seg));
-    var d = Math.floor(seg / 86400), h = Math.floor((seg % 86400) / 3600), m = Math.floor((seg % 3600) / 60);
-    if (d > 0) return d + 'd ' + h + 'h';
-    if (h > 0) return h + 'h ' + ('0' + m).slice(-2) + 'min';
-    return Math.max(1, m) + 'min';
-  }
-  function dataLocal(unix, comAno) {
-    try {
-      var o = { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' };
-      if (comAno) { delete o.weekday; }
-      return new Date(unix * 1000).toLocaleString(locale(), o);
-    } catch (e) { return ''; }
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
   }
   function tempoRel(ms) {
     var s = Math.max(0, Math.round(ms / 1000));
-    if (s < 60) return s + ' s';
-    if (s < 3600) return Math.round(s / 60) + ' min';
-    return Math.round(s / 3600) + ' h';
+    if (s < 5) return tr('agora');
+    var rtf;
+    try { rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'always', style: 'short' }); } catch (e) { rtf = null; }
+    var partes = s < 60 ? [s, 'second'] : s < 3600 ? [Math.floor(s / 60), 'minute'] : s < 86400 ? [Math.floor(s / 3600), 'hour'] : [Math.floor(s / 86400), 'day'];
+    if (!rtf) return partes[0] + ' ' + partes[1];
+    return rtf.formatToParts(-partes[0], partes[1]).filter(function (p) { return p.type === 'integer' || p.type === 'literal' || p.type === 'unit'; })
+      .map(function (p) { return p.value; }).join('').replace(/^(há|hace|ago|trước)\s*/i, '').replace(/\s*(ago|trước)$/i, '').replace(/\.$/, '').trim();
+  }
+  /* "2d 04h 12min" ate o fechamento (segundos so' na ultima hora) */
+  function falta(seg) {
+    seg = Math.max(0, Math.floor(seg));
+    var d = Math.floor(seg / 86400), h = Math.floor((seg % 86400) / 3600), m = Math.floor((seg % 3600) / 60), s = seg % 60;
+    function dd(n) { return ('0' + n).slice(-2); }
+    if (d > 0) return d + 'd ' + dd(h) + 'h ' + dd(m) + 'min';
+    if (h > 0) return h + 'h ' + dd(m) + 'min';
+    return m + 'min ' + dd(s) + 's';
+  }
+  function dataBrasilia(unix, comHora) {
+    var o = { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' };
+    if (comHora) { o.hour = '2-digit'; o.minute = '2-digit'; }
+    try { return new Date(unix * 1000).toLocaleString(locale(), o); } catch (e) { return ''; }
+  }
+  function dataLocal(unix) {
+    try { return new Date(unix * 1000).toLocaleString(locale(), { weekday: 'long', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return ''; }
+  }
+  /* Texto do servidor que pode vir como string, [pt,en,vi,es] ou {pt:..}.
+     Nome com byte quebrado (�) cai no ingles. */
+  function txt(v) {
+    var l = idioma(), s = '';
+    if (Array.isArray(v)) { s = v[IDX_NOME[l]] || ''; if (!s || s.indexOf('�') >= 0) s = v[1] || v[0] || ''; }
+    else if (v && typeof v === 'object') { s = v[l] || ''; if (!s || s.indexOf('�') >= 0) s = v.en || v.pt || ''; }
+    else s = v == null ? '' : String(v);
+    return s;
   }
 
-  /* Slug da imagem da carta no site: o MESMO de Tools/exportar_catalogo_site.py
-     (slug_web_seguro): hifen fica, apostrofo e pontuacao somem. */
-  function slugCarta(nome) {
-    var n = String(nome || '').toLowerCase().replace(/ /g, '_').replace(/[#'’:.,!"“”]/g, '');
-    n = n.replace(/α/g, '_alpha_').replace(/β/g, '_beta_').replace(/γ/g, '_gamma_').replace(/δ/g, '_delta_').replace(/ε/g, '_epsilon_');
-    n = n.normalize('NFKD').replace(/[^\x00-\x7f]/g, '');
-    n = n.replace(/[^a-z0-9_-]/g, '_').replace(/_+/g, '_').replace(/^[_-]+|[_-]+$/g, '');
-    return n || 'carta';
-  }
-
-  /* Avatar: o jogo manda "res://Imagens/avatar/<arquivo>.png|webp" (vira
-     img/avatar/<base>.webp, a mesma regra do admin_torre.php) ou
-     "remoto://remoto_<id>" (arte de premio no servidor do PvP). */
+  /* Avatar: mesmo esquema do ranking.html. O servidor da Torre manda o caminho
+     do jogo (res://Imagens/avatar/x.png) ou o premio do PvP (remoto://remoto_x). */
   var PALETA = ['#e8b840', '#c9d1dc', '#cd8a4e', '#b98ad6', '#6fc3a6', '#e0836b', '#7fa6e0', '#d9c36a'];
   function corDe(s) { var h = 0; String(s).split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return PALETA[h % PALETA.length]; }
-  function inicial(nome) { return (String(nome || '?').trim().charAt(0) || '?').toUpperCase(); }
-  function avatarHtml(l) {
-    var bruto = String(l.avatar || '');
-    var base = bruto.split('/').pop().toLowerCase().replace(/\.(png|webp|jpg)$/, '');
-    var src = '';
-    if (/^remoto_[a-z0-9_]{2,40}$/.test(base)) src = COSMETICOS + base + '.png';
-    else if (/^[a-z0-9][a-z0-9_-]{0,59}$/.test(base)) src = 'img/avatar/' + base + '.webp';
-    if (!src) return '<span class="rk-av" style="background:' + corDe(l.nome) + '" aria-hidden="true">' + esc(inicial(l.nome)) + '</span>';
-    return '<span class="rk-av" aria-hidden="true" data-ini="' + esc(inicial(l.nome)) + '" data-cor="' + corDe(l.nome) + '"><img src="' + src
-      + '" alt="" loading="lazy" width="128" height="128" onerror="trSemAvatar(this)"></span>';
+  function monograma(nome) {
+    var ini = (String(nome || '?').trim().charAt(0) || '?').toUpperCase();
+    return '<span class="rk-av" style="background:' + corDe(nome) + '" aria-hidden="true">' + esc(ini) + '</span>';
   }
-  window.trSemAvatar = function (img) {
+  var COSMETICOS = 'https://pvp.forbiddenlegacy.com.br/cosmeticos/';
+  function idAvatar(bruto) {
+    return String(bruto || '').toLowerCase().replace(/^remoto:\/\//, '').replace(/^.*\//, '').replace(/\.(png|webp|jpg)$/, '');
+  }
+  function avatarHtml(l) {
+    var a = idAvatar(l.avatar);
+    if (!/^[a-z0-9][a-z0-9_-]{0,59}$/.test(a)) return monograma(l.nome);
+    var src = /^remoto_[a-z0-9_]{2,25}$/.test(a) ? COSMETICOS + a + '.png' : 'img/avatar/' + a + '.webp';
+    return '<span class="rk-av" aria-hidden="true" data-ini="' + esc((String(l.nome || '?').trim().charAt(0) || '?').toUpperCase())
+      + '" data-cor="' + corDe(l.nome) + '"><img src="' + src + '" alt="" loading="lazy" width="128" height="128" onerror="twSemAvatar(this)"></span>';
+  }
+  window.twSemAvatar = function (img) {
     if (img.src.indexOf(COSMETICOS) === 0 && /\.png$/.test(img.src)) { img.src = img.src.replace(/\.png$/, '.webp'); return; }
     var box = img.parentNode;
     box.style.background = box.getAttribute('data-cor');
@@ -1657,259 +1646,261 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   function coroa() {
     return '<svg class="rk-coroa" viewBox="0 0 30 22" fill="currentColor" aria-hidden="true"><path d="M2 7l6.5 5L15 2l6.5 10L28 7l-2.6 13H4.6z"/></svg>';
   }
+  /* Mesmo slug das imagens do catalogo (slug_web_seguro do exportador). */
+  function slugCarta(nome) {
+    return String(nome || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/[^a-z0-9_-]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+  }
 
   var st = {
-    periodo: 'semanal',
+    modo: 'semanal',
     dados: { semanal: null, mensal: null, evento: null },
-    falhou: { semanal: false, mensal: false, evento: false },
     quando: { semanal: 0, mensal: 0, evento: 0 },
-    evento: null,
+    falhou: { semanal: false, mensal: false, evento: false },
+    eventos: null,
     busca: '',
-    todos: false,
     timer: 0
   };
 
-  /* ── premios ── */
-  function maiorPremiada(premios) {
-    var m = 0;
-    (premios || []).forEach(function (p) { m = Math.max(m, Number(p.ate) || 0); });
-    return m;
-  }
-  function premioHtml(p) {
-    var tipo = String(p.tipo || '');
-    var nome = nomeServidor(p.nome);
-    var visual = '', det = '';
-    if ((tipo === 'carta' || tipo === 'arte') && p.carta) {
-      var slug = slugCarta(p.carta);
-      var pasta = tipo === 'arte' ? 'cartas_full' : 'cartas';
-      var grande = tipo === 'arte' ? 'cartas_full_grande' : 'cartas_grande';
-      visual = '<img class="tr-premio-img" src="img/' + pasta + '/' + slug + '.webp" data-grande="img/' + grande + '/' + slug + '.webp" alt="' + esc(p.carta)
-        + '" loading="lazy" width="54" height="79" onerror="if(this.src.indexOf(\'/cartas_full/\')>0){this.src=this.src.replace(\'/cartas_full/\',\'/cartas/\');this.setAttribute(\'data-grande\',this.getAttribute(\'data-grande\').replace(\'/cartas_full_grande/\',\'/cartas_grande/\'))}else{this.style.display=\'none\'}">';
-      det = (tipo === 'arte' ? tr('tipo_arte') + ': ' : '') + p.carta;
-    } else if (tipo === 'souls' || tipo === 'stars') {
-      visual = tipo === 'souls' ? '<span class="tr-premio-ico"><img src="img/guia/souls.webp" alt="" width="34" height="34"></span>' : '<span class="tr-premio-ico">★</span>';
-      det = num(p.quantidade || 0) + ' ' + tr('tipo_' + tipo);
-    } else if (tipo === 'avatar_escolha') {
-      visual = '<span class="tr-premio-ico"><img src="img/guia/coroa.webp" alt="" width="34" height="34"></span>';
-      det = tr('tipo_avatar_escolha');
-    } else {
-      visual = '<span class="tr-premio-ico"><img src="img/guia/' + (tipo === 'titulo' ? 'coroa' : 'trofeu') + '.webp" alt="" width="34" height="34"></span>';
-      det = tr('tipo_' + tipo) || '';
-    }
-    return '<div class="tr-premio-linha" style="display:flex;gap:12px;align-items:center;min-width:0">' + visual
-      + '<div class="tr-premio-txt"><div class="tr-premio-nome">' + esc(nome || det) + '</div>' + (det && det !== nome ? '<div class="tr-premio-det">' + esc(det) + '</div>' : '') + '</div></div>';
-  }
-  function desenharPremios(d) {
-    var box = document.getElementById('tr-premios');
-    if (!d) { box.innerHTML = ''; return; }
-    if (d.pre_temporada) { box.innerHTML = '<div class="tr-sem-premio">' + esc(tr('preTemp')) + '</div>'; return; }
-    var premios = Array.isArray(d.premios) ? d.premios.slice() : [];
-    if (!premios.length) { box.innerHTML = '<div class="tr-sem-premio">' + esc(tr('semPremios')) + '</div>'; return; }
-    var grupos = [], porChave = {};
-    premios.sort(function (a, b) { return (a.de - b.de) || (a.ate - b.ate); }).forEach(function (p) {
-      var k = p.de + '-' + p.ate;
-      if (!porChave[k]) { porChave[k] = { de: Number(p.de) || 1, ate: Number(p.ate) || 1, itens: [] }; grupos.push(porChave[k]); }
-      porChave[k].itens.push(p);
-    });
-    box.innerHTML = '<div class="tr-premios">' + grupos.map(function (g) {
-      var faixa = g.de === g.ate ? tr('faixa1', { a: g.de }) : tr('faixaN', { a: g.de, b: g.ate });
-      var rot = g.de === g.ate ? tr('lugarRot') : tr('lugaresRot');
-      return '<div class="tr-premio' + (g.de === 1 ? ' p1' : '') + '"><div class="tr-premio-faixa">' + esc(faixa) + (rot ? '<small>' + esc(rot) + '</small>' : '') + '</div>'
-        + '<div style="display:flex;flex-direction:column;gap:10px;min-width:0">' + g.itens.map(premioHtml).join('') + '</div></div>';
-    }).join('') + '</div>';
-  }
-  function desenharPote(d, periodo) {
-    var box = document.getElementById('tr-pote');
-    var pote = d ? Math.max(0, Number(d.pote) || 0) : 0;
-    if (!d || periodo === 'semanal' || d.pre_temporada || !pote) { box.innerHTML = ''; return; }
-    var div = periodo === 'evento' ? POTE_EVENTO : POTE_MES;
-    box.innerHTML = '<div class="tr-pote"><div class="tr-pote-rot">' + esc(tr(periodo === 'evento' ? 'poteEv' : 'poteMes')) + '</div>'
-      + '<div class="tr-pote-valor"><img src="img/guia/souls.webp" alt="" width="34" height="34">' + num(pote) + '</div>'
-      + '<div class="tr-pote-div">' + div.map(function (f, i) {
-        return '<div><b>' + num(Math.floor(pote * f)) + '</b>' + esc(tr('lugar', { n: i + 1 })) + ' · ' + Math.round(f * 100) + '%</div>';
-      }).join('') + '</div>'
-      + (periodo === 'mensal' ? '<div class="tr-pote-nota">' + esc(tr('poteNota')) + '</div>' : '') + '</div>';
-  }
-  function desenharFaixa(d, periodo) {
-    var box = document.getElementById('tr-faixa');
+  function evAtual() { return st.eventos && st.eventos.evento ? st.eventos.evento : null; }
+
+  /* ── evento ── */
+  function desenharEvento() {
+    var box = document.getElementById('tw-evento');
+    var bt = document.getElementById('tw-modo-evento');
+    var modos = document.getElementById('tw-modos');
+    var e = st.eventos || {};
+    var ev = e.evento || e.proximo;
+    bt.hidden = !e.evento;
+    modos.classList.toggle('com-evento', !!e.evento);
+    if (!e.evento && st.modo === 'evento') trocarModo('semanal');
+    if (!ev) { box.hidden = true; box.innerHTML = ''; return; }
     var agora = Date.now() / 1000;
-    var fim = d && Number(d.fim) ? Number(d.fim) : 0;
-    if (periodo === 'evento' && st.evento) fim = Number(st.evento.fim) || fim;
-    if (!fim) { box.innerHTML = ''; return; }
-    var rotulo = periodo === 'evento' ? tr('fechaEv') : periodo === 'mensal' ? tr('fechaMes') : tr('fechaSem');
-    var valor = periodo === 'evento' && fim <= agora ? tr('apurando') : falta(fim - agora);
-    var extra = '';
-    if (periodo === 'evento' && st.evento) {
-      var nome = nomeServidor(st.evento.nome), desc = nomeServidor(st.evento.descricao);
-      extra = (nome ? '<div class="tr-ev-desc"><b>' + esc(nome) + '</b>' + (desc ? ': ' + esc(desc) : '') + '</div>' : '');
+    var noAr = !!e.evento;
+    var fatos = [];
+    fatos.push(noAr ? tr('evAcaba', { t: falta(ev.fim - agora) }) : tr('evComeca', { t: falta(ev.inicio - agora) }));
+    fatos.push(esc(tr('periodo', { a: dataBrasilia(ev.inicio, true), b: dataBrasilia(ev.fim, true) })));
+    if (ev.entradas_dia) fatos.push(tr('evEntradas', { n: num(ev.entradas_dia) }));
+    var f = ev.filtro;
+    var fTxt = f && typeof f === 'object' ? (txt(f.nome) || f.valor || '') : (f || '');
+    if (fTxt) fatos.push(tr('evFiltro', { f: esc(fTxt) }));
+    if (noAr && Number(ev.pote) > 0) fatos.push(tr('evPote', { n: num(ev.pote) }));
+    box.innerHTML = '<span class="tw-evento-selo">' + esc(tr(noAr ? 'evNoAr' : 'evProx')) + '</span>'
+      + '<div class="tw-evento-nome">' + esc(txt(ev.nome)) + '</div>'
+      + (txt(ev.descricao) ? '<div class="tw-evento-desc">' + esc(txt(ev.descricao)) + '</div>' : '')
+      + '<div class="tw-evento-fatos">' + fatos.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>';
+    box.hidden = false;
+    document.getElementById('tw-modo-evento-desc').textContent = noAr ? tr('evAba', { d: dataBrasilia(ev.fim, true) }) : '';
+  }
+
+  /* ── relogio e pote ── */
+  function fimDoModo() {
+    var d = st.dados[st.modo];
+    if (st.modo === 'evento') { var ev = evAtual(); return ev ? ev.fim : 0; }
+    return d ? d.fim : 0;
+  }
+  function desenharRelogio() {
+    var fim = fimDoModo();
+    document.getElementById('tw-rot-fecha').textContent = tr(st.modo === 'mensal' ? 'fechaMes' : st.modo === 'evento' ? 'fechaEv' : 'fechaSem');
+    var c = document.getElementById('tw-contagem');
+    if (!fim) { c.textContent = '—'; document.getElementById('tw-fecha-em').textContent = ''; return; }
+    var resta = fim - Date.now() / 1000;
+    c.textContent = resta > 0 ? falta(resta) : tr('fechou');
+    document.getElementById('tw-fecha-em').textContent = tr('fechaEm', { d: dataLocal(fim) });
+  }
+  function desenharPote() {
+    var box = document.getElementById('tw-pote-box');
+    var d = st.dados[st.modo];
+    if (st.modo === 'semanal') {
+      box.innerHTML = '<div class="tw-rot">' + esc(tr('premioSem')) + '</div><div class="tw-sem-pote">' + esc(tr('semPote')) + '</div>';
+      return;
     }
-    box.innerHTML = '<div class="tr-faixa' + (periodo === 'evento' ? ' evento' : '') + '"><div><div class="tr-faixa-rot">' + esc(rotulo) + '</div>'
-      + '<div class="tr-faixa-valor">' + esc(valor) + '</div></div>'
-      + '<div class="tr-faixa-sub">' + esc(tr('fechaEm', { d: dataLocal(fim) })) + '</div>' + extra + '</div>';
+    var pote = st.modo === 'evento' ? Number((d && d.pote) != null ? d.pote : (evAtual() || {}).pote) || 0 : Number(d && d.pote) || 0;
+    var div = DIVISAO[st.modo];
+    var partes = div.map(function (p, i) {
+      return '<div class="d' + (i + 1) + '"><b>' + ordinal(i + 1) + ' · ' + p + '%</b><span>' + num(Math.floor(pote * p / 100)) + '</span><i>Souls</i></div>';
+    }).join('');
+    box.innerHTML = '<div class="tw-rot">' + esc(tr(st.modo === 'evento' ? 'poteEv' : 'pote')) + '</div>'
+      + '<div class="tw-pote-total">' + (d ? num(pote) : '—') + '<small>SOULS</small></div>'
+      + '<div class="tw-divisao">' + partes + '</div>'
+      + '<p class="tw-nota" style="margin-top:10px">' + esc(tr('poteRegra', { max: num(st.modo === 'evento' ? 30000 : 100000), a: div[0], b: div[1], c: div[2] })) + '</p>';
+  }
+
+  /* ── premios ── */
+  var ICONES = {
+    souls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10Z"/></svg>',
+    stars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
+    outro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8Zm0 0c2-4 6-4 6-1.5S15 8 12 8Z"/></svg>'
+  };
+  function rotuloTipo(tipo) {
+    var t = String(tipo || '').toLowerCase();
+    if (t === 'carta') return tr('tCarta');
+    if (t.indexOf('moldura') >= 0 || t.indexOf('frame') >= 0) return tr('tMoldura');
+    if (t.indexOf('avatar') >= 0) return tr('tAvatar');
+    if (t.indexOf('titulo') >= 0 || t.indexOf('title') >= 0) return tr('tTitulo');
+    if (t.indexOf('soul') >= 0) return tr('tSouls');
+    if (t.indexOf('star') >= 0) return tr('tStars');
+    return tr('tOutro');
+  }
+  function desenharPremios() {
+    var box = document.getElementById('tw-premios');
+    var d = st.dados[st.modo];
+    var lista = st.modo === 'evento' ? ((d && d.premios) || (evAtual() || {}).premios) : (d && d.premios);
+    if (!d && !lista) { box.innerHTML = ''; return; }
+    if (!lista || !lista.length) { box.innerHTML = '<div class="rk-vazio" style="grid-column:1/-1">' + esc(tr('semPremio')) + '</div>'; return; }
+    lista = lista.slice().sort(function (a, b) { return (a.de || 1) - (b.de || 1); });
+    box.innerHTML = lista.map(function (p) {
+      var de = p.de || 1, ate = p.ate || de;
+      var faixa = de === ate ? ordinal(de) : tr('faixaN', { a: ordinal(de), b: ordinal(ate) });
+      var tipo = String(p.tipo || '').toLowerCase();
+      var arte, nome;
+      if (p.carta) {
+        var sl = slugCarta(p.carta);
+        arte = '<img src="img/cartas_grande/' + sl + '.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'img/cartas/' + sl + '.webp\'">';
+        nome = '<a href="catalogo.html#' + sl + '">' + esc(p.carta) + '</a>';
+      } else {
+        arte = tipo.indexOf('soul') >= 0 ? ICONES.souls : tipo.indexOf('star') >= 0 ? ICONES.stars : ICONES.outro;
+        var n = txt(p.nome) || p.item || '';
+        nome = esc((p.quantidade ? num(p.quantidade) + ' ' : '') + n);
+      }
+      return '<div class="tw-premio' + (de === 1 ? ' topo' : '') + '"><div class="tw-premio-arte">' + arte + '</div>'
+        + '<div class="tw-premio-txt"><div class="tw-faixa">' + esc(faixa) + '</div>'
+        + '<div class="tw-premio-tipo">' + esc(rotuloTipo(tipo)) + '</div>'
+        + '<div class="tw-premio-nome">' + nome + '</div></div></div>';
+    }).join('');
   }
 
   /* ── ranking ── */
-  function linhas(d) {
-    return ((d && d.linhas) || []).map(function (l, i) {
-      return { pos: i + 1, nome: String(l.nome || '?'), avatar: l.avatar, andar: Number(l.andar) || 0, quando: Number(l.quando) || 0, equipe: !!l.equipe };
-    });
-  }
-  function desenharPodio(todas) {
-    var box = document.getElementById('tr-podio');
-    if (!todas || !todas.length) { box.innerHTML = ''; box.hidden = true; return; }
+  function desenharPodio(linhas) {
+    var box = document.getElementById('tw-podio');
+    if (!linhas || !linhas.length) { box.innerHTML = ''; box.hidden = true; return; }
     box.hidden = false;
     var html = '';
     for (var i = 0; i < 3; i++) {
-      var l = todas[i], cls = 'rk-degrau p' + (i + 1);
+      var l = linhas[i], cls = 'rk-degrau p' + (i + 1);
       if (!l) {
-        html += '<div class="' + cls + ' vazio"><div class="rk-degrau-pos">' + esc(tr('lugar', { n: i + 1 })) + '</div>'
-          + '<span class="rk-av" style="background:#1d1720" aria-hidden="true"></span><div class="rk-degrau-nome">— ' + esc(tr('podioVazio')) + ' —</div></div>';
+        html += '<div class="' + cls + ' vazio"><div class="rk-degrau-pos">' + ordinal(i + 1) + '</div>'
+          + '<span class="rk-av" style="background:#1d1720" aria-hidden="true"></span><div class="rk-degrau-nome">— ' + tr('podioVazio') + ' —</div></div>';
         continue;
       }
-      html += '<div class="' + cls + '">' + (i === 0 ? coroa() : '') + '<div class="rk-degrau-pos">' + esc(tr('lugar', { n: l.pos })) + '</div>'
+      html += '<div class="' + cls + '">' + (i === 0 ? coroa() : '') + '<div class="rk-degrau-pos">' + ordinal(i + 1) + '</div>'
         + avatarHtml(l) + '<div class="rk-degrau-nome" title="' + esc(l.nome) + '">' + esc(l.nome) + '</div>'
-        + '<div class="rk-degrau-valor">' + num(l.andar) + '</div><div class="rk-degrau-rot">' + esc(tr('andarRot')) + '</div></div>';
+        + (l.equipe ? '<div class="rk-degrau-tag"><span class="tw-equipe" title="' + esc(tr('equipeDica')) + '">' + esc(tr('equipe')) + '</span></div>' : '')
+        + '<div class="rk-degrau-valor">' + num(l.andar) + '</div><div class="rk-degrau-rot">' + tr('andar') + '</div></div>';
     }
     box.innerHTML = html;
   }
-  function vazioHtml(t, txt) { return '<div class="rk-vazio"><b>' + esc(t) + '</b>' + esc(txt) + '</div>'; }
   function esqueleto() {
     var lin = '';
-    for (var i = 0; i < 6; i++) lin += '<div class="rk-lin"><span class="rk-esq" style="width:22px"></span><span class="rk-esq" style="width:' + (40 + (i * 13) % 40) + '%"></span><span class="rk-esq"></span><span class="rk-esq"></span></div>';
+    for (var i = 0; i < 6; i++) {
+      lin += '<div class="rk-lin"><span class="rk-esq" style="width:22px"></span><span class="rk-esq" style="width:' + (40 + (i * 13) % 40) + '%"></span><span class="rk-esq"></span><span class="rk-esq tw-col-quando"></span></div>';
+    }
     return '<div class="rk-carga">' + lin + '</div>';
   }
+  function vazioHtml(t, x) { return '<div class="rk-vazio"><b>' + esc(t) + '</b>' + esc(x) + '</div>'; }
   function desenharTabela() {
-    var p = st.periodo, d = st.dados[p];
-    var box = document.getElementById('tr-tabela'), cont = document.getElementById('tr-contagem');
-    var cab = '<div class="rk-cab"><span>' + esc(tr('posicao')) + '</span><span>' + esc(tr('jogadorCol')) + '</span><span class="rk-num">' + esc(tr('andarCol'))
-      + '</span><span class="rk-num tr-quando">' + esc(tr('quandoCol')) + '</span></div>';
+    var d = st.dados[st.modo];
+    var box = document.getElementById('tw-tabela');
+    var cont = document.getElementById('tw-quantos');
+    var cab = '<div class="rk-cab"><span>' + tr('posicao') + '</span><span>' + tr('jogadorCol') + '</span><span class="rk-num">' + tr('andarCol')
+      + '</span><span class="rk-num tw-col-quando">' + tr('quandoCol') + '</span></div>';
     if (!d) {
       desenharPodio(null); cont.textContent = '';
-      box.innerHTML = st.falhou[p] ? vazioHtml(tr('falhaT'), tr('falhaTxt')) : cab + esqueleto();
+      box.innerHTML = st.falhou[st.modo] ? vazioHtml(tr('falhaT'), tr('falhaTxt')) : cab + esqueleto();
       return;
     }
-    var todas = linhas(d);
+    var todas = (d.linhas || []).map(function (l, i) { l.pos = i + 1; return l; });
     desenharPodio(todas);
-    if (!todas.length) { cont.textContent = ''; box.innerHTML = vazioHtml(tr('vazioT'), tr('vazio')); return; }
     var q = st.busca.trim().toLowerCase();
-    var lista = q ? todas.filter(function (l) { return l.nome.toLowerCase().indexOf(q) >= 0; }) : todas;
-    cont.textContent = q ? tr('mostrando', { a: num(lista.length), b: num(todas.length) }) : tr('jogadores', { n: num(todas.length) });
+    var lista = !q ? todas : todas.filter(function (l) { return String(l.nome).toLowerCase().indexOf(q) >= 0; });
+    cont.textContent = q ? tr('mostrando', { a: num(lista.length), b: num(todas.length) }) : (todas.length ? tr('jogadores', { n: num(todas.length) }) : '');
+    if (!todas.length) { box.innerHTML = vazioHtml(tr('vazioT'), tr('vazio')); return; }
     if (!lista.length) { box.innerHTML = cab + vazioHtml(tr('nadaBuscaT'), tr('nadaBusca')); return; }
-    var corte = d.pre_temporada ? 0 : maiorPremiada(d.premios);
-    var LIMITE = Math.max(25, corte);
-    var cortada = !q && !st.todos && lista.length > LIMITE;
-    var mais = !q && lista.length > LIMITE ? '<button type="button" class="tr-mais" id="tr-mais">' + esc(st.todos ? tr('mostrarMenos') : tr('mostrarTodos', { n: num(lista.length) })) + '</button>' : '';
-    if (cortada) lista = lista.slice(0, LIMITE);
+    var agora = Date.now();
     box.innerHTML = cab + lista.map(function (l) {
-      var med = l.pos <= 3 ? ' m' + l.pos : '';
-      var premiado = l.pos <= corte;
-      return '<div class="rk-lin' + (premiado ? ' premiado' : '') + '"><span class="rk-pos' + med + '">' + l.pos + '</span>'
-        + '<span class="rk-jog">' + avatarHtml(l) + '<span class="rk-jog-txt"><div class="rk-jog-nome">' + esc(l.nome)
-        + (l.equipe ? '<span class="tr-selo">' + esc(tr('equipe')) + '</span>' : '')
-        + (premiado ? '<span class="tr-selo premio">' + esc(tr('premiado')) + '</span>' : '') + '</div></span></span>'
-        + '<span class="tr-andar">' + num(l.andar) + '</span><span class="tr-quando">' + esc(l.quando ? dataLocal(l.quando, true) : '') + '</span></div>';
-    }).join('') + mais;
+      var m = l.pos <= 3 ? ' m' + l.pos : '';
+      return '<div class="rk-lin"><span class="rk-pos' + m + '">' + l.pos + '</span>'
+        + '<span class="rk-jog">' + avatarHtml(l) + '<span class="rk-jog-txt"><span class="rk-jog-nome" title="' + esc(l.nome) + '">' + esc(l.nome)
+        + (l.equipe ? '<span class="tw-equipe" title="' + esc(tr('equipeDica')) + '">' + esc(tr('equipe')) + '</span>' : '') + '</span></span></span>'
+        + '<span class="rk-num rk-valor">' + num(l.andar) + '</span>'
+        + '<span class="tw-quando tw-col-quando">' + (l.quando ? esc(tr('ha', { t: tempoRel(agora - l.quando * 1000) })) : '') + '</span></div>';
+    }).join('');
   }
+
   function desenharEstado() {
-    var p = st.periodo, el = document.getElementById('tr-estado');
-    var pulso = document.getElementById('tr-pulso'), heroi = document.getElementById('tr-pulso-hero');
-    var cls = 'rk-pulso' + (st.falhou[p] ? ' falha' : document.hidden ? ' parado' : '');
-    pulso.className = cls; if (heroi) heroi.className = cls;
-    if (document.hidden) { el.textContent = tr('pausado'); return; }
-    if (st.falhou[p]) { el.textContent = st.dados[p] ? tr('falhaVelho') : tr('falha'); return; }
-    if (!st.quando[p]) { el.textContent = tr('carregando'); return; }
-    var ms = Date.now() - st.quando[p];
-    el.textContent = ms < 5000 ? tr('conferidoJa') : tr('conferido', { t: tempoRel(ms) });
+    var pulso = document.getElementById('tw-pulso'), hero = document.getElementById('rk-pulso-hero');
+    var est = document.getElementById('tw-estado');
+    var d = st.dados[st.modo], quando = st.quando[st.modo];
+    var cls = '';
+    if (document.hidden) { est.textContent = tr('pausado'); cls = 'parado'; }
+    else if (st.falhou[st.modo]) { est.textContent = tr(d ? 'falhaVelho' : 'falha'); cls = 'falha'; }
+    else if (!d) est.textContent = tr('carregando');
+    else { var dt = Date.now() - quando; est.textContent = dt < 5000 ? tr('conferidoJa') : tr('conferido', { t: tempoRel(dt) }); }
+    [pulso, hero].forEach(function (p) { if (p) p.className = 'rk-pulso' + (cls ? ' ' + cls : ''); });
+    var per = document.getElementById('tw-periodo');
+    var ini = 0, fim = 0;
+    if (st.modo === 'evento') { var ev = evAtual(); if (ev) { ini = ev.inicio; fim = ev.fim; } }
+    else if (d) { ini = d.inicio; fim = d.fim; }
+    per.textContent = ini && fim ? tr('periodo', { a: dataBrasilia(ini, true), b: dataBrasilia(fim, true) }) : '';
   }
-  function desenharModos() {
-    var temEv = !!st.evento;
-    var bt = document.getElementById('tr-modo-evento');
-    bt.hidden = !temEv;
-    document.getElementById('tr-modos').classList.toggle('com-evento', temEv);
-    if (temEv) document.getElementById('tr-evento-nome').textContent = nomeServidor(st.evento.nome);
-    if (!temEv && st.periodo === 'evento') st.periodo = 'semanal';
-    document.querySelectorAll('#tr-modos .rk-modo').forEach(function (b) {
-      b.setAttribute('aria-selected', b.getAttribute('data-periodo') === st.periodo ? 'true' : 'false');
-    });
-  }
+
   function desenharTudo() {
-    var d = st.dados[st.periodo];
-    desenharModos();
-    desenharFaixa(d, st.periodo);
-    desenharPote(d, st.periodo);
-    desenharPremios(d);
-    desenharTabela();
-    desenharEstado();
-    var b = document.getElementById('tr-busca');
-    if (b) b.placeholder = tr('busca');
+    document.getElementById('tw-busca').placeholder = tr('buscar');
+    desenharEvento(); desenharEstado(); desenharRelogio(); desenharPote(); desenharPremios(); desenharTabela();
   }
 
   /* ── rede ── */
-  function pedir(qs) {
-    return fetch(API + '?' + qs + '&_=' + Math.floor(Date.now() / 15000), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { if (!j || j.ok === false) throw new Error((j && j.erro) || 'erro'); return j; });
+  function pegar(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) { if (!j || j.ok === false) throw new Error('resposta'); return j; });
   }
-  function buscar(periodo) {
-    var qs = 'acao=ranking&periodo=' + periodo;
-    if (periodo === 'evento') {
-      if (!st.evento) return Promise.resolve();
-      qs += '&evento_id=' + encodeURIComponent(st.evento.id);
-    }
-    return pedir(qs).then(function (j) {
-      st.dados[periodo] = j; st.falhou[periodo] = false; st.quando[periodo] = Date.now();
-    }).catch(function () { st.falhou[periodo] = true; }).then(function () { if (periodo === st.periodo) desenharTudo(); });
+  function carregarModo(modo) {
+    var url;
+    if (modo === 'evento') {
+      var ev = evAtual();
+      if (!ev) return Promise.resolve();
+      url = API + '?acao=ranking&periodo=evento&evento_id=' + encodeURIComponent(ev.id);
+    } else url = API + '?acao=ranking&periodo=' + modo;
+    return pegar(url).then(function (j) {
+      st.dados[modo] = j; st.quando[modo] = Date.now(); st.falhou[modo] = false;
+    }).catch(function () { st.falhou[modo] = true; });
   }
-  function buscarEventos() {
-    return pedir('acao=eventos').then(function (j) {
-      st.evento = j.evento && j.evento.id ? j.evento : null;
-      desenharModos();
-    }).catch(function () {});
+  function carregarEventos() {
+    return pegar(API + '?acao=eventos').then(function (j) { st.eventos = j; }).catch(function () {});
+  }
+  function atualizar() {
+    if (document.hidden) { desenharEstado(); return; }
+    carregarEventos().then(function () {
+      return carregarModo(st.modo);
+    }).then(desenharTudo);
   }
   function agendar() {
-    clearTimeout(st.timer);
-    st.timer = setTimeout(function () {
-      if (!document.hidden) buscar(st.periodo);
-      agendar();
-    }, INTERVALO);
+    clearInterval(st.timer);
+    st.timer = setInterval(atualizar, INTERVALO);
   }
 
-  document.getElementById('tr-modos').addEventListener('click', function (ev) {
-    var b = ev.target.closest('.rk-modo');
-    if (!b || b.hidden) return;
-    st.periodo = b.getAttribute('data-periodo');
-    st.busca = ''; st.todos = false; var q = document.getElementById('tr-busca'); if (q) q.value = '';
+  function trocarModo(modo) {
+    st.modo = modo;
+    document.querySelectorAll('#tw-modos .rk-modo').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-modo') === modo ? 'true' : 'false');
+    });
+    try { history.replaceState(null, '', '#' + modo); } catch (e) {}
     desenharTudo();
-    if (!st.dados[st.periodo] || Date.now() - st.quando[st.periodo] > 20000) buscar(st.periodo);
-    agendar();
+    if (!st.dados[modo] || Date.now() - st.quando[modo] > 30000) carregarModo(modo).then(desenharTudo);
+  }
+  document.querySelectorAll('#tw-modos .rk-modo').forEach(function (b) {
+    b.addEventListener('click', function () { trocarModo(b.getAttribute('data-modo')); });
   });
-  document.getElementById('tr-atualizar').addEventListener('click', function () { buscar(st.periodo); agendar(); });
-  document.getElementById('tr-tabela').addEventListener('click', function (ev) {
-    if (!ev.target.closest('#tr-mais')) return;
-    st.todos = !st.todos; desenharTabela();
-    if (!st.todos) document.getElementById('tr-tabela').scrollIntoView({ block: 'start' });
-  });
-  document.getElementById('tr-busca').addEventListener('input', function (e) { st.busca = e.target.value; desenharTabela(); });
-  document.getElementById('tr-premios').addEventListener('click', function (ev) {
-    var img = ev.target.closest('.tr-premio-img');
-    if (!img) return;
-    var z = document.getElementById('tr-zoom');
-    z.querySelector('img').src = img.getAttribute('data-grande') || img.src;
-    z.querySelector('img').alt = img.alt;
-    z.hidden = false;
-  });
-  document.getElementById('tr-zoom').addEventListener('click', function () { this.hidden = true; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.getElementById('tr-zoom').hidden = true; });
-  document.addEventListener('visibilitychange', function () {
-    desenharEstado();
-    if (!document.hidden && Date.now() - st.quando[st.periodo] > INTERVALO) { buscar(st.periodo); agendar(); }
-  });
-  setInterval(function () { desenharEstado(); desenharFaixa(st.dados[st.periodo], st.periodo); }, 5000);
+  document.getElementById('tw-busca').addEventListener('input', function (e) { st.busca = e.target.value; desenharTabela(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) atualizar(); else desenharEstado(); });
+  /* relogio por segundo (so' texto, sem rede) */
+  setInterval(function () { if (!document.hidden) { desenharRelogio(); desenharEstado(); if (st.eventos && (st.eventos.evento || st.eventos.proximo)) desenharEvento(); } }, 1000);
+  /* troca de idioma: o setLang da pagina nao avisa, entao olho o atributo */
+  new MutationObserver(function () { desenharTudo(); desenharRegras(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang-ativo'] });
 
-  /* ── guia da Torre (data/guia.json, topico "torre") ── */
-  var GUIA = null, guiaErro = false;
-  /* Horarios de Brasilia no fuso de quem le (igual ao guia.html):
-     {RESET_BR} = proxima meia-noite de Brasilia; {FECHA_SEMANA_BR} = segunda 00:00. */
+  /* ── regras (guia.json, topico "torre") ── */
+  var guiaTorre = null, guiaFalhou = false;
   function horarios(s, l) {
     s = String(s);
     if (s.indexOf('{RESET_BR}') < 0 && s.indexOf('{FECHA_SEMANA_BR}') < 0) return s;
@@ -1939,58 +1930,67 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     var dia = (dias[l] || dias.pt)[new Date(fecha).getDay()];
     return s.split('{RESET_BR}').join(frase(reset)).split('{FECHA_SEMANA_BR}').join(dia + ' ' + frase(fecha));
   }
-  function linhaHtml(linha) {
-    var m = linha.match(/^([^:]{2,32}):\s+(.+)$/);
-    if (m && !/[.!?]/.test(m[1])) return '<p class="tr-def"><span><b>' + esc(m[1]) + ':</b> ' + esc(m[2]) + '</span></p>';
-    return '<p>' + esc(linha) + '</p>';
-  }
-  function desenharGuia() {
-    var box = document.getElementById('tr-guia');
-    if (guiaErro) { box.innerHTML = '<div class="tr-sem-premio">' + esc(tr('guiaErro')) + '</div>'; return; }
-    if (!GUIA) return;
+  /* "# titulo" abre uma secao; "1. x" vira lista numerada; o resto, paragrafo.
+     "Nome: texto" no comeco da linha ganha o nome em negrito (poderes, afixos). */
+  var ABERTAS = 2;
+  function desenharRegras() {
+    var box = document.getElementById('tw-regras-corpo');
+    if (!guiaTorre) {
+      if (guiaFalhou) box.innerHTML = '<div class="rk-vazio">' + esc(tr('regrasFalha')) + '</div>';
+      return;
+    }
     var l = idioma();
-    var corpo = horarios(GUIA.corpo[l] || GUIA.corpo.en || GUIA.corpo.pt || '', l);
+    var corpo = horarios(guiaTorre.corpo[l] || guiaTorre.corpo.en || guiaTorre.corpo.pt || '', l);
     var secoes = [], atual = null;
-    corpo.split('\n').forEach(function (linha) {
-      linha = linha.trim();
-      if (!linha) return;
-      if (linha.charAt(0) === '#') { atual = { tit: linha.replace(/^#+\s*/, ''), linhas: [] }; secoes.push(atual); return; }
-      if (!atual) { atual = { tit: '', linhas: [] }; secoes.push(atual); }
-      atual.linhas.push(linha);
+    corpo.split('\n').forEach(function (lin) {
+      if (/^#\s+/.test(lin)) { atual = { titulo: lin.replace(/^#\s+/, ''), linhas: [] }; secoes.push(atual); return; }
+      if (!lin.trim()) return;
+      if (!atual) { atual = { titulo: '', linhas: [] }; secoes.push(atual); }
+      atual.linhas.push(lin);
     });
-    box.innerHTML = secoes.map(function (s) {
-      var html = '', lista = '';
-      s.linhas.forEach(function (linha) {
-        var m = linha.match(/^\d+\.\s*(.*)$/);
-        if (m) { lista += '<li>' + esc(m[1]) + '</li>'; return; }
-        if (lista) { html += '<ol>' + lista + '</ol>'; lista = ''; }
-        html += linhaHtml(linha);
+    var abertas = {};
+    box.querySelectorAll('details.tw-regra').forEach(function (d, i) { if (d.open) abertas[i] = true; });
+    var jaTinha = box.querySelector('details.tw-regra') != null;
+    box.innerHTML = secoes.map(function (s, i) {
+      var html = '', lista = false;
+      s.linhas.forEach(function (lin) {
+        var m = /^\d+\.\s+(.*)$/.exec(lin);
+        if (m) { if (!lista) { html += '<ol>'; lista = true; } html += '<li>' + esc(m[1]) + '</li>'; return; }
+        if (lista) { html += '</ol>'; lista = false; }
+        var p = /^([^:.!?]{2,26}):\s(.+)$/.exec(lin);
+        html += p ? '<p><b>' + esc(p[1]) + ':</b> ' + esc(p[2]) + '</p>' : '<p>' + esc(lin) + '</p>';
       });
-      if (lista) html += '<ol>' + lista + '</ol>';
-      var largo = s.linhas.length > 6 || s.linhas.join(' ').length > 900;
-      return '<article class="tr-card' + (largo ? ' largo' : '') + '">' + (s.tit ? '<h3>' + esc(s.tit) + '</h3>' : '') + html + '</article>';
+      if (lista) html += '</ol>';
+      var aberta = jaTinha ? !!abertas[i] : i < ABERTAS;
+      return '<details class="tw-regra"' + (aberta ? ' open' : '') + '><summary>' + esc(s.titulo) + '</summary><div class="tw-regra-corpo">' + html + '</div></details>';
     }).join('');
   }
   fetch('data/guia.json?v=20261205', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) {
-      GUIA = ((d && d.topicos) || []).filter(function (t) { return t.id === 'torre'; })[0] || null;
-      if (!GUIA) guiaErro = true;
-      desenharGuia();
+    .then(function (r) { return r.json(); })
+    .then(function (g) {
+      (function achar(o) {
+        if (guiaTorre || !o || typeof o !== 'object') return;
+        if (!Array.isArray(o) && o.id === 'torre' && o.corpo) { guiaTorre = o; return; }
+        (Array.isArray(o) ? o : Object.keys(o).map(function (k) { return o[k]; })).forEach(achar);
+      })(g);
+      if (!guiaTorre) guiaFalhou = true;
+      desenharRegras();
     })
-    .catch(function () { guiaErro = true; desenharGuia(); });
+    .catch(function () { guiaFalhou = true; desenharRegras(); });
 
-  /* Troca de idioma pelo seletor da barra: redesenha o texto gerado aqui. */
-  new MutationObserver(function () { desenharTudo(); desenharGuia(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang-ativo'] });
-
+  /* aba pedida no endereco (torre.html#mensal) */
+  var pedido = location.hash.slice(1);
+  if (pedido === 'mensal' || pedido === 'semanal') st.modo = pedido;
+  document.querySelectorAll('#tw-modos .rk-modo').forEach(function (b) {
+    b.setAttribute('aria-selected', b.getAttribute('data-modo') === st.modo ? 'true' : 'false');
+  });
   desenharTudo();
-  buscarEventos().then(function () { if (st.evento) buscar('evento'); });
-  buscar('semanal').then(function () { buscar('mensal'); });
-  agendar();
-  setInterval(buscarEventos, 300000);
+  carregarEventos().then(function () {
+    if (pedido === 'evento' && evAtual()) st.modo = 'evento';
+    return carregarModo(st.modo);
+  }).then(function () { trocarModo(st.modo); agendar(); });
 })();
 </script>
-
 <script src="js/site-fx.js?v=20261105a" defer></script>
 </body>
 </html>
