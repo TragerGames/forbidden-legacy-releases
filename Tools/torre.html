@@ -1154,6 +1154,14 @@ body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(18
 .tw-regra-corpo ol{margin:0 0 8px 20px}
 .tw-regra-corpo b{color:var(--rk-texto)}
 .tw-guia-link{margin-top:14px}
+.tw-expandir{display:flex;justify-content:center;margin-top:14px}
+.tw-expandir button,.tw-regras-acoes button{cursor:pointer;border:1px solid var(--rk-linha);background:var(--rk-card);color:var(--gold-light);
+  font:600 13px/1 inherit;font-family:inherit;padding:11px 20px;border-radius:999px;letter-spacing:.02em}
+.tw-expandir button:hover,.tw-regras-acoes button:hover{border-color:var(--gold-light)}
+.tw-expandir button:focus-visible,.tw-regras-acoes button:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.tw-regras-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tw-regras-acoes{margin-bottom:14px}
+.tw-regras-intro{font-size:13.5px;line-height:1.7;color:var(--rk-sub);margin:0 0 16px}
 
 @media (max-width:760px){
   .tw-topo{grid-template-columns:1fr}
@@ -1269,6 +1277,7 @@ body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(18
       <span class="rk-contagem" id="tw-quantos"></span>
     </div>
     <div class="rk-tabela tw-tabela" id="tw-tabela"></div>
+    <div class="tw-expandir" id="tw-expandir-box" hidden><button type="button" id="tw-expandir" aria-controls="tw-tabela" aria-expanded="false"></button></div>
 
     <div class="rk-regra">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v5h1"/></svg>
@@ -1281,7 +1290,11 @@ body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(18
 
   <!-- Regras: vem do mesmo guia.json do Guia do jogo (fonte unica) -->
   <section class="tw-regras" id="tw-regras">
-    <h2 class="tw-h2"><span data-lang="pt">Como funciona a Torre</span><span data-lang="en">How the Tower works</span><span data-lang="es">Cómo funciona la Torre</span><span data-lang="vi">Cách Tháp hoạt động</span></h2>
+    <div class="tw-regras-cab">
+      <h2 class="tw-h2"><span data-lang="pt">Regulamento completo</span><span data-lang="en">Full rules</span><span data-lang="es">Reglamento completo</span><span data-lang="vi">Toàn bộ luật chơi</span></h2>
+      <div class="tw-regras-acoes"><button type="button" id="tw-regras-tudo"></button></div>
+    </div>
+    <p class="tw-regras-intro"><span data-lang="pt">Todas as regras da Torre Infinita, do acesso ao pagamento dos prêmios. Toque num tópico para abrir.</span><span data-lang="en">Every Infinite Tower rule, from access to prize payout. Tap a topic to open it.</span><span data-lang="es">Todas las reglas de la Torre Infinita, del acceso al pago de los premios. Toca un tema para abrirlo.</span><span data-lang="vi">Toàn bộ luật của Tháp Vô Tận, từ điều kiện tham gia đến việc trao thưởng. Chạm vào một mục để mở.</span></p>
     <div id="tw-regras-corpo"><div class="rk-vazio" id="tw-regras-carga">…</div></div>
     <p class="tw-nota tw-guia-link"><a href="guia.html#torre" data-lang="pt">Ver o Guia do jogo completo →</a><a href="guia.html#torre" data-lang="en">See the full Game guide →</a><a href="guia.html#torre" data-lang="es">Ver la Guía del juego completa →</a><a href="guia.html#torre" data-lang="vi">Xem toàn bộ Hướng dẫn trò chơi →</a></p>
   </section>
@@ -1541,6 +1554,10 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     ha:          { pt: 'há {t}', en: '{t} ago', es: 'hace {t}', vi: '{t} trước' },
     equipe:      { pt: 'Equipe', en: 'Staff', es: 'Equipo', vi: 'Đội ngũ' },
     equipeDica:  { pt: 'Equipe do jogo', en: 'Game staff', es: 'Equipo del juego', vi: 'Đội ngũ trò chơi' },
+    verTodos:    { pt: 'Mostrar todos ({n})', en: 'Show all ({n})', es: 'Mostrar todos ({n})', vi: 'Hiện tất cả ({n})' },
+    verDez:      { pt: 'Mostrar só os 10 primeiros', en: 'Show only the top 10', es: 'Mostrar solo los 10 primeros', vi: 'Chỉ hiện top 10' },
+    abrirTudo:   { pt: 'Abrir tudo', en: 'Expand all', es: 'Abrir todo', vi: 'Mở tất cả' },
+    fecharTudo:  { pt: 'Fechar tudo', en: 'Collapse all', es: 'Cerrar todo', vi: 'Thu gọn tất cả' },
     buscar:      { pt: 'Buscar jogador', en: 'Search player', es: 'Buscar jugador', vi: 'Tìm người chơi' },
     jogadores:   { pt: 'Top {n}', en: 'Top {n}', es: 'Top {n}', vi: 'Top {n}' },
     mostrando:   { pt: 'mostrando {a} de {b}', en: 'showing {a} of {b}', es: 'mostrando {a} de {b}', vi: 'hiển thị {a} / {b}' },
@@ -1659,6 +1676,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     falhou: { semanal: false, mensal: false, evento: false },
     eventos: null,
     busca: '',
+    todos: false,
     timer: 0
   };
 
@@ -1798,10 +1816,13 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     return '<div class="rk-carga">' + lin + '</div>';
   }
   function vazioHtml(t, x) { return '<div class="rk-vazio"><b>' + esc(t) + '</b>' + esc(x) + '</div>'; }
+  var TOP_INICIAL = 10;
   function desenharTabela() {
     var d = st.dados[st.modo];
     var box = document.getElementById('tw-tabela');
     var cont = document.getElementById('tw-quantos');
+    var exp = document.getElementById('tw-expandir-box'), bt = document.getElementById('tw-expandir');
+    exp.hidden = true;
     var cab = '<div class="rk-cab"><span>' + tr('posicao') + '</span><span>' + tr('jogadorCol') + '</span><span class="rk-num">' + tr('andarCol')
       + '</span><span class="rk-num tw-col-quando">' + tr('quandoCol') + '</span></div>';
     if (!d) {
@@ -1816,6 +1837,11 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     cont.textContent = q ? tr('mostrando', { a: num(lista.length), b: num(todas.length) }) : (todas.length ? tr('jogadores', { n: num(todas.length) }) : '');
     if (!todas.length) { box.innerHTML = vazioHtml(tr('vazioT'), tr('vazio')); return; }
     if (!lista.length) { box.innerHTML = cab + vazioHtml(tr('nadaBuscaT'), tr('nadaBusca')); return; }
+    /* 10 primeiros + botao para ver o resto (na busca mostra tudo o que achou) */
+    var corta = !q && lista.length > TOP_INICIAL;
+    if (corta && !st.todos) lista = lista.slice(0, TOP_INICIAL);
+    exp.hidden = !corta;
+    if (corta) { bt.textContent = st.todos ? tr('verDez') : tr('verTodos', { n: num(todas.length) }); bt.setAttribute('aria-expanded', st.todos ? 'true' : 'false'); }
     var agora = Date.now();
     box.innerHTML = cab + lista.map(function (l) {
       var m = l.pos <= 3 ? ' m' + l.pos : '';
@@ -1881,6 +1907,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
   function trocarModo(modo) {
     st.modo = modo;
+    st.todos = false;
     document.querySelectorAll('#tw-modos .rk-modo').forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-modo') === modo ? 'true' : 'false');
     });
@@ -1891,6 +1918,12 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   document.querySelectorAll('#tw-modos .rk-modo').forEach(function (b) {
     b.addEventListener('click', function () { trocarModo(b.getAttribute('data-modo')); });
   });
+  document.getElementById('tw-expandir').addEventListener('click', function () {
+    var abrindo = !st.todos;
+    st.todos = abrindo;
+    desenharTabela();
+    if (!abrindo) document.getElementById('tw-tabela').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
   document.getElementById('tw-busca').addEventListener('input', function (e) { st.busca = e.target.value; desenharTabela(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) atualizar(); else desenharEstado(); });
   /* relogio por segundo (so' texto, sem rede) */
@@ -1898,6 +1931,100 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   /* troca de idioma: o setLang da pagina nao avisa, entao olho o atributo */
   new MutationObserver(function () { desenharTudo(); desenharRegras(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang-ativo'] });
+
+
+  /* Complemento do site ao texto do Guia: o que o ranking e a premiacao fazem
+     no servidor (torre_servidor_contrato.md + torre_infinita_regras.gd). */
+  var REGRAS_SITE = {
+    pt: [
+      '# Ranking: como conta, ponto a ponto',
+      'Andar mais alto: vale o maior andar que você alcançou numa corrida dentro do período. As corridas não se somam.',
+      'Empate: no mesmo andar, fica na frente quem chegou nele primeiro.',
+      'Quem entra: só corrida com a conta vinculada ao Save na Nuvem e com internet na hora de ENTRAR.',
+      'Ticket e checkpoint: a corrida paga com Ticket da Torre conta no ranking, e os andares de uma corrida que começou do checkpoint também contam.',
+      'Eventos: os andares feitos no evento valem só no ranking do evento, nunca no semanal ou no mensal.',
+      'Semanal: de segunda 00:00 até a segunda seguinte 00:00, horário de Brasília.',
+      'Mensal: do dia 1 às 00:00 até o dia 1 do mês seguinte às 00:00, horário de Brasília.',
+      'Relógio: vale a hora do servidor, não a do seu aparelho.',
+      'Equipe: Trager e moderadores aparecem com o selo EQUIPE, pagam a entrada como todo mundo, mas não recebem prêmio. O prêmio da posição passa para o próximo jogador fora da equipe.',
+      'Este site mostra o Top 100 do período e se atualiza sozinho a cada minuto.',
+      '# Premiação, ponto a ponto',
+      'Faixas: o quadro Prêmios, no alto desta página, vem direto do servidor e mostra o que cada posição ganha no período escolhido.',
+      'Acumulados: quem está numa faixa de cima leva também os prêmios de todas as faixas abaixo dela.',
+      'Pote do mês: cada entrada paga com Souls põe 50 Souls no pote, até 100.000 no mês. No fechamento do mensal, 50% vão para o 1º, 30% para o 2º e 20% para o 3º, com arredondamento para baixo.',
+      'Sobra do pote: com menos de 3 colocados, a parte de quem faltou passa para o pote do mês seguinte. Mês sem ninguém no ranking passa o pote inteiro.',
+      'Pote do evento: cada entrada paga no evento põe 50 Souls, até 30.000. No fim do evento, 60% para o 1º, 25% para o 2º e 15% para o 3º; a sobra vai para o pote do mês.',
+      'Evento cancelado: se já tinha começado, ele fecha na hora e premia a classificação daquele momento.',
+      'Entrega: depois do fechamento, os prêmios aparecem na janela PRÊMIOS DA TORRE, ao abrir a Torre com a conta vinculada. Toque em RECEBER. Prêmio não buscado em 60 dias vence.',
+      'Pré-temporada: o semanal que fechou em 30/11 e o mensal de novembro não pagaram prêmio nem pote; o pote de novembro passou inteiro para dezembro. Do semanal que fecha em 07/12 e do mensal de dezembro em diante vale a regra normal. Os eventos não entraram na pré-temporada.'
+    ],
+    en: [
+      '# Ranking: how it counts, point by point',
+      'Highest floor: your highest floor reached in a single run during the period counts. Runs do not add up.',
+      'Tie: on the same floor, whoever got there first ranks higher.',
+      'Who is ranked: only runs with the account linked to Cloud Save and online when you press ENTER.',
+      'Ticket and checkpoint: a run paid with a Tower Ticket counts for the ranking, and floors from a run that started at a checkpoint count too.',
+      'Events: floors climbed in an event count only in the event ranking, never in the weekly or monthly one.',
+      'Weekly: from Monday 00:00 to the next Monday 00:00, Brasília time.',
+      'Monthly: from the 1st at 00:00 to the 1st of the next month at 00:00, Brasília time.',
+      'Clock: server time is what counts, not your device clock.',
+      'Staff: Trager and the moderators show the STAFF badge and pay the entry like everyone, but get no prizes. Their position prize goes to the next player outside the staff.',
+      'This site shows the Top 100 of the period and refreshes on its own every minute.',
+      '# Prizes, point by point',
+      'Tiers: the Prizes board at the top of this page comes straight from the server and shows what each position gets in the chosen period.',
+      'Stacking: a higher tier also gets the prizes of every tier below it.',
+      'Monthly pot: each entry paid with Souls adds 50 Souls to the pot, up to 100,000 a month. When the month closes, 50% goes to 1st, 30% to 2nd and 20% to 3rd, rounded down.',
+      'Pot leftovers: with fewer than 3 ranked players, the missing share rolls into next month’s pot. A month with nobody ranked rolls the whole pot.',
+      'Event pot: each paid event entry adds 50 Souls, up to 30,000. When the event ends, 60% goes to 1st, 25% to 2nd and 15% to 3rd; leftovers go to the monthly pot.',
+      'Cancelled event: if it had already started, it closes right away and pays the standings at that moment.',
+      'Delivery: after the close, prizes show up in the TOWER PRIZES window when you open the Tower with your linked account. Tap CLAIM. A prize not claimed within 60 days expires.',
+      'Pre-season: the weekly that closed on 11/30 and the November monthly paid no prizes or pot; the whole November pot rolled into December. From the weekly closing on 12/07 and the December monthly on, the normal rules apply. Events were not part of the pre-season.'
+    ],
+    es: [
+      '# Ranking: cómo cuenta, punto por punto',
+      'Piso más alto: cuenta el piso más alto que alcanzaste en una carrera dentro del período. Las carreras no se suman.',
+      'Empate: en el mismo piso, queda delante quien llegó primero.',
+      'Quién entra: solo carreras con la cuenta vinculada al Guardado en la Nube y con internet al pulsar ENTRAR.',
+      'Ticket y checkpoint: la carrera pagada con Ticket de la Torre cuenta en el ranking, y los pisos de una carrera que empezó desde el checkpoint también cuentan.',
+      'Eventos: los pisos hechos en el evento valen solo en el ranking del evento, nunca en el semanal ni en el mensual.',
+      'Semanal: del lunes 00:00 al lunes siguiente 00:00, hora de Brasilia.',
+      'Mensual: del día 1 a las 00:00 al día 1 del mes siguiente a las 00:00, hora de Brasilia.',
+      'Reloj: vale la hora del servidor, no la de tu dispositivo.',
+      'Equipo: Trager y los moderadores aparecen con el sello EQUIPO, pagan la entrada como todos, pero no reciben premio. El premio de la posición pasa al siguiente jugador fuera del equipo.',
+      'Este sitio muestra el Top 100 del período y se actualiza solo cada minuto.',
+      '# Premios, punto por punto',
+      'Franjas: el cuadro Premios, arriba en esta página, viene directo del servidor y muestra lo que gana cada posición en el período elegido.',
+      'Acumulados: quien está en una franja de arriba se lleva también los premios de todas las franjas de abajo.',
+      'Bote del mes: cada entrada pagada con Souls pone 50 Souls en el bote, hasta 100.000 al mes. Al cierre del mensual, 50% para el 1º, 30% para el 2º y 20% para el 3º, redondeando hacia abajo.',
+      'Sobra del bote: con menos de 3 clasificados, la parte que falta pasa al bote del mes siguiente. Un mes sin nadie en el ranking pasa el bote entero.',
+      'Bote del evento: cada entrada pagada en el evento pone 50 Souls, hasta 30.000. Al final del evento, 60% para el 1º, 25% para el 2º y 15% para el 3º; la sobra va al bote del mes.',
+      'Evento cancelado: si ya había empezado, cierra en el acto y premia la clasificación de ese momento.',
+      'Entrega: tras el cierre, los premios aparecen en la ventana PREMIOS DE LA TORRE al abrir la Torre con la cuenta vinculada. Toca RECIBIR. Un premio no recogido en 60 días vence.',
+      'Pretemporada: el semanal que cerró el 30/11 y el mensual de noviembre no pagaron premios ni bote; el bote de noviembre pasó entero a diciembre. Desde el semanal que cierra el 07/12 y el mensual de diciembre rige la regla normal. Los eventos no entraron en la pretemporada.'
+    ],
+    vi: [
+      '# Bảng xếp hạng: cách tính từng điểm',
+      'Tầng cao nhất: tính tầng cao nhất bạn đạt được trong một lượt leo trong kỳ. Các lượt không cộng dồn.',
+      'Hòa: cùng tầng thì ai đến trước xếp trên.',
+      'Ai được xếp hạng: chỉ các lượt có tài khoản liên kết Lưu trữ Đám mây và có mạng khi bấm VÀO.',
+      'Vé và checkpoint: lượt trả bằng Vé Tháp vẫn được tính xếp hạng, và các tầng của lượt bắt đầu từ checkpoint cũng được tính.',
+      'Sự kiện: tầng leo trong sự kiện chỉ tính ở bảng xếp hạng sự kiện, không tính vào tuần hay tháng.',
+      'Tuần: từ thứ Hai 00:00 đến thứ Hai kế tiếp 00:00, giờ Brasília.',
+      'Tháng: từ ngày 1 lúc 00:00 đến ngày 1 tháng sau lúc 00:00, giờ Brasília.',
+      'Đồng hồ: tính theo giờ máy chủ, không theo giờ thiết bị của bạn.',
+      'Đội ngũ: Trager và các moderator có huy hiệu ĐỘI NGŨ, trả phí vào như mọi người nhưng không nhận thưởng. Phần thưởng của vị trí đó chuyển cho người chơi kế tiếp ngoài đội ngũ.',
+      'Trang này hiển thị Top 100 của kỳ và tự cập nhật mỗi phút.',
+      '# Phần thưởng: từng điểm',
+      'Các bậc: bảng Phần thưởng ở đầu trang lấy trực tiếp từ máy chủ và cho biết mỗi vị trí nhận gì trong kỳ đang chọn.',
+      'Cộng dồn: bậc cao hơn nhận cả phần thưởng của mọi bậc bên dưới.',
+      'Quỹ tháng: mỗi lượt vào trả bằng Souls thêm 50 Souls vào quỹ, tối đa 100.000 mỗi tháng. Khi tháng kết thúc, hạng 1 nhận 50%, hạng 2 nhận 30% và hạng 3 nhận 20%, làm tròn xuống.',
+      'Phần dư của quỹ: nếu có ít hơn 3 người xếp hạng, phần còn thiếu chuyển sang quỹ tháng sau. Tháng không có ai xếp hạng thì chuyển toàn bộ quỹ.',
+      'Quỹ sự kiện: mỗi lượt vào trả phí trong sự kiện thêm 50 Souls, tối đa 30.000. Khi sự kiện kết thúc, hạng 1 nhận 60%, hạng 2 nhận 25% và hạng 3 nhận 15%; phần dư vào quỹ tháng.',
+      'Sự kiện bị hủy: nếu đã bắt đầu, sự kiện đóng ngay và trao thưởng theo thứ hạng lúc đó.',
+      'Nhận thưởng: sau khi kỳ kết thúc, phần thưởng hiện trong cửa sổ PHẦN THƯỞNG THÁP khi bạn mở Tháp bằng tài khoản đã liên kết. Bấm NHẬN. Phần thưởng không nhận trong 60 ngày sẽ hết hạn.',
+      'Tiền mùa giải: kỳ tuần đóng ngày 30/11 và kỳ tháng 11 không trả thưởng hay quỹ; toàn bộ quỹ tháng 11 chuyển sang tháng 12. Từ kỳ tuần đóng ngày 07/12 và kỳ tháng 12 trở đi áp dụng luật bình thường. Sự kiện không thuộc tiền mùa giải.'
+    ]
+  };
 
   /* ── regras (guia.json, topico "torre") ── */
   var guiaTorre = null, guiaFalhou = false;
@@ -1937,10 +2064,12 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     var box = document.getElementById('tw-regras-corpo');
     if (!guiaTorre) {
       if (guiaFalhou) box.innerHTML = '<div class="rk-vazio">' + esc(tr('regrasFalha')) + '</div>';
+      desenharBotaoRegras();
       return;
     }
     var l = idioma();
-    var corpo = horarios(guiaTorre.corpo[l] || guiaTorre.corpo.en || guiaTorre.corpo.pt || '', l);
+    var corpo = horarios(guiaTorre.corpo[l] || guiaTorre.corpo.en || guiaTorre.corpo.pt || '', l)
+      + '\n' + (REGRAS_SITE[l] || REGRAS_SITE.en).join('\n');
     var secoes = [], atual = null;
     corpo.split('\n').forEach(function (lin) {
       if (/^#\s+/.test(lin)) { atual = { titulo: lin.replace(/^#\s+/, ''), linhas: [] }; secoes.push(atual); return; }
@@ -1957,14 +2086,29 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         var m = /^\d+\.\s+(.*)$/.exec(lin);
         if (m) { if (!lista) { html += '<ol>'; lista = true; } html += '<li>' + esc(m[1]) + '</li>'; return; }
         if (lista) { html += '</ol>'; lista = false; }
-        var p = /^([^:.!?]{2,26}):\s(.+)$/.exec(lin);
+        var p = /^([^:.!?]{2,30}):\s(.+)$/.exec(lin);
         html += p ? '<p><b>' + esc(p[1]) + ':</b> ' + esc(p[2]) + '</p>' : '<p>' + esc(lin) + '</p>';
       });
       if (lista) html += '</ol>';
       var aberta = jaTinha ? !!abertas[i] : i < ABERTAS;
       return '<details class="tw-regra"' + (aberta ? ' open' : '') + '><summary>' + esc(s.titulo) + '</summary><div class="tw-regra-corpo">' + html + '</div></details>';
     }).join('');
+    box.querySelectorAll('details.tw-regra').forEach(function (d) { d.addEventListener('toggle', desenharBotaoRegras); });
+    desenharBotaoRegras();
   }
+  function desenharBotaoRegras() {
+    var bt = document.getElementById('tw-regras-tudo');
+    var ds = document.querySelectorAll('#tw-regras-corpo details.tw-regra');
+    bt.hidden = !ds.length;
+    var todasAbertas = ds.length && Array.prototype.every.call(ds, function (d) { return d.open; });
+    bt.textContent = tr(todasAbertas ? 'fecharTudo' : 'abrirTudo');
+    bt.setAttribute('data-abrir', todasAbertas ? '0' : '1');
+  }
+  document.getElementById('tw-regras-tudo').addEventListener('click', function () {
+    var abrir = this.getAttribute('data-abrir') === '1';
+    document.querySelectorAll('#tw-regras-corpo details.tw-regra').forEach(function (d) { d.open = abrir; });
+    desenharBotaoRegras();
+  });
   fetch('data/guia.json?v=20261205', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (g) {
