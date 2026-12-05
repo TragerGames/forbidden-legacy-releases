@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/boosters_tematicos.json",
-  "versao": "1795879316",
+  "versao": "1796486440",
   "boosters": [
     {
       "id": "tipo_warrior",
@@ -9836,6 +9836,28 @@
           "def": "1100"
         }
       ]
+    },
+    {
+      "id": "especial_blue_eyes_galaxy",
+      "tipo_label": "DRAGONS OF THE COSMOS",
+      "nome_pt": "Dragons of the Cosmos",
+      "nome_en": "Dragons of the Cosmos",
+      "nome_es": "Dragons of the Cosmos",
+      "nome_vi": "Dragons of the Cosmos",
+      "desc_pt": "",
+      "desc_en": "",
+      "desc_es": "",
+      "desc_vi": "",
+      "cor": "#2563a8",
+      "custo_souls": 250,
+      "evento": true,
+      "duracao_dias": 30,
+      "garantia_ur_aberturas": 10,
+      "imagem": "img/boosters/booster-dragons-of-the-cosmos.webp",
+      "total_tema": 0,
+      "cartas_tema": [],
+      "em_breve": true,
+      "estreia_utc": "2026-12-16 14:30:00"
     }
   ]
 }

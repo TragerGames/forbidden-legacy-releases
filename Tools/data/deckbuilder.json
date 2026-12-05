@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/deck_banlist.json + Data/card_limit_banlist.json",
-  "versao": "1795879317",
+  "versao": "1796486441",
   "limite_padrao": 3,
   "grupos": {
     "divine_beast": {
