@@ -938,7 +938,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
     <a href="index.html#comprar" class="nav-cta">☥ Founder</a>
   </div>
 </nav>
-<script src="js/site-nav.js?v=20261112b"></script>
+<script src="js/site-nav.js?v=20261205a"></script>
 <script src="js/site-oferta.js?v=20261118b"></script>
 
 <!-- MOBILE NAV -->
@@ -1018,6 +1018,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
     <button type="button" role="tab" data-aba="regras" aria-selected="false" onclick="mostrarSecao('regras')"><span data-lang="pt">Punições e chances</span><span data-lang="en">Punishments & odds</span><span data-lang="es">Castigos y probabilidades</span><span data-lang="vi">Hình phạt và tỉ lệ</span></button>
     <button type="button" role="tab" data-aba="custo" aria-selected="false" onclick="mostrarSecao('custo')"><span data-lang="pt">Custo e risco</span><span data-lang="en">Cost & risk</span><span data-lang="es">Costo y riesgo</span><span data-lang="vi">Chi phí và rủi ro</span></button>
     <button type="button" role="tab" data-aba="premios" aria-selected="false" onclick="mostrarSecao('premios')"><span data-lang="pt">Prêmios</span><span data-lang="en">Prizes</span><span data-lang="es">Premios</span><span data-lang="vi">Phần thưởng</span></button>
+    <button type="button" role="tab" data-aba="especiais" aria-selected="false" onclick="mostrarSecao('especiais')"><span data-lang="pt">Duelistas especiais</span><span data-lang="en">Special duelists</span><span data-lang="es">Duelistas especiales</span><span data-lang="vi">Đấu thủ đặc biệt</span></button>
     <button type="button" role="tab" data-aba="sombrio" aria-selected="false" onclick="mostrarSecao('sombrio')"><span data-lang="pt">Torneio Sombrio</span><span data-lang="en">Shadow Tournament</span><span data-lang="es">Torneo Sombrío</span><span data-lang="vi">Giải đấu Bóng Tối</span></button>
   </nav>
 
@@ -1148,12 +1149,14 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
         <div class="fase-num">10<small data-lang="pt">Boss</small><small data-lang="en">Boss</small><small data-lang="es">Boss</small><small data-lang="vi">Boss</small></div>
         <div class="fase-corpo">
           <h3 data-lang="pt">O confronto final</h3><h3 data-lang="en">The final clash</h3><h3 data-lang="es">El enfrentamiento final</h3><h3 data-lang="vi">Trận đối đầu cuối cùng</h3>
-          <p data-lang="pt">Um dos quatro chefes fecha a sequência.</p><p data-lang="en">One of four bosses closes the run.</p><p data-lang="es">Uno de los cuatro jefes cierra la secuencia.</p><p data-lang="vi">Một trong bốn trùm khép lại chuỗi trận.</p>
+          <p data-lang="pt">Um dos seis chefes fecha a sequência.</p><p data-lang="en">One of six bosses closes the run.</p><p data-lang="es">Uno de los seis jefes cierra la secuencia.</p><p data-lang="vi">Một trong sáu trùm khép lại chuỗi trận.</p>
           <div class="fase-duelistas">
             <span class="fase-duelista"><img src="img/Npcs/heishin0.webp" alt="Heishin" loading="lazy" width="44" height="44">Heishin</span>
             <span class="fase-duelista"><img src="img/Npcs/setofinal0.webp" alt="Seto Final" loading="lazy" width="44" height="44">Seto Final</span>
             <span class="fase-duelista"><img src="img/Npcs/zorc0.webp" alt="Zorc" loading="lazy" width="44" height="44">Zorc</span>
             <span class="fase-duelista"><img src="img/Npcs/ZaneTruesdale0.webp" alt="Zane Truesdale" loading="lazy" width="44" height="44">Zane Truesdale</span>
+            <span class="fase-duelista"><img src="img/Npcs/AxelBrodie0.webp" alt="Axel Brodie" loading="lazy" width="44" height="44">Axel Brodie</span>
+            <span class="fase-duelista"><img src="img/Npcs/Camula0.webp" alt="Camula" loading="lazy" width="44" height="44">Camula</span>
           </div>
         </div>
       </div>
@@ -1375,6 +1378,46 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
 
     </div>
 
+  <div class="painel" data-painel="especiais" hidden>
+<!-- DUELISTAS ESPECIAIS (2026-12-05, pedido do Trager): os chefes do Championship
+     que nao aparecem na campanha. Decks em data/decks-sombrio.json, gerado por
+     Tools/exportar_decks_sombrio_site.py (ler_especiais) no repo do jogo. -->
+  <div class="reveal" style="margin-top:64px" id="especiais">
+    <div class="section-label" data-lang="pt">Fora da campanha</div><div class="section-label" data-lang="en">Outside the campaign</div><div class="section-label" data-lang="es">Fuera de la campaña</div><div class="section-label" data-lang="vi">Ngoài cốt truyện</div>
+    <h2 class="section-title" data-lang="pt">Duelistas especiais</h2><h2 class="section-title" data-lang="en">Special duelists</h2><h2 class="section-title" data-lang="es">Duelistas especiales</h2><h2 class="section-title" data-lang="vi">Đấu thủ đặc biệt</h2>
+    <p class="section-sub" data-lang="pt">Eles não aparecem na história, então o jogo não mostra os decks deles com o seu progresso. Eles podem ser o chefe final do Championship Normal e voltam como duelistas de evento no Free Duel. Toque em um deles para ver o deck completo.</p><p class="section-sub" data-lang="en">They do not appear in the story, so the game does not reveal their decks as you progress. They can be the final boss of the Normal Championship and return as event duelists in Free Duel. Tap one to see the full deck.</p><p class="section-sub" data-lang="es">No aparecen en la historia, así que el juego no muestra sus mazos con tu progreso. Pueden ser el jefe final del Championship Normal y vuelven como duelistas de evento en el Free Duel. Toca uno para ver el mazo completo.</p><p class="section-sub" data-lang="vi">Họ không xuất hiện trong cốt truyện, nên game không hiển thị bộ bài của họ theo tiến độ của bạn. Họ có thể là trùm cuối của Championship Thường và trở lại làm đấu thủ sự kiện trong Free Duel. Chạm vào một người để xem toàn bộ bộ bài.</p>
+    <div class="sombrio-grid stagger">
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('zane_truesdale')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('zane_truesdale')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · Championship</span><span class="sombrio-etapa" data-lang="en">Boss · Championship</span><span class="sombrio-etapa" data-lang="es">Jefe · Championship</span><span class="sombrio-etapa" data-lang="vi">Trùm · Championship</span>
+        <img src="img/torneio/zane-truesdale.webp" alt="Zane Truesdale" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Zane Truesdale</div>
+          <div class="sombrio-papel" data-lang="pt">Chefe e duelista de evento</div><div class="sombrio-papel" data-lang="en">Boss and event duelist</div><div class="sombrio-papel" data-lang="es">Jefe y duelista de evento</div><div class="sombrio-papel" data-lang="vi">Trùm và đấu thủ sự kiện</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('axel_brodie')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('axel_brodie')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · Championship</span><span class="sombrio-etapa" data-lang="en">Boss · Championship</span><span class="sombrio-etapa" data-lang="es">Jefe · Championship</span><span class="sombrio-etapa" data-lang="vi">Trùm · Championship</span>
+        <img src="img/torneio/axel-brodie.webp" alt="Axel Brodie" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Axel Brodie</div>
+          <div class="sombrio-papel" data-lang="pt">Chefe e duelista de evento</div><div class="sombrio-papel" data-lang="en">Boss and event duelist</div><div class="sombrio-papel" data-lang="es">Jefe y duelista de evento</div><div class="sombrio-papel" data-lang="vi">Trùm và đấu thủ sự kiện</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('camula')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('camula')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · Championship</span><span class="sombrio-etapa" data-lang="en">Boss · Championship</span><span class="sombrio-etapa" data-lang="es">Jefe · Championship</span><span class="sombrio-etapa" data-lang="vi">Trùm · Championship</span>
+        <img src="img/torneio/camula.webp" alt="Camula" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Camula</div>
+          <div class="sombrio-papel" data-lang="pt">Chefe e duelista de evento</div><div class="sombrio-papel" data-lang="en">Boss and event duelist</div><div class="sombrio-papel" data-lang="es">Jefe y duelista de evento</div><div class="sombrio-papel" data-lang="vi">Trùm và đấu thủ sự kiện</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
   <div class="painel" data-painel="sombrio" hidden>
 <!-- TORNEIO SOMBRIO -->
   <div class="reveal" style="margin-top:64px" id="sombrio">
@@ -1445,7 +1488,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
         <img src="img/torneio/azzazel.webp" alt="Azzazel, Arquiduque Infernal" loading="lazy" width="440" height="660">
         <div class="sombrio-info">
           <div class="sombrio-nome">Azzazel, Arquiduque Infernal</div>
-          <div class="sombrio-papel" data-lang="pt">Um dos cinco</div><div class="sombrio-papel" data-lang="en">One of five</div><div class="sombrio-papel" data-lang="es">Uno de los cinco</div><div class="sombrio-papel" data-lang="vi">Một trong năm</div>
+          <div class="sombrio-papel" data-lang="pt">Um dos sete</div><div class="sombrio-papel" data-lang="en">One of seven</div><div class="sombrio-papel" data-lang="es">Uno de los siete</div><div class="sombrio-papel" data-lang="vi">Một trong bảy</div>
         </div>
         <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
       </div>
@@ -1454,7 +1497,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
         <img src="img/torneio/seto-corrupted.webp" alt="Seto Corrupted" loading="lazy" width="440" height="660">
         <div class="sombrio-info">
           <div class="sombrio-nome">Seto Corrupted</div>
-          <div class="sombrio-papel" data-lang="pt">Um dos cinco</div><div class="sombrio-papel" data-lang="en">One of five</div><div class="sombrio-papel" data-lang="es">Uno de los cinco</div><div class="sombrio-papel" data-lang="vi">Một trong năm</div>
+          <div class="sombrio-papel" data-lang="pt">Um dos sete</div><div class="sombrio-papel" data-lang="en">One of seven</div><div class="sombrio-papel" data-lang="es">Uno de los siete</div><div class="sombrio-papel" data-lang="vi">Một trong bảy</div>
         </div>
         <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
       </div>
@@ -1463,7 +1506,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
         <img src="img/torneio/kiram-overlord.webp" alt="Kiram Overlord" loading="lazy" width="440" height="660">
         <div class="sombrio-info">
           <div class="sombrio-nome">Kiram Overlord</div>
-          <div class="sombrio-papel" data-lang="pt">Um dos cinco</div><div class="sombrio-papel" data-lang="en">One of five</div><div class="sombrio-papel" data-lang="es">Uno de los cinco</div><div class="sombrio-papel" data-lang="vi">Một trong năm</div>
+          <div class="sombrio-papel" data-lang="pt">Um dos sete</div><div class="sombrio-papel" data-lang="en">One of seven</div><div class="sombrio-papel" data-lang="es">Uno de los siete</div><div class="sombrio-papel" data-lang="vi">Một trong bảy</div>
         </div>
         <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
       </div>
@@ -1472,7 +1515,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
         <img src="img/torneio/regart-high-darklord.webp" alt="Regart, The High Darklord" loading="lazy" width="440" height="660">
         <div class="sombrio-info">
           <div class="sombrio-nome">Regart, The High Darklord</div>
-          <div class="sombrio-papel" data-lang="pt">Um dos cinco</div><div class="sombrio-papel" data-lang="en">One of five</div><div class="sombrio-papel" data-lang="es">Uno de los cinco</div><div class="sombrio-papel" data-lang="vi">Một trong năm</div>
+          <div class="sombrio-papel" data-lang="pt">Um dos sete</div><div class="sombrio-papel" data-lang="en">One of seven</div><div class="sombrio-papel" data-lang="es">Uno de los siete</div><div class="sombrio-papel" data-lang="vi">Một trong bảy</div>
         </div>
         <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
       </div>
@@ -1481,7 +1524,25 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
         <img src="img/torneio/spectre-of-the-pharaoh.webp" alt="Spectre of the Pharaoh" loading="lazy" width="440" height="660">
         <div class="sombrio-info">
           <div class="sombrio-nome">Spectre of the Pharaoh</div>
-          <div class="sombrio-papel" data-lang="pt">Um dos cinco</div><div class="sombrio-papel" data-lang="en">One of five</div><div class="sombrio-papel" data-lang="es">Uno de los cinco</div><div class="sombrio-papel" data-lang="vi">Một trong năm</div>
+          <div class="sombrio-papel" data-lang="pt">Um dos sete</div><div class="sombrio-papel" data-lang="en">One of seven</div><div class="sombrio-papel" data-lang="es">Uno de los siete</div><div class="sombrio-papel" data-lang="vi">Một trong bảy</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('z_one')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('z_one')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · sorteado</span><span class="sombrio-etapa" data-lang="en">Boss · drawn</span><span class="sombrio-etapa" data-lang="es">Jefe · sorteado</span><span class="sombrio-etapa" data-lang="vi">Trùm · ngẫu nhiên</span>
+        <img src="img/torneio/z-one.webp" alt="Z-ONE" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Z-ONE</div>
+          <div class="sombrio-papel" data-lang="pt">Um dos sete</div><div class="sombrio-papel" data-lang="en">One of seven</div><div class="sombrio-papel" data-lang="es">Uno de los siete</div><div class="sombrio-papel" data-lang="vi">Một trong bảy</div>
+        </div>
+        <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
+      </div>
+      <div class="sombrio-card" role="button" tabindex="0" onclick="abrirDeck('ashley_the_galaxy_eraser')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirDeck('ashley_the_galaxy_eraser')}">
+        <span class="sombrio-etapa" data-lang="pt">Chefe · sorteado</span><span class="sombrio-etapa" data-lang="en">Boss · drawn</span><span class="sombrio-etapa" data-lang="es">Jefe · sorteado</span><span class="sombrio-etapa" data-lang="vi">Trùm · ngẫu nhiên</span>
+        <img src="img/torneio/ashley-the-galaxy-eraser.webp" alt="Ashley, The Galaxy Eraser" loading="lazy" width="440" height="660">
+        <div class="sombrio-info">
+          <div class="sombrio-nome">Ashley, The Galaxy Eraser</div>
+          <div class="sombrio-papel" data-lang="pt">Um dos sete</div><div class="sombrio-papel" data-lang="en">One of seven</div><div class="sombrio-papel" data-lang="es">Uno de los siete</div><div class="sombrio-papel" data-lang="vi">Một trong bảy</div>
         </div>
         <span class="ver-deck" data-lang="pt">Ver deck</span><span class="ver-deck" data-lang="en">View deck</span><span class="ver-deck" data-lang="es">Ver mazo</span><span class="ver-deck" data-lang="vi">Xem bộ bài</span>
       </div>
@@ -1530,8 +1591,8 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
           <li data-lang="en">Duel 2 drawn from Black Luster Valkyrie and Azula, The Dragon Ruler</li><li data-lang="es">Duelo 2 sorteado entre Black Luster Valkyrie y Azula, The Dragon Ruler</li><li data-lang="vi">Trận 2 ngẫu nhiên giữa Black Luster Valkyrie và Azula, The Dragon Ruler</li>
           <li data-lang="pt">Duelo 3 sorteado entre Poseidon, King of the Oceans, Lord D. Saurian e Ignis</li>
           <li data-lang="en">Duel 3 drawn from Poseidon, King of the Oceans, Lord D. Saurian and Ignis</li><li data-lang="es">Duelo 3 sorteado entre Poseidon, King of the Oceans, Lord D. Saurian e Ignis</li><li data-lang="vi">Trận 3 ngẫu nhiên trong Poseidon, King of the Oceans, Lord D. Saurian và Ignis</li>
-          <li data-lang="pt">Chefe final sorteado entre Kiram Overlord, Seto Corrupted, Azzazel, Regart e Spectre of the Pharaoh</li>
-          <li data-lang="en">Final boss drawn from Kiram Overlord, Seto Corrupted, Azzazel, Regart and Spectre of the Pharaoh</li><li data-lang="es">Jefe final sorteado entre Kiram Overlord, Seto Corrupted, Azzazel, Regart y Spectre of the Pharaoh</li><li data-lang="vi">Trùm cuối ngẫu nhiên trong Kiram Overlord, Seto Corrupted, Azzazel, Regart và Spectre of the Pharaoh</li>
+          <li data-lang="pt">Chefe final sorteado entre Kiram Overlord, Seto Corrupted, Azzazel, Regart, Spectre of the Pharaoh, Z-ONE e Ashley</li>
+          <li data-lang="en">Final boss drawn from Kiram Overlord, Seto Corrupted, Azzazel, Regart, Spectre of the Pharaoh, Z-ONE and Ashley</li><li data-lang="es">Jefe final sorteado entre Kiram Overlord, Seto Corrupted, Azzazel, Regart, Spectre of the Pharaoh, Z-ONE y Ashley</li><li data-lang="vi">Trùm cuối ngẫu nhiên trong Kiram Overlord, Seto Corrupted, Azzazel, Regart, Spectre of the Pharaoh, Z-ONE và Ashley</li>
         </ul>
       </div>
       <div class="feature-card">
@@ -1885,7 +1946,7 @@ window.mostrarSecao = mostrarSecao;
   function buscar() {
     if (cache) return Promise.resolve(cache);
     if (!carregando) {
-      carregando = fetch('data/decks-sombrio.json')
+      carregando = fetch('data/decks-sombrio.json?v=20261205b')
         .then(function (r) { return r.json(); })
         .then(function (d) { cache = d; return d; });
     }

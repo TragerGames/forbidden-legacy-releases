@@ -24,6 +24,7 @@
       { href: 'conheca.html#egito', nome: T('Campanha', 'Campaign', 'Campaña', 'Cốt truyện'), dica: T('a história', 'the story', 'la historia', 'cốt truyện') },
       { href: 'torneio.html', nome: T('Championship', 'Championship', 'Championship', 'Championship'), dica: T('torneios e punições', 'tournaments and rules', 'torneos y castigos', 'giải đấu và luật phạt') },
       { href: 'ranking.html', nome: T('Ranking', 'Leaderboard', 'Ranking', 'Bảng xếp hạng'), dica: T('PVP e torneios, ao vivo', 'PVP and tournaments, live', 'PVP y torneos, en vivo', 'PVP và giải đấu, trực tiếp') },
+      { href: 'torre.html', nome: T('Torre Infinita', 'Infinite Tower', 'Torre Infinita', 'Tháp Vô Tận'), dica: T('ranking, prêmios e regras', 'ranking, prizes and rules', 'ranking, premios y reglas', 'xếp hạng, phần thưởng, luật') },
       { href: 'conquistas.html', nome: T('Conquistas', 'Achievements', 'Logros', 'Thành tựu'), dica: T('tudo que dá para conquistar', 'everything to unlock', 'todo para desbloquear', 'mọi thành tựu') }
     ] },
     { grupo: T('Cartas', 'Cards', 'Cartas', 'Thẻ bài'), itens: [
