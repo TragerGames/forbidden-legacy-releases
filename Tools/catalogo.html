@@ -614,6 +614,10 @@ body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0
 .cat-tag b{color:var(--gold-light); font-weight:600; font-size:10.5px; font-variant-numeric:tabular-nums}
 .cat-tag.booster{border-color:rgba(255,255,255,0.13); background:rgba(255,255,255,0.03)}
 .cat-tag.npc{border-color:rgba(90,140,220,.24); background:rgba(90,140,220,.05); color:#a8c4e8}
+.cat-tag.ev{border-color:rgba(220,120,60,.3); background:rgba(220,120,60,.07); color:#e0a878}
+.cat-tag.ev.sombrio{border-color:rgba(170,110,220,.34); background:rgba(155,89,182,.08); color:#cfa8ea}
+.cat-tag .cat-tag-sel{font-size:9px; letter-spacing:1.2px; text-transform:uppercase; opacity:.75; margin-left:6px}
+.cat-fonte-nota{font-size:11.5px; line-height:1.6; color:#8a7650; margin:-2px 0 8px}
 .cat-tag.evento{border-color:rgba(220,120,60,.3); background:rgba(220,120,60,.07); color:#e0a878}
 .cat-tag .seta{opacity:0; margin-left:-4px; transition:opacity .2s, margin .2s; font-size:10px}
 .cat-tag:hover .seta{opacity:.8; margin-left:0}
@@ -1324,11 +1328,18 @@ window.setLang = setLang;
    Estende o catalogo por fora: nao altera cardHtml/passaFiltro/render,
    so encadeia neles. origens.json e carregado sob demanda (51 KB). */
 (function(){
-  var ORIG=null, filtroBooster=null, filtroNpc=null, filtroOrigem='';
+  var ORIG=null, filtroBooster=null, filtroNpc=null, filtroEv=null, filtroOrigem='';
   var T={
     onde:['Onde conseguir','Where to get it','Dónde conseguirla','Nhận ở đâu'],
     boosters:['Boosters da loja','Shop boosters','Boosters de la tienda','Booster cửa hàng'],
     duelistas:['Duelistas que soltam','Duelists who drop it','Duelistas que la sueltan','Đấu thủ rơi ra'],
+    eventos:['Duelistas de evento e do Torneio Sombrio','Event and Shadow Tournament duelists','Duelistas de evento y del Torneo Sombrío','Đấu thủ sự kiện và Giải Bóng Tối'],
+    eventosNota:['Soltam esta carta na Torre Infinita, sempre que você os enfrenta lá, e nos eventos temporários deles, enquanto o evento estiver no ar.',
+                 'They drop this card in the Infinite Tower, whenever you face them there, and in their limited-time events while the event is live.',
+                 'Sueltan esta carta en la Torre Infinita, siempre que los enfrentas allí, y en sus eventos temporales mientras el evento esté activo.',
+                 'Họ làm rơi thẻ này ở Tháp Vô Tận, mỗi khi bạn gặp họ ở đó, và trong sự kiện có thời hạn của họ khi sự kiện đang diễn ra.'],
+    selSombrio:['Sombrio','Shadow','Sombrío','Bóng Tối'],
+    selEvento:['Evento','Event','Evento','Sự kiện'],
     souls:['Souls','Souls','Souls','Souls'],
     sem:['Esta carta não está em booster nem no drop de duelistas — em geral são prêmios, cartas de evento encerrado ou material só de fusão.',
          'This card is not in any booster or duelist drop — usually prizes, cards from a closed event, or fusion-only material.',
@@ -1338,6 +1349,10 @@ window.setLang = setLang;
              '<b>Shadow Tournament exclusive.</b> Not in shop boosters or the regular Championship — only in the secret event’s prize.',
              '<b>Exclusiva del Torneo Sombrío.</b> No sale en boosters de la tienda ni en el Championship común — solo en la premiación del evento secreto.',
              '<b>Độc quyền Giải Bóng Tối.</b> Không có trong booster cửa hàng hay Championship thường — chỉ ở phần thưởng sự kiện bí mật.'],
+    sombrioDrop:['<b>Carta do Torneio Sombrio.</b> Não sai em booster da loja nem no Championship comum — vem da premiação do Sombrio e do drop dos duelistas abaixo.',
+                 '<b>Shadow Tournament card.</b> Not in shop boosters or the regular Championship — it comes from the Shadow prize and from the duelists below.',
+                 '<b>Carta del Torneo Sombrío.</b> No sale en boosters de la tienda ni en el Championship común — viene de la premiación del Sombrío y del drop de los duelistas de abajo.',
+                 '<b>Thẻ của Giải Bóng Tối.</b> Không có trong booster cửa hàng hay Championship thường — đến từ phần thưởng Bóng Tối và drop của các đấu thủ bên dưới.'],
     travada:['<b>Travada até você derrotar o duelista dela na campanha.</b> Depois disso entra normalmente nos pools de booster, drop e prêmio.',
              '<b>Locked until you beat its duelist in the campaign.</b> After that it enters the booster, drop and prize pools normally.',
              '<b>Bloqueada hasta que derrotes a su duelista en la campaña.</b> Después entra normalmente en los pools de booster, drop y premio.',
@@ -1361,7 +1376,8 @@ window.setLang = setLang;
              ['Bất kỳ','Booster','Drop đấu thủ','Hợp thể','Độc quyền']],
     cartas:['cartas','cards','cartas','thẻ'],
     booster:['Booster: ','Booster: ','Booster: ','Booster: '],
-    duelista:['Duelista: ','Duelist: ','Duelista: ','Đấu thủ: ']
+    duelista:['Duelista: ','Duelist: ','Duelista: ','Đấu thủ: '],
+    soFusaoEv:['Fora isso, só sai <b>fundindo</b> ou do drop dos duelistas acima.','Otherwise, it only comes from <b>fusing</b> or from the duelists above.','Fuera de eso, solo sale <b>fusionando</b> o del drop de los duelistas de arriba.','Ngoài ra, chỉ có bằng <b>hợp thể</b> hoặc drop của các đấu thủ ở trên.']
   };
   function L(){ var l=document.documentElement.getAttribute('data-lang-ativo')||'pt';
     return l==='en'?1:l==='es'?2:l==='vi'?3:0; }
@@ -1401,6 +1417,9 @@ window.setLang = setLang;
     });
   }
 
+  /* "Drop de duelista" inclui os duelistas de evento/Sombrio (o.e) */
+  function temOrigem(o,v){ return !!(o&&(o[v]||(v==='n'&&o.e))); }
+
   /* filtro de origem */
   function montarOrigem(){
     var row=document.getElementById('cat-origem-row'); if(!row||!ORIG) return;
@@ -1409,9 +1428,9 @@ window.setLang = setLang;
     vals.forEach(function(v,i){
       var b=document.createElement('button');
       b.className='cat-chip'+(filtroOrigem===v?' active':'');
-      var n=v?cartas.filter(function(c){var o=catOrigemDe(c.nome); return o&&o[v]}).length:cartas.length;
+      var n=v?cartas.filter(function(c){return temOrigem(catOrigemDe(c.nome),v)}).length:cartas.length;
       b.innerHTML=rot[i]+' <span style="font-size:9.5px;opacity:.7">'+n+'</span>';
-      b.onclick=function(){ filtroOrigem=v; filtroBooster=filtroNpc=null; montarOrigem(); render(); pills(); };
+      b.onclick=function(){ filtroOrigem=v; filtroBooster=filtroNpc=filtroEv=null; montarOrigem(); render(); pills(); };
       row.appendChild(b);
     });
   }
@@ -1428,6 +1447,8 @@ window.setLang = setLang;
       if(b) add(T.booster[L()]+b[['pt','en','es','vi'][L()]],function(){filtroBooster=null})}
     if(filtroNpc!==null&&ORIG){var n=ORIG.npcs[filtroNpc];
       if(n) add(T.duelista[L()]+n.nome,function(){filtroNpc=null})}
+    if(filtroEv!==null&&ORIG&&ORIG.eventos){var e=ORIG.eventos[filtroEv];
+      if(e) add(T.duelista[L()]+e.nome,function(){filtroEv=null})}
   }
 
   /* encadeia no passaFiltro existente, sem reescrever */
@@ -1435,16 +1456,20 @@ window.setLang = setLang;
   window.catPassaExtra=function(c){
     if(!ORIG) return true;
     var o=catOrigemDe(c.nome);
-    if(filtroOrigem && !(o&&o[filtroOrigem])) return false;
+    if(filtroOrigem && !temOrigem(o,filtroOrigem)) return false;
     if(filtroBooster!==null && !(o&&o.b&&o.b.indexOf(filtroBooster)>=0)) return false;
     if(filtroNpc!==null && !(o&&o.n&&o.n.indexOf(filtroNpc)>=0)) return false;
+    if(filtroEv!==null && !(o&&o.e&&o.e.indexOf(filtroEv)>=0)) return false;
     return true;
   };
 
-  window.catVerBooster=function(i){ filtroBooster=i; filtroNpc=null; filtroOrigem='';
+  window.catVerBooster=function(i){ filtroBooster=i; filtroNpc=filtroEv=null; filtroOrigem='';
     if(window.closeCardModal) closeCardModal();
     montarOrigem(); render(); pills(); window.scrollTo({top:0,behavior:'smooth'}); };
-  window.catVerNpc=function(i){ filtroNpc=i; filtroBooster=null; filtroOrigem='';
+  window.catVerNpc=function(i){ filtroNpc=i; filtroBooster=filtroEv=null; filtroOrigem='';
+    if(window.closeCardModal) closeCardModal();
+    montarOrigem(); render(); pills(); window.scrollTo({top:0,behavior:'smooth'}); };
+  window.catVerEv=function(i){ filtroEv=i; filtroBooster=filtroNpc=null; filtroOrigem='';
     if(window.closeCardModal) closeCardModal();
     montarOrigem(); render(); pills(); window.scrollTo({top:0,behavior:'smooth'}); };
 
@@ -1455,7 +1480,7 @@ window.setLang = setLang;
     var h='<div class="cat-origem"><div class="cat-origem-tit">'+T.onde[i]+'</div>';
     if(!o) return h+'<p class="cat-sem-origem">'+T.sem[i]+'</p></div>';
     var k=0;
-    if(o.x==='sombrio') h+='<div class="cat-aviso">'+ICO.x+'<div>'+T.sombrio[i]+'</div></div>';
+    if(o.x==='sombrio') h+='<div class="cat-aviso">'+ICO.x+'<div>'+(o.e&&o.e.length?T.sombrioDrop:T.sombrio)[i]+'</div></div>';
     else if(o.x&&o.x.indexOf('npc:')===0) h+='<div class="cat-aviso">'+ICO.x+'<div>'+T.travada[i]+'</div></div>';
     if(o.b&&o.b.length){
       h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.b+' '+T.boosters[i]+'</div><div class="cat-tags">';
@@ -1472,6 +1497,16 @@ window.setLang = setLang;
            's" onclick="catVerNpc('+ni+')">'+p.nome+'<span class="seta">→</span></button>'; });
       h+='</div></div>';
     }
+    /* duelistas de evento e do Torneio Sombrio (drops_npcs_evento.json) */
+    if(o.e&&o.e.length&&ORIG.eventos){
+      h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.n+' '+T.eventos[i]+'</div>'+
+         '<p class="cat-fonte-nota">'+T.eventosNota[i]+'</p><div class="cat-tags">';
+      o.e.forEach(function(ei){ var p=ORIG.eventos[ei]; if(!p) return;
+        h+='<button class="cat-tag ev'+(p.sombrio?' sombrio':'')+'" style="--atraso:'+(k++*0.04)+
+           's" onclick="catVerEv('+ei+')">'+p.nome+'<span class="cat-tag-sel">'+(p.sombrio?T.selSombrio:T.selEvento)[i]+
+           '</span><span class="seta">→</span></button>'; });
+      h+='</div></div>';
+    }
     /* ORDEM: primeiro de onde a carta vem PRONTA (exclusiva, booster,
        duelista, bonus Custom), e so entao "tambem sai por fusao" — fusao
        e um caminho a mais, nunca a resposta de "onde consigo esta carta". */
@@ -1480,7 +1515,7 @@ window.setLang = setLang;
     if(o.f){
       var soFusao = !o.b && !o.n && !o.cs;
       h+='<div class="cat-aviso fusao" style="margin-top:11px;margin-bottom:0">'+ICO.f+'<div>'+
-         T.fusao[i]+(soFusao?(' '+T.soFusao[i]):'')+'</div></div>';
+         T.fusao[i]+(soFusao?(' '+(o.e&&o.e.length?T.soFusaoEv:T.soFusao)[i]):'')+'</div></div>';
     }
     h+='</div>';
     /* outras cartas do mesmo booster */
