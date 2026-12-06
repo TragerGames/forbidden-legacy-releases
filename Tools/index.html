@@ -1679,6 +1679,7 @@ body.fl2 .fl-plats{grid-template-columns:repeat(4,1fr);max-width:1180px}
           <option value="Windows">Windows</option>
           <option value="Android">Android</option>
           <option value="Linux">Linux</option>
+          <option value="iPhone/iPad">iPhone / iPad</option>
         </select>
       </div>
       <div id="form-restored-hint" style="display:none;font-size:11px;color:var(--gold);text-align:center;margin-bottom:6px;letter-spacing:1px;opacity:0.8">
@@ -2717,7 +2718,7 @@ async function stripePagar(currency) {
     document.getElementById('input-nome')?.focus(); return;
   }
   if (!dispositivo) {
-    alert(isEN ? 'Please select your device (Windows, Android or Linux).' : 'Selecione o seu dispositivo (Windows, Android ou Linux).');
+    alert(isEN ? 'Please select your device (Windows, Android, Linux or iPhone/iPad).' : 'Selecione o seu dispositivo (Windows, Android, Linux ou iPhone/iPad).');
     document.getElementById('input-dispositivo')?.focus(); return;
   }
 
@@ -2793,7 +2794,7 @@ function paypalConfirmar() {
     return;
   }
   if (!dispositivo) {
-    alert('Please select your device (Windows, Android or Linux).');
+    alert('Please select your device (Windows, Android, Linux or iPhone/iPad).');
     return;
   }
   const btn = document.getElementById('paypal-confirm-btn');
@@ -3278,7 +3279,7 @@ async function pixPagar() {
     return;
   }
   if (!dispositivo) {
-    alert(isEn ? 'Please select your device (Windows, Android or Linux).' : 'Selecione o seu dispositivo (Windows, Android ou Linux).');
+    alert(isEn ? 'Please select your device (Windows, Android, Linux or iPhone/iPad).' : 'Selecione o seu dispositivo (Windows, Android, Linux ou iPhone/iPad).');
     document.getElementById('input-dispositivo')?.focus();
     return;
   }
