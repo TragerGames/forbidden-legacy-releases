@@ -542,7 +542,7 @@ var SP_TXT = {
     lbl_email: 'Seu e-mail', ph_email: 'voce@email.com',
     dica_email: 'É para este e-mail que vamos responder.',
     lbl_nome: 'Nome ou apelido', opcional: 'opcional',
-    lbl_plataforma: 'Onde você joga', plat_vazio: 'Escolha…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_outro: 'Outro',
+    lbl_plataforma: 'Onde você joga', plat_vazio: 'Escolha…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_ios: 'iPhone / iPad', plat_outro: 'Outro',
     lbl_codigo: 'Código do Jogador', ph_codigo: 'FL-PLAYERPC-XXXX-XXXX-XXXX',
     dica_codigo: 'Ajuda muito em bug e em pagamento. Fica em <b>Opções → Ativação</b>, dentro do jogo.',
     lbl_msg: 'Mensagem',
@@ -588,7 +588,7 @@ var SP_TXT = {
     lbl_email: 'Your email', ph_email: 'you@email.com',
     dica_email: 'This is the address we will reply to.',
     lbl_nome: 'Name or nickname', opcional: 'optional',
-    lbl_plataforma: 'Where you play', plat_vazio: 'Choose…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_outro: 'Other',
+    lbl_plataforma: 'Where you play', plat_vazio: 'Choose…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_ios: 'iPhone / iPad', plat_outro: 'Other',
     lbl_codigo: 'Player Code', ph_codigo: 'FL-PLAYERPC-XXXX-XXXX-XXXX',
     dica_codigo: 'Very helpful for bugs and payments. You will find it in <b>Options → Activation</b>, inside the game.',
     lbl_msg: 'Message',
@@ -634,7 +634,7 @@ var SP_TXT = {
     lbl_email: 'Tu correo', ph_email: 'tu@correo.com',
     dica_email: 'Responderemos a este correo.',
     lbl_nome: 'Nombre o apodo', opcional: 'opcional',
-    lbl_plataforma: 'Dónde juegas', plat_vazio: 'Elige…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_outro: 'Otro',
+    lbl_plataforma: 'Dónde juegas', plat_vazio: 'Elige…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_ios: 'iPhone / iPad', plat_outro: 'Otro',
     lbl_codigo: 'Código de Jugador', ph_codigo: 'FL-PLAYERPC-XXXX-XXXX-XXXX',
     dica_codigo: 'Ayuda mucho con bugs y pagos. Está en <b>Opciones → Activación</b>, dentro del juego.',
     lbl_msg: 'Mensaje',
@@ -680,7 +680,7 @@ var SP_TXT = {
     lbl_email: 'Email của bạn', ph_email: 'ban@email.com',
     dica_email: 'Chúng tôi sẽ trả lời vào email này.',
     lbl_nome: 'Tên hoặc biệt danh', opcional: 'không bắt buộc',
-    lbl_plataforma: 'Bạn chơi trên', plat_vazio: 'Chọn…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_outro: 'Khác',
+    lbl_plataforma: 'Bạn chơi trên', plat_vazio: 'Chọn…', plat_pc: 'PC (Windows)', plat_android: 'Android', plat_linux: 'Linux', plat_ios: 'iPhone / iPad', plat_outro: 'Khác',
     lbl_codigo: 'Mã người chơi', ph_codigo: 'FL-PLAYERPC-XXXX-XXXX-XXXX',
     dica_codigo: 'Rất hữu ích khi báo lỗi hoặc thanh toán. Mã nằm trong <b>Tùy chọn → Kích hoạt</b>, trong game.',
     lbl_msg: 'Nội dung',
@@ -775,7 +775,7 @@ function spTelaForm() {
   var tipos = SP_TIPOS.map(function (t) {
     return '<label class="sp-tipo"><input type="radio" name="sp-tipo" value="' + t + '"' + (SP.tipo === t ? ' checked' : '') + '><span>' + spTx('tipo_' + t) + '</span></label>';
   }).join('');
-  var plats = ['', 'pc', 'android', 'linux', 'outro'].map(function (p) {
+  var plats = ['', 'pc', 'android', 'linux', 'ios', 'outro'].map(function (p) {
     return '<option value="' + p + '"' + (SP.plataforma === p ? ' selected' : '') + '>' + spTx(p ? 'plat_' + p : 'plat_vazio') + '</option>';
   }).join('');
   var tam = spTam(SP.mensagem);
