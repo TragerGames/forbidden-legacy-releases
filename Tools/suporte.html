@@ -422,6 +422,25 @@ nav#nav{background:rgba(7,8,15,.97);border-bottom-color:var(--border)}
 .sp-lista li::before{content:'';position:absolute;left:2px;top:7px;width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
 @media (max-width:560px){.sp-linha{grid-template-columns:1fr}}
 /* Aviso no Fale com o suporte: confira o guia antes de enviar. */
+.sp-bug{margin:4px 0 22px;padding:16px 16px 4px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.02)}
+.sp-bug-h{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold2);font-weight:600;margin-bottom:14px}
+.sp-bug .field textarea{min-height:110px}
+.sp-bug .field textarea.sp-log{min-height:80px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
+.sp-freq{display:flex;flex-wrap:wrap;gap:8px}
+.sp-req{color:var(--gold2);margin-left:4px}
+.sp-anexos{margin:0 0 18px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(233,185,73,.06);font-size:13.5px;line-height:1.6;color:#bcb6aa}
+.sp-anexos b{color:#f4f1ea;font-weight:600}
+.sp-anexos ul{margin:6px 0 0 18px;padding:0}
+.sp-anexos li{margin:3px 0}
+.sp-rapida{margin:0 0 20px;padding:14px 16px;border:1px solid rgba(90,163,107,.45);background:rgba(90,163,107,.07);font-size:13.5px;line-height:1.6;color:#c9d9cc}
+.sp-rapida-h{font-weight:600;color:#a9d8b3;margin-bottom:6px}
+.sp-rapida ol{margin:6px 0 6px 18px;padding:0}
+.sp-rapida li{margin:3px 0}
+.sp-rapida b{color:#f4f1ea;font-weight:600}
+.sp-rapida a{color:var(--gold2)}
+.sp-rapida .sp-rapida-fim{margin-top:8px;font-size:12.5px;color:#8b867d}
+.sp-atalho{margin:-8px 0 20px;font-size:13px;color:#bcb6aa}
+.sp-atalho button{background:none;border:none;padding:0;color:var(--gold2);font:inherit;text-decoration:underline;cursor:pointer}
 .sp-guia{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:14px 16px;border:1px solid rgba(233,185,73,.3);background:rgba(233,185,73,.06)}
 .sp-guia img{width:34px;height:34px;flex-shrink:0}
 .sp-guia b{display:block;color:var(--gold2);font-weight:600;margin-bottom:4px}
@@ -718,18 +737,157 @@ var SP_TXT = {
   }
 };
 
+/* 2026-12-08: questionario de bug (o mesmo modelo do canal de bugs do
+   Discord) e respostas rapidas para Founder/Souls no tipo Pagamento. */
+var SP_EXTRA = {
+  pt: {
+    bug_h: 'Questionário do bug', req: 'obrigatório',
+    lbl_versao: 'Versão do jogo', ph_versao: 'ex.: 4.0 p02', dica_versao: 'Aparece no canto da tela do menu do jogo.',
+    lbl_modelo: 'Modelo do celular', ph_modelo: 'ex.: Galaxy A54', dica_modelo: 'Só se for Android.',
+    lbl_onde: 'Onde aconteceu', onde_vazio: 'Escolha…', onde_campanha: 'Campanha', onde_free: 'Free Duel', onde_torneio: 'Torneio', onde_torre: 'Torre Infinita', onde_pvp: 'PvP / duelo online', onde_loja: 'Loja / Card Shop', onde_deck: 'Editor de deck', onde_menu: 'Menu / opções', onde_outro: 'Outro',
+    lbl_cartas: 'Contra quem / cartas', ph_cartas: 'O NPC do duelo e as cartas envolvidas',
+    lbl_aconteceu: 'O que aconteceu', ph_aconteceu: 'O que você fez, passo a passo, e o que aconteceu.',
+    lbl_esperado: 'O que deveria acontecer', ph_esperado: 'O que você esperava, pelo texto da carta ou pela regra.',
+    lbl_freq: 'Acontece sempre?', freq_sempre: 'Sim', freq_asvezes: 'Às vezes', freq_uma: 'Só uma vez',
+    lbl_anexo: 'Link do print ou vídeo', ph_anexo: 'Link do Imgur, Google Drive, YouTube…',
+    lbl_log: 'Log do duelo', ph_log: 'Cole aqui o log copiado no jogo.',
+    anexos_h: 'Anexos ajudam muito',
+    anexo1: '<b>Print ou vídeo</b> da tela no momento do erro. Aqui não dá para anexar arquivo: cole um link abaixo, ou poste no canal de bugs do Discord citando o protocolo que você vai receber.',
+    anexo2: '<b>Log do duelo:</b> na tela de resultado, toque em <b>LOG DO DUELO</b> → <b>COPIAR</b> e cole no campo de log.',
+    anexo3: '<b>O jogo fechou ou travou?</b> Ao abrir o jogo de novo, aceite <b>ENVIAR RELATÓRIO DE FALHA</b> (chega direto para nós) e diga a hora aproximada no campo do que aconteceu.',
+    erro_versao: 'Diga a versão do jogo. Ela aparece no canto da tela do menu.',
+    erro_onde: 'Escolha onde aconteceu.',
+    erro_total: 'O texto todo passou de {max} caracteres. Encurte o log (o final dele basta).',
+    ok_bug_anexo: 'Tem print ou vídeo? Poste no canal de bugs do Discord citando este protocolo.',
+    lbl_assunto: 'Assunto', assunto_vazio: 'Escolha…',
+    assunto_founder_ativar: 'Ativar o Founder', assunto_founder_souls: 'Cadê os 500 Souls do Founder?', assunto_souls_compra: 'Comprei Souls e o código não chegou', assunto_souls_resgate: 'Não consigo resgatar um código de Souls', assunto_dispositivos: 'Acabaram as vagas de aparelho', assunto_outro: 'Outro problema de compra',
+    lbl_email_compra: 'E-mail usado na compra', ph_email_compra: 'se for diferente do seu e-mail acima',
+    rapida_h: 'Resposta rápida',
+    rapida_fim: 'Não resolveu? Conte o que aconteceu abaixo que a gente resolve.',
+    rap_founder_ativar: '<ol><li>No jogo, abra <b>OPÇÕES</b> e entre na aba <b>Dados</b>.</li><li>Em <b>Ativar versão Founder</b>, toque em <b>ATIVAR</b>.</li><li>Digite o e-mail da compra e toque em <b>ENVIAR CÓDIGO</b>.</li><li>O código de 6 dígitos chega em instantes (olhe o spam) e vale por 10 minutos. Digite e toque em <b>ATIVAR</b>.</li></ol><a href="guia.html#founder">Ver o passo a passo no Guia</a>',
+    rap_founder_souls: 'Quando você ativa o Founder, o <b>mesmo e-mail da compra</b> traz um código de Souls de bônus, que começa com <b>FL-SOUL</b>. Procure esse e-mail, inclusive no spam.<ol><li>Entre no seu perfil e abra o <b>CARD SHOP</b>.</li><li>Toque em <b>Resgatar Código</b>, ao lado dos seus Souls.</li><li>Cole o código e confirme.</li></ol>O código vale <b>uma vez só</b>, em um perfil. Escolha bem o perfil antes. <a href="guia.html#codigos">Ver no Guia</a>',
+    rap_souls_compra: 'O código de Souls (<b>FL-SOUL-…</b>) chega no e-mail usado na compra logo depois do pagamento aprovado. Olhe a caixa de spam e as abas Promoções/Atualizações. Pagamento por boleto ou Pix pode levar um pouco mais para ser aprovado.',
+    rap_souls_resgate: 'O código de Souls é ligado ao <b>Código do Jogador do aparelho da compra</b> e vale <b>uma vez só</b>, em um perfil. Resgate em <b>CARD SHOP</b> → <b>Resgatar Código</b>. Código de Discord (Promo) é outro botão: <b>Promo</b>. <a href="guia.html#codigos">Ver no Guia</a>',
+    rap_dispositivos: 'Cada compra ativa até 3 aparelhos. Para liberar uma vaga: <b>OPÇÕES</b> › <b>Dados</b> › <b>Meus dispositivos</b>, confirme pelo e-mail e toque em <b>REMOVER</b> no aparelho que não usa mais. Dá para remover 2 aparelhos a cada 30 dias. <a href="guia.html#founder">Ver no Guia</a>',
+    atalho_pag: 'Dúvida sobre Founder, Souls ou código?', atalho_pag_bt: 'Veja as respostas rápidas'
+  },
+  en: {
+    bug_h: 'Bug questionnaire', req: 'required',
+    lbl_versao: 'Game version', ph_versao: 'e.g. 4.0 p02', dica_versao: 'Shown in the corner of the game menu screen.',
+    lbl_modelo: 'Phone model', ph_modelo: 'e.g. Galaxy A54', dica_modelo: 'Only if Android.',
+    lbl_onde: 'Where it happened', onde_vazio: 'Choose…', onde_campanha: 'Campaign', onde_free: 'Free Duel', onde_torneio: 'Tournament', onde_torre: 'Infinite Tower', onde_pvp: 'PvP / online duel', onde_loja: 'Shop / Card Shop', onde_deck: 'Deck editor', onde_menu: 'Menu / options', onde_outro: 'Other',
+    lbl_cartas: 'Opponent / cards', ph_cartas: 'The duel NPC and the cards involved',
+    lbl_aconteceu: 'What happened', ph_aconteceu: 'What you did, step by step, and what happened.',
+    lbl_esperado: 'What should happen', ph_esperado: 'What you expected from the card text or the rule.',
+    lbl_freq: 'Does it always happen?', freq_sempre: 'Yes', freq_asvezes: 'Sometimes', freq_uma: 'Only once',
+    lbl_anexo: 'Screenshot or video link', ph_anexo: 'Imgur, Google Drive, YouTube link…',
+    lbl_log: 'Duel log', ph_log: 'Paste the log you copied in the game.',
+    anexos_h: 'Attachments help a lot',
+    anexo1: '<b>Screenshot or video</b> of the screen when the bug happened. Files cannot be attached here: paste a link below, or post it in the Discord bug channel with the ticket number you will get.',
+    anexo2: '<b>Duel log:</b> on the result screen, tap <b>DUEL LOG</b> → <b>COPY</b> and paste it in the log field.',
+    anexo3: '<b>Did the game close or freeze?</b> When you open the game again, accept <b>SEND FAILURE REPORT</b> (it comes straight to us) and tell us roughly what time it happened.',
+    erro_versao: 'Tell us the game version. It is shown in the corner of the menu screen.',
+    erro_onde: 'Choose where it happened.',
+    erro_total: 'The whole text is over {max} characters. Shorten the log (its end is enough).',
+    ok_bug_anexo: 'Got a screenshot or video? Post it in the Discord bug channel with this ticket number.',
+    lbl_assunto: 'Topic', assunto_vazio: 'Choose…',
+    assunto_founder_ativar: 'Activate Founder', assunto_founder_souls: 'Where are my 500 Founder Souls?', assunto_souls_compra: 'I bought Souls and the code did not arrive', assunto_souls_resgate: 'I cannot redeem a Souls code', assunto_dispositivos: 'No device slots left', assunto_outro: 'Other purchase problem',
+    lbl_email_compra: 'Email used to buy', ph_email_compra: 'if it is different from your email above',
+    rapida_h: 'Quick answer',
+    rapida_fim: 'Still stuck? Tell us what happened below and we will sort it out.',
+    rap_founder_ativar: '<ol><li>In the game, open <b>OPTIONS</b> and go to the <b>Data</b> tab.</li><li>Under <b>Activate Founder version</b>, tap <b>ACTIVATE</b>.</li><li>Type the email used to buy and tap <b>SEND CODE</b>.</li><li>The 6-digit code arrives in moments (check spam) and lasts 10 minutes. Type it and tap <b>ACTIVATE</b>.</li></ol><a href="guia.html#founder">See the steps in the Guide</a>',
+    rap_founder_souls: 'When you activate Founder, the <b>same purchase email</b> brings a bonus Souls code starting with <b>FL-SOUL</b>. Look for that email, spam included.<ol><li>Enter your profile and open the <b>CARD SHOP</b>.</li><li>Tap <b>Redeem Code</b>, next to your Souls.</li><li>Paste the code and confirm.</li></ol>The code works <b>only once</b>, on one profile. Pick the profile carefully. <a href="guia.html#codigos">See the Guide</a>',
+    rap_souls_compra: 'The Souls code (<b>FL-SOUL-…</b>) arrives at the purchase email right after the payment is approved. Check spam and the Promotions/Updates tabs. Some payment methods take a little longer to be approved.',
+    rap_souls_resgate: 'A Souls code is tied to the <b>Player Code of the device used to buy</b> and works <b>only once</b>, on one profile. Redeem it in <b>CARD SHOP</b> → <b>Redeem Code</b>. Discord codes (Promo) use another button: <b>Promo</b>. <a href="guia.html#codigos">See the Guide</a>',
+    rap_dispositivos: 'Each purchase activates up to 3 devices. To free a slot: <b>OPTIONS</b> › <b>Data</b> › <b>My devices</b>, confirm by email and tap <b>REMOVE</b> on the device you no longer use. You can remove 2 devices every 30 days. <a href="guia.html#founder">See the Guide</a>',
+    atalho_pag: 'A question about Founder, Souls or a code?', atalho_pag_bt: 'See the quick answers'
+  },
+  es: {
+    bug_h: 'Cuestionario del bug', req: 'obligatorio',
+    lbl_versao: 'Versión del juego', ph_versao: 'ej.: 4.0 p02', dica_versao: 'Aparece en la esquina de la pantalla del menú del juego.',
+    lbl_modelo: 'Modelo del celular', ph_modelo: 'ej.: Galaxy A54', dica_modelo: 'Solo si es Android.',
+    lbl_onde: 'Dónde pasó', onde_vazio: 'Elige…', onde_campanha: 'Campaña', onde_free: 'Free Duel', onde_torneio: 'Torneo', onde_torre: 'Torre Infinita', onde_pvp: 'PvP / duelo en línea', onde_loja: 'Tienda / Card Shop', onde_deck: 'Editor de mazo', onde_menu: 'Menú / opciones', onde_outro: 'Otro',
+    lbl_cartas: 'Contra quién / cartas', ph_cartas: 'El NPC del duelo y las cartas involucradas',
+    lbl_aconteceu: 'Qué pasó', ph_aconteceu: 'Qué hiciste, paso a paso, y qué pasó.',
+    lbl_esperado: 'Qué debería pasar', ph_esperado: 'Lo que esperabas según el texto de la carta o la regla.',
+    lbl_freq: '¿Pasa siempre?', freq_sempre: 'Sí', freq_asvezes: 'A veces', freq_uma: 'Solo una vez',
+    lbl_anexo: 'Enlace de la captura o video', ph_anexo: 'Enlace de Imgur, Google Drive, YouTube…',
+    lbl_log: 'Log del duelo', ph_log: 'Pega aquí el log copiado en el juego.',
+    anexos_h: 'Los adjuntos ayudan mucho',
+    anexo1: '<b>Captura o video</b> de la pantalla en el momento del error. Aquí no se pueden adjuntar archivos: pega un enlace abajo, o publícalo en el canal de bugs del Discord con el protocolo que vas a recibir.',
+    anexo2: '<b>Log del duelo:</b> en la pantalla de resultado, toca <b>LOG DEL DUELO</b> → <b>COPIAR</b> y pégalo en el campo del log.',
+    anexo3: '<b>¿El juego se cerró o se congeló?</b> Al abrir el juego de nuevo, acepta <b>ENVIAR INFORME DE FALLO</b> (nos llega directo) y di la hora aproximada.',
+    erro_versao: 'Indica la versión del juego. Aparece en la esquina del menú.',
+    erro_onde: 'Elige dónde pasó.',
+    erro_total: 'El texto completo supera los {max} caracteres. Acorta el log (basta con el final).',
+    ok_bug_anexo: '¿Tienes captura o video? Publícalo en el canal de bugs del Discord con este protocolo.',
+    lbl_assunto: 'Asunto', assunto_vazio: 'Elige…',
+    assunto_founder_ativar: 'Activar Founder', assunto_founder_souls: '¿Dónde están los 500 Souls del Founder?', assunto_souls_compra: 'Compré Souls y no llegó el código', assunto_souls_resgate: 'No puedo canjear un código de Souls', assunto_dispositivos: 'Se acabaron los cupos de dispositivo', assunto_outro: 'Otro problema de compra',
+    lbl_email_compra: 'Correo usado en la compra', ph_email_compra: 'si es distinto de tu correo de arriba',
+    rapida_h: 'Respuesta rápida',
+    rapida_fim: '¿No se resolvió? Cuéntanos qué pasó abajo y lo resolvemos.',
+    rap_founder_ativar: '<ol><li>En el juego, abre <b>OPCIONES</b> y entra a la pestaña <b>Datos</b>.</li><li>En <b>Activar versión Founder</b>, toca <b>ACTIVAR</b>.</li><li>Escribe el correo de la compra y toca <b>ENVIAR CÓDIGO</b>.</li><li>El código de 6 dígitos llega al instante (revisa el spam) y vale 10 minutos. Escríbelo y toca <b>ACTIVAR</b>.</li></ol><a href="guia.html#founder">Ver el paso a paso en la Guía</a>',
+    rap_founder_souls: 'Al activar Founder, el <b>mismo correo de la compra</b> trae un código de Souls de bonificación que empieza con <b>FL-SOUL</b>. Busca ese correo, también en spam.<ol><li>Entra a tu perfil y abre el <b>CARD SHOP</b>.</li><li>Toca <b>Canjear Código</b>, junto a tus Souls.</li><li>Pega el código y confirma.</li></ol>El código vale <b>una sola vez</b>, en un perfil. Elige bien el perfil. <a href="guia.html#codigos">Ver en la Guía</a>',
+    rap_souls_compra: 'El código de Souls (<b>FL-SOUL-…</b>) llega al correo de la compra apenas se aprueba el pago. Revisa el spam y las pestañas Promociones/Notificaciones. Algunos medios de pago tardan un poco más en aprobarse.',
+    rap_souls_resgate: 'El código de Souls está ligado al <b>Código de Jugador del dispositivo de la compra</b> y vale <b>una sola vez</b>, en un perfil. Canjéalo en <b>CARD SHOP</b> → <b>Canjear Código</b>. Los códigos de Discord (Promo) usan otro botón: <b>Promo</b>. <a href="guia.html#codigos">Ver en la Guía</a>',
+    rap_dispositivos: 'Cada compra activa hasta 3 dispositivos. Para liberar un cupo: <b>OPCIONES</b> › <b>Datos</b> › <b>Mis dispositivos</b>, confirma por correo y toca <b>QUITAR</b> en el dispositivo que ya no usas. Se pueden quitar 2 dispositivos cada 30 días. <a href="guia.html#founder">Ver en la Guía</a>',
+    atalho_pag: '¿Duda sobre Founder, Souls o un código?', atalho_pag_bt: 'Mira las respuestas rápidas'
+  },
+  vi: {
+    bug_h: 'Mẫu báo lỗi', req: 'bắt buộc',
+    lbl_versao: 'Phiên bản game', ph_versao: 'vd: 4.0 p02', dica_versao: 'Hiện ở góc màn hình menu của game.',
+    lbl_modelo: 'Mẫu điện thoại', ph_modelo: 'vd: Galaxy A54', dica_modelo: 'Chỉ khi dùng Android.',
+    lbl_onde: 'Xảy ra ở đâu', onde_vazio: 'Chọn…', onde_campanha: 'Chiến dịch', onde_free: 'Free Duel', onde_torneio: 'Giải đấu', onde_torre: 'Tháp Vô Tận', onde_pvp: 'PvP / đấu trực tuyến', onde_loja: 'Cửa hàng / Card Shop', onde_deck: 'Chỉnh bộ bài', onde_menu: 'Menu / tùy chọn', onde_outro: 'Khác',
+    lbl_cartas: 'Đối thủ / lá bài', ph_cartas: 'NPC trong trận và các lá bài liên quan',
+    lbl_aconteceu: 'Chuyện gì đã xảy ra', ph_aconteceu: 'Bạn đã làm gì, từng bước, và chuyện gì xảy ra.',
+    lbl_esperado: 'Đáng lẽ phải xảy ra gì', ph_esperado: 'Điều bạn mong đợi theo nội dung lá bài hoặc luật.',
+    lbl_freq: 'Có luôn xảy ra không?', freq_sempre: 'Có', freq_asvezes: 'Thỉnh thoảng', freq_uma: 'Chỉ một lần',
+    lbl_anexo: 'Link ảnh chụp hoặc video', ph_anexo: 'Link Imgur, Google Drive, YouTube…',
+    lbl_log: 'Nhật ký trận đấu', ph_log: 'Dán nhật ký đã sao chép trong game.',
+    anexos_h: 'Tệp đính kèm giúp rất nhiều',
+    anexo1: '<b>Ảnh chụp hoặc video</b> màn hình lúc lỗi xảy ra. Ở đây không đính kèm tệp được: dán link bên dưới, hoặc đăng vào kênh báo lỗi trên Discord kèm mã phiếu bạn sẽ nhận.',
+    anexo2: '<b>Nhật ký trận đấu:</b> ở màn hình kết quả, chạm <b>NHẬT KÝ TRẬN</b> → <b>SAO CHÉP</b> rồi dán vào ô nhật ký.',
+    anexo3: '<b>Game bị tắt hoặc treo?</b> Khi mở lại game, hãy đồng ý <b>GỬI BÁO CÁO LỖI</b> (gửi thẳng tới chúng tôi) và cho biết khoảng mấy giờ.',
+    erro_versao: 'Hãy cho biết phiên bản game. Nó hiện ở góc màn hình menu.',
+    erro_onde: 'Hãy chọn nơi xảy ra.',
+    erro_total: 'Toàn bộ nội dung vượt quá {max} ký tự. Hãy rút ngắn nhật ký (phần cuối là đủ).',
+    ok_bug_anexo: 'Có ảnh chụp hoặc video? Đăng vào kênh báo lỗi trên Discord kèm mã phiếu này.',
+    lbl_assunto: 'Chủ đề', assunto_vazio: 'Chọn…',
+    assunto_founder_ativar: 'Kích hoạt Founder', assunto_founder_souls: '500 Souls của Founder ở đâu?', assunto_souls_compra: 'Đã mua Souls nhưng chưa nhận mã', assunto_souls_resgate: 'Không đổi được mã Souls', assunto_dispositivos: 'Hết lượt thiết bị', assunto_outro: 'Vấn đề mua hàng khác',
+    lbl_email_compra: 'Email đã dùng để mua', ph_email_compra: 'nếu khác email ở trên',
+    rapida_h: 'Trả lời nhanh',
+    rapida_fim: 'Vẫn chưa được? Hãy kể chuyện gì xảy ra bên dưới, chúng tôi sẽ xử lý.',
+    rap_founder_ativar: '<ol><li>Trong game, mở <b>TÙY CHỌN</b> và vào thẻ <b>Dữ liệu</b>.</li><li>Ở <b>Kích hoạt bản Founder</b>, chạm <b>KÍCH HOẠT</b>.</li><li>Nhập email đã mua và chạm <b>GỬI MÃ</b>.</li><li>Mã 6 số đến ngay (xem cả thư rác) và có hiệu lực 10 phút. Nhập mã rồi chạm <b>KÍCH HOẠT</b>.</li></ol><a href="guia.html#founder">Xem từng bước trong Hướng dẫn</a>',
+    rap_founder_souls: 'Khi kích hoạt Founder, <b>chính email mua hàng</b> sẽ có một mã Souls thưởng bắt đầu bằng <b>FL-SOUL</b>. Hãy tìm email đó, kể cả trong thư rác.<ol><li>Vào hồ sơ và mở <b>CARD SHOP</b>.</li><li>Chạm <b>Đổi mã</b>, cạnh số Souls của bạn.</li><li>Dán mã và xác nhận.</li></ol>Mã chỉ dùng <b>một lần</b>, cho một hồ sơ. Hãy chọn kỹ hồ sơ. <a href="guia.html#codigos">Xem Hướng dẫn</a>',
+    rap_souls_compra: 'Mã Souls (<b>FL-SOUL-…</b>) được gửi tới email mua hàng ngay khi thanh toán được duyệt. Hãy xem thư rác và các thẻ Quảng cáo/Cập nhật. Một số cách thanh toán cần thêm chút thời gian để duyệt.',
+    rap_souls_resgate: 'Mã Souls gắn với <b>Mã người chơi của thiết bị đã mua</b> và chỉ dùng <b>một lần</b>, cho một hồ sơ. Đổi ở <b>CARD SHOP</b> → <b>Đổi mã</b>. Mã Discord (Promo) dùng nút khác: <b>Promo</b>. <a href="guia.html#codigos">Xem Hướng dẫn</a>',
+    rap_dispositivos: 'Mỗi lần mua kích hoạt được tối đa 3 thiết bị. Để giải phóng một lượt: <b>TÙY CHỌN</b> › <b>Dữ liệu</b> › <b>Thiết bị của tôi</b>, xác nhận qua email rồi chạm <b>GỠ</b> ở thiết bị không dùng nữa. Có thể gỡ 2 thiết bị mỗi 30 ngày. <a href="guia.html#founder">Xem Hướng dẫn</a>',
+    atalho_pag: 'Thắc mắc về Founder, Souls hay mã?', atalho_pag_bt: 'Xem trả lời nhanh'
+  }
+};
+Object.keys(SP_EXTRA).forEach(function (l) { Object.keys(SP_EXTRA[l]).forEach(function (k) { SP_TXT[l][k] = SP_EXTRA[l][k]; }); });
+var SP_ONDE = ['campanha', 'free', 'torneio', 'torre', 'pvp', 'loja', 'deck', 'menu', 'outro'];
+var SP_FREQ = ['sempre', 'asvezes', 'uma'];
+var SP_ASSUNTOS = ['founder_ativar', 'founder_souls', 'souls_compra', 'souls_resgate', 'dispositivos', 'outro'];
+/* O que a equipe le no e-mail sai sempre em portugues. */
+var SP_PT = SP_EXTRA.pt;
+
 var SP_RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 var SP_RE_CODIGO = /^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/;
 
 var SP = {
   etapa: 'form', tipo: 'duvida', email: '', nome: '', plataforma: '', codigo: '', mensagem: '',
-  erros: {}, avisoChave: '', enviando: false, protocolo: '', aberto_em: Date.now()
+  erros: {}, avisoChave: '', enviando: false, protocolo: '', aberto_em: Date.now(),
+  bug: { versao: '', modelo: '', onde: '', cartas: '', esperado: '', freq: '', anexo: '', log: '' },
+  pag: { assunto: '', email_compra: '' }, enviadoTipo: ''
 };
 
 (function () {
   try {
     var t = new URLSearchParams(location.search).get('tipo');
     if (t && SP_TIPOS.indexOf(t) >= 0) SP.tipo = t;
+    var a = new URLSearchParams(location.search).get('assunto');
+    if (a && SP_ASSUNTOS.indexOf(a) >= 0) { SP.tipo = 'pagamento'; SP.pag.assunto = a; }
   } catch (e) {}
 })();
 
@@ -771,6 +929,76 @@ function spGuia() {
     '<a href="guia.html#codigos">' + spTx('guia_t3') + '</a></div></div></div>';
 }
 
+function spCampo(id, rot, extra, corpo, erroK, dicaK) {
+  return '<div class="field"><label for="' + id + '">' + spTx(rot) + (extra || '') + '</label>' + corpo +
+    (erroK && SP.erros[erroK] ? spErroCampo(erroK) : (dicaK ? '<div class="flp-dica">' + spTx(dicaK) + '</div>' : '')) + '</div>';
+}
+function spBlocoBug(parte) {
+  var b = SP.bug, req = ' <span class="sp-req" aria-hidden="true">*</span>', opc = ' <span class="sp-opc">' + spTx('opcional') + '</span>';
+  var onde = [''].concat(SP_ONDE).map(function (o) {
+    return '<option value="' + o + '"' + (b.onde === o ? ' selected' : '') + '>' + spTx(o ? 'onde_' + o : 'onde_vazio') + '</option>';
+  }).join('');
+  var freq = SP_FREQ.map(function (f) {
+    return '<label class="sp-tipo"><input type="radio" name="sp-freq" value="' + f + '"' + (b.freq === f ? ' checked' : '') + '><span>' + spTx('freq_' + f) + '</span></label>';
+  }).join('');
+  var inp = function (id, v, ph, max, err) {
+    return '<input id="' + id + '" type="text" maxlength="' + max + '" placeholder="' + spEsc(spTx(ph)) + '" value="' + spEsc(v) + '"' + (err ? spInv(err) : '') + '>';
+  };
+  if (parte === 'fim') return '<div class="sp-bug">' +
+    spCampo('sp-esperado', 'lbl_esperado', opc, '<textarea id="sp-esperado" maxlength="1500" placeholder="' + spEsc(spTx('ph_esperado')) + '">' + spEsc(b.esperado) + '</textarea>') +
+    '<div class="sp-anexos"><b>📎 ' + spTx('anexos_h') + '</b><ul><li>' + spTx('anexo1') + '</li><li>' + spTx('anexo2') + '</li><li>' + spTx('anexo3') + '</li></ul></div>' +
+    spCampo('sp-anexo', 'lbl_anexo', opc, '<input id="sp-anexo" type="url" inputmode="url" maxlength="300" placeholder="' + spEsc(spTx('ph_anexo')) + '" value="' + spEsc(b.anexo) + '">') +
+    spCampo('sp-log', 'lbl_log', opc, '<textarea id="sp-log" class="sp-log" spellcheck="false" placeholder="' + spEsc(spTx('ph_log')) + '">' + spEsc(b.log) + '</textarea>') +
+  '</div>';
+  return '<div class="sp-bug"><div class="sp-bug-h">🐞 ' + spTx('bug_h') + '</div>' +
+    '<div class="sp-linha">' +
+      spCampo('sp-versao', 'lbl_versao', req, inp('sp-versao', b.versao, 'ph_versao', 40, 'versao'), 'versao', 'dica_versao') +
+      spCampo('sp-modelo', 'lbl_modelo', opc, inp('sp-modelo', b.modelo, 'ph_modelo', 60), '', 'dica_modelo') +
+    '</div>' +
+    '<div class="sp-linha">' +
+      spCampo('sp-onde', 'lbl_onde', req, '<select id="sp-onde"' + spInv('onde') + '>' + onde + '</select>', 'onde') +
+      spCampo('sp-cartas', 'lbl_cartas', opc, inp('sp-cartas', b.cartas, 'ph_cartas', 200)) +
+    '</div>' +
+    '<div class="field"><label id="sp-freq-lbl">' + spTx('lbl_freq') + opc + '</label><div class="sp-freq" role="radiogroup" aria-labelledby="sp-freq-lbl">' + freq + '</div></div>' +
+  '</div>';
+}
+function spBlocoPag() {
+  var p = SP.pag, opc = ' <span class="sp-opc">' + spTx('opcional') + '</span>';
+  var ops = [''].concat(SP_ASSUNTOS).map(function (a) {
+    return '<option value="' + a + '"' + (p.assunto === a ? ' selected' : '') + '>' + spTx(a ? 'assunto_' + a : 'assunto_vazio') + '</option>';
+  }).join('');
+  var rap = (p.assunto && p.assunto !== 'outro')
+    ? '<div class="sp-rapida" role="status"><div class="sp-rapida-h">💡 ' + spTx('rapida_h') + '</div>' + spTx('rap_' + p.assunto) +
+      '<div class="sp-rapida-fim">' + spTx('rapida_fim') + '</div></div>' : '';
+  return spCampo('sp-assunto', 'lbl_assunto', '', '<select id="sp-assunto">' + ops + '</select>') + rap +
+    spCampo('sp-email-compra', 'lbl_email_compra', opc, '<input id="sp-email-compra" type="email" autocomplete="off" inputmode="email" maxlength="254" placeholder="' + spEsc(spTx('ph_email_compra')) + '" value="' + spEsc(p.email_compra) + '">');
+}
+/* Junta o questionario na mensagem que o servidor ja aceita (um campo so).
+   Rotulos em portugues: quem le e' a equipe. */
+function spMontarMensagem() {
+  var m = SP.mensagem.trim(), L = [];
+  if (SP.tipo === 'bug') {
+    var b = SP.bug, P = SP_PT;
+    L.push('📌 ' + P.lbl_versao + ': ' + b.versao);
+    if (b.modelo) L.push('📱 ' + P.lbl_modelo + ': ' + b.modelo);
+    L.push('📍 ' + P.lbl_onde + ': ' + (b.onde ? P['onde_' + b.onde] : '-'));
+    if (b.cartas) L.push('🃏 ' + P.lbl_cartas + ': ' + b.cartas);
+    if (b.freq) L.push('🔁 ' + P.lbl_freq + ' ' + P['freq_' + b.freq]);
+    L.push('', '📝 ' + P.lbl_aconteceu + ':', m);
+    if (b.esperado.trim()) L.push('', '✅ ' + P.lbl_esperado + ':', b.esperado.trim());
+    if (b.anexo.trim()) L.push('', '📎 ' + P.lbl_anexo + ': ' + b.anexo.trim());
+    if (b.log.trim()) L.push('', '📜 ' + P.lbl_log + ':', b.log.trim());
+    return L.join('\n');
+  }
+  if (SP.tipo === 'pagamento' && (SP.pag.assunto || SP.pag.email_compra)) {
+    if (SP.pag.assunto) L.push('🏷 ' + SP_PT.lbl_assunto + ': ' + SP_PT['assunto_' + SP.pag.assunto]);
+    if (SP.pag.email_compra) L.push('✉ ' + SP_PT.lbl_email_compra + ': ' + SP.pag.email_compra);
+    L.push('', m);
+    return L.join('\n');
+  }
+  return m;
+}
+
 function spTelaForm() {
   var tipos = SP_TIPOS.map(function (t) {
     return '<label class="sp-tipo"><input type="radio" name="sp-tipo" value="' + t + '"' + (SP.tipo === t ? ' checked' : '') + '><span>' + spTx('tipo_' + t) + '</span></label>';
@@ -778,7 +1006,7 @@ function spTelaForm() {
   var plats = ['', 'pc', 'android', 'linux', 'ios', 'outro'].map(function (p) {
     return '<option value="' + p + '"' + (SP.plataforma === p ? ' selected' : '') + '>' + spTx(p ? 'plat_' + p : 'plat_vazio') + '</option>';
   }).join('');
-  var tam = spTam(SP.mensagem);
+  var tam = spTam(spMontarMensagem());
   var opc = ' <span class="sp-opc">' + spTx('opcional') + '</span>';
 
   return spGuia() + '<h2 class="flp-h">' + spTx('h_form') + '</h2>' +
@@ -786,6 +1014,7 @@ function spTelaForm() {
     '<form id="sp-form" novalidate>' +
       '<div class="field"><label id="sp-tipo-lbl">' + spTx('lbl_tipo') + '</label>' +
         '<div class="sp-tipos" role="radiogroup" aria-labelledby="sp-tipo-lbl">' + tipos + '</div></div>' +
+      (SP.tipo === 'duvida' || SP.tipo === 'outro' ? '<p class="sp-atalho">' + spTx('atalho_pag') + ' <button type="button" id="sp-ir-pag">' + spTx('atalho_pag_bt') + '</button></p>' : '') +
       '<div class="field"><label for="sp-email">' + spTx('lbl_email') + '</label>' +
         '<input id="sp-email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="' + spTx('ph_email') + '" value="' + spEsc(SP.email) + '"' + spInv('email') + '>' +
         (SP.erros.email ? spErroCampo('email') : '<div class="flp-dica">' + spTx('dica_email') + '</div>') + '</div>' +
@@ -798,9 +1027,12 @@ function spTelaForm() {
       '<div class="field flp-codigo"><label for="sp-codigo">' + spTx('lbl_codigo') + opc + '</label>' +
         '<input id="sp-codigo" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="' + spTx('ph_codigo') + '" value="' + spEsc(SP.codigo) + '"' + spInv('codigo') + '>' +
         (SP.erros.codigo ? spErroCampo('codigo') : '<div class="flp-dica">' + spTx('dica_codigo') + '</div>') + '</div>' +
-      '<div class="field"><label for="sp-msg">' + spTx('lbl_msg') + '</label>' +
-        '<textarea id="sp-msg" maxlength="' + SP_MSG_MAX + '" placeholder="' + spEsc(spTx('ph_' + SP.tipo)) + '"' + spInv('mensagem') + '>' + spEsc(SP.mensagem) + '</textarea>' +
+      (SP.tipo === 'pagamento' ? spBlocoPag() : '') +
+      (SP.tipo === 'bug' ? spBlocoBug('inicio') : '') +
+      '<div class="field"><label for="sp-msg">' + spTx(SP.tipo === 'bug' ? 'lbl_aconteceu' : 'lbl_msg') + (SP.tipo === 'bug' ? ' <span class="sp-req" aria-hidden="true">*</span>' : '') + '</label>' +
+        '<textarea id="sp-msg" maxlength="' + SP_MSG_MAX + '" placeholder="' + spEsc(spTx(SP.tipo === 'bug' ? 'ph_aconteceu' : 'ph_' + SP.tipo)) + '"' + spInv('mensagem') + '>' + spEsc(SP.mensagem) + '</textarea>' +
         '<div class="sp-conta' + (tam >= SP_MSG_MAX ? ' limite' : '') + '" id="sp-conta"><span>' + (SP.erros.mensagem ? spTx(SP.erros.mensagem, { min: SP_MSG_MIN, max: SP_MSG_MAX }) : '') + '</span><span>' + spTx('conta', { n: tam, max: SP_MSG_MAX }) + '</span></div></div>' +
+      (SP.tipo === 'bug' ? spBlocoBug('fim') : '') +
       /* Isca para robo: fora da tela e fora do Tab. Pessoa nunca preenche. */
       '<div class="sp-isca" aria-hidden="true"><label for="sp-site">Site</label><input id="sp-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>' +
       '<button class="flp-btn" type="submit"' + (SP.enviando ? ' disabled' : '') + '>' + spTx(SP.enviando ? 'enviando' : 'btn_enviar') + '</button>' +
@@ -814,6 +1046,7 @@ function spTelaOk() {
     '<div class="flp-lado-h" style="margin-bottom:4px">' + spTx('ok_protocolo') + '</div>' +
     '<div class="sp-protocolo">' + spEsc(SP.protocolo) + '</div>' +
     '<p class="flp-nota" style="margin-top:0">' + spTx('ok_dica') + '</p>' +
+    (SP.enviadoTipo === 'bug' ? '<p class="flp-nota">' + spTx('ok_bug_anexo') + '</p>' : '') +
     '<p class="flp-nota">' + spTx('ok_spam') + '</p>' +
     '<button class="flp-btn-sec" type="button" id="sp-outra">' + spTx('btn_outra') + '</button>';
 }
@@ -851,6 +1084,15 @@ function spLerCampos() {
   SP.mensagem = g('sp-msg');
   var marcado = document.querySelector('input[name="sp-tipo"]:checked');
   if (marcado) SP.tipo = marcado.value;
+  if (document.getElementById('sp-versao')) {
+    SP.bug.versao = g('sp-versao').trim(); SP.bug.modelo = g('sp-modelo').trim();
+    SP.bug.onde = g('sp-onde'); SP.bug.cartas = g('sp-cartas').trim();
+    SP.bug.esperado = g('sp-esperado'); SP.bug.anexo = g('sp-anexo').trim(); SP.bug.log = g('sp-log');
+    var fq = document.querySelector('input[name="sp-freq"]:checked'); SP.bug.freq = fq ? fq.value : '';
+  }
+  if (document.getElementById('sp-assunto')) {
+    SP.pag.assunto = g('sp-assunto'); SP.pag.email_compra = g('sp-email-compra').trim();
+  }
 }
 
 function spValidar() {
@@ -859,7 +1101,11 @@ function spValidar() {
   if (SP.codigo && !SP_RE_CODIGO.test(SP.codigo)) e.codigo = 'erro_codigo';
   var tam = spTam(SP.mensagem.trim());
   if (tam < SP_MSG_MIN) e.mensagem = 'erro_msg_curta';
-  else if (tam > SP_MSG_MAX) e.mensagem = 'erro_msg_longa';
+  else if (spTam(spMontarMensagem()) > SP_MSG_MAX) e.mensagem = SP.tipo === 'bug' ? 'erro_total' : 'erro_msg_longa';
+  if (SP.tipo === 'bug') {
+    if (spTam(SP.bug.versao) < 2) e.versao = 'erro_versao';
+    if (!SP.bug.onde) e.onde = 'erro_onde';
+  }
   SP.erros = e;
   return !Object.keys(e).length;
 }
@@ -875,9 +1121,9 @@ function spLigar() {
         var c = ev.target, p = c.selectionStart;
         c.value = c.value.toUpperCase(); c.setSelectionRange(p, p);
       }
-      if (ev.target && ev.target.id === 'sp-msg') {
+      if (ev.target && /^sp-(msg|versao|modelo|cartas|esperado|anexo|log|email-compra)$/.test(ev.target.id)) {
         var conta = document.getElementById('sp-conta');
-        var tam = spTam(SP.mensagem);
+        var tam = spTam(spMontarMensagem());
         if (conta) {
           conta.lastChild.textContent = spTx('conta', { n: tam, max: SP_MSG_MAX });
           conta.classList.toggle('limite', tam >= SP_MSG_MAX);
@@ -886,9 +1132,10 @@ function spLigar() {
     });
     f.addEventListener('change', function (ev) {
       spLerCampos();
-      if (ev.target && ev.target.name === 'sp-tipo') {
-        var ta = document.getElementById('sp-msg');
-        if (ta) ta.placeholder = spTx('ph_' + SP.tipo);
+      if (ev.target && (ev.target.name === 'sp-tipo' || ev.target.id === 'sp-assunto')) {
+        var foco = ev.target.name === 'sp-tipo' ? 'input[name="sp-tipo"][value="' + SP.tipo + '"]' : '#sp-assunto';
+        SP.erros = {}; spRender();
+        var el = document.querySelector(foco); if (el) el.focus();
       }
     });
     f.addEventListener('submit', function (ev) {
@@ -905,14 +1152,14 @@ function spLigar() {
       SP.enviando = true; spRender();
       spPost({
         tipo: SP.tipo, email: SP.email, nome: SP.nome, codigo: SP.codigo,
-        plataforma: SP.plataforma, mensagem: SP.mensagem.trim(),
+        plataforma: SP.plataforma, mensagem: spMontarMensagem(),
         idioma: (typeof langAtual === 'function') ? langAtual() : 'pt',
         site: (document.getElementById('sp-site') || {}).value || '',
         tempo_ms: Date.now() - SP.aberto_em
       }).then(function (d) {
         SP.enviando = false;
         if (d.ok) {
-          SP.etapa = 'ok'; SP.protocolo = d.protocolo || '';
+          SP.etapa = 'ok'; SP.protocolo = d.protocolo || ''; SP.enviadoTipo = SP.tipo;
           spRender();
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
@@ -926,9 +1173,16 @@ function spLigar() {
       });
     });
   }
+  var ip = document.getElementById('sp-ir-pag');
+  if (ip) ip.addEventListener('click', function () {
+    spLerCampos(); SP.tipo = 'pagamento'; SP.erros = {}; spRender();
+    var a = document.getElementById('sp-assunto'); if (a) a.focus();
+  });
   var o = document.getElementById('sp-outra');
   if (o) o.addEventListener('click', function () {
     SP.etapa = 'form'; SP.mensagem = ''; SP.protocolo = ''; SP.erros = {}; SP.avisoChave = '';
+    SP.bug = { versao: SP.bug.versao, modelo: SP.bug.modelo, onde: '', cartas: '', esperado: '', freq: '', anexo: '', log: '' };
+    SP.pag = { assunto: '', email_compra: SP.pag.email_compra };
     SP.aberto_em = Date.now();
     spRender();
   });
