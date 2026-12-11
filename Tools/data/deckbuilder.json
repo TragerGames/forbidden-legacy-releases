@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/deck_banlist.json + Data/card_limit_banlist.json",
-  "versao": "1796486441",
+  "versao": "1796909772",
   "limite_padrao": 3,
   "grupos": {
     "divine_beast": {
@@ -1109,6 +1109,82 @@
         "custom_monster"
       ]
     },
+    "Seto, The Corrupted God": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Ivy, The Corrupted Queen": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Sage with Corrupted Eyes": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Corrupted Dragon Master Magia": {
+      "grupos": [
+        "custom_monster",
+        "lp_recovery"
+      ]
+    },
+    "Blue-Eyes Corrupted Cataclysm Dragon": {
+      "grupos": [
+        "custom_monster",
+        "triple_attack",
+        "backrow",
+        "piercing_pressure"
+      ]
+    },
+    "Kiram, The True God of Red Eyes": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Red-Eyes Twin Black Dragon": {
+      "grupos": [
+        "custom_monster",
+        "backrow"
+      ]
+    },
+    "Red-Eyes Ultimate Black Dragon": {
+      "grupos": [
+        "custom_monster",
+        "triple_attack"
+      ]
+    },
+    "Herald of Resurrection": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Emperor of Souls": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Underworld Summoner": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Leviathan, Devourer of the Sunken Abyss": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Nereid, Oracle of the Tides": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Abyssal Kraken, Keeper of Atlantis": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
     "Evil Swords of Dark Light": {
       "grupos": [
         "custom_support"
@@ -1131,6 +1207,57 @@
       ]
     },
     "Annihilation Horizon": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Final Judgment of the Corrupted God": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Red-Eyes Eternal Inferno": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Ritual of the Lost Army": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Demonic Summoning": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Mantle of the Immortal King": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Oath of Survival": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "The Lord's Call": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Trident of the Abyssal Throne": {
+      "grupos": [
+        "custom_support",
+        "piercing_pressure"
+      ]
+    },
+    "Sunken Throne of Atlantis": {
+      "grupos": [
+        "custom_support"
+      ]
+    },
+    "Wrath of the Seven Seas": {
       "grupos": [
         "custom_support"
       ]
