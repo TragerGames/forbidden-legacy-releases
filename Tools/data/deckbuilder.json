@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/deck_banlist.json + Data/card_limit_banlist.json",
-  "versao": "1796909772",
+  "versao": "1796949899",
   "limite_padrao": 3,
   "grupos": {
     "divine_beast": {
@@ -546,6 +546,12 @@
         "spell_negation"
       ]
     },
+    "Photon Timestop": {
+      "grupos": [
+        "negacao_geral"
+      ],
+      "limite": 2
+    },
     "Negate Attack": {
       "grupos": [
         "attack_negation"
@@ -927,6 +933,42 @@
     "Kyoutou Waterfront": {
       "grupos": [
         "acel_busca"
+      ]
+    },
+    "Rage with Eyes of Blue": {
+      "grupos": [
+        "acel_reposicao"
+      ],
+      "limite": 1
+    },
+    "Majesty with Eyes of Blue": {
+      "grupos": [
+        "acel_reposicao"
+      ]
+    },
+    "Chaos Form": {
+      "grupos": [
+        "acel_reposicao"
+      ]
+    },
+    "Bingo Machine, Go!!!": {
+      "grupos": [
+        "acel_reposicao"
+      ]
+    },
+    "Photon Caesar": {
+      "grupos": [
+        "acel_reposicao"
+      ]
+    },
+    "Galaxy Soldier": {
+      "grupos": [
+        "acel_reposicao"
+      ]
+    },
+    "Protector with Eyes of Blue": {
+      "grupos": [
+        "acel_reposicao"
       ]
     },
     "Right Leg of the Forbidden One": {
@@ -1478,6 +1520,18 @@
         "backrow"
       ]
     },
+    "Blue-Eyes Chaos Dragon": {
+      "grupos": [
+        "piercing_pressure"
+      ],
+      "limite": 2
+    },
+    "Blue-Eyes Chaos MAXIMUM Dragon": {
+      "grupos": [
+        "piercing_pressure"
+      ],
+      "limite": 2
+    },
     "Breaker the Dark Magical Warrior": {
       "grupos": [
         "backrow"
@@ -1817,6 +1871,12 @@
         "piercing_pressure"
       ]
     },
+    "Galaxy Hundred": {
+      "grupos": [
+        "burn_direct"
+      ],
+      "limite": 1
+    },
     "Garunix Eternity, Hyang of the Fire Kings": {
       "grupos": [
         "backrow"
@@ -1901,6 +1961,11 @@
     "Humanoid Worm Drake": {
       "grupos": [
         "burn_conditional"
+      ]
+    },
+    "Hyper Galaxy": {
+      "grupos": [
+        "burn_direct"
       ]
     },
     "Illusion of Chaos": {
@@ -2050,9 +2115,26 @@
         "backrow"
       ]
     },
+    "Neo Blue-Eyes Hyper Ultimate Dragon": {
+      "grupos": [
+        "triple_attack"
+      ],
+      "limite": 1
+    },
+    "Neo Blue-Eyes Ultimate Dragon": {
+      "grupos": [
+        "multi_attack"
+      ],
+      "limite": 1
+    },
     "Neo-Parshath, the Sky Paladin": {
       "grupos": [
         "piercing_pressure"
+      ]
+    },
+    "Neutron Blast": {
+      "grupos": [
+        "multi_attack"
       ]
     },
     "Nordic Relic Draupnir": {
@@ -2070,6 +2152,12 @@
         "multi_attack"
       ]
     },
+    "Number 95: Galaxy-Eyes Dark Matter Dragon": {
+      "grupos": [
+        "multi_attack"
+      ],
+      "limite": 1
+    },
     "Number C107: Neo Galaxy-Eyes Tachyon Dragon": {
       "grupos": [
         "multi_attack"
@@ -2081,6 +2169,12 @@
         "multi_attack",
         "piercing_pressure"
       ]
+    },
+    "Number C62: Neo Galaxy-Eyes Prime Photon Dragon": {
+      "grupos": [
+        "triple_attack"
+      ],
+      "limite": 1
     },
     "Orca Mega-Fortress of Darkness": {
       "grupos": [
@@ -2100,6 +2194,11 @@
     "Phosphorage the Elemental Lord": {
       "grupos": [
         "lp_recovery"
+      ]
+    },
+    "Photon Wyvern": {
+      "grupos": [
+        "backrow"
       ]
     },
     "Power Bond": {
@@ -2632,6 +2731,102 @@
       "limite": 1
     },
     "Yomagna the Fire Phantom": {
+      "limite": 1
+    },
+    "Blue-Eyes White Dragon, the White Phantom Beast": {
+      "limite": 2
+    },
+    "Blue-Eyes Alternative White Dragon, the Guided Phantom Beast": {
+      "limite": 2
+    },
+    "Blue-Eyes Ultimate Dragon, the God-Surpassing Servant": {
+      "limite": 1
+    },
+    "Deep-Eyes White Dragon, the Blue Abyss": {
+      "limite": 2
+    },
+    "Assault Slash Wyvern": {
+      "limite": 2
+    },
+    "Krystal Cloud Dragon": {
+      "limite": 2
+    },
+    "Saggi the Dark Sacrifice Clown": {
+      "limite": 2
+    },
+    "Blue-Eyes Ultimate Spirit Dragon": {
+      "limite": 1
+    },
+    "Blue-Eyes Abyss Dragon": {
+      "limite": 2
+    },
+    "Blue-Eyes Solid Dragon": {
+      "limite": 2
+    },
+    "Chronicle Magician": {
+      "limite": 2
+    },
+    "Heart of the Blue-Eyes": {
+      "limite": 2
+    },
+    "Malefic Blue-Eyes White Dragon": {
+      "limite": 2
+    },
+    "Blue-Eyes Tyrant Dragon": {
+      "limite": 2
+    },
+    "Blue-Eyes Alternative Ultimate Dragon": {
+      "limite": 1
+    },
+    "Master with Eyes of Blue": {
+      "limite": 2
+    },
+    "Priestess with Eyes of Blue": {
+      "limite": 2
+    },
+    "Kaibaman the Legend": {
+      "limite": 1
+    },
+    "Galaxy-Eyes Photon Dragon": {
+      "limite": 1
+    },
+    "Galaxy-Eyes Afterglow Dragon": {
+      "limite": 2
+    },
+    "Galaxy-Eyes Cipher Dragon": {
+      "limite": 1
+    },
+    "Galaxy-Eyes Cipher Blade Dragon": {
+      "limite": 1
+    },
+    "Galaxy-Eyes Cipher X Dragon": {
+      "limite": 1
+    },
+    "Neo Galaxy-Eyes Cipher Dragon": {
+      "limite": 1
+    },
+    "Galaxy-Eyes Full Armor Photon Dragon": {
+      "limite": 2
+    },
+    "Neo Galaxy-Eyes Photon Dragon": {
+      "limite": 1
+    },
+    "Number 62: Galaxy-Eyes Prime Photon Dragon": {
+      "limite": 2
+    },
+    "Number 90: Galaxy-Eyes Photon Lord": {
+      "limite": 2
+    },
+    "Photon Hand": {
+      "limite": 1
+    },
+    "Double Cipher": {
+      "limite": 1
+    },
+    "Eternal Galaxy": {
+      "limite": 1
+    },
+    "Dimensional Ascension": {
       "limite": 1
     }
   }

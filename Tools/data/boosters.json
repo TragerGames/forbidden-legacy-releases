@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/boosters_tematicos.json",
-  "versao": "1796909772",
+  "versao": "1796949899",
   "boosters": [
     {
       "id": "tipo_warrior",
@@ -9844,20 +9844,776 @@
       "nome_en": "Dragons of the Cosmos",
       "nome_es": "Dragons of the Cosmos",
       "nome_vi": "Dragons of the Cosmos",
-      "desc_pt": "",
-      "desc_en": "",
-      "desc_es": "",
-      "desc_vi": "",
+      "desc_pt": "Edição especial e temporária dos dragões lendários: os Blue-Eyes com os Phantom Beasts, o Chaos MAX, o suporte with Eyes of Blue e o campo Endless Darkness, e os Galaxy-Eyes com os Photon, os Cipher, os Tachyon e os Numbers que dominam o campo com o Marcador Fóton. Depois que o evento terminar, essas cartas deixam a circulação temporária e passam a poder aparecer no torneio.",
+      "desc_en": "A special, time-limited edition of the legendary dragons: the Blue-Eyes with the Phantom Beasts, Chaos MAX, the with Eyes of Blue support and the Endless Darkness field, and the Galaxy-Eyes with the Photon, Cipher, Tachyon and Number monsters that rule the field with Photon Counters. When the event ends, these cards leave temporary circulation and become eligible for tournament rewards.",
+      "desc_es": "Edición especial y temporal de los dragones legendarios: los Blue-Eyes con las Phantom Beasts, el Chaos MAX, el soporte with Eyes of Blue y el campo Endless Darkness, y los Galaxy-Eyes con los Photon, los Cipher, los Tachyon y los Number que dominan el campo con el Contador Fotón. Cuando el evento termine, estas cartas dejarán la circulación temporal y podrán aparecer como premio del torneo.",
+      "desc_vi": "Phiên bản đặc biệt có thời hạn của những con rồng huyền thoại: các Blue-Eyes cùng Phantom Beast, Chaos MAX, dòng hỗ trợ with Eyes of Blue và sân Endless Darkness, cùng các Galaxy-Eyes với Photon, Cipher, Tachyon và Number thống trị sân đấu bằng Photon Counter. Khi sự kiện kết thúc, các lá bài này rời khỏi lưu hành tạm thời và có thể xuất hiện làm phần thưởng giải đấu.",
       "cor": "#2563a8",
       "custo_souls": 250,
       "evento": true,
       "duracao_dias": 30,
       "garantia_ur_aberturas": 10,
       "imagem": "img/boosters/booster-dragons-of-the-cosmos.webp",
-      "total_tema": 0,
-      "cartas_tema": [],
-      "em_breve": true,
-      "estreia_utc": "2026-12-16 14:30:00"
+      "total_tema": 119,
+      "cartas_tema": [
+        {
+          "nome": "Blue-Eyes Alternative Ultimate Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_alternative_ultimate_dragon",
+          "atk": "4500",
+          "def": "3800"
+        },
+        {
+          "nome": "Blue-Eyes Alternative White Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_alternative_white_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Blue-Eyes Alternative White Dragon, the Guided Phantom Beast",
+          "raridade": "UR",
+          "slug": "blue-eyes_alternative_white_dragon_the_guided_phantom_beast",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Blue-Eyes Chaos Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_chaos_dragon",
+          "atk": "3000",
+          "def": "0"
+        },
+        {
+          "nome": "Blue-Eyes Chaos MAX Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_chaos_max_dragon",
+          "atk": "4000",
+          "def": "0"
+        },
+        {
+          "nome": "Blue-Eyes Chaos MAXIMUM Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_chaos_maximum_dragon",
+          "atk": "4000",
+          "def": "0"
+        },
+        {
+          "nome": "Blue-Eyes Jet Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_jet_dragon",
+          "atk": "3000",
+          "def": "0"
+        },
+        {
+          "nome": "Blue-Eyes Shining Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_shining_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Blue-Eyes Toon Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_toon_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Blue-Eyes Twin Burst Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_twin_burst_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Blue-Eyes Tyrant Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_tyrant_dragon",
+          "atk": "3400",
+          "def": "2900"
+        },
+        {
+          "nome": "Blue-Eyes Ultimate Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_ultimate_dragon",
+          "atk": "4500",
+          "def": "3800"
+        },
+        {
+          "nome": "Blue-Eyes Ultimate Dragon, the God-Surpassing Servant",
+          "raridade": "UR",
+          "slug": "blue-eyes_ultimate_dragon_the_god-surpassing_servant",
+          "atk": "4500",
+          "def": "3800"
+        },
+        {
+          "nome": "Blue-Eyes Ultimate Spirit Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_ultimate_spirit_dragon",
+          "atk": "3500",
+          "def": "4000"
+        },
+        {
+          "nome": "Blue-Eyes White Dragon, the White Phantom Beast",
+          "raridade": "UR",
+          "slug": "blue-eyes_white_dragon_the_white_phantom_beast",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Blue-eyes White Dragon",
+          "raridade": "UR",
+          "slug": "blue-eyes_white_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Burst Stream of Destruction",
+          "raridade": "UR",
+          "slug": "burst_stream_of_destruction"
+        },
+        {
+          "nome": "Chaos Form",
+          "raridade": "UR",
+          "slug": "chaos_form"
+        },
+        {
+          "nome": "Chronicle Magician",
+          "raridade": "UR",
+          "slug": "chronicle_magician",
+          "atk": "2500",
+          "def": "2500"
+        },
+        {
+          "nome": "Deep-Eyes White Dragon",
+          "raridade": "UR",
+          "slug": "deep-eyes_white_dragon",
+          "atk": "????",
+          "def": "????"
+        },
+        {
+          "nome": "Deep-Eyes White Dragon, the Blue Abyss",
+          "raridade": "UR",
+          "slug": "deep-eyes_white_dragon_the_blue_abyss",
+          "atk": "????",
+          "def": "????"
+        },
+        {
+          "nome": "Destined Rivals",
+          "raridade": "UR",
+          "slug": "destined_rivals"
+        },
+        {
+          "nome": "Dimensional Ascension",
+          "raridade": "UR",
+          "slug": "dimensional_ascension"
+        },
+        {
+          "nome": "Double Cipher",
+          "raridade": "UR",
+          "slug": "double_cipher"
+        },
+        {
+          "nome": "Endless Darkness",
+          "raridade": "UR",
+          "slug": "endless_darkness"
+        },
+        {
+          "nome": "Eternal Galaxy",
+          "raridade": "UR",
+          "slug": "eternal_galaxy"
+        },
+        {
+          "nome": "Galaxy Expedition",
+          "raridade": "UR",
+          "slug": "galaxy_expedition"
+        },
+        {
+          "nome": "Galaxy-Eyes Afterglow Dragon",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_afterglow_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Galaxy-Eyes Antimatter Dragon",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_antimatter_dragon",
+          "atk": "4000",
+          "def": "0"
+        },
+        {
+          "nome": "Galaxy-Eyes Cipher Blade Dragon",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_cipher_blade_dragon",
+          "atk": "3200",
+          "def": "2800"
+        },
+        {
+          "nome": "Galaxy-Eyes Cipher Dragon",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_cipher_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Galaxy-Eyes Cipher X Dragon",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_cipher_x_dragon",
+          "atk": "4000",
+          "def": "3000"
+        },
+        {
+          "nome": "Galaxy-Eyes Full Armor Photon Dragon",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_full_armor_photon_dragon",
+          "atk": "4000",
+          "def": "3500"
+        },
+        {
+          "nome": "Galaxy-Eyes Photon Dragon",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_photon_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Galaxy-Eyes Tachyon Primal",
+          "raridade": "UR",
+          "slug": "galaxy-eyes_tachyon_primal",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Heart of the Blue-Eyes",
+          "raridade": "UR",
+          "slug": "heart_of_the_blue-eyes",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Hyper Galaxy",
+          "raridade": "UR",
+          "slug": "hyper_galaxy"
+        },
+        {
+          "nome": "Majesty of the White Dragons",
+          "raridade": "UR",
+          "slug": "majesty_of_the_white_dragons"
+        },
+        {
+          "nome": "Malefic Blue-Eyes White Dragon",
+          "raridade": "UR",
+          "slug": "malefic_blue-eyes_white_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Neo Blue-Eyes Hyper Ultimate Dragon",
+          "raridade": "UR",
+          "slug": "neo_blue-eyes_hyper_ultimate_dragon",
+          "atk": "4500",
+          "def": "3800"
+        },
+        {
+          "nome": "Neo Blue-Eyes Ultimate Dragon",
+          "raridade": "UR",
+          "slug": "neo_blue-eyes_ultimate_dragon",
+          "atk": "4500",
+          "def": "3800"
+        },
+        {
+          "nome": "Neo Chaos Form",
+          "raridade": "UR",
+          "slug": "neo_chaos_form"
+        },
+        {
+          "nome": "Neo Galaxy-Eyes Cipher Dragon",
+          "raridade": "UR",
+          "slug": "neo_galaxy-eyes_cipher_dragon",
+          "atk": "4500",
+          "def": "3000"
+        },
+        {
+          "nome": "Neo Galaxy-Eyes Photon Dragon",
+          "raridade": "UR",
+          "slug": "neo_galaxy-eyes_photon_dragon",
+          "atk": "4500",
+          "def": "3000"
+        },
+        {
+          "nome": "Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+          "raridade": "UR",
+          "slug": "neo_galaxy-eyes_photon_dragon_-_photon_howling",
+          "atk": "4500",
+          "def": "3000"
+        },
+        {
+          "nome": "Neutron Blast",
+          "raridade": "UR",
+          "slug": "neutron_blast"
+        },
+        {
+          "nome": "Number 107: Galaxy-Eyes Tachyon Dragon",
+          "raridade": "UR",
+          "slug": "number_107_galaxy-eyes_tachyon_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Number 38: Hope Harbinger Dragon Titanic Galaxy",
+          "raridade": "UR",
+          "slug": "number_38_hope_harbinger_dragon_titanic_galaxy",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Number 62: Galaxy-Eyes Prime Photon Dragon",
+          "raridade": "UR",
+          "slug": "number_62_galaxy-eyes_prime_photon_dragon",
+          "atk": "4000",
+          "def": "3000"
+        },
+        {
+          "nome": "Number 90: Galaxy-Eyes Photon Lord",
+          "raridade": "UR",
+          "slug": "number_90_galaxy-eyes_photon_lord",
+          "atk": "2500",
+          "def": "3000"
+        },
+        {
+          "nome": "Number 95: Galaxy-Eyes Dark Matter Dragon",
+          "raridade": "UR",
+          "slug": "number_95_galaxy-eyes_dark_matter_dragon",
+          "atk": "4000",
+          "def": "0"
+        },
+        {
+          "nome": "Number C107: Neo Galaxy-Eyes Tachyon Dragon",
+          "raridade": "UR",
+          "slug": "number_c107_neo_galaxy-eyes_tachyon_dragon",
+          "atk": "4500",
+          "def": "3000"
+        },
+        {
+          "nome": "Number C62: Neo Galaxy-Eyes Prime Photon Dragon",
+          "raridade": "UR",
+          "slug": "number_c62_neo_galaxy-eyes_prime_photon_dragon",
+          "atk": "4000",
+          "def": "3000"
+        },
+        {
+          "nome": "Photon Current",
+          "raridade": "UR",
+          "slug": "photon_current"
+        },
+        {
+          "nome": "Photon Hand",
+          "raridade": "UR",
+          "slug": "photon_hand"
+        },
+        {
+          "nome": "Rage with Eyes of Blue",
+          "raridade": "UR",
+          "slug": "rage_with_eyes_of_blue"
+        },
+        {
+          "nome": "Roar of the Blue-Eyed Dragons",
+          "raridade": "UR",
+          "slug": "roar_of_the_blue-eyed_dragons"
+        },
+        {
+          "nome": "The Ultimate Creature of Destruction",
+          "raridade": "UR",
+          "slug": "the_ultimate_creature_of_destruction"
+        },
+        {
+          "nome": "True Light",
+          "raridade": "UR",
+          "slug": "true_light"
+        },
+        {
+          "nome": "Ultimate Fusion",
+          "raridade": "UR",
+          "slug": "ultimate_fusion"
+        },
+        {
+          "nome": "Assault Slash Wyvern",
+          "raridade": "SR",
+          "slug": "assault_slash_wyvern",
+          "atk": "1800",
+          "def": "1000"
+        },
+        {
+          "nome": "Azure-Eyes Silver Dragon",
+          "raridade": "SR",
+          "slug": "azure-eyes_silver_dragon",
+          "atk": "2500",
+          "def": "3000"
+        },
+        {
+          "nome": "Bingo Machine, Go!!!",
+          "raridade": "SR",
+          "slug": "bingo_machine_go"
+        },
+        {
+          "nome": "Blue-Eyes Abyss Dragon",
+          "raridade": "SR",
+          "slug": "blue-eyes_abyss_dragon",
+          "atk": "2500",
+          "def": "2500"
+        },
+        {
+          "nome": "Blue-Eyes Solid Dragon",
+          "raridade": "SR",
+          "slug": "blue-eyes_solid_dragon",
+          "atk": "2500",
+          "def": "2000"
+        },
+        {
+          "nome": "Blue-Eyes Spirit Dragon",
+          "raridade": "SR",
+          "slug": "blue-eyes_spirit_dragon",
+          "atk": "2500",
+          "def": "3000"
+        },
+        {
+          "nome": "Cipher Bit",
+          "raridade": "SR",
+          "slug": "cipher_bit"
+        },
+        {
+          "nome": "Cipher Spectrum",
+          "raridade": "SR",
+          "slug": "cipher_spectrum"
+        },
+        {
+          "nome": "Galactic Spiral Dragon",
+          "raridade": "SR",
+          "slug": "galactic_spiral_dragon",
+          "atk": "2500",
+          "def": "2500"
+        },
+        {
+          "nome": "Galaxy Hundred",
+          "raridade": "SR",
+          "slug": "galaxy_hundred"
+        },
+        {
+          "nome": "Galaxy Knight",
+          "raridade": "SR",
+          "slug": "galaxy_knight",
+          "atk": "2800",
+          "def": "2600"
+        },
+        {
+          "nome": "Galaxy Photon Dragon",
+          "raridade": "SR",
+          "slug": "galaxy_photon_dragon",
+          "atk": "2000",
+          "def": "0"
+        },
+        {
+          "nome": "Galaxy Soldier",
+          "raridade": "SR",
+          "slug": "galaxy_soldier",
+          "atk": "2000",
+          "def": "0"
+        },
+        {
+          "nome": "Galaxy War Drake",
+          "raridade": "SR",
+          "slug": "galaxy_war_drake",
+          "atk": "1500",
+          "def": "1000"
+        },
+        {
+          "nome": "Galaxy Zero",
+          "raridade": "SR",
+          "slug": "galaxy_zero"
+        },
+        {
+          "nome": "Galaxy-Eyes Photon Change Dragon",
+          "raridade": "SR",
+          "slug": "galaxy-eyes_photon_change_dragon",
+          "atk": "3000",
+          "def": "2500"
+        },
+        {
+          "nome": "Galaxy-Eyes Solflare Dragon",
+          "raridade": "SR",
+          "slug": "galaxy-eyes_solflare_dragon",
+          "atk": "2000",
+          "def": "0"
+        },
+        {
+          "nome": "Kaibaman",
+          "raridade": "SR",
+          "slug": "kaibaman",
+          "atk": "200",
+          "def": "700"
+        },
+        {
+          "nome": "Krystal Cloud Dragon",
+          "raridade": "SR",
+          "slug": "krystal_cloud_dragon",
+          "atk": "2500",
+          "def": "1000"
+        },
+        {
+          "nome": "Lord of D.",
+          "raridade": "SR",
+          "slug": "lord_of_d",
+          "atk": "1200",
+          "def": "1100"
+        },
+        {
+          "nome": "Lord of the Tachyon Galaxy",
+          "raridade": "SR",
+          "slug": "lord_of_the_tachyon_galaxy"
+        },
+        {
+          "nome": "Majesty with Eyes of Blue",
+          "raridade": "SR",
+          "slug": "majesty_with_eyes_of_blue"
+        },
+        {
+          "nome": "Neo Kaiser Sea Horse",
+          "raridade": "SR",
+          "slug": "neo_kaiser_sea_horse",
+          "atk": "1700",
+          "def": "1650"
+        },
+        {
+          "nome": "Paladin of Photon Dragon",
+          "raridade": "SR",
+          "slug": "paladin_of_photon_dragon",
+          "atk": "1900",
+          "def": "800"
+        },
+        {
+          "nome": "Paladin of White Dragon",
+          "raridade": "SR",
+          "slug": "paladin_of_white_dragon",
+          "atk": "1900",
+          "def": "1200"
+        },
+        {
+          "nome": "Pandemic Infection",
+          "raridade": "SR",
+          "slug": "pandemic_infection"
+        },
+        {
+          "nome": "Photon Caesar",
+          "raridade": "SR",
+          "slug": "photon_caesar",
+          "atk": "2000",
+          "def": "2800"
+        },
+        {
+          "nome": "Photon Change",
+          "raridade": "SR",
+          "slug": "photon_change"
+        },
+        {
+          "nome": "Photon Emperor",
+          "raridade": "SR",
+          "slug": "photon_emperor",
+          "atk": "2800",
+          "def": "1000"
+        },
+        {
+          "nome": "Photon Stream of Destruction",
+          "raridade": "SR",
+          "slug": "photon_stream_of_destruction"
+        },
+        {
+          "nome": "Photon Timestop",
+          "raridade": "SR",
+          "slug": "photon_timestop"
+        },
+        {
+          "nome": "Photon Vanisher",
+          "raridade": "SR",
+          "slug": "photon_vanisher",
+          "atk": "2000",
+          "def": "0"
+        },
+        {
+          "nome": "Photon Wyvern",
+          "raridade": "SR",
+          "slug": "photon_wyvern",
+          "atk": "2500",
+          "def": "2000"
+        },
+        {
+          "nome": "Priestess with Eyes of Blue",
+          "raridade": "SR",
+          "slug": "priestess_with_eyes_of_blue",
+          "atk": "0",
+          "def": "0"
+        },
+        {
+          "nome": "Starliege Lord Galaxion",
+          "raridade": "SR",
+          "slug": "starliege_lord_galaxion",
+          "atk": "2000",
+          "def": "2100"
+        },
+        {
+          "nome": "Starliege Photon Blast Dragon",
+          "raridade": "SR",
+          "slug": "starliege_photon_blast_dragon",
+          "atk": "1800",
+          "def": "2500"
+        },
+        {
+          "nome": "Strength in Unity",
+          "raridade": "SR",
+          "slug": "strength_in_unity"
+        },
+        {
+          "nome": "Tachyon Chaos Hole",
+          "raridade": "SR",
+          "slug": "tachyon_chaos_hole"
+        },
+        {
+          "nome": "Tachyon Spiral Galaxy",
+          "raridade": "SR",
+          "slug": "tachyon_spiral_galaxy"
+        },
+        {
+          "nome": "Tachyon Spiral of Destruction",
+          "raridade": "SR",
+          "slug": "tachyon_spiral_of_destruction"
+        },
+        {
+          "nome": "Tachyon Transmigration",
+          "raridade": "SR",
+          "slug": "tachyon_transmigration"
+        },
+        {
+          "nome": "The White Stone of Ancients",
+          "raridade": "SR",
+          "slug": "the_white_stone_of_ancients",
+          "atk": "600",
+          "def": "500"
+        },
+        {
+          "nome": "The White Stone of Legend",
+          "raridade": "SR",
+          "slug": "the_white_stone_of_legend",
+          "atk": "300",
+          "def": "250"
+        },
+        {
+          "nome": "Vision with Eyes of Blue",
+          "raridade": "SR",
+          "slug": "vision_with_eyes_of_blue"
+        },
+        {
+          "nome": "Chronicle Sorceress",
+          "raridade": "R",
+          "slug": "chronicle_sorceress",
+          "atk": "1250",
+          "def": "1250"
+        },
+        {
+          "nome": "Galaxy Wizard",
+          "raridade": "R",
+          "slug": "galaxy_wizard",
+          "atk": "0",
+          "def": "1800"
+        },
+        {
+          "nome": "Galaxy-Eyes Cloudragon",
+          "raridade": "R",
+          "slug": "galaxy-eyes_cloudragon",
+          "atk": "300",
+          "def": "250"
+        },
+        {
+          "nome": "Kaibaman the Legend",
+          "raridade": "R",
+          "slug": "kaibaman_the_legend",
+          "atk": "200",
+          "def": "700"
+        },
+        {
+          "nome": "Kuriphoton",
+          "raridade": "R",
+          "slug": "kuriphoton",
+          "atk": "300",
+          "def": "200"
+        },
+        {
+          "nome": "Maiden of White",
+          "raridade": "R",
+          "slug": "maiden_of_white",
+          "atk": "0",
+          "def": "0"
+        },
+        {
+          "nome": "Maiden with Eyes of Blue",
+          "raridade": "R",
+          "slug": "maiden_with_eyes_of_blue",
+          "atk": "0",
+          "def": "0"
+        },
+        {
+          "nome": "Master with Eyes of Blue",
+          "raridade": "R",
+          "slug": "master_with_eyes_of_blue",
+          "atk": "300",
+          "def": "1200"
+        },
+        {
+          "nome": "Photon Sanctuary",
+          "raridade": "R",
+          "slug": "photon_sanctuary"
+        },
+        {
+          "nome": "Protector with Eyes of Blue",
+          "raridade": "R",
+          "slug": "protector_with_eyes_of_blue",
+          "atk": "800",
+          "def": "1300"
+        },
+        {
+          "nome": "Sage with Eyes of Blue",
+          "raridade": "R",
+          "slug": "sage_with_eyes_of_blue",
+          "atk": "0",
+          "def": "1500"
+        },
+        {
+          "nome": "Saggi the Dark Sacrifice Clown",
+          "raridade": "R",
+          "slug": "saggi_the_dark_sacrifice_clown",
+          "atk": "600",
+          "def": "1500"
+        },
+        {
+          "nome": "Seventh Tachyon",
+          "raridade": "R",
+          "slug": "seventh_tachyon"
+        },
+        {
+          "nome": "Spirit with Eyes of Blue",
+          "raridade": "R",
+          "slug": "spirit_with_eyes_of_blue",
+          "atk": "300",
+          "def": "0"
+        },
+        {
+          "nome": "Tachyon Cloudragon",
+          "raridade": "R",
+          "slug": "tachyon_cloudragon",
+          "atk": "300",
+          "def": "250"
+        }
+      ]
     }
   ]
 }
