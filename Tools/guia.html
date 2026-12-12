@@ -729,7 +729,7 @@ window.addEventListener('hashchange', function () {
   if (GJ.topicos.some(function (t) { return t.id === id; }) && id !== GJ.atual) gjAbrir(id, true);
 });
 
-fetch('data/guia.json?v=20261205', { cache: 'no-cache' })
+fetch('data/guia.json?v=20261212', { cache: 'no-cache' })
   .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(function (d) {
     GJ.topicos = (d && d.topicos) || [];
