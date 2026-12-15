@@ -231,5 +231,13 @@
       obs.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
     if (BANNER_LIGADO) prepararBanner();
+    /* Tema sazonal (Natal, Halloween, Sao Joao...; 2026-12-15): decoracao do
+       site e Solomon do tema enquanto a promocao estiver no ar. */
+    if (bfAtiva() && bf.tema) {
+      var ts = document.createElement('script');
+      ts.src = 'js/site-tema-promo.js?v=20261215a';
+      ts.onload = function () { if (window.flTemaPromo && bfAtiva()) window.flTemaPromo(bf.tema); };
+      document.head.appendChild(ts);
+    }
   }).catch(function () {});
 })();
