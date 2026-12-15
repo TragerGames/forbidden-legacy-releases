@@ -1,9 +1,11 @@
-/* Black Friday no Founder (2026-11-18, Trager). Liga pela caixinha "Founder" da
-   pagina Black Friday do painel (pagar/admin_black_friday.php); o servidor diz
+/* Promocao no Founder (2026-11-18, Trager; nasceu como Black Friday). O nome
+   da promocao vem do painel (bf.nome, por idioma; 2026-12-15, Trager: promocoes
+   que se repetem de tempos em tempos, cada uma com seu nome). Liga pela caixinha "Founder" da
+   pagina "Promoção" do painel (pagar/admin_black_friday.php); o servidor diz
    o que vale em pagar/black_friday.php e o checkout cobra o mesmo valor.
    Aqui so se pinta o preco: R$ 39,90 / US$ 20 viram "riscado + novo" onde quer
    que aparecam (cartao do Founder, metodos de pagamento, janela do Pix, barras
-   de oferta) e um selo BLACK FRIDAY entra no cartao do Founder. O desenho e
+   de oferta) e um selo com o nome da promocao entra no cartao do Founder. O desenho e
    refeito a cada segundo porque as barras repintam o preco sozinhas; no fim
    da promocao tudo volta ao texto original. A conta repete
    fl_bf_total_centavos(): total - round(total * X / 100), em centavos. */
@@ -15,6 +17,15 @@
   var BRL = 39.90, USD = 20;
   var ALVOS = '.fl-preco-br,.fl-preco-int,.price-amount,.pay-method-price,.pay-method-desc,.pix-amount,#offer-bar-price,.fl-oferta-preco,.pay-stripe-price';
   var bf = null, dif = 0, timer = null;
+
+  /* Nome da promocao no idioma da pagina (o servidor ja manda o padrao generico
+     no idioma que ficou em branco). */
+  function nomePromo() {
+    var l = document.documentElement.getAttribute('data-lang-ativo') || 'pt';
+    var n = (bf && bf.nome) || {};
+    return String(n[l] || n.pt || { pt: 'PROMOÇÃO', en: 'SALE', es: 'PROMOCIÓN', vi: 'KHUYẾN MÃI' }[l] || 'PROMOÇÃO');
+  }
+  function esc(t) { return t.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 
   function agora() { return Math.floor(Date.now() / 1000) + dif; }
   function noAr() {
@@ -63,7 +74,7 @@
         var f = bf.fim_utc ? Math.max(0, bf.fim_utc - agora()) : 0;
         var d = Math.floor(f / 86400), h = Math.floor(f % 86400 / 3600), m = Math.floor(f % 3600 / 60), s = f % 60;
         var dd = function (n) { return (n < 10 ? '0' : '') + n; };
-        var htmlSelo = '<b>BLACK FRIDAY</b><i>-' + bf.pct + '%</i>' +
+        var htmlSelo = '<b>' + esc(nomePromo().toUpperCase()) + '</b><i>-' + bf.pct + '%</i>' +
           (bf.fim_utc ? '<span>' + (d > 0 ? d + 'd ' : '') + dd(h) + ':' + dd(m) + ':' + dd(s) + '</span>' : '');
         /* so mexe no DOM quando muda: o observador de mutacoes chama pintar() */
         if (selo.dataset.html !== htmlSelo) { selo.dataset.html = htmlSelo; selo.innerHTML = htmlSelo; }
@@ -82,9 +93,9 @@
   document.head.appendChild(css);
 
 
-  /* ── AVISO AO ENTRAR (2026-11-18, Trager): janela da Black Friday com X para
+  /* ── AVISO AO ENTRAR (2026-11-18, Trager): janela da promocao com X para
      fechar, nos 4 idiomas (segue o idioma escolhido no site). Aparece uma vez
-     por visita (sessao do navegador) enquanto a Black Friday estiver no ar.
+     por visita (sessao do navegador) enquanto a promocao estiver no ar.
      Imagem: a mesma do pop-up do jogo (pagar/promo_popup.php), se houver. */
   var BANNER_TXT = {
     pt: { t: 'em todo o site', s: '{O} com {P}% de desconto até {D}. Souls, Stars, Tickets e cartas UR continuam iguais: só o preço cai.', souls: 'Ver pacotes de Souls', founder: 'Quero o Founder', fim: 'Termina em', fechar: 'Fechar' },
@@ -137,7 +148,7 @@
     banner.querySelector('.fl-bfb-caixa').innerHTML =
       '<button type="button" class="fl-bfb-x" aria-label="' + x.fechar + '">✕</button>' +
       (bannerImg ? '<img class="fl-bfb-img" src="' + bannerImg + '" alt="" width="600" height="760">' : '') +
-      '<div class="fl-bfb-corpo"><div class="fl-bfb-selo">BLACK FRIDAY</div>' +
+      '<div class="fl-bfb-corpo"><div class="fl-bfb-selo">' + esc(nomePromo().toUpperCase()) + '</div>' +
       '<div class="fl-bfb-tit"><b>-' + bf.pct + '%</b> ' + x.t + '</div>' +
       '<p>' + x.s.replace('{O}', oQue(l)).replace('{P}', bf.pct).replace('{D}', dataFim(l)) + '</p>' +
       '<div class="fl-bfb-relogio"><small>' + x.fim + '</small><span></span></div>' +
@@ -186,7 +197,7 @@
     banner.className = 'fl-bfb';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-modal', 'true');
-    banner.setAttribute('aria-label', 'Black Friday');
+    banner.setAttribute('aria-label', nomePromo());
     banner.innerHTML = '<div class="fl-bfb-caixa"></div>';
     banner.addEventListener('click', function (e) { if (e.target === banner) fecharBanner(); });
     document.body.appendChild(banner);
@@ -194,7 +205,7 @@
     document.addEventListener('keydown', escBanner);
     requestAnimationFrame(function () { if (banner) banner.classList.add('on'); });
     setInterval(relogioBanner, 1000);
-    new MutationObserver(desenharBanner).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang-ativo'] });
+    new MutationObserver(function () { desenharBanner(); var sl = document.getElementById('fl-bf-selo'); if (sl) sl.dataset.html = ''; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang-ativo'] });
   }
   function prepararBanner() {
     if (!bfAtiva()) return;
@@ -215,7 +226,7 @@
       pintar(); timer = setInterval(pintar, 1000);
       /* As barras de oferta repintam o preco sozinhas (rolagem, troca de regiao).
          O observador repinta na mesma hora, antes de a tela desenhar, para nao
-         piscar entre o preco cheio e o da Black Friday. */
+         piscar entre o preco cheio e o da promocao. */
       var obs = new MutationObserver(function () { if (noAr()) pintar(); else obs.disconnect(); });
       obs.observe(document.body, { childList: true, subtree: true, characterData: true });
     }

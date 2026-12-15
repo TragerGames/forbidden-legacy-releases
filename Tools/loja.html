@@ -1284,8 +1284,9 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 .lv-pack-nome{position:absolute;left:6px;right:6px;bottom:9px;text-align:center;font:clamp(11px,1.05vw,13.5px)/1.15 var(--lv-item);color:#fff7e3;text-shadow:0 1px 3px rgba(0,0,0,.8);text-wrap:balance}
 .lv-fita{position:absolute;right:-3px;top:17px;font:12px/1 var(--lv-titulo);letter-spacing:.08em;padding:4px 7px 3px 8px;border-radius:3px 0 0 3px;color:#0f0f12;background:linear-gradient(90deg,#ffd6f5,#b9f3ff 35%,#fff0a8 70%,#ffc4c4);box-shadow:0 2px 6px rgba(0,0,0,.45)}
 .lv-pack-preco{font:17px/1 var(--lv-titulo);letter-spacing:.04em;color:var(--lv-ouro-luz)}
-/* Black Friday (2026-11-18): faixa com contagem e preco riscado. Liga pelo painel
-   (pagar/admin_black_friday.php); some sozinha no fim. */
+/* Promocao (2026-11-18, nasceu como Black Friday): faixa com o nome da promocao,
+   contagem e preco riscado. Liga pelo painel (pagar/admin_black_friday.php,
+   "Promoção"); some sozinha no fim. */
 .lv-bf{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:10px 0 2px;padding:10px 14px;border-radius:12px;text-align:left;
   background:linear-gradient(100deg,#0b0b0d 0%,#18120a 55%,#0b0b0d 100%);border:1px solid var(--lv-ouro-vivo);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 26px rgba(240,195,90,.22)}
 .lv-bf[hidden]{display:none}
@@ -1419,7 +1420,7 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
   </div>
 </nav>
 <script src="js/site-nav.js?v=20261205a"></script>
-<script src="js/site-oferta.js?v=20261118b"></script>
+<script src="js/site-oferta.js?v=20261215a"></script>
 
 <!-- MOBILE NAV BAR -->
 <div class="mobile-nav-bar" id="mobile-nav-bar">
@@ -1451,7 +1452,7 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
         <p data-lang="pt">Toda compra leva +50% de Souls de bônus. A partir do Anel, cartas UR garantidas.</p><p data-lang="en">Every purchase comes with +50% bonus Souls. From the Ring up, guaranteed UR cards.</p><p data-lang="es">Toda compra lleva +50% de Souls de bono. Desde el Anillo, cartas UR garantizadas.</p><p data-lang="vi">Mọi đơn đều được thưởng thêm 50% Souls. Từ gói Nhẫn trở lên có thẻ UR chắc chắn.</p>
       </div>
       <div class="lv-bf" id="lv-bf" hidden>
-        <span class="lv-bf-selo">BLACK FRIDAY</span>
+        <span class="lv-bf-selo" id="lv-bf-selo">PROMOÇÃO</span>
         <span class="lv-bf-pct" id="lv-bf-pct"></span>
         <span class="lv-bf-txt" id="lv-bf-txt"></span>
         <span class="lv-bf-relogio" id="lv-bf-relogio"></span>
@@ -1804,7 +1805,7 @@ const QTD_MAX = 10;
 // +50% de Souls de bônus em TODOS os pacotes (mesma regra do backend em souls_config.php).
 const SOULS_BONUS_PCT = 0.5;
 function totalSoulsFor(p){ return Math.round(p.souls*(1+SOULS_BONUS_PCT)); }
-/* ── BLACK FRIDAY (2026-11-18) ── o servidor (pagar/black_friday.php) diz se ha
+/* ── PROMOCAO (2026-11-18, nasceu como Black Friday) ── o servidor (pagar/black_friday.php) diz se ha
    desconto no ar; o checkout confere de novo e cobra o mesmo valor. A conta do
    total repete fl_bf_total_centavos() (e a do cupom do Stripe): desconta
    round(total * X / 100) do total em centavos. */
@@ -1838,6 +1839,8 @@ function bfAtualizarFaixa(){
     return;
   }
   faixa.hidden=false;
+  var nomes=FL_BF.nome||{}, l=langAtual();
+  document.getElementById('lv-bf-selo').textContent=String(nomes[l]||nomes.pt||t4('PROMOÇÃO','SALE','PROMOCIÓN','KHUYẾN MÃI')).toUpperCase();
   var todos=!(FL_BF.pacotes && FL_BF.pacotes.length);
   document.getElementById('lv-bf-pct').textContent='-'+FL_BF.pct+'%';
   document.getElementById('lv-bf-txt').textContent=todos
@@ -2368,7 +2371,7 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
     el.addEventListener('change',()=>localStorage.setItem('fl_form_'+id,el.value));
   });
   applyRegionMode(); // aplica o palpite pelo fuso já na carga, sem esperar a API
-  bfCarregar(); // Black Friday: desconto do painel, se houver
+  bfCarregar(); // promocao: desconto do painel, se houver
   fetch('https://api.country.is/').then(r=>r.json()).then(d=>{
     window._flIsBR=((d.country||'BR').toUpperCase()==='BR');
     if(!saved&&!window._flIsBR) setLang('en',false);
@@ -2710,7 +2713,7 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
       /* preco na moeda DO METODO, direto do PACKS — sem duplicar valor */
       var v=el.querySelector('.pay-valor');
       if(v && typeof selected!=='undefined'){
-        /* com Black Friday no ar, precoHTML ja risca o cheio e mostra o descontado */
+        /* com promocao no ar, precoHTML ja risca o cheio e mostra o descontado */
         var qq = (typeof quantidade!=='undefined' ? quantidade : 1);
         v.innerHTML = precoHTML(selected, qq, m.moeda==='BRL')
                     + ((typeof quantidade!=='undefined' && quantidade>1) ? ' <i>×'+quantidade+'</i>' : '');

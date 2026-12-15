@@ -82,11 +82,11 @@
     '<button type="button" class="fl-oferta-x" aria-label="Fechar">✕</button>';
   (document.body || document.documentElement).appendChild(barra);
 
-  /* Black Friday no Founder: js/site-bf.js risca o preco da barra quando o painel
+  /* Promocao no Founder: js/site-bf.js risca o preco da barra quando o painel
      liga o desconto (todas as paginas com esta barra carregam o script). */
   if (!window.__flBfFounder) {
     var bfs = document.createElement('script');
-    bfs.src = 'js/site-bf.js?v=20261118d';
+    bfs.src = 'js/site-bf.js?v=20261215a';
     bfs.defer = true;
     document.head.appendChild(bfs);
   }
