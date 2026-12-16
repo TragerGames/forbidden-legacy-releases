@@ -428,6 +428,26 @@ nav#nav{background:rgba(7,8,15,.97);border-bottom-color:var(--border)}
 .sp-bug .field textarea.sp-log{min-height:80px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
 .sp-freq{display:flex;flex-wrap:wrap;gap:8px}
 .sp-req{color:var(--gold2);margin-left:4px}
+/* item de grid: sem isto o nome comprido do log (nowrap) esticava a pagina no celular */
+#sp-principal,#sp-lado{min-width:0}
+.sp-zona{border:1px dashed rgba(233,185,73,.45);background:rgba(233,185,73,.03);padding:14px;transition:background .15s,border-color .15s}
+.sp-zona.sobre{background:rgba(233,185,73,.1);border-color:var(--gold)}
+.sp-zona-topo{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sp-zona-bt{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid rgba(233,185,73,.55);color:var(--gold2);background:rgba(233,185,73,.08);font:600 13px 'Inter',sans-serif;cursor:pointer}
+.sp-zona-bt:hover{background:rgba(233,185,73,.16)}
+.sp-zona-bt:focus-within{outline:2px solid var(--gold3);outline-offset:2px}
+.sp-zona-bt input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sp-zona-dica{font-size:12.5px;color:#8b867d;line-height:1.5;flex:1;min-width:180px}
+.sp-zona-dica code{font-size:11.5px;color:#d8d2c4;word-break:break-all}
+.sp-minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.sp-mini{position:relative;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.14);background:#050408;overflow:hidden}
+.sp-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-x{position:absolute;top:3px;right:3px;width:24px;height:24px;border:none;border-radius:50%;background:rgba(6,3,10,.85);color:#fff;font-size:13px;line-height:24px;text-align:center;cursor:pointer;padding:0}
+.sp-x:hover,.sp-x:focus-visible{background:#c0503a}
+.sp-arq{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 10px;border:1px solid rgba(255,255,255,.14);font-size:13px;color:#d8d2c4}
+.sp-arq span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-arq .sp-x{position:static;flex:none}
+.sp-zona-erro{margin-top:8px;font-size:12.5px;color:#e8ad99}
 .sp-anexos{margin:0 0 18px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(233,185,73,.06);font-size:13.5px;line-height:1.6;color:#bcb6aa}
 .sp-anexos b{color:#f4f1ea;font-weight:600}
 .sp-anexos ul{margin:6px 0 0 18px;padding:0}
@@ -749,16 +769,20 @@ var SP_EXTRA = {
     lbl_aconteceu: 'O que aconteceu', ph_aconteceu: 'O que você fez, passo a passo, e o que aconteceu.',
     lbl_esperado: 'O que deveria acontecer', ph_esperado: 'O que você esperava, pelo texto da carta ou pela regra.',
     lbl_freq: 'Acontece sempre?', freq_sempre: 'Sim', freq_asvezes: 'Às vezes', freq_uma: 'Só uma vez',
-    lbl_anexo: 'Link do print ou vídeo', ph_anexo: 'Link do Imgur, Google Drive, YouTube…',
-    lbl_log: 'Log do duelo', ph_log: 'Cole aqui o log copiado no jogo.',
+    lbl_anexo: 'Link de vídeo', ph_anexo: 'YouTube, Google Drive…',
+    lbl_log: 'Log do duelo (colar)', ph_log: 'Cole aqui o log copiado na tela de resultado.',
+    prints_h: 'Prints da tela', prints_bt: 'Escolher imagens', prints_dica: 'Até 5 imagens. Também dá para arrastar ou colar (Ctrl+V) aqui.',
+    logj_h: 'Log do jogo', logj_bt: 'Escolher arquivo de log', logj_dica: 'No PC: abra o Explorador de Arquivos, cole <code>%APPDATA%\\Godot\\app_userdata\\Forbidden Legacy\\logs</code> na barra de endereço e escolha o <b>godot.log</b>.',
+    remover: 'Remover', prints_max: 'No máximo 5 imagens.', prints_tipo: 'Só dá para anexar imagem (JPG, PNG, GIF ou WEBP).', logj_tipo: 'O log precisa ser um arquivo de texto (.log ou .txt).', logj_cortado: 'O log era grande: vai só o final dele, que é onde fica o erro.',
+    erro_anexo: 'Um dos anexos não foi aceito: {d}', erro_anexo_grande: 'Os anexos ficaram grandes demais. Tire uma imagem e tente de novo.',
     anexos_h: 'Anexos ajudam muito',
-    anexo1: '<b>Print ou vídeo</b> da tela no momento do erro. Aqui não dá para anexar arquivo: cole um link abaixo, ou poste no canal de bugs do Discord citando o protocolo que você vai receber.',
-    anexo2: '<b>Log do duelo:</b> na tela de resultado, toque em <b>LOG DO DUELO</b> → <b>COPIAR</b> e cole no campo de log.',
+    anexo1: '<b>Print</b> da tela no momento do erro: anexe no espaço de prints abaixo. Vídeo, cole o link.',
+    anexo2: '<b>Log do duelo:</b> na tela de resultado, toque em <b>LOG DO DUELO</b> → <b>COPIAR</b> e cole no campo do log do duelo. No PC, anexe também o arquivo <b>godot.log</b>.',
     anexo3: '<b>O jogo fechou ou travou?</b> Ao abrir o jogo de novo, aceite <b>ENVIAR RELATÓRIO DE FALHA</b> (chega direto para nós) e diga a hora aproximada no campo do que aconteceu.',
     erro_versao: 'Diga a versão do jogo. Ela aparece no canto da tela do menu.',
     erro_onde: 'Escolha onde aconteceu.',
     erro_total: 'O texto todo passou de {max} caracteres. Encurte o log (o final dele basta).',
-    ok_bug_anexo: 'Tem print ou vídeo? Poste no canal de bugs do Discord citando este protocolo.',
+    ok_bug_anexo: 'Tem um vídeo? Poste no canal de bugs do Discord citando este protocolo.',
     lbl_assunto: 'Assunto', assunto_vazio: 'Escolha…',
     assunto_founder_ativar: 'Ativar o Founder', assunto_founder_souls: 'Cadê os 500 Souls do Founder?', assunto_souls_compra: 'Comprei Souls e o código não chegou', assunto_souls_resgate: 'Não consigo resgatar um código de Souls', assunto_dispositivos: 'Acabaram as vagas de aparelho', assunto_outro: 'Outro problema de compra',
     lbl_email_compra: 'E-mail usado na compra', ph_email_compra: 'se for diferente do seu e-mail acima',
@@ -780,16 +804,20 @@ var SP_EXTRA = {
     lbl_aconteceu: 'What happened', ph_aconteceu: 'What you did, step by step, and what happened.',
     lbl_esperado: 'What should happen', ph_esperado: 'What you expected from the card text or the rule.',
     lbl_freq: 'Does it always happen?', freq_sempre: 'Yes', freq_asvezes: 'Sometimes', freq_uma: 'Only once',
-    lbl_anexo: 'Screenshot or video link', ph_anexo: 'Imgur, Google Drive, YouTube link…',
-    lbl_log: 'Duel log', ph_log: 'Paste the log you copied in the game.',
+    lbl_anexo: 'Video link', ph_anexo: 'YouTube, Google Drive…',
+    lbl_log: 'Duel log (paste)', ph_log: 'Paste the log you copied on the result screen.',
+    prints_h: 'Screenshots', prints_bt: 'Choose images', prints_dica: 'Up to 5 images. You can also drag them or paste (Ctrl+V) here.',
+    logj_h: 'Game log', logj_bt: 'Choose log file', logj_dica: 'On PC: open File Explorer, paste <code>%APPDATA%\\Godot\\app_userdata\\Forbidden Legacy\\logs</code> in the address bar and pick <b>godot.log</b>.',
+    remover: 'Remove', prints_max: 'Up to 5 images.', prints_tipo: 'Only images can be attached (JPG, PNG, GIF or WEBP).', logj_tipo: 'The log must be a text file (.log or .txt).', logj_cortado: 'The log was big: only its end goes, which is where the error is.',
+    erro_anexo: 'One of the attachments was not accepted: {d}', erro_anexo_grande: 'The attachments are too big. Remove an image and try again.',
     anexos_h: 'Attachments help a lot',
-    anexo1: '<b>Screenshot or video</b> of the screen when the bug happened. Files cannot be attached here: paste a link below, or post it in the Discord bug channel with the ticket number you will get.',
-    anexo2: '<b>Duel log:</b> on the result screen, tap <b>DUEL LOG</b> → <b>COPY</b> and paste it in the log field.',
+    anexo1: '<b>Screenshot</b> of the screen when the bug happened: attach it in the screenshots space below. For a video, paste the link.',
+    anexo2: '<b>Duel log:</b> on the result screen, tap <b>DUEL LOG</b> → <b>COPY</b> and paste it in the duel log field. On PC, also attach the <b>godot.log</b> file.',
     anexo3: '<b>Did the game close or freeze?</b> When you open the game again, accept <b>SEND FAILURE REPORT</b> (it comes straight to us) and tell us roughly what time it happened.',
     erro_versao: 'Tell us the game version. It is shown in the corner of the menu screen.',
     erro_onde: 'Choose where it happened.',
     erro_total: 'The whole text is over {max} characters. Shorten the log (its end is enough).',
-    ok_bug_anexo: 'Got a screenshot or video? Post it in the Discord bug channel with this ticket number.',
+    ok_bug_anexo: 'Got a video? Post it in the Discord bug channel with this ticket number.',
     lbl_assunto: 'Topic', assunto_vazio: 'Choose…',
     assunto_founder_ativar: 'Activate Founder', assunto_founder_souls: 'Where are my 500 Founder Souls?', assunto_souls_compra: 'I bought Souls and the code did not arrive', assunto_souls_resgate: 'I cannot redeem a Souls code', assunto_dispositivos: 'No device slots left', assunto_outro: 'Other purchase problem',
     lbl_email_compra: 'Email used to buy', ph_email_compra: 'if it is different from your email above',
@@ -811,16 +839,20 @@ var SP_EXTRA = {
     lbl_aconteceu: 'Qué pasó', ph_aconteceu: 'Qué hiciste, paso a paso, y qué pasó.',
     lbl_esperado: 'Qué debería pasar', ph_esperado: 'Lo que esperabas según el texto de la carta o la regla.',
     lbl_freq: '¿Pasa siempre?', freq_sempre: 'Sí', freq_asvezes: 'A veces', freq_uma: 'Solo una vez',
-    lbl_anexo: 'Enlace de la captura o video', ph_anexo: 'Enlace de Imgur, Google Drive, YouTube…',
-    lbl_log: 'Log del duelo', ph_log: 'Pega aquí el log copiado en el juego.',
+    lbl_anexo: 'Enlace de video', ph_anexo: 'YouTube, Google Drive…',
+    lbl_log: 'Log del duelo (pegar)', ph_log: 'Pega aquí el log copiado en la pantalla de resultado.',
+    prints_h: 'Capturas de pantalla', prints_bt: 'Elegir imágenes', prints_dica: 'Hasta 5 imágenes. También puedes arrastrarlas o pegarlas (Ctrl+V) aquí.',
+    logj_h: 'Log del juego', logj_bt: 'Elegir archivo de log', logj_dica: 'En PC: abre el Explorador de archivos, pega <code>%APPDATA%\\Godot\\app_userdata\\Forbidden Legacy\\logs</code> en la barra de dirección y elige <b>godot.log</b>.',
+    remover: 'Quitar', prints_max: 'Hasta 5 imágenes.', prints_tipo: 'Solo se pueden adjuntar imágenes (JPG, PNG, GIF o WEBP).', logj_tipo: 'El log debe ser un archivo de texto (.log o .txt).', logj_cortado: 'El log era grande: va solo el final, que es donde está el error.',
+    erro_anexo: 'Uno de los adjuntos no fue aceptado: {d}', erro_anexo_grande: 'Los adjuntos son demasiado grandes. Quita una imagen e inténtalo de nuevo.',
     anexos_h: 'Los adjuntos ayudan mucho',
-    anexo1: '<b>Captura o video</b> de la pantalla en el momento del error. Aquí no se pueden adjuntar archivos: pega un enlace abajo, o publícalo en el canal de bugs del Discord con el protocolo que vas a recibir.',
-    anexo2: '<b>Log del duelo:</b> en la pantalla de resultado, toca <b>LOG DEL DUELO</b> → <b>COPIAR</b> y pégalo en el campo del log.',
+    anexo1: '<b>Captura</b> de la pantalla en el momento del error: adjúntala en el espacio de capturas de abajo. Para un video, pega el enlace.',
+    anexo2: '<b>Log del duelo:</b> en la pantalla de resultado, toca <b>LOG DEL DUELO</b> → <b>COPIAR</b> y pégalo en el campo del log del duelo. En PC, adjunta también el archivo <b>godot.log</b>.',
     anexo3: '<b>¿El juego se cerró o se congeló?</b> Al abrir el juego de nuevo, acepta <b>ENVIAR INFORME DE FALLO</b> (nos llega directo) y di la hora aproximada.',
     erro_versao: 'Indica la versión del juego. Aparece en la esquina del menú.',
     erro_onde: 'Elige dónde pasó.',
     erro_total: 'El texto completo supera los {max} caracteres. Acorta el log (basta con el final).',
-    ok_bug_anexo: '¿Tienes captura o video? Publícalo en el canal de bugs del Discord con este protocolo.',
+    ok_bug_anexo: '¿Tienes un video? Publícalo en el canal de bugs del Discord con este protocolo.',
     lbl_assunto: 'Asunto', assunto_vazio: 'Elige…',
     assunto_founder_ativar: 'Activar Founder', assunto_founder_souls: '¿Dónde están los 500 Souls del Founder?', assunto_souls_compra: 'Compré Souls y no llegó el código', assunto_souls_resgate: 'No puedo canjear un código de Souls', assunto_dispositivos: 'Se acabaron los cupos de dispositivo', assunto_outro: 'Otro problema de compra',
     lbl_email_compra: 'Correo usado en la compra', ph_email_compra: 'si es distinto de tu correo de arriba',
@@ -842,16 +874,20 @@ var SP_EXTRA = {
     lbl_aconteceu: 'Chuyện gì đã xảy ra', ph_aconteceu: 'Bạn đã làm gì, từng bước, và chuyện gì xảy ra.',
     lbl_esperado: 'Đáng lẽ phải xảy ra gì', ph_esperado: 'Điều bạn mong đợi theo nội dung lá bài hoặc luật.',
     lbl_freq: 'Có luôn xảy ra không?', freq_sempre: 'Có', freq_asvezes: 'Thỉnh thoảng', freq_uma: 'Chỉ một lần',
-    lbl_anexo: 'Link ảnh chụp hoặc video', ph_anexo: 'Link Imgur, Google Drive, YouTube…',
-    lbl_log: 'Nhật ký trận đấu', ph_log: 'Dán nhật ký đã sao chép trong game.',
+    lbl_anexo: 'Link video', ph_anexo: 'YouTube, Google Drive…',
+    lbl_log: 'Nhật ký trận đấu (dán)', ph_log: 'Dán nhật ký đã sao chép ở màn hình kết quả.',
+    prints_h: 'Ảnh chụp màn hình', prints_bt: 'Chọn ảnh', prints_dica: 'Tối đa 5 ảnh. Bạn cũng có thể kéo thả hoặc dán (Ctrl+V) vào đây.',
+    logj_h: 'Nhật ký game', logj_bt: 'Chọn tệp nhật ký', logj_dica: 'Trên PC: mở File Explorer, dán <code>%APPDATA%\\Godot\\app_userdata\\Forbidden Legacy\\logs</code> vào thanh địa chỉ rồi chọn <b>godot.log</b>.',
+    remover: 'Gỡ', prints_max: 'Tối đa 5 ảnh.', prints_tipo: 'Chỉ đính kèm được ảnh (JPG, PNG, GIF hoặc WEBP).', logj_tipo: 'Nhật ký phải là tệp văn bản (.log hoặc .txt).', logj_cortado: 'Nhật ký quá lớn: chỉ gửi phần cuối, nơi có lỗi.',
+    erro_anexo: 'Một tệp đính kèm không được chấp nhận: {d}', erro_anexo_grande: 'Tệp đính kèm quá lớn. Hãy bỏ bớt một ảnh rồi thử lại.',
     anexos_h: 'Tệp đính kèm giúp rất nhiều',
-    anexo1: '<b>Ảnh chụp hoặc video</b> màn hình lúc lỗi xảy ra. Ở đây không đính kèm tệp được: dán link bên dưới, hoặc đăng vào kênh báo lỗi trên Discord kèm mã phiếu bạn sẽ nhận.',
-    anexo2: '<b>Nhật ký trận đấu:</b> ở màn hình kết quả, chạm <b>NHẬT KÝ TRẬN</b> → <b>SAO CHÉP</b> rồi dán vào ô nhật ký.',
+    anexo1: '<b>Ảnh chụp</b> màn hình lúc lỗi xảy ra: đính kèm vào ô ảnh chụp bên dưới. Với video, hãy dán link.',
+    anexo2: '<b>Nhật ký trận đấu:</b> ở màn hình kết quả, chạm <b>NHẬT KÝ TRẬN</b> → <b>SAO CHÉP</b> rồi dán vào ô nhật ký trận đấu. Trên PC, hãy đính kèm thêm tệp <b>godot.log</b>.',
     anexo3: '<b>Game bị tắt hoặc treo?</b> Khi mở lại game, hãy đồng ý <b>GỬI BÁO CÁO LỖI</b> (gửi thẳng tới chúng tôi) và cho biết khoảng mấy giờ.',
     erro_versao: 'Hãy cho biết phiên bản game. Nó hiện ở góc màn hình menu.',
     erro_onde: 'Hãy chọn nơi xảy ra.',
     erro_total: 'Toàn bộ nội dung vượt quá {max} ký tự. Hãy rút ngắn nhật ký (phần cuối là đủ).',
-    ok_bug_anexo: 'Có ảnh chụp hoặc video? Đăng vào kênh báo lỗi trên Discord kèm mã phiếu này.',
+    ok_bug_anexo: 'Có video? Đăng vào kênh báo lỗi trên Discord kèm mã phiếu này.',
     lbl_assunto: 'Chủ đề', assunto_vazio: 'Chọn…',
     assunto_founder_ativar: 'Kích hoạt Founder', assunto_founder_souls: '500 Souls của Founder ở đâu?', assunto_souls_compra: 'Đã mua Souls nhưng chưa nhận mã', assunto_souls_resgate: 'Không đổi được mã Souls', assunto_dispositivos: 'Hết lượt thiết bị', assunto_outro: 'Vấn đề mua hàng khác',
     lbl_email_compra: 'Email đã dùng để mua', ph_email_compra: 'nếu khác email ở trên',
@@ -879,6 +915,7 @@ var SP = {
   etapa: 'form', tipo: 'duvida', email: '', nome: '', plataforma: '', codigo: '', mensagem: '',
   erros: {}, avisoChave: '', enviando: false, protocolo: '', aberto_em: Date.now(),
   bug: { versao: '', modelo: '', onde: '', cartas: '', esperado: '', freq: '', anexo: '', log: '' },
+  prints: [], logArq: null, anexoErro: '',
   pag: { assunto: '', email_compra: '' }, enviadoTipo: ''
 };
 
@@ -947,8 +984,8 @@ function spBlocoBug(parte) {
   if (parte === 'fim') return '<div class="sp-bug">' +
     spCampo('sp-esperado', 'lbl_esperado', opc, '<textarea id="sp-esperado" maxlength="1500" placeholder="' + spEsc(spTx('ph_esperado')) + '">' + spEsc(b.esperado) + '</textarea>') +
     '<div class="sp-anexos"><b>📎 ' + spTx('anexos_h') + '</b><ul><li>' + spTx('anexo1') + '</li><li>' + spTx('anexo2') + '</li><li>' + spTx('anexo3') + '</li></ul></div>' +
+    spZonaPrints() + spZonaLog() +
     spCampo('sp-anexo', 'lbl_anexo', opc, '<input id="sp-anexo" type="url" inputmode="url" maxlength="300" placeholder="' + spEsc(spTx('ph_anexo')) + '" value="' + spEsc(b.anexo) + '">') +
-    spCampo('sp-log', 'lbl_log', opc, '<textarea id="sp-log" class="sp-log" spellcheck="false" placeholder="' + spEsc(spTx('ph_log')) + '">' + spEsc(b.log) + '</textarea>') +
   '</div>';
   return '<div class="sp-bug"><div class="sp-bug-h">🐞 ' + spTx('bug_h') + '</div>' +
     '<div class="sp-linha">' +
@@ -962,6 +999,128 @@ function spBlocoBug(parte) {
     '<div class="field"><label id="sp-freq-lbl">' + spTx('lbl_freq') + opc + '</label><div class="sp-freq" role="radiogroup" aria-labelledby="sp-freq-lbl">' + freq + '</div></div>' +
   '</div>';
 }
+/* == ANEXOS DO BUG (2026-12-16, pedido do Trager: "um espaco pra prints e
+   o log do jogo, um espaco pra cada") ======================================
+   Vao para /pagar/suporte_enviar_anexos.php junto do formulario. Print grande
+   encolhe AQUI antes de subir (lado maior 1920 px, JPEG 0.85): celular tira
+   foto de 4-12 MB e o servidor aceita 4 MB por imagem e 7 MB juntas. Log maior
+   que o teto vai so' o FINAL, que e' onde fica o erro. */
+var SP_PRINTS_MAX = 5, SP_PRINT_LADO = 1920, SP_PRINT_LEVE_B = 1200 * 1024, SP_LOG_MAX_B = 1900 * 1024;
+function spZonaPrints() {
+  var opc = ' <span class="sp-opc">' + spTx('opcional') + '</span>';
+  var minis = SP.prints.map(function (p, i) {
+    return '<div class="sp-mini"><img src="' + p.url + '" alt="' + spEsc(p.nome) + '"><button type="button" class="sp-x" data-tira-print="' + i + '" aria-label="' + spEsc(spTx('remover') + ' ' + p.nome) + '">✕</button></div>';
+  }).join('');
+  return '<div class="field"><label id="sp-prints-lbl">🖼 ' + spTx('prints_h') + opc + '</label>' +
+    '<div class="sp-zona" id="sp-zona-prints" tabindex="-1" aria-labelledby="sp-prints-lbl">' +
+      '<div class="sp-zona-topo">' +
+        (SP.prints.length < SP_PRINTS_MAX ? '<label class="sp-zona-bt">＋ ' + spTx('prints_bt') + '<input type="file" id="sp-prints" accept="image/png,image/jpeg,image/gif,image/webp" multiple></label>' : '') +
+        '<span class="sp-zona-dica">' + spTx('prints_dica') + ' (' + SP.prints.length + '/' + SP_PRINTS_MAX + ')</span>' +
+      '</div>' +
+      (minis ? '<div class="sp-minis">' + minis + '</div>' : '') +
+      (SP.anexoErro && SP.anexoErro.campo === 'prints' ? '<div class="sp-zona-erro" role="alert">' + SP.anexoErro.txt + '</div>' : '') +
+    '</div></div>';
+}
+function spZonaLog() {
+  var opc = ' <span class="sp-opc">' + spTx('opcional') + '</span>', a = SP.logArq;
+  return '<div class="field"><label id="sp-logj-lbl">📄 ' + spTx('logj_h') + opc + '</label>' +
+    '<div class="sp-zona" id="sp-zona-log" tabindex="-1" aria-labelledby="sp-logj-lbl">' +
+      '<div class="sp-zona-topo">' +
+        (a ? '' : '<label class="sp-zona-bt">＋ ' + spTx('logj_bt') + '<input type="file" id="sp-logj" accept=".log,.txt,text/plain"></label>') +
+        '<span class="sp-zona-dica">' + spTx('logj_dica') + '</span>' +
+      '</div>' +
+      (a ? '<div class="sp-arq"><span>📄 ' + spEsc(a.nome) + ' · ' + spKb(a.blob.size) + (a.cortado ? ' · ' + spTx('logj_cortado') : '') + '</span><button type="button" class="sp-x" id="sp-tira-log" aria-label="' + spEsc(spTx('remover')) + '">✕</button></div>' : '') +
+      (SP.anexoErro && SP.anexoErro.campo === 'log' ? '<div class="sp-zona-erro" role="alert">' + SP.anexoErro.txt + '</div>' : '') +
+      '<div class="field" style="margin:14px 0 0"><label for="sp-log">' + spTx('lbl_log') + opc + '</label>' +
+        '<textarea id="sp-log" class="sp-log" spellcheck="false" placeholder="' + spEsc(spTx('ph_log')) + '">' + spEsc(SP.bug.log) + '</textarea></div>' +
+    '</div></div>';
+}
+function spKb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function spLimparAnexos() {
+  SP.prints.forEach(function (p) { try { URL.revokeObjectURL(p.url); } catch (e) {} });
+  SP.prints = []; SP.logArq = null; SP.anexoErro = '';
+}
+/* Encolhe a imagem quando precisa. GIF fica como veio (perderia a animacao). */
+function spPreparaPrint(f) {
+  return new Promise(function (ok) {
+    var leve = f.size <= SP_PRINT_LEVE_B;
+    if (f.type === 'image/gif') return ok(f);
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, SP_PRINT_LADO / Math.max(w, h));
+      if (leve && k === 1) { URL.revokeObjectURL(url); return ok(f); }
+      var c = document.createElement('canvas');
+      c.width = Math.round(w * k); c.height = Math.round(h * k);
+      var g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { ok(b && b.size < f.size ? new File([b], (f.name || 'print').replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : f); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); ok(null); };
+    img.src = url;
+  });
+}
+function spAddPrints(lista) {
+  spLerCampos(); SP.anexoErro = '';
+  var arq = Array.prototype.filter.call(lista || [], function (f) { return f && f.size; });
+  var ruins = arq.filter(function (f) { return !/^image\/(png|jpeg|gif|webp)$/.test(f.type); });
+  arq = arq.filter(function (f) { return ruins.indexOf(f) < 0; });
+  if (ruins.length) SP.anexoErro = { campo: 'prints', txt: spTx('prints_tipo') };
+  var vagas = SP_PRINTS_MAX - SP.prints.length;
+  if (arq.length > vagas) { arq = arq.slice(0, Math.max(0, vagas)); SP.anexoErro = { campo: 'prints', txt: spTx('prints_max') }; }
+  if (!arq.length) { spRender(); return; }
+  Promise.all(arq.map(spPreparaPrint)).then(function (prontos) {
+    prontos.forEach(function (f, i) {
+      if (!f) { SP.anexoErro = { campo: 'prints', txt: spTx('prints_tipo') }; return; }
+      if (SP.prints.length >= SP_PRINTS_MAX) return;
+      SP.prints.push({ blob: f, nome: arq[i].name || 'print', url: URL.createObjectURL(f) });
+    });
+    spRender();
+    var z = document.getElementById('sp-zona-prints'); if (z) z.focus();
+  });
+}
+function spAddLog(f) {
+  spLerCampos(); SP.anexoErro = '';
+  if (!f) return;
+  if (!/\.(log|txt)$/i.test(f.name || '') && f.type && f.type.indexOf('text/') !== 0) {
+    SP.anexoErro = { campo: 'log', txt: spTx('logj_tipo') }; spRender(); return;
+  }
+  var cortado = f.size > SP_LOG_MAX_B;
+  var blob = cortado ? f.slice(f.size - SP_LOG_MAX_B, f.size, 'text/plain') : f;
+  blob.text().then(function (txt) {
+    if (txt.indexOf('\u0000') >= 0) { SP.anexoErro = { campo: 'log', txt: spTx('logj_tipo') }; spRender(); return; }
+    /* O corte pode cair no meio de uma linha (ou de um acento): comeca na proxima linha. */
+    if (cortado) { var q = txt.indexOf('\n'); txt = '[...]\n' + (q >= 0 ? txt.slice(q + 1) : txt); }
+    SP.logArq = { nome: f.name || 'godot.log', blob: cortado ? new Blob([txt], { type: 'text/plain' }) : f, cortado: cortado };
+    spRender();
+    var z = document.getElementById('sp-zona-log'); if (z) z.focus();
+  }).catch(function () { SP.anexoErro = { campo: 'log', txt: spTx('logj_tipo') }; spRender(); });
+}
+function spTemAnexos() { return SP.tipo === 'bug' && (SP.prints.length > 0 || !!SP.logArq); }
+function spPostAnexos(corpo) {
+  var fd = new FormData();
+  fd.append('dados', JSON.stringify(corpo));
+  SP.prints.forEach(function (p) { fd.append('prints[]', p.blob, p.nome.replace(/\.[^.]+$/, '') + (p.blob.type === 'image/jpeg' ? '.jpg' : '')); });
+  if (SP.logArq) fd.append('log', SP.logArq.blob, SP.logArq.nome);
+  return fetch('/pagar/suporte_enviar_anexos.php', { method: 'POST', body: fd, cache: 'no-store' })
+    .then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        d = (d && typeof d === 'object') ? d : {};
+        if (!r.ok && !d.erro) d.erro = r.status === 413 ? 'grande_demais' : 'erro_servidor';
+        if (r.status === 413 && !d.campo) d.campo = 'prints';
+        return d;
+      });
+    })
+    .catch(function () { return { ok: false, erro: 'rede' }; });
+}
+
+/* Colar (Ctrl+V) um print copiado: vale em qualquer ponto do formulario de bug. */
+document.addEventListener('paste', function (e) {
+  if (SP.etapa !== 'form' || SP.tipo !== 'bug' || !e.clipboardData) return;
+  var imgs = Array.prototype.filter.call(e.clipboardData.files || [], function (f) { return /^image\//.test(f.type); });
+  if (!imgs.length) return;
+  e.preventDefault(); spAddPrints(imgs);
+});
+
 function spBlocoPag() {
   var p = SP.pag, opc = ' <span class="sp-opc">' + spTx('opcional') + '</span>';
   var ops = [''].concat(SP_ASSUNTOS).map(function (a) {
@@ -1150,7 +1309,7 @@ function spLigar() {
         return;
       }
       SP.enviando = true; spRender();
-      spPost({
+      (spTemAnexos() ? spPostAnexos : spPost)({
         tipo: SP.tipo, email: SP.email, nome: SP.nome, codigo: SP.codigo,
         plataforma: SP.plataforma, mensagem: spMontarMensagem(),
         idioma: (typeof langAtual === 'function') ? langAtual() : 'pt',
@@ -1160,11 +1319,14 @@ function spLigar() {
         SP.enviando = false;
         if (d.ok) {
           SP.etapa = 'ok'; SP.protocolo = d.protocolo || ''; SP.enviadoTipo = SP.tipo;
+          spLimparAnexos();
           spRender();
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-        if (d.erro === 'dados_invalidos' && d.campo === 'email') SP.erros = { email: 'erro_email' };
+        if (d.erro === 'anexo_invalido') SP.anexoErro = { campo: d.campo === 'log' ? 'log' : 'prints', txt: spTx('erro_anexo', { d: spEsc(d.detalhe || '') }) };
+        else if (d.erro === 'grande_demais' && d.campo === 'prints') SP.anexoErro = { campo: 'prints', txt: spTx('erro_anexo_grande') };
+        else if (d.erro === 'dados_invalidos' && d.campo === 'email') SP.erros = { email: 'erro_email' };
         else if (d.erro === 'dados_invalidos' && d.campo === 'codigo') SP.erros = { codigo: 'erro_codigo' };
         else if (d.erro === 'dados_invalidos' && d.campo === 'mensagem') SP.erros = { mensagem: 'erro_msg_curta' };
         else if (d.erro === 'grande_demais') SP.erros = { mensagem: 'erro_msg_longa' };
@@ -1173,6 +1335,27 @@ function spLigar() {
       });
     });
   }
+  var ipr = document.getElementById('sp-prints');
+  if (ipr) ipr.addEventListener('change', function () { spAddPrints(ipr.files); });
+  var ilg = document.getElementById('sp-logj');
+  if (ilg) ilg.addEventListener('change', function () { spAddLog(ilg.files[0]); });
+  document.querySelectorAll('[data-tira-print]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      spLerCampos();
+      var p = SP.prints.splice(+b.getAttribute('data-tira-print'), 1)[0];
+      if (p) try { URL.revokeObjectURL(p.url); } catch (e) {}
+      SP.anexoErro = ''; spRender();
+      var z = document.getElementById('sp-zona-prints'); if (z) z.focus();
+    });
+  });
+  var tl = document.getElementById('sp-tira-log');
+  if (tl) tl.addEventListener('click', function () { spLerCampos(); SP.logArq = null; SP.anexoErro = ''; spRender(); var z = document.getElementById('sp-zona-log'); if (z) z.focus(); });
+  [['sp-zona-prints', function (fs) { spAddPrints(fs); }], ['sp-zona-log', function (fs) { spAddLog(fs[0]); }]].forEach(function (par) {
+    var z = document.getElementById(par[0]); if (!z) return;
+    ['dragenter', 'dragover'].forEach(function (t) { z.addEventListener(t, function (e) { e.preventDefault(); z.classList.add('sobre'); }); });
+    z.addEventListener('dragleave', function (e) { if (!z.contains(e.relatedTarget)) z.classList.remove('sobre'); });
+    z.addEventListener('drop', function (e) { e.preventDefault(); z.classList.remove('sobre'); if (e.dataTransfer && e.dataTransfer.files.length) par[1](e.dataTransfer.files); });
+  });
   var ip = document.getElementById('sp-ir-pag');
   if (ip) ip.addEventListener('click', function () {
     spLerCampos(); SP.tipo = 'pagamento'; SP.erros = {}; spRender();
@@ -1182,6 +1365,7 @@ function spLigar() {
   if (o) o.addEventListener('click', function () {
     SP.etapa = 'form'; SP.mensagem = ''; SP.protocolo = ''; SP.erros = {}; SP.avisoChave = '';
     SP.bug = { versao: SP.bug.versao, modelo: SP.bug.modelo, onde: '', cartas: '', esperado: '', freq: '', anexo: '', log: '' };
+    spLimparAnexos();
     SP.pag = { assunto: '', email_compra: SP.pag.email_compra };
     SP.aberto_em = Date.now();
     spRender();
