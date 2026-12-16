@@ -2377,8 +2377,24 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
     if(!saved&&!window._flIsBR) setLang('en',false);
     else applyRegionMode();
   }).catch(()=>{applyRegionMode();}); // falhou: fica o palpite pelo fuso
+  // Pergunta ao servidor pela venda do cartao do MP (status_pix.php serve Pix e
+  // cartao: busca o pagamento no MP pela referencia e entrega se aprovado).
+  // Tenta por ate 1 minuto, porque o MP pode levar alguns segundos para aprovar.
+  function flMpConferirVenda(ref){
+    if(!/^MP-[0-9]{6}-[0-9A-F]{12}$/.test(ref)) return;
+    let n=0;
+    const tentar=()=>{ if(++n<=12) setTimeout(conferir,5000); };
+    const conferir=()=>fetch('/pagar/status_pix.php?txid='+encodeURIComponent(ref),{cache:'no-store'})
+      .then(r=>r.json()).then(d=>{ if(!d||(d.status!=='pago'&&d.status!=='expirado')) tentar(); })
+      .catch(tentar);
+    conferir();
+  }
   const p=new URLSearchParams(location.search);
   if(p.get('stripe_ok')==='1'||p.get('asaas_ok')==='1'){
+    // Cartao do Mercado Pago (2026-12-16): o MP volta com ?external_reference=MP-...
+    // Se o aviso do MP nao chegar ao servidor, esta consulta entrega o codigo
+    // (mesma regra do webhook, com trava contra entrega em dobro).
+    flMpConferirVenda(p.get('external_reference')||'');
     alert(t('Pagamento confirmado. Código de Souls enviado por email.','Payment confirmed. Soul code sent by email.'));
     if(typeof fbq==='function'){
       const isBR=(typeof regionIsBR==='function')?regionIsBR():true;
