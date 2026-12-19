@@ -21,6 +21,14 @@
       "imagem_pt": "https://forbiddenlegacy.com.br/parceiro/continent_of_legend_pt.webp",
       "imagem_en": "https://forbiddenlegacy.com.br/parceiro/continent_of_legend_en.webp",
       "versao": "1"
+    },
+    {
+      "ativo": true,
+      "nome": "Dragon Wish",
+      "link": "https://dragonwish.com.br/j/ygo-launcher",
+      "imagem_pt": "https://forbiddenlegacy.com.br/parceiro/dragon_wish.webp",
+      "imagem_en": "https://forbiddenlegacy.com.br/parceiro/dragon_wish.webp",
+      "versao": "1"
     }
   ]
 }
