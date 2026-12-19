@@ -427,6 +427,19 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 .cv-peca b{display:block;color:#f4e6c8;font-size:.78rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
 .cv-peca small{display:block;color:#a99f8c;font-size:.68rem}
 .cv-peca .cv-bonus{color:#7ee2a8;font-size:.68rem}
+/* Espacos de escolha (Monte seu pacote, Moldura + avatar/verso; 2026-12-19) */
+.cv-escolha{margin-top:18px;background:rgba(0,0,0,.28);border:1px solid rgba(233,185,73,.35);border-radius:16px;padding:14px}
+.cv-escolha h3{font-family:'Cinzel',serif;color:var(--gold3);font-size:1.05rem;margin:0 0 4px}
+.cv-slot{margin-top:12px}
+.cv-slot h4{margin:0 0 8px;color:#e8d9b8;font-size:.92rem}
+.cv-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.cv-op{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(0,0,0,.35);border:2px solid transparent;border-radius:12px;padding:6px;text-align:center;min-width:0}
+.cv-op:hover,.cv-op:focus-visible{border-color:rgba(233,185,73,.6)}
+.cv-op[aria-pressed="true"]{border-color:var(--gold);background:rgba(233,185,73,.14)}
+.cv-op[disabled]{opacity:.4;cursor:not-allowed}
+.cv-op img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.cv-op b{display:block;color:#f4e6c8;font-size:.74rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.cv-op .cv-bonus{display:block;color:#7ee2a8;font-size:.64rem}
 .cv-nome{font-family:'Cinzel',serif;color:var(--gold3);font-size:1.15rem;margin:0}
 .cv-frase{color:#cbbfa8;font-size:.86rem;margin:0}
 .cv-extras{color:#e8d9b8;font-size:.84rem}
@@ -1514,6 +1527,7 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
   <h2 id="cv-titulo"><span data-lang="pt">Cosméticos de fim de ano</span><span data-lang="en">Year-end cosmetics</span><span data-lang="es">Cosméticos de fin de año</span><span data-lang="vi">Vật phẩm cuối năm</span></h2>
   <p class="cv-sub"><span data-lang="pt">Molduras, avatares e outras peças para o seu perfil. Você recebe um código por e-mail e resgata no CARD SHOP do jogo.</span><span data-lang="en">Frames, avatars and other pieces for your profile. You get a code by email and redeem it in the game's CARD SHOP.</span><span data-lang="es">Marcos, avatares y otras piezas para tu perfil. Recibes un código por correo y lo canjeas en el CARD SHOP del juego.</span><span data-lang="vi">Khung, avatar và các vật phẩm khác cho hồ sơ. Bạn nhận mã qua email và đổi tại CARD SHOP trong game.</span></p>
   <div class="cv-grade" id="cv-grade"></div>
+  <div class="cv-escolha" id="cv-escolha" hidden aria-live="polite"></div>
   <div class="cv-card av-card" id="av-card" hidden>
     <div>
       <div class="av-circ" id="av-circ"><span data-lang="pt">Sua imagem aparece aqui</span><span data-lang="en">Your image shows here</span><span data-lang="es">Tu imagen aparece aquí</span><span data-lang="vi">Ảnh của bạn hiện ở đây</span></div>
@@ -2328,9 +2342,21 @@ function updateSummary(){
   if(typeof window.flAtualizarPagamentos==='function') window.flAtualizarPagamentos();
 }
 
+/* Peca ja' comprada por este Codigo do Jogador (servidor responde 409): pergunta e repete. */
+var flConfirmarRepetidas=false;
+function flRepetidas(data, repetir){
+  if(!data||!Array.isArray(data.repetidas)||!data.repetidas.length) return false;
+  if(confirm(t4('Você já comprou: ','You already bought: ','Ya compraste: ','Bạn đã mua: ')+data.repetidas.join(', ')+'.\n'+t4('Comprar mesmo assim?','Buy anyway?','¿Comprar de todos modos?','Vẫn mua?'))){
+    flConfirmarRepetidas=true; var d=formData(); flConfirmarRepetidas=false; repetir(d);
+  }
+  return true;
+}
 function formData(){
   return{
     produto:'souls',pacote_id:selected.id,quantidade:quantidade,
+    /* Monte seu pacote: a escolha de cada espaco (o servidor confere de novo). */
+    escolhas:(selected&&selected.slots&&selected.slots.length)?selected.escolhas.slice():undefined,
+    confirmar_repetidas:!!flConfirmarRepetidas,
     codigo_jogo:document.getElementById('player-code').value.trim(),
     player_code:document.getElementById('player-code').value.trim(),
     email:document.getElementById('email').value.trim(),
@@ -2346,6 +2372,11 @@ function validate(d){
   if(!d.nome){alert(t('Informe seu nome.','Enter your name.'));return false;}
   if(!d.dispositivo){alert(t('Selecione o dispositivo.','Select your device.'));return false;}
   if(!flExigirAceiteTermos())return false;
+  if(selected&&selected.slots&&selected.slots.length&&selected.escolhas.some(function(x){return !x;})){
+    alert(t4('Escolha uma peça em cada espaço do pacote.','Pick one piece for each slot of the pack.','Elige una pieza para cada espacio del paquete.','Hãy chọn một vật phẩm cho mỗi ô của gói.'));
+    var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'});
+    return false;
+  }
   const q=quantidade, nome=nomePack(selected)+(q>1?' ×'+q:'');
   const conteudo=[lvSoulsBaseTexto(selected, q)];
   if(selected.stars) conteudo.push(lvNum(selected.stars*q)+' Stars');
@@ -2386,7 +2417,7 @@ async function asaasPay(d){
   const cpf=(document.getElementById('cpf')?.value??'').trim();
   if(cpf.replace(/\D/g,'').length!==11){alert(t('CPF obrigatório para cartão.','CPF required for card.'));document.getElementById('cpf')?.focus();return;}
   const btn=document.getElementById('paybtn');btn.disabled=true;btn.textContent=t('Processando...','Processing...');
-  try{const res=await fetch('/pagar/asaas_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,cpf,produto:'souls',pacote_id:selected.id,origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
+  try{const res=await fetch('/pagar/asaas_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,cpf,produto:'souls',pacote_id:selected.id,origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else if(res.status===409&&flRepetidas(data,function(nd){btn.disabled=!STORE_ENABLED;applyRegionMode();asaasPay(nd);}))return;else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
   btn.disabled=!STORE_ENABLED;applyRegionMode();
 }
 async function stripePay(d){
@@ -2403,6 +2434,7 @@ async function pixPay(d){
   try{
     const res=await fetch('/pagar/criar_pix.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,origem:flOrigem(),idioma:flIdioma()})});
     const data=await res.json();
+    if(res.status===409&&flRepetidas(data,function(nd){pixPay(nd);})){return;}
     if(!res.ok||data.erro){document.getElementById('pix-status').textContent=data.erro||t('Erro.','Error.');return;}
     pixTxid=data.txid;const pix=data.pixCopiaECola||'';
     document.getElementById('pix-copy').value=pix;
@@ -2909,6 +2941,9 @@ function flExigirAceiteTermos() {
   function extrasTexto(p){
     var e=[];
     if(p.pecas.length) e.push(p.pecas.length+' '+(p.pecas.length===1?t4('peça','piece','pieza','vật phẩm'):t4('peças','pieces','piezas','vật phẩm')));
+    if(p.slots&&p.slots.length) e.push(t4('você escolhe ','you pick ','eliges ','bạn chọn ')+p.slots.map(function(s,k){
+      var esc=p.escolhas&&p.escolhas[k]; var op=esc&&s.opcoes.find(function(o){return o.item===esc;});
+      return op?lvPecaNome(op):rotuloTipo(s.tipo).toLowerCase(); }).join(' + '));
     if(p.souls) e.push(lvNum(p.souls)+' Souls');
     if(p.stars) e.push(lvNum(p.stars)+' Stars');
     /* Tickets da janela DESAFIOS do jogo (2026-12-19): caem na conta ao resgatar. */
@@ -2918,6 +2953,30 @@ function flExigirAceiteTermos() {
     if(p.tickets) e.push(p.tickets+' '+(p.tickets===1?t4('Ticket de Boost','Boost Ticket','Ticket de Boost','Vé Boost'):t4('Tickets de Boost','Boost Tickets','Tickets de Boost','Vé Boost')));
     if(p.ur) e.push(p.ur+' '+(p.ur===1?t4('UR aleatória','random UR','UR aleatoria','UR ngẫu nhiên'):t4('URs aleatórias','random URs','URs aleatorias','UR ngẫu nhiên')));
     return e.join(' + ');
+  }
+  /* Espacos de escolha do pacote selecionado: uma grade por espaco. A mesma peca
+     nao entra em dois espacos (o servidor tambem recusa). */
+  function renderEscolha(){
+    var box=document.getElementById('cv-escolha'); if(!box) return;
+    var p=(selected&&selected.cosm&&selected.slots&&selected.slots.length)?selected:null;
+    box.hidden=!p; if(!p){ box.innerHTML=''; return; }
+    var titulo={moldura:['Escolha a moldura','Pick the frame','Elige el marco','Chọn khung'],avatar:['Escolha o avatar','Pick the avatar','Elige el avatar','Chọn avatar'],verso:['Escolha o verso','Pick the card sleeve','Elige el reverso','Chọn mặt sau thẻ']};
+    box.innerHTML='<h3>'+esc(nomePack(p))+'</h3><p class="cv-frase">'+esc(t4('Monte o seu: escolha uma peça em cada espaço.','Build yours: pick one piece for each slot.','Arma el tuyo: elige una pieza para cada espacio.','Tự chọn: mỗi ô một vật phẩm.'))+'</p>'+
+      p.slots.map(function(s,k){
+        return '<div class="cv-slot" role="group" aria-label="'+esc((titulo[s.tipo]||[s.tipo,s.tipo,s.tipo,s.tipo])[lvIdx()])+'"><h4>'+esc((titulo[s.tipo]||[s.tipo,s.tipo,s.tipo,s.tipo])[lvIdx()])+'</h4><div class="cv-ops">'+
+          s.opcoes.map(function(o){
+            var usado=p.escolhas.some(function(x,j){return j!==k&&x===o.item;});
+            return '<button type="button" class="cv-op" data-slot="'+k+'" data-item="'+esc(o.item)+'" aria-pressed="'+(p.escolhas[k]===o.item?'true':'false')+'"'+(usado?' disabled':'')+'>'+
+              (o.img?'<img src="'+esc(o.img)+'" alt="" loading="lazy">':'')+'<b>'+esc(lvPecaNome(o))+'</b>'+(lvPecaBonus(o)?'<span class="cv-bonus">'+esc(lvPecaBonus(o))+'</span>':'')+'</button>';
+          }).join('')+'</div></div>';
+      }).join('');
+    box.querySelectorAll('.cv-op').forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=+b.dataset.slot; p.escolhas[k]=(p.escolhas[k]===b.dataset.item)?'':b.dataset.item;
+        renderEscolha(); updateSummary();
+        var nb=box.querySelector('.cv-op[data-slot="'+k+'"][data-item="'+b.dataset.item.replace(/"/g,'')+'"]'); if(nb) nb.focus();
+      });
+    });
   }
   function fimTexto(p){
     if(!p.fim) return '';
@@ -2930,19 +2989,20 @@ function flExigirAceiteTermos() {
     var avc=document.getElementById('av-card'); sec.hidden=!COSM.length && (!avc || avc.hidden);
     g.innerHTML=COSM.map(function(p){
       return '<article class="cv-card'+(selected&&selected.id===p.id?' ativo':'')+'">'+
-        '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+'</div>'+
+        '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
         '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
         '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
         '<div class="cv-rodape"><div><div class="cv-preco">'+formatBRL(p.brlNum)+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
         '<button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button></div></article>';
     }).join('');
+    renderEscolha();
     g.querySelectorAll('[data-cv]').forEach(function(b){
       b.addEventListener('click',function(){
         var p=COSM.find(function(x){return x.id===b.dataset.cv;}); if(!p) return;
         quantidade=1; selected=p;
         renderPacks(); updateSummary(); render();
         lvFalar({tipo:'pack', chave:p.id});
-        var alvo=document.getElementById('packs'); if(alvo) alvo.scrollIntoView({behavior:'smooth',block:'start'});
+        var alvo=document.getElementById(p.slots&&p.slots.length?'cv-escolha':'packs'); if(alvo) alvo.scrollIntoView({behavior:'smooth',block:'start'});
       });
     });
   }
@@ -3051,6 +3111,7 @@ function flExigirAceiteTermos() {
         tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0),
         brlNum:parseFloat(p.brl)||0, usdNum:0, br:formatBRL(parseFloat(p.brl)||0), usd:'—',
         nome:[n,n,n,n], texto:txt(p.texto), fim:p.fim|0, pecas:p.pecas||[], c1:'#c9a227', c2:'#3a1d4a',
+        slots:(p.slots||[]).filter(function(s){return s&&Array.isArray(s.opcoes);}), escolhas:(p.slots||[]).map(function(){return '';}),
         fala:[n+': '+txt(p.texto||'peças exclusivas de fim de ano para o seu perfil.'), n+': year-end pieces for your profile.', n+': piezas de fin de año para tu perfil.', n+': vật phẩm cuối năm cho hồ sơ của bạn.']};
     });
     /* Extras dos pacotes do Milenio (tickets e moldura): so' o que o servidor
