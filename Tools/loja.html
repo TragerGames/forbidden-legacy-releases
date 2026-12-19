@@ -427,6 +427,8 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
    ficam as miniaturas das pecas. */
 .cv-capa{display:none;width:100%;aspect-ratio:1000/1480;object-fit:cover;border-radius:10px;border:1px solid rgba(233,185,73,.45);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .cv-card.com-capa .cv-capa{display:block}
+/* Capa do avatar personalizado (img/loja/pack_avatar_personalizado.webp). */
+.av-capa{display:block;width:100%;max-width:220px;margin:0 auto 12px;aspect-ratio:1000/1480;object-fit:cover;border-radius:10px;border:1px solid rgba(233,185,73,.45);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .cv-card.com-capa .cv-pecas{display:none}
 .cv-peca{background:rgba(0,0,0,.35);border-radius:12px;padding:6px;text-align:center;min-width:0}
 .cv-peca img{width:100%;aspect-ratio:240/176;object-fit:contain;display:block}
@@ -1547,6 +1549,7 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
   <div class="cv-escolha" id="cv-escolha" hidden aria-live="polite"></div>
   <div class="cv-card av-card" id="av-card" hidden>
     <div>
+      <img class="av-capa" alt="" decoding="async" src="img/loja/pack_avatar_personalizado-360.webp" srcset="img/loja/pack_avatar_personalizado-180.webp 180w, img/loja/pack_avatar_personalizado-360.webp 360w, img/loja/pack_avatar_personalizado.webp 1000w" sizes="(max-width:600px) 60vw, 220px" onerror="this.remove()">
       <div class="av-circ" id="av-circ"><span data-lang="pt">Sua imagem aparece aqui</span><span data-lang="en">Your image shows here</span><span data-lang="es">Tu imagen aparece aquí</span><span data-lang="vi">Ảnh của bạn hiện ở đây</span></div>
       <h3 class="cv-nome" style="text-align:center;margin-top:12px"><span data-lang="pt">Avatar personalizado</span><span data-lang="en">Custom avatar</span><span data-lang="es">Avatar personalizado</span><span data-lang="vi">Avatar tùy chỉnh</span></h3>
       <div class="cv-preco" style="text-align:center" id="av-preco"></div>
