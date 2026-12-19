@@ -422,6 +422,12 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
   border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);min-width:0}
 .cv-card.ativo{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,185,73,.55),0 10px 30px rgba(0,0,0,.4)}
 .cv-pecas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* Capa do pacote (2026-12-19): img/loja/pack_<id>.webp, no padrao do Milenio
+   (scripts/gerar_capas_packs_loja.py). So' aparece depois de carregar; sem arquivo,
+   ficam as miniaturas das pecas. */
+.cv-capa{display:none;width:100%;aspect-ratio:1000/1480;object-fit:cover;border-radius:10px;border:1px solid rgba(233,185,73,.45);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.cv-card.com-capa .cv-capa{display:block}
+.cv-card.com-capa .cv-pecas{display:none}
 .cv-peca{background:rgba(0,0,0,.35);border-radius:12px;padding:6px;text-align:center;min-width:0}
 .cv-peca img{width:100%;aspect-ratio:240/176;object-fit:contain;display:block}
 .cv-peca b{display:block;color:#f4e6c8;font-size:.78rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
@@ -2988,7 +2994,9 @@ function flExigirAceiteTermos() {
     if(!sec||!g) return;
     var avc=document.getElementById('av-card'); sec.hidden=!COSM.length && (!avc || avc.hidden);
     g.innerHTML=COSM.map(function(p){
+      var capa='img/loja/pack_'+encodeURIComponent(p.id);
       return '<article class="cv-card'+(selected&&selected.id===p.id?' ativo':'')+'">'+
+        '<img class="cv-capa" alt="" decoding="async" src="'+capa+'-360.webp" srcset="'+capa+'-180.webp 180w, '+capa+'-360.webp 360w, '+capa+'.webp 1000w" sizes="(max-width:600px) 80vw, 280px">'+
         '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
         '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
         '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
@@ -2996,6 +3004,12 @@ function flExigirAceiteTermos() {
         '<button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button></div></article>';
     }).join('');
     renderEscolha();
+    g.querySelectorAll('.cv-capa').forEach(function(img){
+      var card=img.closest('.cv-card');
+      function pronta(){ if(card) card.classList.add('com-capa'); }
+      if(img.complete && img.naturalWidth) pronta();
+      else { img.addEventListener('load', pronta); img.addEventListener('error', function(){ img.remove(); }); }
+    });
     g.querySelectorAll('[data-cv]').forEach(function(b){
       b.addEventListener('click',function(){
         var p=COSM.find(function(x){return x.id===b.dataset.cv;}); if(!p) return;
