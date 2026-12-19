@@ -438,6 +438,16 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 .cv-aviso{color:#a99f8c;font-size:.76rem;text-align:center;margin:14px auto 0;max-width:760px}
 .cv-resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
 .cv-resumo .cv-peca b{font-size:.72rem}
+.av-card{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media(max-width:760px){.av-card{grid-template-columns:minmax(0,1fr)}}
+.av-circ{width:180px;height:180px;border-radius:50%;margin:0 auto;border:4px solid var(--gold);background:#120a16 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#a99f8c;font-size:.8rem;text-align:center;padding:12px}
+.av-form{display:flex;flex-direction:column;gap:10px;min-width:0}
+.av-form label{color:#e8d9b8;font-size:.84rem}
+.av-form input[type=text],.av-form input[type=email]{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(233,185,73,.35);background:rgba(0,0,0,.35);color:#f4e6c8}
+.av-form input[type=file]{color:#e8d9b8;max-width:100%}
+.av-regras{color:#cbbfa8;font-size:.8rem;margin:0;padding-left:18px}
+.av-aceite{display:flex;gap:8px;align-items:flex-start;color:#e8d9b8;font-size:.84rem}
+.av-msg{font-size:.88rem;min-height:1.2em}.av-msg.ok{color:#7ee2a8}.av-msg.erro{color:#ff9a9a}
 .section-header{text-align:center;margin-bottom:60px}
 .section-eyebrow{
   font-size:10px;letter-spacing:5px;text-transform:uppercase;
@@ -1504,6 +1514,30 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
   <h2 id="cv-titulo"><span data-lang="pt">Cosméticos de fim de ano</span><span data-lang="en">Year-end cosmetics</span><span data-lang="es">Cosméticos de fin de año</span><span data-lang="vi">Vật phẩm cuối năm</span></h2>
   <p class="cv-sub"><span data-lang="pt">Molduras, avatares e outras peças para o seu perfil. Você recebe um código por e-mail e resgata no CARD SHOP do jogo.</span><span data-lang="en">Frames, avatars and other pieces for your profile. You get a code by email and redeem it in the game's CARD SHOP.</span><span data-lang="es">Marcos, avatares y otras piezas para tu perfil. Recibes un código por correo y lo canjeas en el CARD SHOP del juego.</span><span data-lang="vi">Khung, avatar và các vật phẩm khác cho hồ sơ. Bạn nhận mã qua email và đổi tại CARD SHOP trong game.</span></p>
   <div class="cv-grade" id="cv-grade"></div>
+  <div class="cv-card av-card" id="av-card" hidden>
+    <div>
+      <div class="av-circ" id="av-circ"><span data-lang="pt">Sua imagem aparece aqui</span><span data-lang="en">Your image shows here</span><span data-lang="es">Tu imagen aparece aquí</span><span data-lang="vi">Ảnh của bạn hiện ở đây</span></div>
+      <h3 class="cv-nome" style="text-align:center;margin-top:12px"><span data-lang="pt">Avatar personalizado</span><span data-lang="en">Custom avatar</span><span data-lang="es">Avatar personalizado</span><span data-lang="vi">Avatar tùy chỉnh</span></h3>
+      <div class="cv-preco" style="text-align:center" id="av-preco"></div>
+      <p class="cv-frase" style="text-align:center"><span data-lang="pt">Você envia, a equipe aprova e só então você paga. O avatar é só seu.</span><span data-lang="en">You send it, the team approves it, and only then you pay. The avatar is yours only.</span><span data-lang="es">Lo envías, el equipo lo aprueba y solo entonces pagas. El avatar es solo tuyo.</span><span data-lang="vi">Bạn gửi, đội ngũ duyệt, rồi mới thanh toán. Avatar chỉ của riêng bạn.</span></p>
+    </div>
+    <form class="av-form" id="av-form" novalidate>
+      <label for="av-codigo"><span data-lang="pt">Código do Jogador</span><span data-lang="en">Player Code</span><span data-lang="es">Código de Jugador</span><span data-lang="vi">Mã Người chơi</span></label>
+      <input type="text" id="av-codigo" name="codigo_jogo" placeholder="FL-PLAYERPC-XXXX-XXXX-XXXX" autocomplete="off" style="font-family:monospace">
+      <label for="av-email">E-mail</label>
+      <input type="email" id="av-email" name="email" placeholder="email@exemplo.com" autocomplete="email">
+      <label for="av-arte"><span data-lang="pt">Imagem (PNG, JPG ou WEBP, até 5 MB, pelo menos 256x256)</span><span data-lang="en">Image (PNG, JPG or WEBP, up to 5 MB, at least 256x256)</span><span data-lang="es">Imagen (PNG, JPG o WEBP, hasta 5 MB, al menos 256x256)</span><span data-lang="vi">Ảnh (PNG, JPG hoặc WEBP, tối đa 5 MB, tối thiểu 256x256)</span></label>
+      <input type="file" id="av-arte" name="arte" accept="image/png,image/jpeg,image/webp">
+      <ul class="av-regras">
+        <li><span data-lang="pt">A imagem é cortada em quadrado no centro e vira um círculo no jogo.</span><span data-lang="en">The image is cropped to a centered square and shown as a circle in the game.</span><span data-lang="es">La imagen se recorta en un cuadrado centrado y aparece como círculo en el juego.</span><span data-lang="vi">Ảnh được cắt vuông ở giữa và hiển thị hình tròn trong game.</span></li>
+        <li><span data-lang="pt">Sem nudez, violência explícita, ódio, dados pessoais ou propaganda. A equipe pode recusar.</span><span data-lang="en">No nudity, graphic violence, hate, personal data or advertising. The team may refuse it.</span><span data-lang="es">Sin desnudos, violencia explícita, odio, datos personales ni publicidad. El equipo puede rechazarla.</span><span data-lang="vi">Không khỏa thân, bạo lực, thù ghét, dữ liệu cá nhân hay quảng cáo. Đội ngũ có thể từ chối.</span></li>
+        <li><span data-lang="pt">Aprovado, você recebe o link de pagamento por e-mail. Recusado, nada é cobrado.</span><span data-lang="en">If approved, you get the payment link by email. If refused, nothing is charged.</span><span data-lang="es">Si se aprueba, recibes el enlace de pago por correo. Si se rechaza, no se cobra nada.</span><span data-lang="vi">Được duyệt, bạn nhận liên kết thanh toán qua email. Bị từ chối, không mất phí.</span></li>
+      </ul>
+      <label class="av-aceite"><input type="checkbox" id="av-aceite" name="aceite" value="1"> <span><span data-lang="pt">Li e aceito as regras do avatar.</span><span data-lang="en">I read and accept the avatar rules.</span><span data-lang="es">Leí y acepto las reglas del avatar.</span><span data-lang="vi">Tôi đã đọc và đồng ý quy định avatar.</span></span></label>
+      <button type="submit" class="cv-btn" id="av-enviar"><span data-lang="pt">Enviar para análise</span><span data-lang="en">Send for review</span><span data-lang="es">Enviar para revisión</span><span data-lang="vi">Gửi để duyệt</span></button>
+      <div class="av-msg" id="av-msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
   <p class="cv-aviso"><span data-lang="pt">Pagamento por PIX ou cartão (R$). Precisa da versão mais nova do jogo para resgatar.</span><span data-lang="en">Payment by PIX or Brazilian card (R$). You need the latest game version to redeem.</span><span data-lang="es">Pago con PIX o tarjeta de Brasil (R$). Necesitas la versión más nueva del juego para canjear.</span><span data-lang="vi">Thanh toán bằng PIX hoặc thẻ Brazil (R$). Cần phiên bản game mới nhất để đổi mã.</span></p>
 </section>
 
@@ -2875,7 +2909,7 @@ function flExigirAceiteTermos() {
   function render(){
     var sec=document.getElementById('cosmeticos'), g=document.getElementById('cv-grade');
     if(!sec||!g) return;
-    sec.hidden=!COSM.length;
+    var avc=document.getElementById('av-card'); sec.hidden=!COSM.length && (!avc || avc.hidden);
     g.innerHTML=COSM.map(function(p){
       return '<article class="cv-card'+(selected&&selected.id===p.id?' ativo':'')+'">'+
         '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+'</div>'+
@@ -2941,6 +2975,57 @@ function flExigirAceiteTermos() {
     return _pagar.apply(this, arguments);
   };
   var _redesenhar=flRedesenhar; flRedesenhar=function(){ _redesenhar(); render(); };
+  /* Avatar personalizado: envio para analise (nada e' cobrado aqui). */
+  function avatarIniciar(cfg){
+    var card=document.getElementById('av-card'); if(!card) return;
+    if(!(cfg&&cfg.ativo)) return;
+    card.hidden=false; document.getElementById('cosmeticos').hidden=false;
+    document.getElementById('av-preco').textContent=formatBRL(parseFloat(cfg.brl)||0);
+    var arte=document.getElementById('av-arte'), circ=document.getElementById('av-circ'), msg=document.getElementById('av-msg');
+    arte.addEventListener('change',function(){
+      var f=arte.files&&arte.files[0]; msg.textContent=''; msg.className='av-msg';
+      if(!f){ circ.style.backgroundImage=''; return; }
+      if(f.size>5*1024*1024){ msg.textContent=t4('A imagem tem que ter até 5 MB.','The image must be up to 5 MB.','La imagen debe tener hasta 5 MB.','Ảnh tối đa 5 MB.'); msg.className='av-msg erro'; arte.value=''; return; }
+      var u=URL.createObjectURL(f); circ.textContent=''; circ.style.backgroundImage='url("'+u+'")';
+    });
+    document.getElementById('av-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var cod=document.getElementById('av-codigo').value.trim().toUpperCase(), em=document.getElementById('av-email').value.trim();
+      var erro='';
+      if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/.test(cod)) erro=t('Confira o Código do Jogador.','Check the Player Code.');
+      else if(!em||em.indexOf('@')<0) erro=t('Informe um email válido.','Enter a valid email.');
+      else if(!(arte.files&&arte.files[0])) erro=t4('Escolha uma imagem.','Choose an image.','Elige una imagen.','Chọn một ảnh.');
+      else if(!document.getElementById('av-aceite').checked) erro=t4('Aceite as regras do avatar.','Accept the avatar rules.','Acepta las reglas del avatar.','Hãy đồng ý quy định avatar.');
+      if(erro){ msg.textContent=erro; msg.className='av-msg erro'; return; }
+      var fd=new FormData(); fd.append('codigo_jogo',cod); fd.append('email',em); fd.append('arte',arte.files[0]); fd.append('aceite','1');
+      fd.append('idioma',langAtual()); fd.append('nome',(document.getElementById('nome')||{}).value||'');
+      var b=document.getElementById('av-enviar'); b.disabled=true; msg.className='av-msg'; msg.textContent=t4('Enviando...','Sending...','Enviando...','Đang gửi...');
+      fetch('/pagar/avatar_personalizado.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(d){
+        b.disabled=false;
+        if(d&&d.ok){ msg.className='av-msg ok'; msg.textContent=t4('Recebido! A equipe vai analisar e você recebe a resposta por e-mail.','Received! The team will review it and you will get the answer by email.','¡Recibido! El equipo lo revisará y recibirás la respuesta por correo.','Đã nhận! Đội ngũ sẽ duyệt và bạn nhận phản hồi qua email.'); document.getElementById('av-form').reset(); }
+        else { msg.className='av-msg erro'; msg.textContent=(d&&d.erro)||t('Não foi possível enviar.','Could not send.'); }
+      }).catch(function(){ b.disabled=false; msg.className='av-msg erro'; msg.textContent=t('Não foi possível enviar.','Could not send.'); });
+    });
+  }
+  /* Link do e-mail (loja.html?avatar=<token>): o avatar aprovado entra como pacote. */
+  function avatarDoLink(){
+    var m=/[?&]avatar=([a-f0-9]{32})/.exec(location.search); if(!m) return;
+    fetch('/pagar/avatar_personalizado.php?token='+m[1],{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok) return;
+      var p={id:d.pacote_id, cosm:true, souls:0, stars:0, tickets:0, ur:0, max:1, brlNum:parseFloat(d.brl)||0, usdNum:0,
+        br:formatBRL(parseFloat(d.brl)||0), usd:'—', nome:['Seu avatar personalizado','Your custom avatar','Tu avatar personalizado','Avatar tùy chỉnh của bạn'],
+        texto:d.a_venda?t4('Aprovado pela equipe. Pague para receber o código de resgate.','Approved by the team. Pay to get your redeem code.','Aprobado por el equipo. Paga para recibir el código.','Đã duyệt. Thanh toán để nhận mã đổi.'):t4('Este avatar já foi pago.','This avatar has already been paid for.','Este avatar ya fue pagado.','Avatar này đã được thanh toán.'),
+        fim:0, pecas:[{item:'avatar', tipo:'avatar', nome:t4('Avatar personalizado','Custom avatar','Avatar personalizado','Avatar tùy chỉnh'), img:d.img}], c1:'#c9a227', c2:'#3a1d4a',
+        fala:['Seu avatar foi aprovado! Confira o Código do Jogador e pague para receber o código de resgate.','Your avatar was approved! Check the Player Code and pay to get the redeem code.','¡Tu avatar fue aprobado! Revisa el Código de Jugador y paga para recibir el código.','Avatar của bạn đã được duyệt! Kiểm tra Mã Người chơi và thanh toán để nhận mã.']};
+      if(!d.a_venda){ COSM.unshift(p); render(); return; }
+      COSM.unshift(p);
+      var pc=document.getElementById('player-code'); if(pc&&!pc.value) pc.value=d.codigo_jogo;
+      var em=document.getElementById('email'); if(em&&!em.value) em.value=d.email;
+      quantidade=1; selected=p; renderPacks(); updateSummary(); render();
+      lvFalar({tipo:'pack', chave:p.id});
+      var alvo=document.getElementById('packs'); if(alvo) alvo.scrollIntoView({behavior:'smooth',block:'start'});
+    }).catch(function(){});
+  }
   fetch('/pagar/loja_cosmeticos.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     COSM=((d&&d.pacotes)||[]).map(function(p){
       var n=txt(p.nome);
@@ -2950,6 +3035,8 @@ function flExigirAceiteTermos() {
         fala:[n+': '+txt(p.texto||'peças exclusivas de fim de ano para o seu perfil.'), n+': year-end pieces for your profile.', n+': piezas de fin de año para tu perfil.', n+': vật phẩm cuối năm cho hồ sơ của bạn.']};
     });
     render();
+    avatarIniciar(d&&d.avatar);
+    avatarDoLink();
   }).catch(function(){});
 })();
 </script>
