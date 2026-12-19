@@ -412,6 +412,32 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 
 /* ═══════ PACKS SECTION ═══════ */
 .packs-section{max-width:1280px;margin:0 auto;padding:80px 28px}
+/* ── COSMETICOS A VENDA (2026-12-19): pacotes criados no painel, lidos de
+   /pagar/loja_cosmeticos.php. A compra segue o mesmo checkout dos pacotes. ── */
+.cv-sec{max-width:1280px;margin:0 auto;padding:56px 28px 0}
+.cv-sec h2{font-family:'Cinzel',serif;color:var(--gold3);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 6px;text-align:center}
+.cv-sec .cv-sub{color:#cbbfa8;text-align:center;margin:0 auto 22px;max-width:720px;font-size:.95rem}
+.cv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.cv-card{position:relative;background:linear-gradient(160deg,rgba(60,28,70,.92),rgba(20,12,24,.96));border:1px solid rgba(233,185,73,.35);
+  border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);min-width:0}
+.cv-card.ativo{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,185,73,.55),0 10px 30px rgba(0,0,0,.4)}
+.cv-pecas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cv-peca{background:rgba(0,0,0,.35);border-radius:12px;padding:6px;text-align:center;min-width:0}
+.cv-peca img{width:100%;aspect-ratio:240/176;object-fit:contain;display:block}
+.cv-peca b{display:block;color:#f4e6c8;font-size:.78rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.cv-peca small{display:block;color:#a99f8c;font-size:.68rem}
+.cv-peca .cv-bonus{color:#7ee2a8;font-size:.68rem}
+.cv-nome{font-family:'Cinzel',serif;color:var(--gold3);font-size:1.15rem;margin:0}
+.cv-frase{color:#cbbfa8;font-size:.86rem;margin:0}
+.cv-extras{color:#e8d9b8;font-size:.84rem}
+.cv-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+.cv-preco{font-size:1.35rem;font-weight:800;color:var(--gold2)}
+.cv-fim{color:#e6a6a6;font-size:.74rem}
+.cv-btn{background:linear-gradient(180deg,#f3c95a,#c99526);color:#1b1206;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:.95rem}
+.cv-btn:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
+.cv-aviso{color:#a99f8c;font-size:.76rem;text-align:center;margin:14px auto 0;max-width:760px}
+.cv-resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
+.cv-resumo .cv-peca b{font-size:.72rem}
 .section-header{text-align:center;margin-bottom:60px}
 .section-eyebrow{
   font-size:10px;letter-spacing:5px;text-transform:uppercase;
@@ -1474,6 +1500,13 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 
 <!-- PACKS -->
 <main>
+<section class="cv-sec" id="cosmeticos" hidden aria-labelledby="cv-titulo">
+  <h2 id="cv-titulo"><span data-lang="pt">Cosméticos de fim de ano</span><span data-lang="en">Year-end cosmetics</span><span data-lang="es">Cosméticos de fin de año</span><span data-lang="vi">Vật phẩm cuối năm</span></h2>
+  <p class="cv-sub"><span data-lang="pt">Molduras, avatares e outras peças para o seu perfil. Você recebe um código por e-mail e resgata no CARD SHOP do jogo.</span><span data-lang="en">Frames, avatars and other pieces for your profile. You get a code by email and redeem it in the game's CARD SHOP.</span><span data-lang="es">Marcos, avatares y otras piezas para tu perfil. Recibes un código por correo y lo canjeas en el CARD SHOP del juego.</span><span data-lang="vi">Khung, avatar và các vật phẩm khác cho hồ sơ. Bạn nhận mã qua email và đổi tại CARD SHOP trong game.</span></p>
+  <div class="cv-grade" id="cv-grade"></div>
+  <p class="cv-aviso"><span data-lang="pt">Pagamento por PIX ou cartão (R$). Precisa da versão mais nova do jogo para resgatar.</span><span data-lang="en">Payment by PIX or Brazilian card (R$). You need the latest game version to redeem.</span><span data-lang="es">Pago con PIX o tarjeta de Brasil (R$). Necesitas la versión más nueva del juego para canjear.</span><span data-lang="vi">Thanh toán bằng PIX hoặc thẻ Brazil (R$). Cần phiên bản game mới nhất để đổi mã.</span></p>
+</section>
+
 <section class="packs-section" id="packs">
   <div class="section-header">
     <div class="section-eyebrow" data-lang="pt">O código chega no seu e-mail</div>
@@ -2808,5 +2841,117 @@ function flExigirAceiteTermos() {
 }
 </script>
 <script src="js/site-fx.js?v=20261105a" defer></script>
+<script>
+/* ── COSMETICOS A VENDA (2026-12-19) ──
+   Os pacotes vem do painel (pagar/loja_cosmeticos.php) e entram no MESMO
+   checkout: produto 'souls' com pacote_id "cosm_<id>", 1 por compra, so' em
+   reais (PIX e cartao do Brasil). O servidor confere preco e janela de novo. */
+(function(){
+  var COSM=[];
+  function txt(p){ return String(p==null?'':p); }
+  function esc(s){ return txt(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function rotuloTipo(t){
+    var R={moldura:['Moldura','Frame','Marco','Khung'],avatar:['Avatar','Avatar','Avatar','Avatar'],verso:['Verso de carta','Card sleeve','Reverso de carta','Mặt sau thẻ'],
+      painel_lp:['Painel de LP','LP panel','Panel de LP','Bảng LP'],titulo:['Título','Title','Título','Danh hiệu'],arena:['Arena','Arena','Arena','Đấu trường'],
+      emote:['Emote','Emote','Emote','Biểu cảm'],entrada:['Entrada de carta','Card entrance','Entrada de carta','Hiệu ứng ra bài'],companheiro:['Companheiro','Companion','Compañero','Bạn đồng hành']};
+    return (R[t]||[t,t,t,t])[lvIdx()];
+  }
+  function pecaHTML(pc){
+    return '<div class="cv-peca">'+(pc.img?'<img src="'+esc(pc.img)+'" alt="" loading="lazy">':'')+
+      '<b>'+esc(pc.nome)+'</b><small>'+esc(rotuloTipo(pc.tipo))+'</small>'+(pc.bonus?'<span class="cv-bonus">'+esc(pc.bonus)+'</span>':'')+'</div>';
+  }
+  function extrasTexto(p){
+    var e=[];
+    e.push(p.pecas.length+' '+(p.pecas.length===1?t4('peça','piece','pieza','vật phẩm'):t4('peças','pieces','piezas','vật phẩm')));
+    if(p.souls) e.push(lvNum(p.souls)+' Souls');
+    if(p.stars) e.push(lvNum(p.stars)+' Stars');
+    return e.join(' + ');
+  }
+  function fimTexto(p){
+    if(!p.fim) return '';
+    var d=new Date(p.fim*1000);
+    return t4('Até ','Until ','Hasta ','Đến ')+d.toLocaleDateString(langAtual()==='en'?'en-US':'pt-BR',{day:'2-digit',month:'2-digit'});
+  }
+  function render(){
+    var sec=document.getElementById('cosmeticos'), g=document.getElementById('cv-grade');
+    if(!sec||!g) return;
+    sec.hidden=!COSM.length;
+    g.innerHTML=COSM.map(function(p){
+      return '<article class="cv-card'+(selected&&selected.id===p.id?' ativo':'')+'">'+
+        '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+'</div>'+
+        '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
+        '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
+        '<div class="cv-rodape"><div><div class="cv-preco">'+formatBRL(p.brlNum)+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
+        '<button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button></div></article>';
+    }).join('');
+    g.querySelectorAll('[data-cv]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var p=COSM.find(function(x){return x.id===b.dataset.cv;}); if(!p) return;
+        quantidade=1; selected=p;
+        renderPacks(); updateSummary(); render();
+        lvFalar({tipo:'pack', chave:p.id});
+        var alvo=document.getElementById('packs'); if(alvo) alvo.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  }
+  /* Pacote de cosmetico no lugar dos pacotes de Souls, sem mudar o fluxo deles. */
+  var _total=totalSoulsFor; totalSoulsFor=function(p){ return p&&p.cosm ? p.souls : _total(p); };
+  var _base=lvSoulsBaseHTML; lvSoulsBaseHTML=function(p,q){ return p&&p.cosm ? esc(extrasTexto(p)) : _base(p,q); };
+  var _baseT=lvSoulsBaseTexto; lvSoulsBaseTexto=function(p,q){ return p&&p.cosm ? extrasTexto(p) : _baseT(p,q); };
+  var _resumo=updateSummary;
+  updateSummary=function(){
+    _resumo();
+    var cosm=!!(selected&&selected.cosm);
+    var qty=document.getElementById('qty-value'); var linhaQty=qty?qty.closest('.qty-row, .qty, .lv-qtd, div'):null;
+    ['qty-minus','qty-plus'].forEach(function(id){ var el=document.getElementById(id); if(el) el.disabled = cosm || el.disabled; });
+    var lim=document.getElementById('lv-limite'); if(lim&&cosm) lim.textContent=t4('1 por compra.','1 per purchase.','1 por compra.','1 gói mỗi lần mua.');
+    var st=document.getElementById('pay-opt-stripe'); if(st){ st.style.display=cosm?'none':''; var ex=st.nextElementSibling; if(ex&&ex.classList.contains('pay-extra')) ex.style.display=cosm?'none':''; }
+    var usd=document.getElementById('sum-usd'); if(usd&&cosm) usd.textContent='—';
+    var pb=document.getElementById('paybtn');
+    if(pb&&STORE_ENABLED&&!pb.disabled) pb.textContent = cosm ? t4('☥ Comprar pacote','☥ Buy pack','☥ Comprar paquete','☥ Mua gói') : (regionIsBR()?t('☥ Comprar Souls','☥ Buy Souls'):t('☥ Comprar via Stripe','☥ Pay with Stripe'));
+    if(cosm){
+      var c=document.getElementById('sum-bonus');
+      if(c) c.innerHTML='<div class="cv-resumo">'+selected.pecas.map(pecaHTML).join('')+'</div>'+
+        (selected.souls?'<div class="lv-linha"><span>Souls</span><b>'+lvNum(selected.souls)+'</b></div>':'')+
+        (selected.stars?'<div class="lv-linha"><span>Stars</span><b>'+lvNum(selected.stars)+'</b></div>':'');
+    }
+    render();
+  };
+  var _validar=validate;
+  validate=function(d){
+    if(!(selected&&selected.cosm)) return _validar(d);
+    if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(d.codigo_jogo)){alert(t('Confira o Código do Jogador.','Check the Player Code.'));return false;}
+    if(!d.email||!d.email.includes('@')){alert(t('Informe um email válido.','Enter a valid email.'));return false;}
+    if(!d.nome){alert(t('Informe seu nome.','Enter your name.'));return false;}
+    if(!d.dispositivo){alert(t('Selecione o dispositivo.','Select your device.'));return false;}
+    if(!flExigirAceiteTermos())return false;
+    var lista=selected.pecas.map(function(pc){return pc.nome;}).join(', ');
+    return confirm(t4(
+      'Confirmar '+selected.nome[0]+' para:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nSó funciona nesse Código do Jogador, na versão mais nova do jogo.',
+      'Confirm '+selected.nome[0]+' for:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nOnly works with this Player Code, on the latest game version.',
+      'Confirmar '+selected.nome[0]+' para:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nSolo funciona con este Código de Jugador, en la versión más nueva del juego.',
+      'Xác nhận '+selected.nome[0]+' cho:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nChỉ dùng được với Mã Người chơi này, trên phiên bản game mới nhất.'));
+  };
+  var _pagar=pay;
+  pay=function(){
+    if(selected&&selected.cosm&&!regionIsBR()){
+      alert(t4('Os pacotes de cosméticos saem por enquanto só por PIX ou cartão do Brasil (R$).','Cosmetic packs are, for now, only sold by PIX or Brazilian card (R$).','Por ahora, los paquetes de cosméticos solo se venden por PIX o tarjeta de Brasil (R$).','Hiện gói vật phẩm chỉ bán qua PIX hoặc thẻ Brazil (R$).'));
+      return;
+    }
+    return _pagar.apply(this, arguments);
+  };
+  var _redesenhar=flRedesenhar; flRedesenhar=function(){ _redesenhar(); render(); };
+  fetch('/pagar/loja_cosmeticos.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    COSM=((d&&d.pacotes)||[]).map(function(p){
+      var n=txt(p.nome);
+      return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:0, ur:0, max:1,
+        brlNum:parseFloat(p.brl)||0, usdNum:0, br:formatBRL(parseFloat(p.brl)||0), usd:'—',
+        nome:[n,n,n,n], texto:txt(p.texto), fim:p.fim|0, pecas:p.pecas||[], c1:'#c9a227', c2:'#3a1d4a',
+        fala:[n+': '+txt(p.texto||'peças exclusivas de fim de ano para o seu perfil.'), n+': year-end pieces for your profile.', n+': piezas de fin de año para tu perfil.', n+': vật phẩm cuối năm cho hồ sơ của bạn.']};
+    });
+    render();
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
