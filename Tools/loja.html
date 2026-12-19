@@ -1906,6 +1906,8 @@ function bfNoAr(){
 function bfPct(p){
   if(!bfNoAr() || !p) return 0;
   if(FL_BF.pacotes && FL_BF.pacotes.length && FL_BF.pacotes.indexOf(p.id)<0) return 0;
+  /* Pacote de cosmetico so' entra se a promocao o listar pelo id (black_friday_lib.php). */
+  if(p.cosm && !(FL_BF.pacotes && FL_BF.pacotes.indexOf(p.id)>=0)) return 0;
   return FL_BF.pct|0;
 }
 function bfCentavos(unit,q,pct){ var t=Math.round(unit*100)*(q||1); return pct>0 ? t-Math.round(t*pct/100) : t; }
@@ -2428,7 +2430,7 @@ async function asaasPay(d){
 }
 async function stripePay(d){
   const btn=document.getElementById('paybtn');btn.disabled=true;btn.textContent=t('Conectando...','Connecting...');
-  try{const res=await fetch('/pagar/stripe_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,currency:'usd',origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
+  try{const res=await fetch('/pagar/stripe_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,currency:'usd',origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else if(res.status===409&&flRepetidas(data,function(nd){btn.disabled=!STORE_ENABLED;applyRegionMode();stripePay(nd);}))return;else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
   btn.disabled=!STORE_ENABLED;applyRegionMode();
 }
 async function pixPay(d){
@@ -3000,7 +3002,7 @@ function flExigirAceiteTermos() {
         '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
         '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
         '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
-        '<div class="cv-rodape"><div><div class="cv-preco">'+formatBRL(p.brlNum)+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
+        '<div class="cv-rodape"><div><div class="cv-preco">'+((regionIsBR()||!(p.usdNum>0))?formatBRL(p.brlNum):formatUSD(p.usdNum))+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
         '<button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button></div></article>';
     }).join('');
     renderEscolha();
@@ -3031,8 +3033,10 @@ function flExigirAceiteTermos() {
     var qty=document.getElementById('qty-value'); var linhaQty=qty?qty.closest('.qty-row, .qty, .lv-qtd, div'):null;
     ['qty-minus','qty-plus'].forEach(function(id){ var el=document.getElementById(id); if(el) el.disabled = cosm || el.disabled; });
     var lim=document.getElementById('lv-limite'); if(lim&&cosm) lim.textContent=t4('1 por compra.','1 per purchase.','1 por compra.','1 gói mỗi lần mua.');
-    var st=document.getElementById('pay-opt-stripe'); if(st){ st.style.display=cosm?'none':''; var ex=st.nextElementSibling; if(ex&&ex.classList.contains('pay-extra')) ex.style.display=cosm?'none':''; }
-    var usd=document.getElementById('sum-usd'); if(usd&&cosm) usd.textContent='—';
+    /* Pacote de cosmetico sem preco em US$ nao vende pela Stripe. */
+    var semUsd=cosm&&!(selected.usdNum>0);
+    var st=document.getElementById('pay-opt-stripe'); if(st){ st.style.display=semUsd?'none':''; var ex=st.nextElementSibling; if(ex&&ex.classList.contains('pay-extra')) ex.style.display=semUsd?'none':''; }
+    var usd=document.getElementById('sum-usd'); if(usd&&semUsd) usd.textContent='—';
     var pb=document.getElementById('paybtn');
     if(pb&&STORE_ENABLED&&!pb.disabled) pb.textContent = cosm ? t4('☥ Comprar pacote','☥ Buy pack','☥ Comprar paquete','☥ Mua gói') : (regionIsBR()?t('☥ Comprar Souls','☥ Buy Souls'):t('☥ Comprar via Stripe','☥ Pay with Stripe'));
     if(cosm){
@@ -3060,8 +3064,8 @@ function flExigirAceiteTermos() {
   };
   var _pagar=pay;
   pay=function(){
-    if(selected&&selected.cosm&&!regionIsBR()){
-      alert(t4('Os pacotes de cosméticos saem por enquanto só por PIX ou cartão do Brasil (R$).','Cosmetic packs are, for now, only sold by PIX or Brazilian card (R$).','Por ahora, los paquetes de cosméticos solo se venden por PIX o tarjeta de Brasil (R$).','Hiện gói vật phẩm chỉ bán qua PIX hoặc thẻ Brazil (R$).'));
+    if(selected&&selected.cosm&&!regionIsBR()&&!(selected.usdNum>0)){
+      alert(t4('Este pacote sai só por PIX ou cartão do Brasil (R$).','This pack is only sold by PIX or Brazilian card (R$).','Este paquete solo se vende por PIX o tarjeta de Brasil (R$).','Gói này chỉ bán qua PIX hoặc thẻ Brazil (R$).'));
       return;
     }
     return _pagar.apply(this, arguments);
@@ -3072,7 +3076,8 @@ function flExigirAceiteTermos() {
     var card=document.getElementById('av-card'); if(!card) return;
     if(!(cfg&&cfg.ativo)) return;
     card.hidden=false; document.getElementById('cosmeticos').hidden=false;
-    document.getElementById('av-preco').textContent=formatBRL(parseFloat(cfg.brl)||0);
+    var avUsd=parseFloat(cfg.usd)||0;
+    document.getElementById('av-preco').textContent=(regionIsBR()||!(avUsd>0))?formatBRL(parseFloat(String(cfg.brl).replace(',','.'))||0):formatUSD(avUsd);
     var arte=document.getElementById('av-arte'), circ=document.getElementById('av-circ'), msg=document.getElementById('av-msg');
     arte.addEventListener('change',function(){
       var f=arte.files&&arte.files[0]; msg.textContent=''; msg.className='av-msg';
@@ -3104,8 +3109,8 @@ function flExigirAceiteTermos() {
     var m=/[?&]avatar=([a-f0-9]{32})/.exec(location.search); if(!m) return;
     fetch('/pagar/avatar_personalizado.php?token='+m[1],{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
       if(!d||!d.ok) return;
-      var p={id:d.pacote_id, cosm:true, souls:0, stars:0, tickets:0, ur:0, max:1, brlNum:parseFloat(d.brl)||0, usdNum:0,
-        br:formatBRL(parseFloat(d.brl)||0), usd:'—', nome:['Seu avatar personalizado','Your custom avatar','Tu avatar personalizado','Avatar tùy chỉnh của bạn'],
+      var p={id:d.pacote_id, cosm:true, souls:0, stars:0, tickets:0, ur:0, max:1, brlNum:parseFloat(d.brl)||0, usdNum:parseFloat(d.usd)||0,
+        br:formatBRL(parseFloat(d.brl)||0), usd:(parseFloat(d.usd)>0?formatUSD(parseFloat(d.usd)):'—'), nome:['Seu avatar personalizado','Your custom avatar','Tu avatar personalizado','Avatar tùy chỉnh của bạn'],
         texto:d.a_venda?t4('Aprovado pela equipe. Pague para receber o código de resgate.','Approved by the team. Pay to get your redeem code.','Aprobado por el equipo. Paga para recibir el código.','Đã duyệt. Thanh toán để nhận mã đổi.'):t4('Este avatar já foi pago.','This avatar has already been paid for.','Este avatar ya fue pagado.','Avatar này đã được thanh toán.'),
         fim:0, pecas:[{item:'avatar', tipo:'avatar', nome:t4('Avatar personalizado','Custom avatar','Avatar personalizado','Avatar tùy chỉnh'), img:d.img}], c1:'#c9a227', c2:'#3a1d4a',
         fala:['Seu avatar foi aprovado! Confira o Código do Jogador e pague para receber o código de resgate.','Your avatar was approved! Check the Player Code and pay to get the redeem code.','¡Tu avatar fue aprobado! Revisa el Código de Jugador y paga para recibir el código.','Avatar của bạn đã được duyệt! Kiểm tra Mã Người chơi và thanh toán để nhận mã.']};
@@ -3123,7 +3128,7 @@ function flExigirAceiteTermos() {
       var n=txt(p.nome);
       return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:Math.max(0,p.tickets_boost|0), ur:Math.max(0,p.ur|0), max:1,
         tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0),
-        brlNum:parseFloat(p.brl)||0, usdNum:0, br:formatBRL(parseFloat(p.brl)||0), usd:'—',
+        brlNum:parseFloat(p.brl)||0, usdNum:parseFloat(p.usd)||0, br:formatBRL(parseFloat(p.brl)||0), usd:(parseFloat(p.usd)>0?formatUSD(parseFloat(p.usd)):'—'),
         nome:[n,n,n,n], texto:txt(p.texto), fim:p.fim|0, pecas:p.pecas||[], c1:'#c9a227', c2:'#3a1d4a',
         slots:(p.slots||[]).filter(function(s){return s&&Array.isArray(s.opcoes);}), escolhas:(p.slots||[]).map(function(){return '';}),
         fala:[n+': '+txt(p.texto||'peças exclusivas de fim de ano para o seu perfil.'), n+': year-end pieces for your profile.', n+': piezas de fin de año para tu perfil.', n+': vật phẩm cuối năm cho hồ sơ của bạn.']};
