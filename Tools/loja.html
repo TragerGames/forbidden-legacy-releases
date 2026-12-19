@@ -2896,9 +2896,12 @@ function flExigirAceiteTermos() {
   }
   function extrasTexto(p){
     var e=[];
-    e.push(p.pecas.length+' '+(p.pecas.length===1?t4('peça','piece','pieza','vật phẩm'):t4('peças','pieces','piezas','vật phẩm')));
+    if(p.pecas.length) e.push(p.pecas.length+' '+(p.pecas.length===1?t4('peça','piece','pieza','vật phẩm'):t4('peças','pieces','piezas','vật phẩm')));
     if(p.souls) e.push(lvNum(p.souls)+' Souls');
     if(p.stars) e.push(lvNum(p.stars)+' Stars');
+    /* Tickets da janela DESAFIOS do jogo (2026-12-19): caem na conta ao resgatar. */
+    if(p.tkS) e.push(p.tkS+' '+(p.tkS===1?t4('Ticket Sombrio','Shadow Ticket','Ticket Sombrío','Vé Bóng Tối'):t4('Tickets Sombrio','Shadow Tickets','Tickets Sombríos','Vé Bóng Tối')));
+    if(p.tkD) e.push(p.tkD+' '+(p.tkD===1?t4('Ticket de Desafio','Challenge Ticket','Ticket de Desafío','Vé Thử Thách'):t4('Tickets de Desafio','Challenge Tickets','Tickets de Desafío','Vé Thử Thách')));
     return e.join(' + ');
   }
   function fimTexto(p){
@@ -3030,6 +3033,7 @@ function flExigirAceiteTermos() {
     COSM=((d&&d.pacotes)||[]).map(function(p){
       var n=txt(p.nome);
       return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:0, ur:0, max:1,
+        tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0),
         brlNum:parseFloat(p.brl)||0, usdNum:0, br:formatBRL(parseFloat(p.brl)||0), usd:'—',
         nome:[n,n,n,n], texto:txt(p.texto), fim:p.fim|0, pecas:p.pecas||[], c1:'#c9a227', c2:'#3a1d4a',
         fala:[n+': '+txt(p.texto||'peças exclusivas de fim de ano para o seu perfil.'), n+': year-end pieces for your profile.', n+': piezas de fin de año para tu perfil.', n+': vật phẩm cuối năm cho hồ sơ của bạn.']};
