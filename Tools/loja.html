@@ -2960,7 +2960,7 @@ function flExigirAceiteTermos() {
     var box=document.getElementById('cv-escolha'); if(!box) return;
     var p=(selected&&selected.cosm&&selected.slots&&selected.slots.length)?selected:null;
     box.hidden=!p; if(!p){ box.innerHTML=''; return; }
-    var titulo={moldura:['Escolha a moldura','Pick the frame','Elige el marco','Chọn khung'],avatar:['Escolha o avatar','Pick the avatar','Elige el avatar','Chọn avatar'],verso:['Escolha o verso','Pick the card sleeve','Elige el reverso','Chọn mặt sau thẻ']};
+    var titulo={moldura:['Escolha a moldura','Pick the frame','Elige el marco','Chọn khung'],avatar:['Escolha o avatar','Pick the avatar','Elige el avatar','Chọn avatar'],verso:['Escolha o verso','Pick the card sleeve','Elige el reverso','Chọn mặt sau thẻ'],painel_lp:['Escolha o painel de LP','Pick the LP panel','Elige el panel de LP','Chọn bảng LP']};
     box.innerHTML='<h3>'+esc(nomePack(p))+'</h3><p class="cv-frase">'+esc(t4('Monte o seu: escolha uma peça em cada espaço.','Build yours: pick one piece for each slot.','Arma el tuyo: elige una pieza para cada espacio.','Tự chọn: mỗi ô một vật phẩm.'))+'</p>'+
       p.slots.map(function(s,k){
         return '<div class="cv-slot" role="group" aria-label="'+esc((titulo[s.tipo]||[s.tipo,s.tipo,s.tipo,s.tipo])[lvIdx()])+'"><h4>'+esc((titulo[s.tipo]||[s.tipo,s.tipo,s.tipo,s.tipo])[lvIdx()])+'</h4><div class="cv-ops">'+
