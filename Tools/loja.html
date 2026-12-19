@@ -2902,6 +2902,9 @@ function flExigirAceiteTermos() {
     /* Tickets da janela DESAFIOS do jogo (2026-12-19): caem na conta ao resgatar. */
     if(p.tkS) e.push(p.tkS+' '+(p.tkS===1?t4('Ticket Sombrio','Shadow Ticket','Ticket Sombrío','Vé Bóng Tối'):t4('Tickets Sombrio','Shadow Tickets','Tickets Sombríos','Vé Bóng Tối')));
     if(p.tkD) e.push(p.tkD+' '+(p.tkD===1?t4('Ticket de Desafio','Challenge Ticket','Ticket de Desafío','Vé Thử Thách'):t4('Tickets de Desafio','Challenge Tickets','Tickets de Desafío','Vé Thử Thách')));
+    /* Pacotes dos Deuses (2026-12-19): Ticket de Boost e UR, como os do Milenio. */
+    if(p.tickets) e.push(p.tickets+' '+(p.tickets===1?t4('Ticket de Boost','Boost Ticket','Ticket de Boost','Vé Boost'):t4('Tickets de Boost','Boost Tickets','Tickets de Boost','Vé Boost')));
+    if(p.ur) e.push(p.ur+' '+(p.ur===1?t4('UR aleatória','random UR','UR aleatoria','UR ngẫu nhiên'):t4('URs aleatórias','random URs','URs aleatorias','UR ngẫu nhiên')));
     return e.join(' + ');
   }
   function fimTexto(p){
@@ -3032,7 +3035,7 @@ function flExigirAceiteTermos() {
   fetch('/pagar/loja_cosmeticos.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     COSM=((d&&d.pacotes)||[]).map(function(p){
       var n=txt(p.nome);
-      return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:0, ur:0, max:1,
+      return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:Math.max(0,p.tickets_boost|0), ur:Math.max(0,p.ur|0), max:1,
         tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0),
         brlNum:parseFloat(p.brl)||0, usdNum:0, br:formatBRL(parseFloat(p.brl)||0), usd:'—',
         nome:[n,n,n,n], texto:txt(p.texto), fim:p.fim|0, pecas:p.pecas||[], c1:'#c9a227', c2:'#3a1d4a',
