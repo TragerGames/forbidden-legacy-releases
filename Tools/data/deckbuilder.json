@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/deck_banlist.json + Data/card_limit_banlist.json",
-  "versao": "1796958080",
+  "versao": "1797720843",
   "limite_padrao": 3,
   "grupos": {
     "divine_beast": {
@@ -1159,6 +1159,22 @@
     "Ivy, The Corrupted Queen": {
       "grupos": [
         "custom_monster"
+      ]
+    },
+    "Natalya, The Ornament Enchantress": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Santa Claus, Emperor of Christmas Magic": {
+      "grupos": [
+        "custom_monster"
+      ]
+    },
+    "Christmas Elf, Archer of the Guiding Star": {
+      "grupos": [
+        "custom_monster",
+        "multi_attack"
       ]
     },
     "Sage with Corrupted Eyes": {

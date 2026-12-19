@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/cartas_runtime.json",
-  "versao": "1796958079",
+  "versao": "1797720842",
   "cartas": [
     {
       "nome": "30,000-Year White Turtle",
@@ -1501,10 +1501,10 @@
       "nivel": "4",
       "atk": "1800",
       "def": "1000",
-      "desc_pt": "EFEITO: Quando este card for Invocado: envie 1 monstro BLUE-EYES aleatório do seu DECK ao CEMITÉRIO. Uma vez por turno, se houver no seu CEMITÉRIO um monstro BLUE-EYES com ATK maior que o deste card: envie este card ao CEMITÉRIO e Invoque 1 desses monstros, aleatório, do seu CEMITÉRIO.",
-      "desc_en": "EFFECT: When this card is Summoned: Send 1 random BLUE-EYES monster from your DECK to the GRAVEYARD. Once per turn, if you have a BLUE-EYES monster in your GRAVEYARD with higher ATK than this card: Send this card to the GRAVEYARD, and Summon 1 random one of those monsters from your GRAVEYARD.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: Gửi 1 quái thú BLUE-EYES ngẫu nhiên từ DECK của bạn vào MỘ. Một lần mỗi lượt, nếu trong MỘ của bạn có quái thú BLUE-EYES có ATK cao hơn lá bài này: Gửi lá bài này vào MỘ, và Triệu hồi ngẫu nhiên 1 trong số các quái thú đó từ MỘ của bạn.",
-      "desc_es": "EFECTO: Cuando esta carta sea Invocada: envía 1 monstruo BLUE-EYES aleatorio de tu DECK al CEMENTERIO. Una vez por turno, si hay en tu CEMENTERIO un monstruo BLUE-EYES con más ATK que esta carta: envía esta carta al CEMENTERIO e Invoca 1 de esos monstruos, aleatorio, desde tu CEMENTERIO."
+      "desc_pt": "EFEITO: Quando este card for Invocado: envie 1 monstro BLUE-EYES aleatório do seu DECK ao CEMITÉRIO. Uma vez por turno, se houver no seu CEMITÉRIO um monstro BLUE-EYES com ATK maior que o deste card: envie este card ao CEMITÉRIO e Invoque 1 desses monstros, aleatório, do seu CEMITÉRIO. Este card é considerado um card BLUE-EYES.",
+      "desc_en": "EFFECT: When this card is Summoned: Send 1 random BLUE-EYES monster from your DECK to the GRAVEYARD. Once per turn, if you have a BLUE-EYES monster in your GRAVEYARD with higher ATK than this card: Send this card to the GRAVEYARD, and Summon 1 random one of those monsters from your GRAVEYARD. This card is treated as a BLUE-EYES card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: Gửi 1 quái thú BLUE-EYES ngẫu nhiên từ DECK của bạn vào MỘ. Một lần mỗi lượt, nếu trong MỘ của bạn có quái thú BLUE-EYES có ATK cao hơn lá bài này: Gửi lá bài này vào MỘ, và Triệu hồi ngẫu nhiên 1 trong số các quái thú đó từ MỘ của bạn. Lá bài này được xem là một lá BLUE-EYES.",
+      "desc_es": "EFECTO: Cuando esta carta sea Invocada: envía 1 monstruo BLUE-EYES aleatorio de tu DECK al CEMENTERIO. Una vez por turno, si hay en tu CEMENTERIO un monstruo BLUE-EYES con más ATK que esta carta: envía esta carta al CEMENTERIO e Invoca 1 de esos monstruos, aleatorio, desde tu CEMENTERIO. Esta carta se considera una carta BLUE-EYES."
     },
     {
       "nome": "Asteria, Oracle of the Singularity",
@@ -4500,6 +4500,26 @@
       "desc_es": "EFECTO: Cuando esta carta sea Invocada, destruye 1 carta SPELL o TRAP aleatoria que controla tu oponente. Esta carta se considera una carta CYBER DRAGON."
     },
     {
+      "nome": "Christmas Elf, Archer of the Guiding Star",
+      "nome_pt": "Christmas Elf, Archer of the Guiding Star",
+      "slug": "christmas_elf_archer_of_the_guiding_star",
+      "card_type": "Monster",
+      "tipo": "Fairy",
+      "atributo": "WIND",
+      "raridade": "UR",
+      "raridade_arquivo": "UR",
+      "icone_atributo": "WIND",
+      "icone_tipo": "fairy",
+      "nivel": "8",
+      "atk": "3200",
+      "def": "2600",
+      "desc_pt": "EFEITO: Este card pode atacar duas vezes por turno. Enquanto este card estiver em campo, o seu oponente não pode ativar cards TRAP. Uma vez por duelo, quando este card seria destruído em batalha ou por efeito de card, ele não é destruído; Invoque 1 monstro CHRISTMAS aleatório da sua MÃO ou do seu DECK.",
+      "desc_en": "EFFECT: This card can attack twice per turn. While this card is on the field, your opponent cannot activate TRAP cards. Once per duel, when this card would be destroyed by battle or card effect, it is not destroyed; Summon 1 random CHRISTMAS monster from your HAND or DECK.",
+      "desc_vi": "HIỆU ỨNG: Lá bài này có thể tấn công hai lần mỗi lượt. Khi lá bài này ở trên sân, đối thủ không thể kích hoạt lá bài TRAP. Một lần mỗi trận đấu, khi lá bài này sắp bị phá hủy trong chiến đấu hoặc bởi hiệu ứng lá bài, nó không bị phá hủy; Triệu hồi 1 quái thú CHRISTMAS ngẫu nhiên từ TAY hoặc DECK của bạn.",
+      "desc_es": "EFECTO: Esta carta puede atacar dos veces por turno. Mientras esta carta esté en el campo, tu oponente no puede activar cartas TRAP. Una vez por duelo, cuando esta carta fuera a ser destruida en batalla o por un efecto de carta, no es destruida; Invoca 1 monstruo CHRISTMAS aleatorio de tu MANO o de tu DECK.",
+      "custom": true
+    },
+    {
       "nome": "Chronicle Magician",
       "nome_pt": "Chronicle Magician",
       "slug": "chronicle_magician",
@@ -4513,10 +4533,10 @@
       "nivel": "7",
       "atk": "2500",
       "def": "2500",
-      "desc_pt": "EFEITO: Quando este card for Invocado: 1 \"Dark Magician\" ou \"Blue-Eyes White Dragon\" aleatório que você controla ganha 2500 de ATK e DEF enquanto este card estiver em campo. Quando este card for destruído: Invoque 1 \"Dark Magician\" ou \"Blue-Eyes White Dragon\" aleatório do seu CEMITÉRIO.",
-      "desc_en": "EFFECT: When this card is Summoned: 1 random \"Dark Magician\" or \"Blue-Eyes White Dragon\" you control gains 2500 ATK and DEF while this card is on the field. When this card is destroyed: Summon 1 random \"Dark Magician\" or \"Blue-Eyes White Dragon\" from your GRAVEYARD.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: 1 \"Dark Magician\" hoặc \"Blue-Eyes White Dragon\" ngẫu nhiên mà bạn điều khiển nhận thêm 2500 ATK và DEF khi lá bài này còn trên sân. Khi lá bài này bị phá hủy: Triệu hồi 1 \"Dark Magician\" hoặc \"Blue-Eyes White Dragon\" ngẫu nhiên từ MỘ của bạn.",
-      "desc_es": "EFECTO: Cuando esta carta sea Invocada: 1 \"Dark Magician\" o \"Blue-Eyes White Dragon\" aleatorio que controlas gana 2500 ATK y DEF mientras esta carta esté en el campo. Cuando esta carta sea destruida: Invoca 1 \"Dark Magician\" o \"Blue-Eyes White Dragon\" aleatorio de tu CEMENTERIO."
+      "desc_pt": "EFEITO: Quando este card for Invocado: 1 \"Dark Magician\" ou \"Blue-Eyes White Dragon\" aleatório que você controla ganha 2500 de ATK e DEF enquanto este card estiver em campo. Quando este card for destruído: Invoque 1 \"Dark Magician\" ou \"Blue-Eyes White Dragon\" aleatório do seu CEMITÉRIO. Este card é considerado um card BLUE-EYES e DARK MAGICIAN.",
+      "desc_en": "EFFECT: When this card is Summoned: 1 random \"Dark Magician\" or \"Blue-Eyes White Dragon\" you control gains 2500 ATK and DEF while this card is on the field. When this card is destroyed: Summon 1 random \"Dark Magician\" or \"Blue-Eyes White Dragon\" from your GRAVEYARD. This card is treated as both a BLUE-EYES card and a DARK MAGICIAN card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: 1 \"Dark Magician\" hoặc \"Blue-Eyes White Dragon\" ngẫu nhiên mà bạn điều khiển nhận thêm 2500 ATK và DEF khi lá bài này còn trên sân. Khi lá bài này bị phá hủy: Triệu hồi 1 \"Dark Magician\" hoặc \"Blue-Eyes White Dragon\" ngẫu nhiên từ MỘ của bạn. Lá bài này được xem là một lá BLUE-EYES và DARK MAGICIAN.",
+      "desc_es": "EFECTO: Cuando esta carta sea Invocada: 1 \"Dark Magician\" o \"Blue-Eyes White Dragon\" aleatorio que controlas gana 2500 ATK y DEF mientras esta carta esté en el campo. Cuando esta carta sea destruida: Invoca 1 \"Dark Magician\" o \"Blue-Eyes White Dragon\" aleatorio de tu CEMENTERIO. Esta carta se considera una carta BLUE-EYES y DARK MAGICIAN."
     },
     {
       "nome": "Chronicle Sorceress",
@@ -4532,10 +4552,10 @@
       "nivel": "4",
       "atk": "1250",
       "def": "1250",
-      "desc_pt": "EFEITO: Quando este card for destruído: Invoque 1 \"Chronicle Magician\" do seu DECK.",
-      "desc_en": "EFFECT: When this card is destroyed: Summon 1 \"Chronicle Magician\" from your DECK.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này bị phá hủy: Triệu hồi 1 \"Chronicle Magician\" từ DECK của bạn.",
-      "desc_es": "EFECTO: Cuando esta carta sea destruida: Invoca 1 \"Chronicle Magician\" desde tu DECK."
+      "desc_pt": "EFEITO: Quando este card for destruído: Invoque 1 \"Chronicle Magician\" do seu DECK. Este card é considerado um card BLUE-EYES e DARK MAGICIAN.",
+      "desc_en": "EFFECT: When this card is destroyed: Summon 1 \"Chronicle Magician\" from your DECK. This card is treated as both a BLUE-EYES card and a DARK MAGICIAN card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này bị phá hủy: Triệu hồi 1 \"Chronicle Magician\" từ DECK của bạn. Lá bài này được xem là một lá BLUE-EYES và DARK MAGICIAN.",
+      "desc_es": "EFECTO: Cuando esta carta sea destruida: Invoca 1 \"Chronicle Magician\" desde tu DECK. Esta carta se considera una carta BLUE-EYES y DARK MAGICIAN."
     },
     {
       "nome": "Cipher Bit",
@@ -7724,10 +7744,10 @@
       "nivel": "10",
       "atk": "????",
       "def": "????",
-      "desc_pt": "EFEITO: Quando este card for Invocado: cause 600 de dano ao oponente para cada DRAGON com nome diferente no seu CEMITÉRIO; depois, o ATK deste card se torna o maior ATK entre os DRAGON do seu CEMITÉRIO. Quando este card for destruído: destrua todos os monstros que o seu oponente controla.",
-      "desc_en": "EFFECT: When this card is Summoned: inflict 600 damage to your opponent for each DRAGON with a different name in your GRAVEYARD, then this card's ATK becomes the highest ATK among the DRAGON monsters in your GRAVEYARD. When this card is destroyed: destroy all monsters your opponent controls.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: gây 600 sát thương cho đối thủ cho mỗi DRAGON có tên khác nhau trong MỘ của bạn; sau đó, ATK của lá bài này trở thành ATK cao nhất trong số các DRAGON trong MỘ của bạn. Khi lá bài này bị phá huỷ: phá huỷ tất cả quái thú mà đối thủ điều khiển.",
-      "desc_es": "EFECTO: Cuando esta carta sea Invocada: inflige 600 de daño a tu adversario por cada DRAGON con un nombre diferente en tu CEMENTERIO; después, el ATK de esta carta se convierte en el ATK más alto entre los DRAGON de tu CEMENTERIO. Cuando esta carta sea destruida: destruye todos los monstruos que controla tu adversario.",
+      "desc_pt": "EFEITO: Quando este card for Invocado: cause 600 de dano ao oponente para cada DRAGON com nome diferente no seu CEMITÉRIO; depois, o ATK deste card se torna o maior ATK entre os DRAGON do seu CEMITÉRIO. Quando este card for destruído: destrua todos os monstros que o seu oponente controla. Este card é considerado um card BLUE-EYES.",
+      "desc_en": "EFFECT: When this card is Summoned: inflict 600 damage to your opponent for each DRAGON with a different name in your GRAVEYARD, then this card's ATK becomes the highest ATK among the DRAGON monsters in your GRAVEYARD. When this card is destroyed: destroy all monsters your opponent controls. This card is treated as a BLUE-EYES card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: gây 600 sát thương cho đối thủ cho mỗi DRAGON có tên khác nhau trong MỘ của bạn; sau đó, ATK của lá bài này trở thành ATK cao nhất trong số các DRAGON trong MỘ của bạn. Khi lá bài này bị phá huỷ: phá huỷ tất cả quái thú mà đối thủ điều khiển. Lá bài này được xem là một lá BLUE-EYES.",
+      "desc_es": "EFECTO: Cuando esta carta sea Invocada: inflige 600 de daño a tu adversario por cada DRAGON con un nombre diferente en tu CEMENTERIO; después, el ATK de esta carta se convierte en el ATK más alto entre los DRAGON de tu CEMENTERIO. Cuando esta carta sea destruida: destruye todos los monstruos que controla tu adversario. Esta carta se considera una carta BLUE-EYES.",
       "full_art": true
     },
     {
@@ -7744,10 +7764,10 @@
       "nivel": "10",
       "atk": "????",
       "def": "????",
-      "desc_pt": "EFEITO: Quando um monstro BLUE-EYES seu, exceto \"Deep-Eyes White Dragon, the Blue Abyss\", for destruído em batalha e enviado ao CEMITÉRIO: Invoque este card do seu DECK; o ATK dele se torna o ATK original desse monstro. Quando este card sair do campo: embaralhe-o no seu DECK.",
-      "desc_en": "EFFECT: When a BLUE-EYES monster you control, except \"Deep-Eyes White Dragon, the Blue Abyss\", is destroyed by battle and sent to the GRAVEYARD: Summon this card from your DECK; its ATK becomes that monster's original ATK. When this card leaves the field: Shuffle it into your DECK.",
-      "desc_vi": "HIỆU ỨNG: Khi một quái thú BLUE-EYES của bạn, ngoại trừ \"Deep-Eyes White Dragon, the Blue Abyss\", bị phá hủy trong chiến đấu và được gửi vào MỘ: Triệu hồi lá bài này từ DECK của bạn; ATK của nó trở thành ATK gốc của quái thú đó. Khi lá bài này rời khỏi sân: Xáo nó vào DECK của bạn.",
-      "desc_es": "EFECTO: Cuando un monstruo BLUE-EYES que controlas, excepto \"Deep-Eyes White Dragon, the Blue Abyss\", sea destruido en batalla y enviado al CEMENTERIO: Invoca esta carta desde tu DECK; su ATK se vuelve igual al ATK original de ese monstruo. Cuando esta carta deje el campo: barájala en tu DECK.",
+      "desc_pt": "EFEITO: Quando um monstro BLUE-EYES seu, exceto \"Deep-Eyes White Dragon, the Blue Abyss\", for destruído em batalha e enviado ao CEMITÉRIO: Invoque este card do seu DECK; o ATK dele se torna o ATK original desse monstro. Quando este card sair do campo: embaralhe-o no seu DECK. Este card é considerado um card BLUE-EYES.",
+      "desc_en": "EFFECT: When a BLUE-EYES monster you control, except \"Deep-Eyes White Dragon, the Blue Abyss\", is destroyed by battle and sent to the GRAVEYARD: Summon this card from your DECK; its ATK becomes that monster's original ATK. When this card leaves the field: Shuffle it into your DECK. This card is treated as a BLUE-EYES card.",
+      "desc_vi": "HIỆU ỨNG: Khi một quái thú BLUE-EYES của bạn, ngoại trừ \"Deep-Eyes White Dragon, the Blue Abyss\", bị phá hủy trong chiến đấu và được gửi vào MỘ: Triệu hồi lá bài này từ DECK của bạn; ATK của nó trở thành ATK gốc của quái thú đó. Khi lá bài này rời khỏi sân: Xáo nó vào DECK của bạn. Lá bài này được xem là một lá BLUE-EYES.",
+      "desc_es": "EFECTO: Cuando un monstruo BLUE-EYES que controlas, excepto \"Deep-Eyes White Dragon, the Blue Abyss\", sea destruido en batalla y enviado al CEMENTERIO: Invoca esta carta desde tu DECK; su ATK se vuelve igual al ATK original de ese monstruo. Cuando esta carta deje el campo: barájala en tu DECK. Esta carta se considera una carta BLUE-EYES.",
       "full_art": true
     },
     {
@@ -15901,10 +15921,10 @@
       "nivel": "1",
       "atk": "200",
       "def": "700",
-      "desc_pt": "EFEITO: Quando este card for Invocado, se houver 3 ou mais \"Blue-Eyes White Dragon\" no seu CEMITÉRIO: Invoque 1 \"Blue-Eyes Ultimate Dragon\" da sua MÃO, DECK ou CEMITÉRIO.",
-      "desc_en": "EFFECT: When this card is Summoned, if there are 3 or more \"Blue-Eyes White Dragon\" in your GRAVEYARD: Summon 1 \"Blue-Eyes Ultimate Dragon\" from your HAND, DECK or GRAVEYARD.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi, nếu có 3 lá \"Blue-Eyes White Dragon\" trở lên trong MỘ của bạn: Triệu hồi 1 \"Blue-Eyes Ultimate Dragon\" từ TAY, DECK hoặc MỘ của bạn.",
-      "desc_es": "EFECTO: Cuando esta carta sea Invocada, si hay 3 o más \"Blue-Eyes White Dragon\" en tu CEMENTERIO: Invoca 1 \"Blue-Eyes Ultimate Dragon\" desde tu MANO, DECK o CEMENTERIO."
+      "desc_pt": "EFEITO: Quando este card for Invocado, se houver 3 ou mais \"Blue-Eyes White Dragon\" no seu CEMITÉRIO: Invoque 1 \"Blue-Eyes Ultimate Dragon\" da sua MÃO, DECK ou CEMITÉRIO. Este card é considerado um card BLUE-EYES.",
+      "desc_en": "EFFECT: When this card is Summoned, if there are 3 or more \"Blue-Eyes White Dragon\" in your GRAVEYARD: Summon 1 \"Blue-Eyes Ultimate Dragon\" from your HAND, DECK or GRAVEYARD. This card is treated as a BLUE-EYES card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi, nếu có 3 lá \"Blue-Eyes White Dragon\" trở lên trong MỘ của bạn: Triệu hồi 1 \"Blue-Eyes Ultimate Dragon\" từ TAY, DECK hoặc MỘ của bạn. Lá bài này được xem là một lá BLUE-EYES.",
+      "desc_es": "EFECTO: Cuando esta carta sea Invocada, si hay 3 o más \"Blue-Eyes White Dragon\" en tu CEMENTERIO: Invoca 1 \"Blue-Eyes Ultimate Dragon\" desde tu MANO, DECK o CEMENTERIO. Esta carta se considera una carta BLUE-EYES."
     },
     {
       "nome": "Kaiju Capture Mission",
@@ -18597,10 +18617,10 @@
       "nivel": "1",
       "atk": "0",
       "def": "0",
-      "desc_pt": "EFEITO: Quando este card for Invocado: baixe 1 \"True Light\" do seu DECK. Quando este card for destruído: Invoque 1 monstro BLUE-EYES aleatório do seu CEMITÉRIO.",
-      "desc_en": "EFFECT: When this card is Summoned: Set 1 \"True Light\" from your DECK. When this card is destroyed: Summon 1 random BLUE-EYES monster from your GRAVEYARD.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: Úp 1 \"True Light\" từ DECK của bạn. Khi lá bài này bị phá hủy: Triệu hồi 1 quái thú BLUE-EYES ngẫu nhiên từ MỘ của bạn.",
-      "desc_es": "EFECTO: Cuando esta carta sea Invocada: Coloca boca abajo 1 \"True Light\" desde tu DECK. Cuando esta carta sea destruida: Invoca 1 monstruo BLUE-EYES aleatorio desde tu CEMENTERIO."
+      "desc_pt": "EFEITO: Quando este card for Invocado: baixe 1 \"True Light\" do seu DECK. Quando este card for destruído: Invoque 1 monstro BLUE-EYES aleatório do seu CEMITÉRIO. Este card é considerado um card BLUE-EYES.",
+      "desc_en": "EFFECT: When this card is Summoned: Set 1 \"True Light\" from your DECK. When this card is destroyed: Summon 1 random BLUE-EYES monster from your GRAVEYARD. This card is treated as a BLUE-EYES card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi: Úp 1 \"True Light\" từ DECK của bạn. Khi lá bài này bị phá hủy: Triệu hồi 1 quái thú BLUE-EYES ngẫu nhiên từ MỘ của bạn. Lá bài này được xem là một lá BLUE-EYES.",
+      "desc_es": "EFECTO: Cuando esta carta sea Invocada: Coloca boca abajo 1 \"True Light\" desde tu DECK. Cuando esta carta sea destruida: Invoca 1 monstruo BLUE-EYES aleatorio desde tu CEMENTERIO. Esta carta se considera una carta BLUE-EYES."
     },
     {
       "nome": "Maiden of the Moonlight",
@@ -20993,6 +21013,26 @@
       "desc_es": "EFECTO: Destruye 1 carta SPELL o TRAP aleatoria que controla tu oponente."
     },
     {
+      "nome": "Natalya, The Ornament Enchantress",
+      "nome_pt": "Natalya, The Ornament Enchantress",
+      "slug": "natalya_the_ornament_enchantress",
+      "card_type": "Monster",
+      "tipo": "Spellcaster",
+      "atributo": "LIGHT",
+      "raridade": "UR",
+      "raridade_arquivo": "UR",
+      "icone_atributo": "LIGHT",
+      "icone_tipo": "spellcaster",
+      "nivel": "12",
+      "atk": "4000",
+      "def": "2500",
+      "desc_pt": "EFEITO: Quando este card for Invocado, envie 1 card aleatório do DECK do seu oponente para o CEMITÉRIO. Se for um monstro, destrua 1 monstro aleatório que o seu oponente controla; se for uma SPELL, TRAP ou EQUIP, destrua 1 card SPELL, TRAP ou EQUIP aleatório que o seu oponente controla. Uma vez por turno, quando o seu oponente ativar um card ou efeito: pague 1000 de LP e negue essa ativação (só se você tiver mais de 1000 de LP). Este card é considerado um card CHRISTMAS.",
+      "desc_en": "EFFECT: When this card is Summoned, send 1 random card from your opponent's DECK to the GRAVEYARD. If it is a monster, destroy 1 random monster your opponent controls; if it is a SPELL, TRAP or EQUIP, destroy 1 random SPELL, TRAP or EQUIP card your opponent controls. Once per turn, when your opponent activates a card or effect: pay 1000 LP and negate that activation (only if you have more than 1000 LP). This card is treated as a CHRISTMAS card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi, gửi 1 lá bài ngẫu nhiên từ DECK của đối thủ vào MỘ. Nếu đó là quái thú, phá hủy 1 quái thú ngẫu nhiên mà đối thủ điều khiển; nếu đó là SPELL, TRAP hoặc EQUIP, phá hủy 1 lá SPELL, TRAP hoặc EQUIP ngẫu nhiên mà đối thủ điều khiển. Một lần mỗi lượt, khi đối thủ kích hoạt một lá bài hoặc hiệu ứng: trả 1000 LP và vô hiệu hóa lần kích hoạt đó (chỉ khi bạn có hơn 1000 LP). Lá bài này được xem là một lá CHRISTMAS.",
+      "desc_es": "EFECTO: Cuando esta carta sea Invocada, envía 1 carta aleatoria del DECK de tu oponente al CEMENTERIO. Si es un monstruo, destruye 1 monstruo aleatorio que controle tu oponente; si es una SPELL, TRAP o EQUIP, destruye 1 carta SPELL, TRAP o EQUIP aleatoria que controle tu oponente. Una vez por turno, cuando tu oponente active una carta o efecto: paga 1000 de LP y niega esa activación (solo si tienes más de 1000 de LP). Esta carta se considera una carta CHRISTMAS.",
+      "custom": true
+    },
+    {
       "nome": "Naturia Beast",
       "nome_pt": "Naturia Beast",
       "slug": "naturia_beast",
@@ -21341,10 +21381,10 @@
       "nivel": "4",
       "atk": "1700",
       "def": "1650",
-      "desc_pt": "EFEITO: Enquanto você controlar \"Blue-Eyes White Dragon\", este card ganha 500 de ATK e DEF. Quando este card for destruído: envie 1 monstro BLUE-EYES aleatório do seu DECK ao CEMITÉRIO.",
-      "desc_en": "EFFECT: While you control \"Blue-Eyes White Dragon\", this card gains 500 ATK and DEF. When this card is destroyed: Send 1 random BLUE-EYES monster from your DECK to the GRAVEYARD.",
-      "desc_vi": "HIỆU ỨNG: Khi bạn điều khiển \"Blue-Eyes White Dragon\", lá bài này nhận thêm 500 ATK và DEF. Khi lá bài này bị phá hủy: Gửi 1 quái thú BLUE-EYES ngẫu nhiên từ DECK của bạn vào MỘ.",
-      "desc_es": "EFECTO: Mientras controles \"Blue-Eyes White Dragon\", esta carta gana 500 ATK y DEF. Cuando esta carta sea destruida: Envía 1 monstruo BLUE-EYES aleatorio desde tu DECK al CEMENTERIO."
+      "desc_pt": "EFEITO: Enquanto você controlar \"Blue-Eyes White Dragon\", este card ganha 500 de ATK e DEF. Quando este card for destruído: envie 1 monstro BLUE-EYES aleatório do seu DECK ao CEMITÉRIO. Este card é considerado um card BLUE-EYES.",
+      "desc_en": "EFFECT: While you control \"Blue-Eyes White Dragon\", this card gains 500 ATK and DEF. When this card is destroyed: Send 1 random BLUE-EYES monster from your DECK to the GRAVEYARD. This card is treated as a BLUE-EYES card.",
+      "desc_vi": "HIỆU ỨNG: Khi bạn điều khiển \"Blue-Eyes White Dragon\", lá bài này nhận thêm 500 ATK và DEF. Khi lá bài này bị phá hủy: Gửi 1 quái thú BLUE-EYES ngẫu nhiên từ DECK của bạn vào MỘ. Lá bài này được xem là một lá BLUE-EYES.",
+      "desc_es": "EFECTO: Mientras controles \"Blue-Eyes White Dragon\", esta carta gana 500 ATK y DEF. Cuando esta carta sea destruida: Envía 1 monstruo BLUE-EYES aleatorio desde tu DECK al CEMENTERIO. Esta carta se considera una carta BLUE-EYES."
     },
     {
       "nome": "Neo the Magic Swordsman",
@@ -25874,6 +25914,26 @@
       "full_art": true
     },
     {
+      "nome": "Santa Claus, Emperor of Christmas Magic",
+      "nome_pt": "Santa Claus, Emperor of Christmas Magic",
+      "slug": "santa_claus_emperor_of_christmas_magic",
+      "card_type": "Monster",
+      "tipo": "Spellcaster",
+      "atributo": "LIGHT",
+      "raridade": "UR",
+      "raridade_arquivo": "UR",
+      "icone_atributo": "LIGHT",
+      "icone_tipo": "spellcaster",
+      "nivel": "12",
+      "atk": "4000",
+      "def": "4000",
+      "desc_pt": "EFEITO: Este card não é afetado pelos efeitos de cards do seu oponente. Enquanto este card estiver em campo, os outros monstros que você controla ganham 1000 de ATK e DEF. Este card é considerado um card CHRISTMAS.",
+      "desc_en": "EFFECT: This card is unaffected by your opponent's card effects. While this card is on the field, other monsters you control gain 1000 ATK and DEF. This card is treated as a CHRISTMAS card.",
+      "desc_vi": "HIỆU ỨNG: Lá bài này không bị ảnh hưởng bởi hiệu ứng lá bài của đối thủ. Khi lá bài này ở trên sân, các quái thú khác bạn điều khiển nhận thêm 1000 ATK và DEF. Lá bài này được xem là một lá CHRISTMAS.",
+      "desc_es": "EFECTO: Esta carta no es afectada por los efectos de cartas de tu oponente. Mientras esta carta esté en el campo, los demás monstruos que controlas ganan 1000 de ATK y DEF. Esta carta se considera una carta CHRISTMAS.",
+      "custom": true
+    },
+    {
       "nome": "Sanwitch",
       "nome_pt": "Sanwitch",
       "slug": "sanwitch",
@@ -29781,10 +29841,10 @@
       "nivel": "1",
       "atk": "600",
       "def": "500",
-      "desc_pt": "EFEITO: Quando este card for destruído: Invoque 1 monstro BLUE-EYES aleatório do seu DECK. Se ele foi destruído durante a Fase de Batalha do seu oponente, encerre essa Fase de Batalha.",
-      "desc_en": "EFFECT: When this card is destroyed: Summon 1 random BLUE-EYES monster from your DECK. If it was destroyed during your opponent's Battle Phase, end that Battle Phase.",
-      "desc_vi": "HIỆU ỨNG: Khi lá bài này bị phá hủy: Triệu hồi 1 quái thú BLUE-EYES ngẫu nhiên từ DECK của bạn. Nếu nó bị phá hủy trong Giai đoạn Chiến đấu của đối thủ, kết thúc Giai đoạn Chiến đấu đó.",
-      "desc_es": "EFECTO: Cuando esta carta sea destruida: Invoca 1 monstruo BLUE-EYES aleatorio desde tu DECK. Si fue destruida durante la Fase de Batalla de tu adversario, termina esa Fase de Batalla."
+      "desc_pt": "EFEITO: Quando este card for destruído: Invoque 1 monstro BLUE-EYES aleatório do seu DECK. Se ele foi destruído durante a Fase de Batalha do seu oponente, encerre essa Fase de Batalha. Este card é considerado um card BLUE-EYES.",
+      "desc_en": "EFFECT: When this card is destroyed: Summon 1 random BLUE-EYES monster from your DECK. If it was destroyed during your opponent's Battle Phase, end that Battle Phase. This card is treated as a BLUE-EYES card.",
+      "desc_vi": "HIỆU ỨNG: Khi lá bài này bị phá hủy: Triệu hồi 1 quái thú BLUE-EYES ngẫu nhiên từ DECK của bạn. Nếu nó bị phá hủy trong Giai đoạn Chiến đấu của đối thủ, kết thúc Giai đoạn Chiến đấu đó. Lá bài này được xem là một lá BLUE-EYES.",
+      "desc_es": "EFECTO: Cuando esta carta sea destruida: Invoca 1 monstruo BLUE-EYES aleatorio desde tu DECK. Si fue destruida durante la Fase de Batalla de tu adversario, termina esa Fase de Batalla. Esta carta se considera una carta BLUE-EYES."
     },
     {
       "nome": "The White Stone of Legend",
