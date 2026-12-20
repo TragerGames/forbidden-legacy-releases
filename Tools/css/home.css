@@ -6,16 +6,18 @@
 
 /* ── topo ── */
 .fl-hero { position: relative; overflow: hidden; padding: 150px 0 120px; }
-/* fundo: a arte do Reino dos Duelistas (a mesma da home antiga), escurecida
-   a esquerda para o texto ler bem e no pe para emendar com a pagina */
+/* fundo: a cidade da KaibaCorp da Season 3 (2026-12-20, pedido do Trager;
+   antes era o Reino dos Duelistas), escurecida a esquerda para o texto ler bem
+   e no pe para emendar com a pagina. A torre fica a direita, fora do texto;
+   no celular a versao -mob ja vem recortada nela. */
 .fl-hero-bg { position: absolute; inset: 0; background:
   linear-gradient(90deg, rgba(10, 9, 12, .94) 0%, rgba(10, 9, 12, .78) 38%, rgba(10, 9, 12, .35) 70%, rgba(10, 9, 12, .55) 100%),
   linear-gradient(180deg, rgba(10, 9, 12, .55) 0%, transparent 22%, transparent 70%, var(--fl-fundo) 100%),
-  url('../img/hero/reino-duelistas.webp') center 24% / cover no-repeat, var(--fl-fundo); }
+  url('../img/hero/cidade-kaibacorp.webp') center 40% / cover no-repeat, var(--fl-fundo); }
 @media (max-width: 900px) {
   .fl-hero-bg { background:
     linear-gradient(180deg, rgba(10, 9, 12, .7) 0%, rgba(10, 9, 12, .82) 45%, var(--fl-fundo) 100%),
-    url('../img/hero/reino-duelistas-mob.webp') center top / cover no-repeat, var(--fl-fundo); }
+    url('../img/hero/cidade-kaibacorp-mob.webp') center top / cover no-repeat, var(--fl-fundo); }
 }
 .fl-hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.08fr; gap: 56px; align-items: center; }
 .fl-selo { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(79, 210, 122, .08); border: 1px solid rgba(79, 210, 122, .3); color: #b8f0c9; font-size: 13px; font-weight: 700; }
