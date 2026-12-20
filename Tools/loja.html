@@ -1527,6 +1527,70 @@ body section.cv-sec{padding-top:44px!important}
 .lj-toast a{color:#ffe49a;font-weight:700;white-space:nowrap}
 .cv-sec h2[tabindex]:focus,.lv-vitrine-cab h1[tabindex]:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.lj-toast{transition:none}.lj-cart.pulo .lj-cart-n{animation:none}}
+/* ── ABAS CLARAS + NOVIDADES DA V4.2 (2026-12-20) ──
+   Aba = icone + nome + quantos itens estao a venda + selo NOVO. Ate 560px as
+   abas quebram em 2 por linha (todas a vista, sem rolar para o lado). O selo e
+   a faixa so' aparecem com html.lj-com-novidades (ate LJ_NOVO_ATE). */
+.lj-abas-lista{flex-wrap:wrap;overflow:visible;padding:4px 2px}
+.lj-aba{position:relative;min-height:44px;padding:6px 14px 6px 8px;gap:8px;font-size:14px;border-width:1.5px;border-color:rgba(233,185,73,.45);background:rgba(233,185,73,.08)}
+.lj-aba-ic{width:28px;height:28px;flex:0 0 auto;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(233,185,73,.16);color:#f3c95a}
+.lj-aba-ic svg{width:16px;height:16px}
+.lj-aba-nome{min-width:0}
+.lj-aba-n{flex:0 0 auto;min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(233,185,73,.35);color:#ffe49a;
+  font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.lj-aba-n:empty{display:none}
+.lj-aba[aria-current="true"]{box-shadow:0 0 0 2px rgba(255,228,154,.45),0 6px 18px rgba(233,185,73,.35)}
+.lj-aba[aria-current="true"] .lj-aba-ic{background:rgba(27,18,6,.16);color:#1b1206}
+.lj-aba[aria-current="true"] .lj-aba-n{background:#1b1206;border-color:#1b1206;color:#ffe49a}
+.lj-novo,.cv-novo{display:none;align-items:center;flex:0 0 auto;padding:3px 7px;border-radius:999px;background:linear-gradient(180deg,#fff0b8,#e9b949 55%,#c99526);
+  color:#1b1206;font:800 10px/1 'Inter',sans-serif;letter-spacing:.08em;box-shadow:0 0 0 1px rgba(27,18,6,.35),0 0 12px rgba(233,185,73,.55);white-space:nowrap}
+html.lj-com-novidades .lj-novo,html.lj-com-novidades .cv-novo{display:inline-flex}
+.lj-aba[aria-current="true"] .lj-novo{background:#1b1206;color:#ffe49a;box-shadow:0 0 0 1px #ffe49a}
+/* faixa de novidades */
+.lj-novidades{max-width:1280px;margin:14px auto 0;padding:0 16px;box-sizing:border-box}
+.lj-novidades[hidden]{display:none}
+.lj-nov-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:14px;border:1px solid rgba(233,185,73,.6);
+  background:linear-gradient(100deg,rgba(233,185,73,.18),rgba(60,28,70,.45));box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.lj-nov-txt{flex:1 1 320px;min-width:0;margin:0;color:#f4e6c8;font:500 14px/1.45 'Inter',sans-serif;overflow-wrap:anywhere}
+.lj-nov-txt>b{color:#ffe49a}
+.lj-nov-versao{display:block;margin-top:4px;color:#ffe8a8;font-size:12.5px;font-weight:700}
+.lj-nov-bts{display:flex;flex-wrap:wrap;gap:8px}
+.lj-nov-bt{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid rgba(233,185,73,.7);background:rgba(0,0,0,.35);
+  color:#ffe49a;font:700 13px/1.1 'Inter',sans-serif;text-decoration:none;white-space:nowrap}
+.lj-nov-bt[hidden]{display:none}
+.lj-nov-bt:hover,.lj-nov-bt:focus-visible{background:linear-gradient(180deg,#f3c95a,#c99526);color:#1b1206;border-color:#f3c95a}
+.lj-nov-bt:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+/* card de pacote novo: selo no canto e aviso da versao */
+.cv-novo{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;padding:4px 9px}
+.cv-versao{display:flex;gap:6px;align-items:flex-start;margin:0;padding:7px 9px;border-radius:8px;background:rgba(233,185,73,.12);border:1px solid rgba(233,185,73,.5);
+  color:#ffe8a8;font-size:.76rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+/* aviso do resumo (V4.2): mais visivel; com item novo no carrinho, destaque */
+.aviso-versao-resumo{font-size:.92rem;border-width:2px;padding:13px 15px}
+.aviso-versao-txt{min-width:0}
+.aviso-versao-extra{display:none;color:#fff3c4}
+.aviso-versao-resumo.forte{background:rgba(233,185,73,.2);border-color:#f3c95a;box-shadow:0 0 0 3px rgba(233,185,73,.16),0 0 18px rgba(233,185,73,.25)}
+.aviso-versao-resumo.forte .aviso-versao-extra{display:inline}
+@media (max-width:560px){
+  /* abas e carrinho viram uma grade de 2 por linha (a lista some como caixa) */
+  .lj-abas-in{flex-wrap:wrap;gap:8px 6px;padding:10px 10px 8px}
+  .lj-abas-lista{display:contents}
+  .lj-aba,.lj-abas .lj-cart{flex:1 1 calc(50% - 6px);min-width:0;box-sizing:border-box}
+  .lj-aba{padding:5px 8px 5px 6px;gap:6px;font-size:12px;white-space:normal;line-height:1.15}
+  .lj-aba-nome{flex:1 1 auto;overflow-wrap:break-word;hyphens:auto}
+  .lj-abas .lj-cart{justify-content:center;min-height:44px}
+  .lj-abas .lj-cart-rotulo{display:inline}
+  .lj-aba-ic{width:22px;height:22px}.lj-aba-ic svg{width:13px;height:13px}
+  .lj-aba-n{min-width:20px;height:18px;padding:0 5px;font-size:10.5px}
+  .lj-aba .lj-novo{position:absolute;top:-8px;right:4px;font-size:8.5px;padding:2px 5px}
+  .lj-novidades{padding:0 10px;margin-top:10px}
+  .lj-nov-in{padding:10px 12px}
+  .lj-nov-txt{font-size:13px;flex-basis:100%}
+  .lj-nov-bt{font-size:12.5px;padding:6px 12px;min-height:36px}
+}
+/* 360px com promocao no ar: o preco riscado + o preco do metodo (US$) passavam
+   da largura do resumo e a pagina rolava para o lado. So' layout: o valor desce. */
+@media (max-width:420px){.pay-opt.active{flex-wrap:wrap}.pay-opt .pay-valor{min-width:0;max-width:100%}}
+@media (prefers-reduced-motion:reduce){.lj-nov-bt{transition:none}}
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261113a">
@@ -1573,10 +1637,10 @@ body section.cv-sec{padding-top:44px!important}
 <nav class="lj-abas" id="lj-abas" aria-label="Categorias da loja">
   <div class="lj-abas-in">
     <div class="lj-abas-lista" id="lj-abas-lista">
-      <a class="lj-aba" href="#top" data-alvo="top"><span data-lang="pt">Souls e Milênio</span><span data-lang="en">Souls &amp; Millennium</span><span data-lang="es">Souls y Milenio</span><span data-lang="vi">Souls &amp; Ngàn năm</span></a>
-      <a class="lj-aba" href="#deuses" data-alvo="deuses" hidden><span data-lang="pt">Deuses</span><span data-lang="en">Gods</span><span data-lang="es">Dioses</span><span data-lang="vi">Thần</span></a>
-      <a class="lj-aba" href="#cosmeticos" data-alvo="cosmeticos" hidden><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Trang trí</span></a>
-      <a class="lj-aba" href="#tickets-kits" data-alvo="tickets-kits" hidden><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span></a>
+      <a class="lj-aba" href="#top" data-alvo="top"><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a3.6 3.6 0 0 1 3.6 3.6c0 2.3-1.7 4-3.6 5.1-1.9-1.1-3.6-2.8-3.6-5.1A3.6 3.6 0 0 1 12 2.5ZM12 11.2V21.5M6.5 14.2h11"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Souls e Milênio</span><span data-lang="en">Souls &amp; Millennium</span><span data-lang="es">Souls y Milenio</span><span data-lang="vi">Souls &amp; Ngàn năm</span></span><span class="lj-aba-n"></span></a>
+      <a class="lj-aba" href="#deuses" data-alvo="deuses" data-novo="1" hidden><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5h17M4.5 18.5 3 8l5 4 4-7 4 7 5-4-1.5 10.5"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Deuses</span><span data-lang="en">Gods</span><span data-lang="es">Dioses</span><span data-lang="vi">Thần</span></span><span class="lj-aba-n"></span><span class="lj-novo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span></a>
+      <a class="lj-aba" href="#cosmeticos" data-alvo="cosmeticos" data-novo="1" hidden><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 5.4 5.7.6-4.3 3.9 1.3 5.7L12 15.6l-5 3 1.3-5.7L4 9l5.7-.6Z"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Trang trí</span></span><span class="lj-aba-n"></span><span class="lj-novo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span></a>
+      <a class="lj-aba" href="#tickets-kits" data-alvo="tickets-kits" data-novo="1" hidden><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6ZM14.5 7.5v10"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span></span><span class="lj-aba-n"></span><span class="lj-novo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span></a>
     </div>
     <a class="lj-cart" id="lj-cart" href="#cart-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6.3"/></svg>
@@ -1585,6 +1649,15 @@ body section.cv-sec{padding-top:44px!important}
     </a>
   </div>
 </nav>
+<!-- NOVIDADES DA V4.2: some sozinha depois de LJ_NOVO_ATE; cada botao so' aparece
+     se a aba dele estiver visivel (ljSincronizarAbas). -->
+<div class="lj-novidades" id="lj-novidades" hidden>
+  <div class="lj-nov-in">
+    <span class="lj-novo lj-nov-selo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span>
+    <p class="lj-nov-txt"><b><span data-lang="pt">Novidades da 4.2:</span><span data-lang="en">New in 4.2:</span><span data-lang="es">Novedades de la 4.2:</span><span data-lang="vi">Mới trong 4.2:</span></b> <span data-lang="pt">Kits de tickets (Boost, Desafio, Sombrio), Baú do Caçador e cosméticos</span><span data-lang="en">Ticket kits (Boost, Challenge, Shadow), Hunter's Chest and cosmetics</span><span data-lang="es">Kits de tickets (Boost, Desafío, Sombrío), Cofre del Cazador y cosméticos</span><span data-lang="vi">Bộ vé (Boost, Thử Thách, Bóng Tối), Rương Thợ Săn và vật phẩm trang trí</span><span class="lj-nov-versao"><span aria-hidden="true">⚠ </span><span data-lang="pt">Só funciona a partir da versão 4.2 do jogo. Atualize antes de resgatar.</span><span data-lang="en">Only works from game version 4.2 on. Update before redeeming.</span><span data-lang="es">Solo funciona a partir de la versión 4.2 del juego. Actualiza antes de canjear.</span><span data-lang="vi">Chỉ dùng được từ phiên bản 4.2 của trò chơi. Hãy cập nhật trước khi đổi mã.</span></span></p>
+    <div class="lj-nov-bts"><a class="lj-nov-bt" href="#tickets-kits" data-alvo="tickets-kits" hidden><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span><span aria-hidden="true">→</span></a><a class="lj-nov-bt" href="#cosmeticos" data-alvo="cosmeticos" hidden><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Trang trí</span><span aria-hidden="true">→</span></a><a class="lj-nov-bt" href="#deuses" data-alvo="deuses" hidden><span data-lang="pt">Deuses</span><span data-lang="en">Gods</span><span data-lang="es">Dioses</span><span data-lang="vi">Thần</span><span aria-hidden="true">→</span></a></div>
+  </div>
+</div>
 <div class="lj-toast" id="lj-toast" role="status" aria-live="polite"></div>
 
 <!-- LOJA DO SOLOMON: cena do balcao + vitrine dos Itens do Milenio -->
@@ -1811,7 +1884,7 @@ body section.cv-sec{padding-top:44px!important}
         </div>
       </div>
 
-      <div class="aviso-versao" role="note"><span class="aviso-versao-ic">⚠</span><span data-lang="pt">Atenção: para resgatar esta compra é necessário estar com o jogo atualizado na versão 4.2.</span><span data-lang="en">Attention: to redeem this purchase, your game must be updated to version 4.2.</span><span data-lang="es">Atención: para canjear esta compra es necesario tener el juego actualizado a la versión 4.2.</span><span data-lang="vi">Lưu ý: để đổi đơn hàng này, trò chơi của bạn cần được cập nhật lên phiên bản 4.2.</span></div>
+      <div class="aviso-versao aviso-versao-resumo" id="aviso-versao-resumo" role="note"><span class="aviso-versao-ic">⚠</span><span class="aviso-versao-txt"><span data-lang="pt">Atenção: para resgatar esta compra é necessário estar com o jogo atualizado na versão 4.2.</span><span data-lang="en">Attention: to redeem this purchase, your game must be updated to version 4.2.</span><span data-lang="es">Atención: para canjear esta compra es necesario tener el juego actualizado a la versión 4.2.</span><span data-lang="vi">Lưu ý: để đổi đơn hàng này, trò chơi của bạn cần được cập nhật lên phiên bản 4.2.</span><b class="aviso-versao-extra"> <span data-lang="pt">Atualize antes de resgatar.</span><span data-lang="en">Update before redeeming.</span><span data-lang="es">Actualiza antes de canjear.</span><span data-lang="vi">Hãy cập nhật trước khi đổi mã.</span></b></span></div>
 
       <div class="pay-opts">
         <div class="pay-opt" id="pay-opt-pix">
@@ -1940,6 +2013,11 @@ body section.cv-sec{padding-top:44px!important}
 
 <script>
 /* ── CONFIG ── */
+/* Selo NOVO e faixa de novidades da V4.2 (2026-12-20): depois deste dia (horario
+   de Brasilia, o dia conta) nenhum selo nem a faixa aparece. Mudar so' aqui. */
+var LJ_NOVO_ATE='2027-01-10';
+function ljNovidadesAtivas(){ var fim=new Date(LJ_NOVO_ATE+'T23:59:59-03:00').getTime(); return !(fim<Date.now()); }
+document.documentElement.classList.toggle('lj-com-novidades', ljNovidadesAtivas());
 const STORE_ENABLED = true;
 /* Os 8 Itens do Milenio. Espelho de FL_SOUL_PACKS_V2 em pagar/souls_config.php:
    `souls` e a BASE e o +50% entra na compra (fl_souls_com_bonus); `tickets` e
@@ -3171,12 +3249,15 @@ function flExigirAceiteTermos() {
       var capa='img/loja/pack_'+encodeURIComponent(p.id);
       var noCar=(typeof window.flCarrinhoQtd==='function')?window.flCarrinhoQtd(p.id):0;
       var avp=/^cosm_avp_/.test(p.id);
+      var novo=/^cosm_/.test(p.id);
       return '<article class="cv-card com-capa'+(selected&&selected.id===p.id?' ativo':'')+'">'+
+        (novo?'<span class="cv-novo">'+esc(t4('NOVO','NEW','NUEVO','MỚI'))+'</span>':'')+
         /* Capa: 180 px na tela (arquivo -180 em 1x, -360 em 2x), proporcao fixa no HTML. */
         '<img class="cv-capa" alt="" decoding="async" loading="lazy" width="1000" height="1480" src="'+capa+'-180.webp" srcset="'+capa+'-180.webp 180w, '+capa+'-360.webp 360w, '+capa+'.webp 1000w" sizes="180px">'+
         '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
         '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
         '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
+        (novo?'<p class="cv-versao"><span aria-hidden="true">⚠</span><span>'+esc(t4('Só funciona a partir da versão 4.2 do jogo. Atualize antes de resgatar.','Only works from game version 4.2 on. Update before redeeming.','Solo funciona a partir de la versión 4.2 del juego. Actualiza antes de canjear.','Chỉ dùng được từ phiên bản 4.2 của trò chơi. Hãy cập nhật trước khi đổi mã.'))+'</span></p>':'')+
         '<div class="cv-rodape"><div><div class="cv-preco">'+((regionIsBR()||!(p.usdNum>0))?formatBRL(p.brlNum):formatUSD(p.usdNum))+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
         '<div class="cv-acoes"><button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button>'+
         (avp||!STORE_ENABLED?'':'<button type="button" class="cv-add" data-cv-add="'+esc(p.id)+'"'+(noCar?' aria-disabled="true"':'')+' aria-label="'+esc((noCar?t4('Já está no carrinho: ','Already in the cart: ','Ya está en el carrito: ','Đã có trong giỏ: '):t4('Adicionar ao carrinho: ','Add to cart: ','Añadir al carrito: ','Thêm vào giỏ: '))+p.nome[0])+'">'+
@@ -3440,6 +3521,8 @@ function flExigirAceiteTermos() {
   }
   function desenhar(){
     contador();
+    var av=document.getElementById('aviso-versao-resumo');
+    if(av) av.classList.toggle('forte', linhas().some(function(l){ return /^cosm_/.test(l.p.id); }) || !!(selected&&/^cosm_/.test(String(selected.id||''))));
     var box=document.getElementById('cart-lista'), add=document.getElementById('cart-add'); if(!box) return;
     if(add) add.textContent=t4('+ Adicionar ao carrinho','+ Add to cart','+ Añadir al carrito','+ Thêm vào giỏ');
     var ls=linhas();
@@ -3546,10 +3629,23 @@ function flExigirAceiteTermos() {
     raiz.style.setProperty('--lj-barra', Math.round(barra.offsetHeight||52)+'px');
   }
   function abas(){ return Array.prototype.slice.call(barra.querySelectorAll('.lj-aba[data-alvo]')); }
+  /* Itens a venda na secao: pacotes do Milenio, cards da vitrine e o avatar personalizado. */
+  function contar(s){ return s.querySelectorAll('.lv-pack[data-pack], .cv-grade > .cv-card').length + (s.querySelector('#av-card:not([hidden])')?1:0); }
+  var faixa=document.getElementById('lj-novidades');
   window.ljSincronizarAbas=function(){
-    abas().forEach(function(a){ var s=document.getElementById(a.dataset.alvo); a.hidden=!s||s.hidden; });
+    abas().forEach(function(a){
+      var s=document.getElementById(a.dataset.alvo); a.hidden=!s||s.hidden;
+      var n=a.hidden?0:contar(s), el=a.querySelector('.lj-aba-n');
+      if(el) el.textContent=n?String(n):'';
+      a.title=n?n+' '+(n===1?t4('item à venda','item for sale','artículo a la venta','vật phẩm đang bán'):t4('itens à venda','items for sale','artículos a la venta','vật phẩm đang bán')):'';
+    });
+    if(faixa){
+      var algum=false;
+      Array.prototype.forEach.call(faixa.querySelectorAll('[data-alvo]'), function(b){ var s=document.getElementById(b.dataset.alvo); b.hidden=!s||s.hidden; if(!b.hidden) algum=true; });
+      faixa.hidden=!(ljNovidadesAtivas()&&algum);
+    }
     barra.setAttribute('aria-label', t4('Categorias da loja','Shop categories','Categorías de la tienda','Danh mục cửa hàng'));
-    marcar();
+    medir(); marcar();
   };
   /* Marca a ultima secao visivel cujo topo ja passou da barra. */
   var pendente=false;
@@ -3569,12 +3665,14 @@ function flExigirAceiteTermos() {
   window.addEventListener('scroll', function(){ if(!pendente){ pendente=true; requestAnimationFrame(marcar); } }, {passive:true});
   window.addEventListener('resize', function(){ medir(); marcar(); });
   /* Clique na aba: foco vai para o titulo da secao (teclado e leitor de tela). */
-  barra.addEventListener('click', function(e){
-    var a=e.target.closest('.lj-aba'); if(!a) return;
+  function focarSecao(e){
+    var a=e.target.closest('[data-alvo]'); if(!a) return;
     var s=document.getElementById(a.dataset.alvo);
     var h=s&&Array.prototype.slice.call(s.querySelectorAll('h1,h2')).find(function(x){ return x.offsetParent!==null; });
     if(h){ h.setAttribute('tabindex','-1'); setTimeout(function(){ h.focus({preventScroll:true}); }, 0); }
-  });
+  }
+  barra.addEventListener('click', focarSecao);
+  if(faixa) faixa.addEventListener('click', focarSecao);
   var _redesenhar=flRedesenhar; flRedesenhar=function(){ _redesenhar(); window.ljSincronizarAbas(); };
   medir(); window.ljSincronizarAbas();
   window.addEventListener('load', medir);
