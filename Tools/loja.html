@@ -2994,7 +2994,12 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
       var m=META[id];
       /* preco na moeda DO METODO, direto do PACKS — sem duplicar valor */
       var v=el.querySelector('.pay-valor');
-      if(v && typeof selected!=='undefined'){
+      /* Carrinho (2026-12-20): com itens no carrinho, cada metodo mostra o total DELE
+         (o que o servidor cobra), nunca o pacote escolhido no formulario. */
+      var ct=(typeof window.flCarrinhoTotais==='function')?window.flCarrinhoTotais():null;
+      if(v && ct){
+        v.innerHTML = m.moeda==='BRL' ? formatBRL(ct.brl) : (ct.usdOk ? formatUSD(ct.usd) : '—');
+      } else if(v && typeof selected!=='undefined'){
         /* com promocao no ar, precoHTML ja risca o cheio e mostra o descontado */
         var qq = (typeof quantidade!=='undefined' ? quantidade : 1);
         v.innerHTML = precoHTML(selected, qq, m.moeda==='BRL')
@@ -3415,6 +3420,8 @@ function flExigirAceiteTermos() {
   }
   window.flCarrinhoAviso=function(msg){ aviso(msg,false); };
   window.flCarrinhoQtd=function(id){ var l=CAR.find(function(x){return x.id===id;}); return l?(l.q|0||1):0; };
+  /* Totais do carrinho para quem desenha o preco de cada metodo (null = carrinho vazio). */
+  window.flCarrinhoTotais=function(){ return ligado()?totais():null; };
   /* Botao "+ Carrinho" de cada pacote (vitrine): nao rola a pagina, so' avisa. */
   window.flCarrinhoAdicionar=function(p, q, origem){
     if(!adicionarPack(p, q)) return false;
@@ -3462,6 +3469,7 @@ function flExigirAceiteTermos() {
     var st=document.getElementById('pay-opt-stripe'); if(st) st.style.display=(!t.usdOk)?'none':'';
     var pb=document.getElementById('paybtn');
     if(pb&&STORE_ENABLED&&!pb.disabled) pb.textContent=t4('☥ Comprar carrinho','☥ Buy cart','☥ Comprar carrito','☥ Mua giỏ hàng')+' ('+t.n+')';
+    if(typeof window.flAtualizarPagamentos==='function') window.flAtualizarPagamentos();
   };
   var _form=formData;
   formData=function(){
