@@ -226,9 +226,9 @@ nav.scrolled { background: rgba(9,8,10,.97); border-bottom-color: var(--border);
   background: rgba(0,0,0,.35); border: 1px solid var(--gold-dim);
   border-radius: 6px; padding: 3px;
 }
-.cat-modal-versao.on { display: flex; }
+.cat-modal-versao.on { display: flex; flex-wrap: wrap; }
 .cat-modal-versao button {
-  flex: 1; background: none; border: none; cursor: pointer;
+  flex: 1 1 45%; background: none; border: none; cursor: pointer;
   font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .4px;
   color: #9a9a9a; padding: 6px 4px; border-radius: 4px; transition: all .15s;
 }
@@ -556,6 +556,7 @@ body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0
 .cat-selo.exc{border-color:rgba(155,89,182,.55); color:#c9a3e8}
 .cat-selo.fa{border-color:rgba(232,184,64,.5); color:var(--gold-light)}
 .cat-selo.cu{border-color:rgba(90,180,150,.5); color:#9fd4bf}
+.cat-selo.alt{border-color:rgba(111,168,255,.55); color:#a9c8ff}
 
 /* modal */
 .cat-modal{
@@ -755,6 +756,8 @@ body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0
       <button class="cat-chip cat-chip-icon cat-chip-rarity" data-filter-rarity="UR"><img src="img/raridade/rarity_UR.webp?v=7" alt="UR" width="30" height="16"><span>UR</span></button>
       <button class="cat-chip" data-filter-fullart="1" data-lang="pt">✨ Full Art</button>
       <button class="cat-chip" data-filter-fullart="1" data-lang="en">✨ Full Art</button><button class="cat-chip" data-filter-fullart="1" data-lang="es">✨ Full Art</button><button class="cat-chip" data-filter-fullart="1" data-lang="vi">✨ Full Art</button>
+      <button class="cat-chip" data-filter-alt="1" data-lang="pt" title="Artes alternativas: prêmios do Leilão KaibaCorp e da Torre">🎨 Arte alternativa</button>
+      <button class="cat-chip" data-filter-alt="1" data-lang="en" title="Alternate arts: prizes from the KaibaCorp Auction and the Tower">🎨 Alternate art</button><button class="cat-chip" data-filter-alt="1" data-lang="es" title="Artes alternativos: premios de la Subasta KaibaCorp y de la Torre">🎨 Arte alternativo</button><button class="cat-chip" data-filter-alt="1" data-lang="vi" title="Tranh thay thế: phần thưởng Đấu giá KaibaCorp và Tháp">🎨 Tranh thay thế</button>
       <button class="cat-chip" data-filter-custom="1" data-lang="pt" title="Cartas originais criadas para o Forbidden Legacy">⭐ Custom</button>
       <button class="cat-chip" data-filter-custom="1" data-lang="en" title="Original cards created for Forbidden Legacy">⭐ Custom</button><button class="cat-chip" data-filter-custom="1" data-lang="es" title="Original cards created for Forbidden Legacy">⭐ Custom</button><button class="cat-chip" data-filter-custom="1" data-lang="vi" title="Original cards created for Forbidden Legacy">⭐ Custom</button>
       <span class="cat-count" id="cat-count">—</span>
@@ -851,6 +854,7 @@ body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0
   let filtroRaridade = 'ALL';
   let filtroRaca = 'ALL';
   let filtroFullArt = false;
+  let filtroAlt = false;
   let filtroCustom = false;
   let termoBusca = '';
 
@@ -885,17 +889,20 @@ function isEn() { return document.body.classList.contains('en'); }
       (icoTipoCarta && !icones.length ? '<img src="img/ui/' + icoTipoCarta + '.webp" alt="" loading="lazy">' : '') +
       (c.atk !== undefined ? '<span class="cat-atk">' + (c.atk || '0') + '</span><span class="cat-def">' + (c.def || '0') + '</span>'
         : (nomeTipoCarta ? '<span class="cat-tipo-txt">' + nomeTipoCarta[isEn() ? 1 : 0] + '</span>' : '')) + '</div>';
+    const altGrade = (filtroAlt && c.artes_alt && c.artes_alt.length) ? c.artes_alt[0] : null;
     const pastaImg = (filtroFullArt && c.full_art) ? 'img/cartas_full/' : 'img/cartas/';
+    const srcImg = altGrade ? 'img/cartas_alt/' + altGrade.id + '.webp?v=' + versaoCache : pastaImg + c.slug + '.webp?v=' + versaoCache;
     const o = window.catOrigemDe ? catOrigemDe(c.nome) : null;
     const selos =
       (o && o.x ? '<span class="cat-selo exc">Exclusiva</span>' : '') +
       (c.full_art ? '<span class="cat-selo fa">FA</span>' : '') +
+      (c.artes_alt && c.artes_alt.length ? '<span class="cat-selo alt">ALT</span>' : '') +
       (c.custom ? '<span class="cat-selo cu">✦</span>' : '');
     return (
       '<div class="cat-card r-' + c.raridade + '" data-slug="' + c.slug + '">' +
         '<div class="cat-card-img-wrap">' +
           (selos ? '<span class="cat-selos">' + selos + '</span>' : '') +
-          '<img src="' + pastaImg + c.slug + '.webp?v=' + versaoCache + '" alt="' + nome + '" loading="lazy" onerror="this.style.opacity=0.15">' +
+          '<img src="' + srcImg + '" alt="' + nome + '" loading="lazy" onerror="this.style.opacity=0.15">' +
           badge +
         '</div>' +
         '<div class="cat-card-name" title="' + String(nome).replace(/"/g, '&quot;') + '">' + nome + '</div>' +
@@ -910,6 +917,7 @@ function isEn() { return document.body.classList.contains('en'); }
        ainda nao carregou, catPassaExtra devolve true. */
     if (window.catPassaExtra && !window.catPassaExtra(c)) return false;
     if (filtroFullArt && !c.full_art) return false;
+    if (filtroAlt && !(c.artes_alt && c.artes_alt.length)) return false;
     if (filtroCustom && !c.custom) return false;
     if (filtroTipo !== 'ALL' && c.card_type !== filtroTipo) return false;
     if (filtroRaridade !== 'ALL' && c.raridade !== filtroRaridade) return false;
@@ -1004,6 +1012,13 @@ function isEn() { return document.body.classList.contains('en'); }
       render();
     });
   });
+  document.querySelectorAll('[data-filter-alt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filtroAlt = !filtroAlt;
+      document.querySelectorAll('[data-filter-alt]').forEach(b => b.classList.toggle('active', filtroAlt));
+      render();
+    });
+  });
   document.querySelectorAll('[data-filter-custom]').forEach(btn => {
     btn.addEventListener('click', () => {
       filtroCustom = !filtroCustom;
@@ -1080,16 +1095,49 @@ function isEn() { return document.body.classList.contains('en'); }
   let cartaAberta = null;
   let versaoAtual = 'normal';
 
+  // Artes alternativas (premios do Leilao e da Torre): cada uma vira um
+  // botao a mais no alternador, com valor 'alt:<id>'.
+  const ROTULO_ALT = {
+    pt: ['🎨 Arte alt.', '🎨 Full Art alt.'], en: ['🎨 Alt art', '🎨 Alt Full Art'],
+    es: ['🎨 Arte alt.', '🎨 Full Art alt.'], vi: ['🎨 Tranh thay thế', '🎨 Full Art thay thế']
+  };
+  function montarBotoesAlt(c) {
+    document.querySelectorAll('#cat-modal-versao .cat-ver-alt').forEach(b => b.remove());
+    const seletor = document.getElementById('cat-modal-versao');
+    if (!seletor || !c.artes_alt) return;
+    const varias = c.artes_alt.filter(a => !a.full).length > 1;
+    c.artes_alt.forEach((a, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat-ver-alt';
+      b.setAttribute('data-ver', 'alt:' + a.id);
+      b.innerHTML = Object.keys(ROTULO_ALT).map(l =>
+        '<span data-lang="' + l + '">' + ROTULO_ALT[l][a.full ? 1 : 0] + (varias && !a.full ? ' ' + (i + 1) : '') + '</span>').join('');
+      b.addEventListener('click', () => setCardVersion('alt:' + a.id));
+      seletor.appendChild(b);
+    });
+  }
+
   window.setCardVersion = function(v) {
     if (!cartaAberta) return;
     if (v === 'full' && !cartaAberta.full_art) v = 'normal';
+    let alt = null;
+    if (v.indexOf('alt:') === 0) {
+      alt = (cartaAberta.artes_alt || []).find(a => 'alt:' + a.id === v) || null;
+      if (!alt) v = 'normal';
+    }
     versaoAtual = v;
-    const pasta = v === 'full' ? 'img/cartas_full_grande/' : 'img/cartas_grande/';
-    modalImg.src = pasta + cartaAberta.slug + '.webp?v=' + versaoCache;
+    if (alt) {
+      modalImg.src = 'img/cartas_alt_grande/' + alt.id + '.webp?v=' + versaoCache;
+    } else {
+      const pasta = v === 'full' ? 'img/cartas_full_grande/' : 'img/cartas_grande/';
+      modalImg.src = pasta + cartaAberta.slug + '.webp?v=' + versaoCache;
+    }
     const bn = document.getElementById('cat-ver-normal');
     const bf = document.getElementById('cat-ver-full');
     if (bn) bn.classList.toggle('active', v === 'normal');
     if (bf) bf.classList.toggle('active', v === 'full');
+    document.querySelectorAll('#cat-modal-versao .cat-ver-alt').forEach(b => b.classList.toggle('active', b.getAttribute('data-ver') === v));
   };
 
   window.openCardModal = function(slug) {
@@ -1106,11 +1154,15 @@ function isEn() { return document.body.classList.contains('en'); }
     // alternador so existe quando a carta TEM Full Art
     const seletor = document.getElementById('cat-modal-versao');
     if (seletor) {
-      seletor.classList.toggle('on', !!c.full_art);
+      const temAlt = !!(c.artes_alt && c.artes_alt.length);
+      seletor.classList.toggle('on', !!c.full_art || temAlt);
       const bn = document.getElementById('cat-ver-normal');
       const bf = document.getElementById('cat-ver-full');
       if (bn) bn.classList.toggle('active', !abrirEmFull);
-      if (bf) bf.classList.toggle('active', abrirEmFull);
+      if (bf) { bf.classList.toggle('active', abrirEmFull); bf.style.display = c.full_art ? '' : 'none'; }
+      montarBotoesAlt(c);
+      // Com o filtro de arte alternativa ligado, abre direto na primeira.
+      if (filtroAlt && temAlt) setCardVersion('alt:' + c.artes_alt[0].id);
     }
     const badgeArquivo = c.raridade_arquivo || c.raridade;
     if (badgeArquivo) {

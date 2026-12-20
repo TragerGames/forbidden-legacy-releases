@@ -1,6 +1,6 @@
 {
   "gerado_de": "Data/cartas_runtime.json",
-  "versao": "1797720842",
+  "versao": "1797807075",
   "cartas": [
     {
       "nome": "30,000-Year White Turtle",
@@ -22054,7 +22054,17 @@
       "desc_en": "EFFECT: When this card is Summoned, destroy all monsters your opponent controls, except DIVINE-BEAST. When this card destroys a monster by battle, it gains ATK equal to that monster's original ATK. Superior Divine Aura: this card's effects affect every monster, including those with immunity. This card is immune to your opponent's card effects, except effects that state they affect DIVINE-BEAST monsters.",
       "desc_vi": "HIỆU ỨNG: Khi lá bài này được Triệu hồi, phá hủy tất cả quái thú mà đối thủ điều khiển, trừ DIVINE-BEAST. Khi lá bài này phá hủy một quái thú trong chiến đấu, nó nhận thêm ATK bằng ATK gốc của quái thú đó. Hào Quang Thần Thánh Tối Thượng: hiệu ứng của lá bài này ảnh hưởng đến mọi quái thú, kể cả những quái thú có miễn nhiễm. Lá bài này miễn nhiễm với hiệu ứng lá bài của đối thủ, ngoại trừ các hiệu ứng ghi rõ là ảnh hưởng đến quái thú DIVINE-BEAST.",
       "desc_es": "EFECTO: Cuando esta carta sea Invocada, destruye todos los monstruos que controla tu oponente, excepto DIVINE-BEAST. Cuando esta carta destruya un monstruo en batalla, gana ATK igual al ATK original de ese monstruo. Aura Divina Superior: los efectos de esta carta afectan a todos los monstruos, incluso a los que tienen inmunidad. Esta carta es inmune a los efectos de cartas de tu oponente, excepto efectos que indiquen que afectan a monstruos DIVINE-BEAST.",
-      "full_art": true
+      "full_art": true,
+      "artes_alt": [
+        {
+          "id": "obelisk_the_tormentor_alt1",
+          "full": false
+        },
+        {
+          "id": "obelisk_the_tormentor_fullalt1",
+          "full": true
+        }
+      ]
     },
     {
       "nome": "Obese Marmot of Nefariousness",
@@ -26909,7 +26919,13 @@
       "desc_en": "EFFECT: This card gains 1000 ATK and DEF for each monster in your HAND, including itself. While this card is on the field, each monster your opponent Summons loses 2000 ATK and DEF; if its ATK reaches 0, destroy it. This card inflicts piercing battle damage and can attack twice per turn. Superior Divine Aura: this card's effects affect every monster, including those with immunity. This card is immune to your opponent's card effects, except effects that state they affect DIVINE-BEAST monsters.",
       "desc_vi": "HIỆU ỨNG: Lá bài này nhận thêm 1000 ATK và DEF cho mỗi quái thú trong TAY của bạn, kể cả chính nó. Khi lá bài này còn trên sân, mỗi quái thú mà đối thủ Triệu hồi mất 2000 ATK và DEF; nếu ATK của nó về 0, phá hủy nó. Lá bài này gây sát thương chiến đấu xuyên giáp và có thể tấn công 2 lần mỗi lượt. Hào Quang Thần Thánh Tối Thượng: hiệu ứng của lá bài này ảnh hưởng đến mọi quái thú, kể cả những quái thú có miễn nhiễm. Lá bài này miễn nhiễm với hiệu ứng lá bài của đối thủ, ngoại trừ các hiệu ứng ghi rõ là ảnh hưởng đến quái thú DIVINE-BEAST.",
       "desc_es": "EFECTO: Esta carta gana 1000 de ATK y DEF por cada monstruo en tu MANO, incluida ella misma. Mientras esta carta esté en el campo, cada monstruo que Invoque tu oponente pierde 2000 de ATK y DEF; si su ATK llega a 0, destrúyelo. Esta carta inflige daño de batalla de penetración y puede atacar 2 veces por turno. Aura Divina Superior: los efectos de esta carta afectan a todos los monstruos, incluso a los que tienen inmunidad. Esta carta es inmune a los efectos de cartas de tu oponente, excepto efectos que indiquen que afectan a monstruos DIVINE-BEAST.",
-      "full_art": true
+      "full_art": true,
+      "artes_alt": [
+        {
+          "id": "slifer_the_sky_dragon_alt1",
+          "full": false
+        }
+      ]
     },
     {
       "nome": "Slot Machine",
@@ -29958,7 +29974,13 @@
       "desc_en": "EFFECT: During your turn, pay LP until you have 1 left; this card gains ATK and DEF equal to the amount paid. At the end of the turn, you regain that LP. Superior Divine Aura: this card's effects affect every monster, including those with immunity. This card is immune to your opponent's card effects, except effects that state they affect DIVINE-BEAST monsters.",
       "desc_vi": "HIỆU ỨNG: Trong lượt của bạn, trả LP cho đến khi còn 1; lá bài này nhận thêm ATK và DEF bằng số đã trả. Vào cuối lượt, bạn lấy lại số LP đó. Hào Quang Thần Thánh Tối Thượng: hiệu ứng của lá bài này ảnh hưởng đến mọi quái thú, kể cả những quái thú có miễn nhiễm. Lá bài này miễn nhiễm với hiệu ứng lá bài của đối thủ, ngoại trừ các hiệu ứng ghi rõ là ảnh hưởng đến quái thú DIVINE-BEAST.",
       "desc_es": "EFECTO: Durante tu turno, paga LP hasta quedarte con 1; esta carta gana ATK y DEF iguales a la cantidad pagada. Al final del turno, recuperas esos LP. Aura Divina Superior: los efectos de esta carta afectan a todos los monstruos, incluso a los que tienen inmunidad. Esta carta es inmune a los efectos de cartas de tu oponente, excepto efectos que indiquen que afectan a monstruos DIVINE-BEAST.",
-      "full_art": true
+      "full_art": true,
+      "artes_alt": [
+        {
+          "id": "the_winged_dragon_of_ra_alt1",
+          "full": false
+        }
+      ]
     },
     {
       "nome": "The Zombie Vampire",
