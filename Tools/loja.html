@@ -1565,6 +1565,8 @@ html.lj-com-novidades .lj-novo,html.lj-com-novidades .cv-novo{display:inline-fle
 .lj-nov-bt:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
 /* card de pacote novo: selo no canto e aviso da versao */
 .cv-novo{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;padding:4px 9px}
+.cv-arte{display:flex;gap:6px;align-items:flex-start;margin:0;color:#f4e6c8;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
+.cv-arte>span:first-child{color:#f3c95a}
 .cv-versao{display:flex;gap:6px;align-items:flex-start;margin:0;padding:7px 9px;border-radius:8px;background:rgba(233,185,73,.12);border:1px solid rgba(233,185,73,.5);
   color:#ffe8a8;font-size:.76rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
 /* aviso do resumo (V4.2): mais visivel; com item novo no carrinho, destaque */
@@ -3179,9 +3181,13 @@ function flExigirAceiteTermos() {
     return '<div class="cv-peca">'+(pc.img?'<img src="'+esc(pc.img)+'" alt="" loading="lazy">':'')+
       '<b>'+esc(lvPecaNome(pc))+'</b><small>'+esc(rotuloTipo(pc.tipo))+'</small>'+(lvPecaBonus(pc)?'<span class="cv-bonus">'+esc(lvPecaBonus(pc))+'</span>':'')+'</div>';
   }
+  /* Pacotes dos Deuses (2026-12-20): trazem a arte alternativa do Deus. O servidor
+     manda p.artes (quantas); enquanto nao manda, vale o id do pacote. */
+  function temArte(p){ return Number(p&&p.artes)>0 || /^cosm_pacote_(slifer|ra|obelisk)$/.test(String(p&&p.id||'')); }
   function extrasTexto(p){
     var e=[];
     if(p.pecas.length) e.push(p.pecas.length+' '+(p.pecas.length===1?t4('peça','piece','pieza','vật phẩm'):t4('peças','pieces','piezas','vật phẩm')));
+    if(temArte(p)) e.push(t4('arte alternativa','alternate art','arte alternativo','ảnh thay thế'));
     if(p.slots&&p.slots.length) e.push(t4('você escolhe ','you pick ','eliges ','bạn chọn ')+p.slots.map(function(s,k){
       var esc=p.escolhas&&p.escolhas[k]; var op=esc&&s.opcoes.find(function(o){return o.item===esc;});
       return op?lvPecaNome(op):rotuloTipo(s.tipo).toLowerCase(); }).join(' + '));
@@ -3261,6 +3267,7 @@ function flExigirAceiteTermos() {
         '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
         '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
         '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
+        (temArte(p)?'<p class="cv-arte"><span aria-hidden="true">✦</span><span>'+esc(t4('Arte alternativa do Deus (quem não tem a carta recebe a carta com essa arte)','God alternate art (if you don\'t own the card, you get the card with this art)','Arte alternativo del Dios (si no tienes la carta, recibes la carta con ese arte)','Ảnh minh họa thay thế của Thần (nếu chưa có lá bài, bạn nhận lá bài với ảnh này)'))+'</span></p>':'')+
         (novo?'<p class="cv-versao"><span aria-hidden="true">⚠</span><span>'+esc(t4('Só funciona a partir da versão 4.2 do jogo. Atualize antes de resgatar.','Only works from game version 4.2 on. Update before redeeming.','Solo funciona a partir de la versión 4.2 del juego. Actualiza antes de canjear.','Chỉ dùng được từ phiên bản 4.2 của trò chơi. Hãy cập nhật trước khi đổi mã.'))+'</span></p>':'')+
         '<div class="cv-rodape"><div><div class="cv-preco">'+((regionIsBR()||!(p.usdNum>0))?formatBRL(p.brlNum):formatUSD(p.usdNum))+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
         '<div class="cv-acoes"><button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button>'+
@@ -3416,7 +3423,7 @@ function flExigirAceiteTermos() {
     COSM=((d&&d.pacotes)||[]).map(function(p){
       var n=txt(p.nome);
       return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:Math.max(0,p.tickets_boost|0), ur:Math.max(0,p.ur|0), max:1,
-        tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0),
+        tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0), artes:Math.max(0,Number(p.artes)||0),
         brlNum:parseFloat(p.brl)||0, usdNum:parseFloat(p.usd)||0, br:formatBRL(parseFloat(p.brl)||0), usd:(parseFloat(p.usd)>0?formatUSD(parseFloat(p.usd)):'—'),
         nome:[n,n,n,n], texto:txt(p.texto), fim:p.fim|0, pecas:p.pecas||[], c1:'#c9a227', c2:'#3a1d4a', secao:p.secao==='tickets'?'tickets':'cosmeticos',
         slots:(p.slots||[]).filter(function(s){return s&&Array.isArray(s.opcoes);}), escolhas:(p.slots||[]).map(function(){return '';}),
