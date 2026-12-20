@@ -459,6 +459,9 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 .cv-aviso{color:#a99f8c;font-size:.76rem;text-align:center;margin:14px auto 0;max-width:760px}
 .cv-resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
 .cv-resumo .cv-peca b{font-size:.72rem}
+/* [hidden] sempre esconde (2026-12-20): .av-card{display:grid} vencia o atributo
+   e o card do avatar aparecia desligado e sem preco. */
+[hidden]{display:none!important}
 .av-card{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
 @media(max-width:760px){.av-card{grid-template-columns:minmax(0,1fr)}}
 .av-circ{width:180px;height:180px;border-radius:50%;margin:0 auto;border:4px solid var(--gold);background:#120a16 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#a99f8c;font-size:.8rem;text-align:center;padding:12px}
@@ -3228,6 +3231,7 @@ function flExigirAceiteTermos() {
     var kits=COSM.filter(function(p){return categoria(p)==='tickets';}),
         deuses=COSM.filter(function(p){return categoria(p)==='deuses';}),
         pecas=COSM.filter(function(p){return categoria(p)==='cosmeticos';});
+    avatarAtualizar(); /* card do avatar segue a regiao atual */
     var avc=document.getElementById('av-card'); sec.hidden=!pecas.length && (!avc || avc.hidden);
     var tsec=document.getElementById('tickets-kits'), tg=document.getElementById('tk-grade');
     if(tsec&&tg){ tsec.hidden=!kits.length; tg.innerHTML=kits.map(cardHTML).join(''); }
@@ -3345,13 +3349,23 @@ function flExigirAceiteTermos() {
     return _pagar.apply(this, arguments);
   };
   var _redesenhar=flRedesenhar; flRedesenhar=function(){ _redesenhar(); render(); };
+  /* Avatar personalizado: o card so' aparece ligado no painel E com preco valido
+     na moeda da regiao (R$ > 0 no Brasil; US$ > 0 fora dele). Sem isso ficava a
+     venda sem preco (2026-12-20). render() recalcula (regiao muda = render). */
+  var AV_CFG=null;
+  function avNum(v){ return parseFloat(String(v==null?'':v).replace(',','.'))||0; }
+  function avatarAtualizar(){
+    var card=document.getElementById('av-card'); if(!card) return;
+    var c=AV_CFG, brl=c?avNum(c.brl):0, usd=c?avNum(c.usd):0, br=regionIsBR();
+    var ok=!!(c&&c.ativo)&&brl>0&&(br||usd>0);
+    card.hidden=!ok;
+    if(ok) document.getElementById('av-preco').textContent=br?formatBRL(brl):formatUSD(usd);
+  }
   /* Avatar personalizado: envio para analise (nada e' cobrado aqui). */
   function avatarIniciar(cfg){
     var card=document.getElementById('av-card'); if(!card) return;
-    if(!(cfg&&cfg.ativo)) return;
-    card.hidden=false; document.getElementById('cosmeticos').hidden=false;
-    var avUsd=parseFloat(cfg.usd)||0;
-    document.getElementById('av-preco').textContent=(regionIsBR()||!(avUsd>0))?formatBRL(parseFloat(String(cfg.brl).replace(',','.'))||0):formatUSD(avUsd);
+    if(!(cfg&&cfg.ativo&&avNum(cfg.brl)>0)) return;
+    AV_CFG=cfg; render();
     var arte=document.getElementById('av-arte'), circ=document.getElementById('av-circ'), msg=document.getElementById('av-msg');
     arte.addEventListener('change',function(){
       var f=arte.files&&arte.files[0]; msg.textContent=''; msg.className='av-msg';
