@@ -27,6 +27,28 @@
     } catch (e) { return true; }
   }
 
+  /* Mesma regiao da pagina (2026-12-20): quem tem regionIsBR() (loja, inicial)
+     decide pelo IP e pela escolha do visitante; a barra segue essa decisao,
+     inclusive quando ela chega depois (api.country.is) ou o visitante troca. */
+  function precoBase(br) { return br ? 'R$&nbsp;39,90' : 'US$&nbsp;20'; }
+  function regiaoAtual() {
+    if (typeof window.regionIsBR === 'function') {
+      var r = window.regionIsBR();
+      if (r === true || r === false) return r;
+    }
+    return ehBrasil();
+  }
+  var regiaoPintada = null;
+  function acertarPreco() {
+    var br = regiaoAtual();
+    if (br === regiaoPintada) return;
+    regiaoPintada = br;
+    var el = barra.querySelector('.fl-oferta-preco');
+    if (!el) return;
+    delete el.dataset.flBfOrig;   // a promocao repinta sozinha a cada segundo
+    el.innerHTML = precoBase(br);
+  }
+
   var css = document.createElement('style');
   css.id = 'fl-oferta-css';
   css.textContent = [
@@ -73,7 +95,7 @@
   barra.innerHTML =
     '<div class="fl-oferta-txt"><span class="fl-oferta-t">' + T('Versão Founder', 'Founder Version', 'Versión Founder', 'Phiên bản Founder') + '</span>' +
     '<span class="fl-oferta-s">' + T('Pagamento único · licença vitalícia', 'One-time payment · lifetime license', 'Pago único · licencia de por vida', 'Thanh toán một lần · giấy phép trọn đời') + '</span></div>' +
-    '<span class="fl-oferta-preco">' + (ehBrasil() ? 'R$&nbsp;39,90' : 'US$&nbsp;20') + '</span>' +
+    '<span class="fl-oferta-preco">' + precoBase(ehBrasil()) + '</span>' +
     '<a class="fl-oferta-bt" href="index.html#comprar">' + T('Quero o Founder', 'Get Founder', 'Quiero el Founder', 'Nhận Founder') + '</a>' +
     '<a class="fl-oferta-link" href="ativar_dispositivo.html"><span class="fl-oferta-q">' + T('Já é Founder?', 'Already a Founder?', '¿Ya eres Founder?', 'Đã là Founder?') + '</span>' +
     '<span class="fl-oferta-a">' + T('Ativar outro dispositivo', 'Activate another device', 'Activa otro dispositivo', 'Kích hoạt thiết bị khác') + '</span></a>' +
@@ -108,7 +130,9 @@
     var cookie = document.getElementById('cookie-banner');
     var cookieNaTela = cookie && getComputedStyle(cookie).display !== 'none';
     mostrar(!cookieNaTela);
+    acertarPreco();
   }
   window.addEventListener('load', function () { setTimeout(avaliar, 600); });
   setInterval(avaliar, 1500);
+  acertarPreco();
 })();
