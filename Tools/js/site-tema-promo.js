@@ -6,7 +6,7 @@
    Quem carrega: js/site-bf.js, so quando a promocao do painel
    (pagar/admin_black_friday.php, "Promocao") esta no ar e tem tema. Fora das
    datas nada disto roda. Tudo e' decoracao por cima do site, sem clique
-   (pointer-events:none): varal no topo, particulas caindo (ou subindo), cores
+   (pointer-events:none): varal pendurado embaixo do menu, particulas caindo (ou subindo), cores
    dos selos da promocao e o Solomon da loja na roupa do tema, quando houver
    arte em img/loja/solomon_<tema>.webp (lista SOLOMON abaixo).
    Movimento reduzido no aparelho = sem particulas. Aba escondida = pausa.
@@ -77,9 +77,9 @@
     var v = t.varal ? varalSvg(t) : null;
     var css =
       'html[data-tema-promo="' + chave + '"]{--fl-tema-a:' + t.a + ';--fl-tema-b:' + t.b + ';--fl-tema-c:' + t.c + '}' +
-      '.fl-tema-varal{position:fixed;left:0;right:0;top:0;height:' + (v ? v.h : 0) + 'px;z-index:2147482000;pointer-events:none;' +
+      '.fl-tema-varal{position:fixed;left:0;right:0;top:0;height:' + (v ? v.h : 0) + 'px;z-index:299;pointer-events:none;' +
         (v ? 'background:' + v.img + ' repeat-x 0 0/' + v.w + 'px ' + v.h + 'px;' : '') + 'filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}' +
-      '.fl-tema-queda{position:fixed;inset:0;z-index:2147481999;pointer-events:none}' +
+      '.fl-tema-queda{position:fixed;inset:0;z-index:290;pointer-events:none}' +
       /* selos da promocao nas cores do tema (loja, aviso ao entrar e cartao do Founder) */
       'html[data-tema-promo="' + chave + '"] .lv-bf-selo,html[data-tema-promo="' + chave + '"] .fl-bfb-selo,html[data-tema-promo="' + chave + '"] .fl-bf-selo b{' +
         'background:linear-gradient(90deg,var(--fl-tema-a),var(--fl-tema-b))!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}' +
@@ -112,7 +112,7 @@
     }
     tam();
     window.addEventListener('resize', tam);
-    var N = W < 700 ? 22 : 42, sobe = t.queda === 'fagulha';
+    var N = W < 700 ? 12 : 24, sobe = t.queda === 'fagulha';
     function nova(p, inicio) {
       p.x = Math.random() * W;
       p.y = inicio ? Math.random() * H : (sobe ? H + 10 : -12);
@@ -135,7 +135,7 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.giro);
       if (t.queda === 'neve') {
-        ctx.globalAlpha = 0.75; ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = 0.5; ctx.fillStyle = '#ffffff';
         ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill();
       } else if (t.queda === 'fagulha') {
         ctx.globalAlpha = Math.max(0, 0.9 - p.vida / 260);
@@ -176,6 +176,23 @@
     });
   }
 
+  /* O varal fica pendurado na borda de baixo do menu, nunca por cima dele
+     (2026-12-20, Trager: o tema de Natal atrapalhava os links do topo). O menu
+     muda de altura (quebra de linha, rolagem), entao a posicao acompanha. */
+  function varalSobMenu(v) {
+    var menu = document.getElementById('nav'), pend = false;
+    function pos() {
+      pend = false;
+      var b = menu ? menu.getBoundingClientRect().bottom : 0;
+      v.style.top = Math.max(0, Math.round(b) - 6) + 'px';
+    }
+    function pedir() { if (!pend) { pend = true; requestAnimationFrame(pos); } }
+    pos();
+    window.addEventListener('resize', pedir);
+    window.addEventListener('scroll', pedir, { passive: true });
+    if (menu && window.ResizeObserver) new ResizeObserver(pedir).observe(menu);
+  }
+
   window.flTemaPromo = function (chave) {
     var t = TEMAS[chave];
     if (!t || document.documentElement.getAttribute('data-tema-promo')) return;
@@ -187,6 +204,7 @@
         v.className = 'fl-tema-varal';
         v.setAttribute('aria-hidden', 'true');
         document.body.appendChild(v);
+        varalSobMenu(v);
       }
       queda(t);
       solomon(chave);
