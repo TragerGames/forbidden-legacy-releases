@@ -1567,6 +1567,12 @@ html.lj-com-novidades .lj-novo,html.lj-com-novidades .cv-novo{display:inline-fle
 .cv-novo{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;padding:4px 9px}
 .cv-arte{display:flex;gap:6px;align-items:flex-start;margin:0;color:#f4e6c8;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
 .cv-arte>span:first-child{color:#f3c95a}
+/* Pacote do Deus: a carta vem junto (2026-12-20, Trager) */
+.cv-carta{display:flex;flex-direction:column;gap:2px;margin:0;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(243,201,90,.22),rgba(243,201,90,.06));border:1px solid rgba(243,201,90,.7);overflow-wrap:anywhere}
+.cv-carta-selo{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f3c95a}
+.cv-carta b{font-size:.95rem;color:#fff4d6;line-height:1.25}
+.cv-carta small{font-size:.74rem;color:#e8d9b8;line-height:1.35}
+.cart-linha small.cart-carta{color:#f3c95a;font-weight:700}
 .cv-versao{display:flex;gap:6px;align-items:flex-start;margin:0;padding:7px 9px;border-radius:8px;background:rgba(233,185,73,.12);border:1px solid rgba(233,185,73,.5);
   color:#ffe8a8;font-size:.76rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
 /* aviso do resumo (V4.2): mais visivel; com item novo no carrinho, destaque */
@@ -3192,10 +3198,14 @@ function flExigirAceiteTermos() {
   /* Pacotes dos Deuses (2026-12-20): trazem a arte alternativa do Deus. O servidor
      manda p.artes (quantas); enquanto nao manda, vale o id do pacote. */
   function temArte(p){ return Number(p&&p.artes)>0 || /^cosm_pacote_(slifer|ra|obelisk)$/.test(String(p&&p.id||'')); }
+  /* A carta que o Pacote do Deus entrega (nome do jogo, igual nos 4 idiomas). */
+  function cartaDoDeus(p){ var m=/^cosm_pacote_(slifer|ra|obelisk)$/.exec(String(p&&p.id||'')); return m?{slifer:'Slifer the Sky Dragon',ra:'The Winged Dragon of Ra',obelisk:'Obelisk the Tormentor'}[m[1]]:''; }
+  window.flCartaDoDeus=cartaDoDeus;
   function extrasTexto(p){
     var e=[];
     if(p.pecas.length) e.push(p.pecas.length+' '+(p.pecas.length===1?t4('peça','piece','pieza','vật phẩm'):t4('peças','pieces','piezas','vật phẩm')));
-    if(temArte(p)) e.push(t4('arte alternativa','alternate art','arte alternativo','ảnh thay thế'));
+    if(cartaDoDeus(p)) e.push(t4('carta ','card ','carta ','lá bài ')+cartaDoDeus(p)+t4(' com arte alternativa',' with alternate art',' con arte alternativo',' với ảnh thay thế'));
+    else if(temArte(p)) e.push(t4('arte alternativa','alternate art','arte alternativo','ảnh thay thế'));
     if(p.slots&&p.slots.length) e.push(t4('você escolhe ','you pick ','eliges ','bạn chọn ')+p.slots.map(function(s,k){
       var esc=p.escolhas&&p.escolhas[k]; var op=esc&&s.opcoes.find(function(o){return o.item===esc;});
       return op?lvPecaNome(op):rotuloTipo(s.tipo).toLowerCase(); }).join(' + '));
@@ -3275,7 +3285,9 @@ function flExigirAceiteTermos() {
         '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
         '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
         '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
-        (temArte(p)?'<p class="cv-arte"><span aria-hidden="true">✦</span><span>'+esc(t4('Arte alternativa do Deus (quem não tem a carta recebe a carta com essa arte)','God alternate art (if you don\'t own the card, you get the card with this art)','Arte alternativo del Dios (si no tienes la carta, recibes la carta con ese arte)','Ảnh minh họa thay thế của Thần (nếu chưa có lá bài, bạn nhận lá bài với ảnh này)'))+'</span></p>':'')+
+        (cartaDoDeus(p)?'<div class="cv-carta"><span class="cv-carta-selo">🃏 '+esc(t4('Inclui a carta','Card included','Incluye la carta','Có kèm lá bài'))+'</span><b>'+esc(cartaDoDeus(p))+'</b><small>'+
+          esc(t4('Com a arte alternativa exclusiva. Se você já tem a carta, ela ganha essa arte nova.','With the exclusive alternate art. If you already own the card, it gets this new art.','Con el arte alternativo exclusivo. Si ya tienes la carta, recibe este arte nuevo.','Kèm ảnh thay thế độc quyền. Nếu bạn đã có lá bài, lá bài sẽ nhận ảnh mới này.'))+'</small></div>':
+        temArte(p)?'<p class="cv-arte"><span aria-hidden="true">✦</span><span>'+esc(t4('Arte alternativa do Deus (quem não tem a carta recebe a carta com essa arte)','God alternate art (if you don\'t own the card, you get the card with this art)','Arte alternativo del Dios (si no tienes la carta, recibes la carta con ese arte)','Ảnh minh họa thay thế của Thần (nếu chưa có lá bài, bạn nhận lá bài với ảnh này)'))+'</span></p>':'')+
         (novo?'<p class="cv-versao"><span aria-hidden="true">⚠</span><span>'+esc(t4('Só funciona a partir da versão 4.2 do jogo. Atualize antes de resgatar.','Only works from game version 4.2 on. Update before redeeming.','Solo funciona a partir de la versión 4.2 del juego. Actualiza antes de canjear.','Chỉ dùng được từ phiên bản 4.2 của trò chơi. Hãy cập nhật trước khi đổi mã.'))+'</span></p>':'')+
         '<div class="cv-rodape"><div><div class="cv-preco">'+precoHTML(p,1,(regionIsBR()||!(p.usdNum>0)))+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
         '<div class="cv-acoes"><button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button>'+
@@ -3561,7 +3573,8 @@ function flExigirAceiteTermos() {
       ls.map(function(l){
         var pr=br||!(l.p.usdNum>0)?formatBRL(precoBRL(l.p,l.q)):formatUSD(precoUSD(l.p,l.q));
         var esco=(l.escolhas||[]).filter(Boolean).map(function(i){ var op=null; (l.p.slots||[]).forEach(function(s){ (s.opcoes||[]).forEach(function(o){ if(o.item===i) op=o; }); }); return op?lvPecaNome(op):i; }).join(', ');
-        return '<div class="cart-linha"><span>'+esc(nomeLinha(l))+(esco?'<small>'+esc(esco)+'</small>':'')+'</span><b>'+esc(pr)+'</b>'+
+        var cdd=(typeof window.flCartaDoDeus==='function')?window.flCartaDoDeus(l.p):'';
+        return '<div class="cart-linha"><span>'+esc(nomeLinha(l))+(esco?'<small>'+esc(esco)+'</small>':'')+(cdd?'<small class="cart-carta">🃏 '+esc(t4('Inclui a carta ','Includes the card ','Incluye la carta ','Kèm lá bài ')+cdd)+'</small>':'')+'</span><b>'+esc(pr)+'</b>'+
           '<button type="button" class="cart-tirar" data-cart-tirar="'+esc(l.p.id)+'" aria-label="'+esc(t4('Tirar do carrinho','Remove from cart','Quitar del carrito','Bỏ khỏi giỏ'))+'">×</button></div>';
       }).join('')+
       '<div class="cart-soma">'+[tt.souls?lvNum(tt.souls)+' Souls':'',tt.stars?lvNum(tt.stars)+' Stars':'',tt.tickets?lvNum(tt.tickets)+' Boost':'',tt.ur?lvNum(tt.ur)+' UR':'',tt.tkD?lvNum(tt.tkD)+' '+t4('Desafio','Challenge','Desafío','Thử Thách'):'',tt.tkS?lvNum(tt.tkS)+' '+t4('Sombrio','Shadow','Sombrío','Bóng Tối'):''].filter(Boolean).map(esc).join(' · ')+'</div>'+
