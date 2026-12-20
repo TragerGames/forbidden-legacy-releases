@@ -235,7 +235,7 @@
        site e Solomon do tema enquanto a promocao estiver no ar. */
     if (bfAtiva() && bf.tema) {
       var ts = document.createElement('script');
-      ts.src = 'js/site-tema-promo.js?v=20261220a';
+      ts.src = 'js/site-tema-promo.js?v=20261220a'; /* v muda junto com o arquivo do tema; o deploy (lftp --ignore-time) so' troca arquivo de tamanho diferente */
       ts.onload = function () { if (window.flTemaPromo && bfAtiva()) window.flTemaPromo(bf.tema); };
       document.head.appendChild(ts);
     }
