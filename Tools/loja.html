@@ -2112,9 +2112,12 @@ function bfNoAr(){
 }
 function bfPct(p){
   if(!bfNoAr() || !p) return 0;
-  if(FL_BF.pacotes && FL_BF.pacotes.length && FL_BF.pacotes.indexOf(p.id)<0) return 0;
+  var lista=FL_BF.pacotes||[];
+  /* Avatar personalizado: cosm_avp_<n> entra pela marca 'cosm_avp' (black_friday_lib.php). */
+  var listado=lista.indexOf(p.id)>=0 || (/^cosm_avp_/.test(p.id) && lista.indexOf('cosm_avp')>=0);
+  if(lista.length && !listado) return 0;
   /* Pacote de cosmetico so' entra se a promocao o listar pelo id (black_friday_lib.php). */
-  if(p.cosm && !(FL_BF.pacotes && FL_BF.pacotes.indexOf(p.id)>=0)) return 0;
+  if(p.cosm && !listado) return 0;
   return FL_BF.pct|0;
 }
 function bfCentavos(unit,q,pct){ var t=Math.round(unit*100)*(q||1); return pct>0 ? t-Math.round(t*pct/100) : t; }
@@ -3366,7 +3369,7 @@ function flExigirAceiteTermos() {
     var c=AV_CFG, brl=c?avNum(c.brl):0, usd=c?avNum(c.usd):0, br=regionIsBR();
     var ok=!!(c&&c.ativo)&&brl>0&&(br||usd>0);
     card.hidden=!ok;
-    if(ok) document.getElementById('av-preco').textContent=br?formatBRL(brl):formatUSD(usd);
+    if(ok) document.getElementById('av-preco').innerHTML=precoHTML({id:'cosm_avp_0',cosm:true,brlNum:brl,usdNum:usd},1,br);
   }
   /* Avatar personalizado: envio para analise (nada e' cobrado aqui). */
   function avatarIniciar(cfg){
