@@ -1465,6 +1465,68 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 @media (prefers-reduced-motion:reduce){
   .lv-loja *,.lv-loja *::before,.lv-loja *::after{animation:none!important;transition:none!important}
 }
+/* ── VITRINE POR CATEGORIA (V4.2, 2026-12-20) ──
+   Barra de abas fixa logo abaixo do menu do site (--lj-topo = onde o menu fixo
+   termina, medido em JS). Ela ocupa o lugar do respiro que a cena do Solomon
+   tinha para o menu, entao a cena perde esse padding. Categoria sem pacote a
+   venda fica escondida e some da barra. */
+:root{--lj-topo:64px;--lj-barra:52px}
+.lj-abas{position:sticky;top:var(--lj-topo);z-index:250;margin-top:var(--lj-topo);
+  background:rgba(9,8,11,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(233,185,73,.22);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.lj-abas-in{max-width:1280px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
+.lj-abas-lista{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;scroll-snap-type:x proximity;padding:2px}
+.lj-abas-lista::-webkit-scrollbar{display:none}
+.lj-aba,.lj-cart{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(233,185,73,.3);background:rgba(233,185,73,.06);color:#e8d9b8;font:600 13px/1.1 'Inter',sans-serif;
+  text-decoration:none;white-space:nowrap;scroll-snap-align:start;transition:background .15s,border-color .15s,color .15s}
+.lj-aba[hidden]{display:none}
+.lj-aba:hover,.lj-aba:focus-visible,.lj-cart:hover,.lj-cart:focus-visible{background:rgba(233,185,73,.16);border-color:rgba(233,185,73,.7);color:#ffe49a}
+.lj-aba:focus-visible,.lj-cart:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+.lj-aba[aria-current="true"]{background:linear-gradient(180deg,#f3c95a,#c99526);border-color:#f3c95a;color:#1b1206}
+.lj-cart{background:rgba(0,0,0,.35);border-color:rgba(233,185,73,.55);color:#ffe49a}
+.lj-cart svg{width:18px;height:18px;flex:0 0 auto}
+.lj-cart-n{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#3a2a10;color:#ffe49a;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-variant-numeric:tabular-nums}
+.lj-cart.tem .lj-cart-n{background:linear-gradient(180deg,#f3c95a,#c99526);color:#1b1206}
+.lj-cart.pulo .lj-cart-n{animation:lj-pulo .45s ease}
+@keyframes lj-pulo{40%{transform:scale(1.35)}}
+@media (max-width:560px){.lj-cart-rotulo{display:none}.lj-aba,.lj-cart{padding:6px 11px;font-size:12.5px}.lj-abas-in{padding:6px 10px}}
+/* a barra ja da' o respiro do menu fixo */
+body section.lv-loja{padding-top:18px!important}
+/* ancoras: o titulo da secao nao fica atras do menu + barra */
+#top,.cv-sec,#packs,#cart-box,#cv-escolha{scroll-margin-top:calc(var(--lj-topo) + var(--lj-barra) + 12px)}
+/* secoes de pacote: o "section{padding-top:96px!important}" antigo (<=1000px)
+   abria um buraco entre elas */
+body section.cv-sec{padding-top:44px!important}
+.cv-sec-cab{text-align:center;margin-bottom:4px}
+.cv-sec-eyebrow{display:block;font:600 11px/1.2 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a99f8c;margin-bottom:6px}
+.cv-grade{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+@media (max-width:600px){.cv-sec{padding-left:14px;padding-right:14px}}
+/* Capa: no tamanho em que foi reduzida (180 px = arquivo -180 em 1x, -360 em 2x),
+   proporcao fixa (nada pula quando carrega), inteira (contain) e nunca maior que o card. */
+.cv-capa,.cv-card.com-capa .cv-capa{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;aspect-ratio:1000/1480;object-fit:contain;background:#120a16}
+.av-capa{max-width:180px;height:auto;object-fit:contain}
+.cv-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.cv-acoes .cv-btn{padding:10px 14px}
+.cv-add{background:rgba(233,185,73,.08);color:#ffe49a;border:1px solid rgba(233,185,73,.6);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:.92rem;font-family:inherit}
+.cv-add:hover,.cv-add:focus-visible{background:rgba(233,185,73,.2)}
+.cv-add:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
+.cv-add[aria-disabled="true"]{opacity:.65;cursor:default;border-style:dashed}
+/* Itens do Milenio: botao do carrinho embaixo de cada pacote da prateleira */
+.lv-pack-item{display:grid;gap:8px;justify-items:center;align-content:start;min-width:0}
+.lv-add{font:600 12px/1.1 'Inter',sans-serif;border:1px solid rgba(240,195,90,.5);background:rgba(240,195,90,.08);color:var(--lv-ouro-luz);
+  border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lv-add:hover,.lv-add:focus-visible{background:rgba(240,195,90,.2);border-color:var(--lv-ouro-vivo)}
+.lv-add:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+@media (max-width:860px){.lv-prateleira .lv-pack-item{scroll-snap-align:start}}
+/* Aviso curto de "adicionado" */
+.lj-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:400;max-width:calc(100vw - 24px);box-sizing:border-box;
+  display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(14,12,10,.97);border:1px solid rgba(233,185,73,.6);
+  color:#f4e6c8;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .25s ease;pointer-events:none}
+.lj-toast.vis{transform:translate(-50%,0);pointer-events:auto}
+.lj-toast a{color:#ffe49a;font-weight:700;white-space:nowrap}
+.cv-sec h2[tabindex]:focus,.lv-vitrine-cab h1[tabindex]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.lj-toast{transition:none}.lj-cart.pulo .lj-cart-n{animation:none}}
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261113a">
@@ -1505,6 +1567,25 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 <div class="mobile-nav-bar" id="mobile-nav-bar">
   <a href="https://discord.gg/forbidden-legacy" target="_blank" class="mobile-discord-bar">💬 Discord</a>
 </div>
+
+<!-- CATEGORIAS DA LOJA (V4.2): abas fixas abaixo do menu; cada uma leva a sua secao.
+     A aba de categoria sem pacote a venda fica escondida (ljSincronizarAbas). -->
+<nav class="lj-abas" id="lj-abas" aria-label="Categorias da loja">
+  <div class="lj-abas-in">
+    <div class="lj-abas-lista" id="lj-abas-lista">
+      <a class="lj-aba" href="#top" data-alvo="top"><span data-lang="pt">Souls e Milênio</span><span data-lang="en">Souls &amp; Millennium</span><span data-lang="es">Souls y Milenio</span><span data-lang="vi">Souls &amp; Ngàn năm</span></a>
+      <a class="lj-aba" href="#deuses" data-alvo="deuses" hidden><span data-lang="pt">Deuses</span><span data-lang="en">Gods</span><span data-lang="es">Dioses</span><span data-lang="vi">Thần</span></a>
+      <a class="lj-aba" href="#cosmeticos" data-alvo="cosmeticos" hidden><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Trang trí</span></a>
+      <a class="lj-aba" href="#tickets-kits" data-alvo="tickets-kits" hidden><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span></a>
+    </div>
+    <a class="lj-cart" id="lj-cart" href="#cart-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6.3"/></svg>
+      <span class="lj-cart-rotulo"><span data-lang="pt">Carrinho</span><span data-lang="en">Cart</span><span data-lang="es">Carrito</span><span data-lang="vi">Giỏ hàng</span></span>
+      <span class="lj-cart-n" id="lj-cart-n" aria-live="polite">0</span>
+    </a>
+  </div>
+</nav>
+<div class="lj-toast" id="lj-toast" role="status" aria-live="polite"></div>
 
 <!-- LOJA DO SOLOMON: cena do balcao + vitrine dos Itens do Milenio -->
 <section class="lv-loja" id="top">
@@ -1553,19 +1634,19 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 
 <!-- PACKS -->
 <main>
-<section class="cv-sec" id="tickets-kits" hidden aria-labelledby="tk-titulo">
-  <h2 id="tk-titulo"><span data-lang="pt">Tickets</span><span data-lang="en">Tickets</span><span data-lang="es">Tickets</span><span data-lang="vi">Vé</span></h2>
-  <p class="cv-sub"><span data-lang="pt">Tickets de Boost, de Desafio (eventos) e Sombrio, separados ou em kit. Você recebe um código por e-mail, resgata no CARD SHOP do jogo e os tickets caem na sua conta.</span><span data-lang="en">Boost, Challenge (events) and Shadow Tickets, on their own or in a kit. You get a code by email, redeem it in the game's CARD SHOP and the tickets go to your account.</span><span data-lang="es">Tickets de Boost, de Desafío (eventos) y Sombríos, por separado o en kit. Recibes un código por correo, lo canjeas en el CARD SHOP del juego y los tickets llegan a tu cuenta.</span><span data-lang="vi">Vé Boost, Vé Thử Thách (sự kiện) và Vé Bóng Tối, lẻ hoặc theo bộ. Bạn nhận mã qua email, đổi tại CARD SHOP trong game và vé vào tài khoản của bạn.</span></p>
-  <div class="cv-grade" id="tk-grade"></div>
+<section class="cv-sec" id="deuses" hidden aria-labelledby="dz-titulo">
+  <h2 id="dz-titulo"><span data-lang="pt">Pacotes dos Deuses</span><span data-lang="en">God Packs</span><span data-lang="es">Paquetes de los Dioses</span><span data-lang="vi">Gói Thần</span></h2>
+  <p class="cv-sub"><span data-lang="pt">Obelisk, Slifer e Ra: peças exclusivas do Deus, cartas UR, Souls e tickets num pacote só. 1 de cada por compra.</span><span data-lang="en">Obelisk, Slifer and Ra: exclusive God pieces, UR cards, Souls and tickets in one pack. 1 of each per purchase.</span><span data-lang="es">Obelisk, Slifer y Ra: piezas exclusivas del Dios, cartas UR, Souls y tickets en un solo paquete. 1 de cada por compra.</span><span data-lang="vi">Obelisk, Slifer và Ra: vật phẩm độc quyền của Thần, thẻ UR, Souls và vé trong một gói. Mỗi gói 1 lần mỗi đơn.</span></p>
+  <div class="cv-grade" id="dz-grade"></div>
 </section>
 <section class="cv-sec" id="cosmeticos" hidden aria-labelledby="cv-titulo">
-  <h2 id="cv-titulo"><span data-lang="pt">Cosméticos de fim de ano</span><span data-lang="en">Year-end cosmetics</span><span data-lang="es">Cosméticos de fin de año</span><span data-lang="vi">Vật phẩm cuối năm</span></h2>
+  <h2 id="cv-titulo"><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Vật phẩm trang trí</span></h2>
   <p class="cv-sub"><span data-lang="pt">Molduras, avatares e outras peças para o seu perfil. Você recebe um código por e-mail e resgata no CARD SHOP do jogo.</span><span data-lang="en">Frames, avatars and other pieces for your profile. You get a code by email and redeem it in the game's CARD SHOP.</span><span data-lang="es">Marcos, avatares y otras piezas para tu perfil. Recibes un código por correo y lo canjeas en el CARD SHOP del juego.</span><span data-lang="vi">Khung, avatar và các vật phẩm khác cho hồ sơ. Bạn nhận mã qua email và đổi tại CARD SHOP trong game.</span></p>
   <div class="cv-grade" id="cv-grade"></div>
   <div class="cv-escolha" id="cv-escolha" hidden aria-live="polite"></div>
   <div class="cv-card av-card" id="av-card" hidden>
     <div>
-      <img class="av-capa" alt="" decoding="async" src="img/loja/pack_avatar_personalizado-360.webp" srcset="img/loja/pack_avatar_personalizado-180.webp 180w, img/loja/pack_avatar_personalizado-360.webp 360w, img/loja/pack_avatar_personalizado.webp 1000w" sizes="(max-width:600px) 60vw, 220px" onerror="this.remove()">
+      <img class="av-capa" alt="" decoding="async" loading="lazy" width="1000" height="1480" src="img/loja/pack_avatar_personalizado-180.webp" srcset="img/loja/pack_avatar_personalizado-180.webp 180w, img/loja/pack_avatar_personalizado-360.webp 360w, img/loja/pack_avatar_personalizado.webp 1000w" sizes="180px" onerror="this.remove()">
       <div class="av-circ" id="av-circ"><span data-lang="pt">Sua imagem aparece aqui</span><span data-lang="en">Your image shows here</span><span data-lang="es">Tu imagen aparece aquí</span><span data-lang="vi">Ảnh của bạn hiện ở đây</span></div>
       <h3 class="cv-nome" style="text-align:center;margin-top:12px"><span data-lang="pt">Avatar personalizado</span><span data-lang="en">Custom avatar</span><span data-lang="es">Avatar personalizado</span><span data-lang="vi">Avatar tùy chỉnh</span></h3>
       <div class="cv-preco" style="text-align:center" id="av-preco"></div>
@@ -1588,7 +1669,12 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
       <div class="av-msg" id="av-msg" role="status" aria-live="polite"></div>
     </form>
   </div>
-  <p class="cv-aviso"><span data-lang="pt">Pagamento por PIX ou cartão (R$). Precisa da versão mais nova do jogo para resgatar.</span><span data-lang="en">Payment by PIX or Brazilian card (R$). You need the latest game version to redeem.</span><span data-lang="es">Pago con PIX o tarjeta de Brasil (R$). Necesitas la versión más nueva del juego para canjear.</span><span data-lang="vi">Thanh toán bằng PIX hoặc thẻ Brazil (R$). Cần phiên bản game mới nhất để đổi mã.</span></p>
+  <p class="cv-aviso"><span data-lang="pt">No Brasil, PIX ou cartão (R$); fora dele, cartão internacional (US$). Precisa da versão mais nova do jogo para resgatar.</span><span data-lang="en">In Brazil, PIX or card (R$); elsewhere, international card (US$). You need the latest game version to redeem.</span><span data-lang="es">En Brasil, PIX o tarjeta (R$); fuera de Brasil, tarjeta internacional (US$). Necesitas la versión más nueva del juego para canjear.</span><span data-lang="vi">Tại Brazil: PIX hoặc thẻ (R$); nơi khác: thẻ quốc tế (US$). Cần phiên bản game mới nhất để đổi mã.</span></p>
+</section>
+<section class="cv-sec" id="tickets-kits" hidden aria-labelledby="tk-titulo">
+  <h2 id="tk-titulo"><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span></h2>
+  <p class="cv-sub"><span data-lang="pt">Tickets de Boost, de Desafio (eventos) e Sombrio, separados ou em kit. Você recebe um código por e-mail, resgata no CARD SHOP do jogo e os tickets caem na sua conta.</span><span data-lang="en">Boost, Challenge (events) and Shadow Tickets, on their own or in a kit. You get a code by email, redeem it in the game's CARD SHOP and the tickets go to your account.</span><span data-lang="es">Tickets de Boost, de Desafío (eventos) y Sombríos, por separado o en kit. Recibes un código por correo, lo canjeas en el CARD SHOP del juego y los tickets llegan a tu cuenta.</span><span data-lang="vi">Vé Boost, Vé Thử Thách (sự kiện) và Vé Bóng Tối, lẻ hoặc theo bộ. Bạn nhận mã qua email, đổi tại CARD SHOP trong game và vé vào tài khoản của bạn.</span></p>
+  <div class="cv-grade" id="tk-grade"></div>
 </section>
 
 <section class="packs-section" id="packs">
@@ -2283,7 +2369,10 @@ function lvPackHTML(p){
      ---
      a arte ja traz o Item do Milenio, entao o medalhao desenhado aqui sai. Sem arte, fica o visual antigo. */
   var LV_ARTE = { milenio_colar:1, milenio_balanca:1, milenio_chave:1, milenio_anel:1, milenio_olho:1, milenio_cetro:1, milenio_enigma:1, milenio_trono:1 };
-  return '<button type="button" class="lv-pack'+(p.trono?' lv-pack-trono':'')+'" data-pack="'+p.id+'" aria-pressed="'+ativo+'" style="--c1:'+p.c1+';--c2:'+p.c2+'">'+
+  /* Carrinho (V4.2): botao proprio embaixo do pacote (botao dentro de botao nao vale). */
+  var noCar=(typeof window.flCarrinhoQtd==='function')?window.flCarrinhoQtd(p.id):0;
+  var addTxt=t4('+ Carrinho','+ Cart','+ Carrito','+ Giỏ')+(noCar?' ('+noCar+')':'');
+  return '<div class="lv-pack-item"><button type="button" class="lv-pack'+(p.trono?' lv-pack-trono':'')+'" data-pack="'+p.id+'" aria-pressed="'+ativo+'" style="--c1:'+p.c1+';--c2:'+p.c2+'">'+
     (bfp?'<span class="lv-bf-tag">-'+bfp+'%</span>':'')+
     (LV_ARTE[p.id]
       ? '<span class="lv-pack-corpo tem-arte" style="background-image:url(img/loja/pack_'+p.id+'-360.webp?v=20261023b);background-image:image-set(url(img/loja/pack_'+p.id+'-180.webp?v=20261023b) 1x,url(img/loja/pack_'+p.id+'-360.webp?v=20261023b) 2x,url(img/loja/pack_'+p.id+'.webp?v=20261023b) 3x)">'+(p.ur?'<span class="lv-fita">'+p.ur+' UR</span>':'')
@@ -2291,7 +2380,8 @@ function lvPackHTML(p){
         '<span class="lv-medalhao"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LV_EMBLEMAS[p.id]+'</svg></span>')+
     '<span class="lv-pack-nome">'+nomePack(p)+'</span></span>'+
     '<span class="lv-pack-preco">'+preco+'</span>'+
-    '<span class="lv-pack-souls">'+lvSoulsBaseHTML(p)+'</span></button>';
+    '<span class="lv-pack-souls">'+lvSoulsBaseHTML(p)+'</span></button>'+
+    (STORE_ENABLED?'<button type="button" class="lv-add" data-add-pack="'+p.id+'" aria-label="'+t4('Adicionar ao carrinho: ','Add to cart: ','Añadir al carrito: ','Thêm vào giỏ: ')+nomePack(p)+(noCar?' ('+noCar+')':'')+'">'+addTxt+'</button>':'')+'</div>';
 }
 
 function renderPacks(){
@@ -2308,6 +2398,12 @@ function renderPacks(){
       selected=p;
       renderPacks(); updateSummary();
       lvFalar({tipo:'pack', chave:p.id});
+    });
+  });
+  document.querySelectorAll('.lv-add[data-add-pack]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var p=PACKS.find(function(x){return x.id===el.dataset.addPack;});
+      if(p && typeof window.flCarrinhoAdicionar==='function') window.flCarrinhoAdicionar(p, 1, el);
     });
   });
   var tx=document.getElementById('lv-escolhido-texto');
@@ -3045,31 +3141,64 @@ function flExigirAceiteTermos() {
   function render(){
     var sec=document.getElementById('cosmeticos'), g=document.getElementById('cv-grade');
     if(!sec||!g) return;
-    /* Kits so' de tickets (2026-12-19) ficam na secao "Tickets"; o resto aqui. */
-    var kits=COSM.filter(function(p){return p.secao==='tickets';}), pecas=COSM.filter(function(p){return p.secao!=='tickets';});
+    /* Vitrine por categoria (V4.2): Deuses, Cosmeticos e Kits de tickets. */
+    var kits=COSM.filter(function(p){return categoria(p)==='tickets';}),
+        deuses=COSM.filter(function(p){return categoria(p)==='deuses';}),
+        pecas=COSM.filter(function(p){return categoria(p)==='cosmeticos';});
     var avc=document.getElementById('av-card'); sec.hidden=!pecas.length && (!avc || avc.hidden);
     var tsec=document.getElementById('tickets-kits'), tg=document.getElementById('tk-grade');
     if(tsec&&tg){ tsec.hidden=!kits.length; tg.innerHTML=kits.map(cardHTML).join(''); }
+    var dsec=document.getElementById('deuses'), dg=document.getElementById('dz-grade');
+    if(dsec&&dg){ dsec.hidden=!deuses.length; dg.innerHTML=deuses.map(cardHTML).join(''); }
     g.innerHTML=pecas.map(cardHTML).join('');
     renderEscolha();
-    [g,tg].forEach(function(gr){ if(gr) ligarCards(gr); });
+    [g,tg,dg].forEach(function(gr){ if(gr) ligarCards(gr); });
+    if(typeof window.ljSincronizarAbas==='function') window.ljSincronizarAbas();
+  }
+  /* Categoria do pacote: o painel manda secao "tickets" (kits); "deuses" se um dia
+     vier do painel, ou os pacotes dos Deuses pelo id (cosm_pacote_<deus>). */
+  function categoria(p){
+    if(p.secao==='tickets') return 'tickets';
+    if(p.secao==='deuses' || /^cosm_pacote_(obelisk|slifer|ra)$/.test(p.id)) return 'deuses';
+    return 'cosmeticos';
   }
   function cardHTML(p){
       var capa='img/loja/pack_'+encodeURIComponent(p.id);
-      return '<article class="cv-card'+(selected&&selected.id===p.id?' ativo':'')+'">'+
-        '<img class="cv-capa" alt="" decoding="async" src="'+capa+'-360.webp" srcset="'+capa+'-180.webp 180w, '+capa+'-360.webp 360w, '+capa+'.webp 1000w" sizes="(max-width:600px) 80vw, 280px">'+
+      var noCar=(typeof window.flCarrinhoQtd==='function')?window.flCarrinhoQtd(p.id):0;
+      var avp=/^cosm_avp_/.test(p.id);
+      return '<article class="cv-card com-capa'+(selected&&selected.id===p.id?' ativo':'')+'">'+
+        /* Capa: 180 px na tela (arquivo -180 em 1x, -360 em 2x), proporcao fixa no HTML. */
+        '<img class="cv-capa" alt="" decoding="async" loading="lazy" width="1000" height="1480" src="'+capa+'-180.webp" srcset="'+capa+'-180.webp 180w, '+capa+'-360.webp 360w, '+capa+'.webp 1000w" sizes="180px">'+
         '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
         '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
         '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
         '<div class="cv-rodape"><div><div class="cv-preco">'+((regionIsBR()||!(p.usdNum>0))?formatBRL(p.brlNum):formatUSD(p.usdNum))+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
-        '<button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button></div></article>';
+        '<div class="cv-acoes"><button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button>'+
+        (avp||!STORE_ENABLED?'':'<button type="button" class="cv-add" data-cv-add="'+esc(p.id)+'"'+(noCar?' aria-disabled="true"':'')+' aria-label="'+esc((noCar?t4('Já está no carrinho: ','Already in the cart: ','Ya está en el carrito: ','Đã có trong giỏ: '):t4('Adicionar ao carrinho: ','Add to cart: ','Añadir al carrito: ','Thêm vào giỏ: '))+p.nome[0])+'">'+
+          esc(noCar?t4('No carrinho ✓','In cart ✓','En el carrito ✓','Trong giỏ ✓'):t4('+ Carrinho','+ Cart','+ Carrito','+ Giỏ'))+'</button>')+
+        '</div></div></article>';
   }
   function ligarCards(g){
     g.querySelectorAll('.cv-capa').forEach(function(img){
       var card=img.closest('.cv-card');
-      function pronta(){ if(card) card.classList.add('com-capa'); }
-      if(img.complete && img.naturalWidth) pronta();
-      else { img.addEventListener('load', pronta); img.addEventListener('error', function(){ img.remove(); }); }
+      /* Sem arquivo de capa: some a imagem e voltam as miniaturas das pecas. */
+      function falhou(){ if(card) card.classList.remove('com-capa'); img.remove(); }
+      if(img.complete && !img.naturalWidth && img.currentSrc) falhou();
+      else img.addEventListener('error', falhou);
+    });
+    g.querySelectorAll('[data-cv-add]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var p=COSM.find(function(x){return x.id===b.dataset.cvAdd;}); if(!p) return;
+        if(b.getAttribute('aria-disabled')==='true'){ if(typeof window.flCarrinhoAviso==='function') window.flCarrinhoAviso(t4('Este pacote já está no carrinho (1 por compra).','This pack is already in the cart (1 per purchase).','Este paquete ya está en el carrito (1 por compra).','Gói này đã có trong giỏ (1 gói mỗi lần mua).')); return; }
+        /* Monte seu pacote: sem as escolhas, abre a escolha em vez de adicionar. */
+        if(p.slots&&p.slots.length&&p.escolhas.some(function(x){return !x;})){
+          quantidade=1; selected=p; renderPacks(); updateSummary(); render();
+          if(typeof window.flCarrinhoAviso==='function') window.flCarrinhoAviso(t4('Escolha uma peça em cada espaço e toque em + Carrinho de novo.','Pick one piece for each slot and tap + Cart again.','Elige una pieza para cada espacio y toca + Carrito otra vez.','Chọn một vật phẩm cho mỗi ô rồi bấm + Giỏ lần nữa.'));
+          var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'});
+          return;
+        }
+        if(typeof window.flCarrinhoAdicionar==='function') window.flCarrinhoAdicionar(p, 1, b);
+      });
     });
     g.querySelectorAll('[data-cv]').forEach(function(b){
       b.addEventListener('click',function(){
@@ -3248,30 +3377,62 @@ function flExigirAceiteTermos() {
     return '';
   }
   function pecasPagas(p,escolhas){ return (p.pecas||[]).map(function(pc){return pc.item;}).concat((escolhas||[]).filter(Boolean)); }
-  function adicionar(){
-    var p=selected; if(!p) return;
-    if(/^cosm_avp_/.test(p.id)){ alert(t4('O avatar personalizado é comprado sozinho, fora do carrinho.','The custom avatar is bought on its own, outside the cart.','El avatar personalizado se compra solo, fuera del carrito.','Avatar tùy chỉnh được mua riêng, ngoài giỏ hàng.')); return; }
+  /* Adiciona p (qBase unidades). Os mesmos limites de antes: avatar fora, escolhas
+     completas, cosmetico 1 por compra, maximo de cada pacote, 20 linhas, peca
+     repetida e tetos do codigo. Devolve true se entrou. */
+  function adicionarPack(p, qBase){
+    if(!p) return false;
+    if(/^cosm_avp_/.test(p.id)){ alert(t4('O avatar personalizado é comprado sozinho, fora do carrinho.','The custom avatar is bought on its own, outside the cart.','El avatar personalizado se compra solo, fuera del carrito.','Avatar tùy chỉnh được mua riêng, ngoài giỏ hàng.')); return false; }
     if(p.slots&&p.slots.length&&p.escolhas.some(function(x){return !x;})){
       alert(t4('Escolha uma peça em cada espaço do pacote.','Pick one piece for each slot of the pack.','Elige una pieza para cada espacio del paquete.','Hãy chọn một vật phẩm cho mỗi ô của gói.'));
-      var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'}); return;
+      var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'}); return false;
     }
     var max=p.max||1, ja=CAR.find(function(l){return l.id===p.id;});
-    var q=(p.cosm?1:quantidade)+(ja?ja.q:0);
-    if(ja&&p.cosm){ alert(t4('Este pacote já está no carrinho (1 por compra).','This pack is already in the cart (1 per purchase).','Este paquete ya está en el carrito (1 por compra).','Gói này đã có trong giỏ (1 gói mỗi lần mua).')); return; }
-    if(q>max){ alert(t4('Até '+max+' deste pacote por compra.','Up to '+max+' of this pack per purchase.','Hasta '+max+' de este paquete por compra.','Tối đa '+max+' gói này mỗi lần mua.')); return; }
-    if(!ja&&CAR.length>=MAX_LINHAS){ alert(t4('O carrinho leva até '+MAX_LINHAS+' pacotes diferentes.','The cart holds up to '+MAX_LINHAS+' different packs.','El carrito lleva hasta '+MAX_LINHAS+' paquetes distintos.','Giỏ hàng chứa tối đa '+MAX_LINHAS+' gói khác nhau.')); return; }
+    var q=(p.cosm?1:Math.max(1,qBase|0))+(ja?ja.q:0);
+    if(ja&&p.cosm){ alert(t4('Este pacote já está no carrinho (1 por compra).','This pack is already in the cart (1 per purchase).','Este paquete ya está en el carrito (1 por compra).','Gói này đã có trong giỏ (1 gói mỗi lần mua).')); return false; }
+    if(q>max){ alert(t4('Até '+max+' deste pacote por compra.','Up to '+max+' of this pack per purchase.','Hasta '+max+' de este paquete por compra.','Tối đa '+max+' gói này mỗi lần mua.')); return false; }
+    if(!ja&&CAR.length>=MAX_LINHAS){ alert(t4('O carrinho leva até '+MAX_LINHAS+' pacotes diferentes.','The cart holds up to '+MAX_LINHAS+' different packs.','El carrito lleva hasta '+MAX_LINHAS+' paquetes distintos.','Giỏ hàng chứa tối đa '+MAX_LINHAS+' gói khác nhau.')); return false; }
     var novas=pecasPagas(p,p.escolhas||[]);
     var dup=linhas().find(function(l){ return l.p.id!==p.id && pecasPagas(l.p,l.escolhas).some(function(i){return novas.indexOf(i)>=0;}); });
-    if(dup){ alert(t4('Uma peça deste pacote já está em ','A piece of this pack is already in ','Una pieza de este paquete ya está en ','Một vật phẩm của gói này đã có trong ')+nomePack(dup.p)+'.'); return; }
+    if(dup){ alert(t4('Uma peça deste pacote já está em ','A piece of this pack is already in ','Una pieza de este paquete ya está en ','Một vật phẩm của gói này đã có trong ')+nomePack(dup.p)+'.'); return false; }
     var prova=CAR.filter(function(l){return l.id!==p.id;}).concat([{id:p.id,q:q,escolhas:(p.escolhas||[]).slice()}]);
     var antes=CAR; CAR=prova; var e=estouro(totais()); CAR=antes;
-    if(e){ alert(e); return; }
+    if(e){ alert(e); return false; }
     if(ja) ja.q=q; else CAR.push({id:p.id,q:q,escolhas:(p.escolhas||[]).slice()});
-    gravar(); updateSummary();
-    var cx=document.getElementById('cart-box'); if(cx) cx.scrollIntoView({behavior:'smooth',block:'nearest'});
+    gravar(); renderPacks(); updateSummary();
+    return true;
   }
-  function remover(id){ CAR=CAR.filter(function(l){return l.id!==id;}); gravar(); updateSummary(); }
+  function adicionar(){
+    if(adicionarPack(selected, quantidade)){ var cx=document.getElementById('cart-box'); if(cx) cx.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  }
+  /* Aviso curto (role=status) com atalho para o carrinho. */
+  var toastTimer=null;
+  function aviso(msg, comLink){
+    var el=document.getElementById('lj-toast'); if(!el) return;
+    el.innerHTML='<span>'+esc(msg)+'</span>'+(comLink?'<a href="#cart-box">'+esc(t4('Ver carrinho','View cart','Ver carrito','Xem giỏ'))+'</a>':'');
+    el.classList.add('vis'); clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ el.classList.remove('vis'); }, 3200);
+  }
+  window.flCarrinhoAviso=function(msg){ aviso(msg,false); };
+  window.flCarrinhoQtd=function(id){ var l=CAR.find(function(x){return x.id===id;}); return l?(l.q|0||1):0; };
+  /* Botao "+ Carrinho" de cada pacote (vitrine): nao rola a pagina, so' avisa. */
+  window.flCarrinhoAdicionar=function(p, q, origem){
+    if(!adicionarPack(p, q)) return false;
+    aviso(nomePack(p)+' '+t4('no carrinho','added to cart','en el carrito','đã vào giỏ')+' ('+window.flCarrinhoQtd(p.id)+')', true);
+    var c=document.getElementById('lj-cart'); if(c){ c.classList.remove('pulo'); void c.offsetWidth; c.classList.add('pulo'); }
+    if(origem&&origem.dataset){ var sel=origem.dataset.addPack?'[data-add-pack="'+origem.dataset.addPack+'"]':(origem.dataset.cvAdd?'[data-cv-add="'+origem.dataset.cvAdd+'"]':''); var nb=sel&&document.querySelector(sel); if(nb) nb.focus(); }
+    return true;
+  };
+  function remover(id){ CAR=CAR.filter(function(l){return l.id!==id;}); gravar(); renderPacks(); updateSummary(); }
+  /* Contador da barra de abas (soma das quantidades). */
+  function contador(){
+    var n=0; linhas().forEach(function(l){ n+=l.q; });
+    var el=document.getElementById('lj-cart-n'); if(el) el.textContent=String(n);
+    var c=document.getElementById('lj-cart');
+    if(c){ c.classList.toggle('tem', n>0); c.setAttribute('aria-label', t4('Carrinho','Cart','Carrito','Giỏ hàng')+': '+n+' '+(n===1?t4('pacote','pack','paquete','gói'):t4('pacotes','packs','paquetes','gói'))); }
+  }
   function desenhar(){
+    contador();
     var box=document.getElementById('cart-lista'), add=document.getElementById('cart-add'); if(!box) return;
     if(add) add.textContent=t4('+ Adicionar ao carrinho','+ Add to cart','+ Añadir al carrito','+ Thêm vào giỏ');
     var ls=linhas();
@@ -3289,7 +3450,7 @@ function flExigirAceiteTermos() {
       (!br&&!tt.usdOk?'<p class="cart-erro">'+esc(t4('Um pacote do carrinho sai só em reais (PIX ou cartão do Brasil).','A pack in the cart is only sold in reais (PIX or Brazilian card).','Un paquete del carrito solo se vende en reales (PIX o tarjeta de Brasil).','Một gói trong giỏ chỉ bán bằng real (PIX hoặc thẻ Brazil).'))+'</p>':'')+
       '<button type="button" class="cart-esvaziar" id="cart-esvaziar">'+esc(t4('Esvaziar carrinho','Empty cart','Vaciar carrito','Xóa giỏ hàng'))+'</button>';
     box.querySelectorAll('[data-cart-tirar]').forEach(function(b){ b.addEventListener('click',function(){ remover(b.dataset.cartTirar); }); });
-    var vz=document.getElementById('cart-esvaziar'); if(vz) vz.addEventListener('click',function(){ CAR=[]; gravar(); updateSummary(); });
+    var vz=document.getElementById('cart-esvaziar'); if(vz) vz.addEventListener('click',function(){ CAR=[]; gravar(); renderPacks(); updateSummary(); });
   }
   var _resumo=updateSummary;
   updateSummary=function(){
@@ -3348,14 +3509,67 @@ function flExigirAceiteTermos() {
   checkPix=async function(){
     await _conferir();
     var rb=document.getElementById('redeem-box');
-    if(rb&&rb.classList.contains('visible')&&localStorage.getItem('fl_carrinho_pagando')){ CAR=[]; gravar(); localStorage.removeItem('fl_carrinho_pagando'); updateSummary(); }
+    if(rb&&rb.classList.contains('visible')&&localStorage.getItem('fl_carrinho_pagando')){ CAR=[]; gravar(); localStorage.removeItem('fl_carrinho_pagando'); renderPacks(); updateSummary(); }
   };
   if(window._flVoltouPago&&localStorage.getItem('fl_carrinho_pagando')){ CAR=[]; gravar(); localStorage.removeItem('fl_carrinho_pagando'); }
   var add=document.getElementById('cart-add'); if(add) add.addEventListener('click',adicionar);
   /* O botao guardava a funcao pay() da carga; chama sempre a atual (carrinho e cosmeticos). */
   var pbt=document.getElementById('paybtn'); if(pbt) pbt.onclick=function(){ return pay(); };
   window.flCarrinhoRedesenhar=function(){ updateSummary(); };
-  updateSummary();
+  renderPacks(); updateSummary();
+})();
+</script>
+<script>
+/* ── BARRA DE CATEGORIAS (V4.2, 2026-12-20) ──
+   Fica logo abaixo do menu fixo do site (que muda de altura no celular): mede
+   onde ele termina e guarda em --lj-topo. Aba de categoria escondida = secao
+   sem pacote a venda. A aba da secao que esta' na tela fica marcada. */
+(function(){
+  var raiz=document.documentElement, barra=document.getElementById('lj-abas');
+  if(!barra) return;
+  function medir(){
+    var fundo=0;
+    ['nav','mobile-nav-bar'].forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      var cs=getComputedStyle(el); if(cs.display==='none'||cs.position!=='fixed') return;
+      var r=el.getBoundingClientRect(); if(r.height>0) fundo=Math.max(fundo, r.bottom);
+    });
+    raiz.style.setProperty('--lj-topo', Math.round(fundo||64)+'px');
+    raiz.style.setProperty('--lj-barra', Math.round(barra.offsetHeight||52)+'px');
+  }
+  function abas(){ return Array.prototype.slice.call(barra.querySelectorAll('.lj-aba[data-alvo]')); }
+  window.ljSincronizarAbas=function(){
+    abas().forEach(function(a){ var s=document.getElementById(a.dataset.alvo); a.hidden=!s||s.hidden; });
+    barra.setAttribute('aria-label', t4('Categorias da loja','Shop categories','Categorías de la tienda','Danh mục cửa hàng'));
+    marcar();
+  };
+  /* Marca a ultima secao visivel cujo topo ja passou da barra. */
+  var pendente=false;
+  function marcar(){
+    pendente=false;
+    var linha=barra.getBoundingClientRect().bottom+40, atual=null;
+    abas().forEach(function(a){
+      if(a.hidden) return; var s=document.getElementById(a.dataset.alvo); if(!s) return;
+      if(s.getBoundingClientRect().top<=linha) atual=a;
+    });
+    if(!atual){ var vis=abas().filter(function(a){return !a.hidden;}); atual=vis[0]||null; }
+    abas().forEach(function(a){ if(a===atual) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    /* a aba marcada fica visivel na barra rolavel do celular */
+    if(atual){ var l=document.getElementById('lj-abas-lista'), ar=atual.getBoundingClientRect(), lr=l.getBoundingClientRect();
+      if(ar.left<lr.left||ar.right>lr.right) l.scrollLeft+=(ar.left-lr.left)-8; }
+  }
+  window.addEventListener('scroll', function(){ if(!pendente){ pendente=true; requestAnimationFrame(marcar); } }, {passive:true});
+  window.addEventListener('resize', function(){ medir(); marcar(); });
+  /* Clique na aba: foco vai para o titulo da secao (teclado e leitor de tela). */
+  barra.addEventListener('click', function(e){
+    var a=e.target.closest('.lj-aba'); if(!a) return;
+    var s=document.getElementById(a.dataset.alvo);
+    var h=s&&Array.prototype.slice.call(s.querySelectorAll('h1,h2')).find(function(x){ return x.offsetParent!==null; });
+    if(h){ h.setAttribute('tabindex','-1'); setTimeout(function(){ h.focus({preventScroll:true}); }, 0); }
+  });
+  var _redesenhar=flRedesenhar; flRedesenhar=function(){ _redesenhar(); window.ljSincronizarAbas(); };
+  medir(); window.ljSincronizarAbas();
+  window.addEventListener('load', medir);
 })();
 </script>
 </body>
