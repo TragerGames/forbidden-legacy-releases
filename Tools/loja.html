@@ -2383,7 +2383,9 @@ function updateSummary(){
       (selected.tkD?linha(t4('Tickets de Desafio','Challenge Tickets','Tickets de Desafío','Vé Thử Thách'), t4('Duelos com personagens especiais','Duels with special characters','Duelos con personajes especiales','Đấu với nhân vật đặc biệt'), lvNum(selected.tkD*q)):'') +
       (selected.tkS?linha(t4('Tickets Sombrio','Shadow Tickets','Tickets Sombríos','Vé Bóng Tối'), t4('Seu próximo torneio vira o Torneio Sombrio','Your next tournament becomes the Shadow Tournament','Tu próximo torneo será el Torneo Sombrío','Giải đấu tiếp theo thành Giải Đấu Bóng Tối'), lvNum(selected.tkS*q)):'') +
       /* Pecas extras (moldura do Tesouro/Trono): nome e efeito vem do servidor, nos 4 idiomas. */
-      (selected.extrasPecas||[]).map(function(pc){ var ef=lvPecaBonus(pc); return linha(lvPecaNome(pc), t4('Exclusiva de pacote, não vendida avulsa','Pack exclusive, not sold separately','Exclusivo de paquete, no se vende suelto','Độc quyền trong gói, không bán lẻ')+(ef?' · '+ef:''), '1'); }).join('');
+      (selected.extrasPecas||[]).map(function(pc){ var ef=lvPecaBonus(pc); return linha(lvPecaNome(pc), t4('Exclusiva de pacote, não vendida avulsa','Pack exclusive, not sold separately','Exclusivo de paquete, no se vende suelto','Độc quyền trong gói, không bán lẻ')+(ef?' · '+ef:''), '1'); }).join('') +
+      /* Brinde de Natal do Colar (2026-12-20): 1 por conta, enquanto a janela do painel estiver aberta. */
+      (selected.brinde?linha('&#x1F381; '+lvPecaNome(selected.brinde.peca), t4('Brinde de Natal, 1 por conta, compras até ','Christmas gift, 1 per account, purchases until ','Regalo de Navidad, 1 por cuenta, compras hasta ','Quà Giáng sinh, 1 mỗi tài khoản, mua đến ')+selected.brinde.ate.split('-').reverse().slice(0,2).join('/')+(lvPecaBonus(selected.brinde.peca)?' · '+lvPecaBonus(selected.brinde.peca):''), '1'):'');
   }
   var lim=document.getElementById('lv-limite');
   if(lim) lim.textContent=t4('Até '+selected.max+' pacotes por compra.','Up to '+selected.max+' packs per purchase.','Hasta '+selected.max+' paquetes por compra.','Tối đa '+selected.max+' gói mỗi lần mua.');
@@ -2440,6 +2442,7 @@ function validate(d){
   if(selected.tkD) conteudo.push(lvNum(selected.tkD*q)+' '+t4('Ticket(s) de Desafio','Challenge Ticket(s)','Ticket(s) de Desafío','Vé Thử Thách'));
   if(selected.tkS) conteudo.push(lvNum(selected.tkS*q)+' '+t4('Ticket(s) Sombrio','Shadow Ticket(s)','Ticket(s) Sombrío','Vé Bóng Tối'));
   (selected.extrasPecas||[]).forEach(function(pc){ conteudo.push(lvPecaNome(pc)); });
+  if(selected.brinde) conteudo.push(lvPecaNome(selected.brinde.peca)+' ('+t4('brinde de Natal, 1 por conta','Christmas gift, 1 per account','regalo de Navidad, 1 por cuenta','quà Giáng sinh, 1 mỗi tài khoản')+')');
   return confirm(t4(
     `Confirmar ${nome} para:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nSó funciona nesse Código do Jogador, na versão 4.2 ou mais nova.`,
     `Confirm ${nome} for:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nOnly works with this Player Code, on version 4.2 or newer.`,
@@ -3199,6 +3202,7 @@ function flExigirAceiteTermos() {
       var e=mil[pk.id];
       pk.tkD=e?Math.max(0,e.tickets_desafio|0):0; pk.tkS=e?Math.max(0,e.tickets_sombrio|0):0;
       pk.extrasPecas=e&&Array.isArray(e.pecas)?e.pecas:[];
+      pk.brinde=(pk.id==='milenio_colar'&&d&&d.colar_brinde&&d.colar_brinde.peca)?d.colar_brinde:null;
     });
     renderPacks(); if(selected) updateSummary();
     render();
