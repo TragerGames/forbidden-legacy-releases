@@ -2111,6 +2111,11 @@ function bfNoAr(){
   return !(FL_BF.fim_utc && a>=FL_BF.fim_utc) && !(FL_BF.inicio_utc && a<FL_BF.inicio_utc);
 }
 function bfPct(p){
+  /* Avatar aprovado: vale a % do dia do pedido se for maior (black_friday_lib.php). */
+  var fixo=(p&&p.bfFixo)|0, agora=bfPctAgora(p);
+  return fixo>agora ? fixo : agora;
+}
+function bfPctAgora(p){
   if(!bfNoAr() || !p) return 0;
   var lista=FL_BF.pacotes||[];
   /* Avatar personalizado: cosm_avp_<n> entra pela marca 'cosm_avp' (black_friday_lib.php). */
@@ -3407,7 +3412,7 @@ function flExigirAceiteTermos() {
     var m=/[?&]avatar=([a-f0-9]{32})/.exec(location.search); if(!m) return;
     fetch('/pagar/avatar_personalizado.php?token='+m[1],{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
       if(!d||!d.ok) return;
-      var p={id:d.pacote_id, cosm:true, souls:0, stars:0, tickets:0, ur:0, max:1, brlNum:parseFloat(d.brl)||0, usdNum:parseFloat(d.usd)||0,
+      var p={id:d.pacote_id, cosm:true, bfFixo:(d.promo_pct|0), souls:0, stars:0, tickets:0, ur:0, max:1, brlNum:parseFloat(d.brl)||0, usdNum:parseFloat(d.usd)||0,
         br:formatBRL(parseFloat(d.brl)||0), usd:(parseFloat(d.usd)>0?formatUSD(parseFloat(d.usd)):'—'), nome:['Seu avatar personalizado','Your custom avatar','Tu avatar personalizado','Avatar tùy chỉnh của bạn'],
         texto:d.a_venda?t4('Aprovado pela equipe. Pague para receber o código de resgate.','Approved by the team. Pay to get your redeem code.','Aprobado por el equipo. Paga para recibir el código.','Đã duyệt. Thanh toán để nhận mã đổi.'):t4('Este avatar já foi pago.','This avatar has already been paid for.','Este avatar ya fue pagado.','Avatar này đã được thanh toán.'),
         fim:0, pecas:[{item:'avatar', tipo:'avatar', nome:t4('Avatar personalizado','Custom avatar','Avatar personalizado','Avatar tùy chỉnh'), img:d.img}], c1:'#c9a227', c2:'#3a1d4a',
