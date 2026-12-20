@@ -465,6 +465,9 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 .av-card{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
 @media(max-width:760px){.av-card{grid-template-columns:minmax(0,1fr)}}
 .av-circ{width:180px;height:180px;border-radius:50%;margin:0 auto;border:4px solid var(--gold);background:#120a16 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#a99f8c;font-size:.8rem;text-align:center;padding:12px}
+.av-bonus{margin:10px auto 0;max-width:320px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(243,201,90,.16),rgba(243,201,90,.04));border:1px solid rgba(243,201,90,.55);font-size:.82rem;color:#f4e6c8}
+.av-bonus b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#f3c95a;margin-bottom:4px}
+.av-bonus ul{margin:0;padding-left:18px;line-height:1.45}
 .av-form{display:flex;flex-direction:column;gap:10px;min-width:0}
 .av-form label{color:#e8d9b8;font-size:.84rem}
 .av-form input[type=text],.av-form input[type=email]{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(233,185,73,.35);background:rgba(0,0,0,.35);color:#f4e6c8}
@@ -1735,6 +1738,7 @@ html.lj-com-novidades .lj-novo,html.lj-com-novidades .cv-novo{display:inline-fle
       <h3 class="cv-nome" style="text-align:center;margin-top:12px"><span data-lang="pt">Avatar personalizado</span><span data-lang="en">Custom avatar</span><span data-lang="es">Avatar personalizado</span><span data-lang="vi">Avatar tùy chỉnh</span></h3>
       <div class="cv-preco" style="text-align:center" id="av-preco"></div>
       <p class="cv-frase" style="text-align:center"><span data-lang="pt">Você envia, a equipe aprova e só então você paga. O avatar é só seu.</span><span data-lang="en">You send it, the team approves it, and only then you pay. The avatar is yours only.</span><span data-lang="es">Lo envías, el equipo lo aprueba y solo entonces pagas. El avatar es solo tuyo.</span><span data-lang="vi">Bạn gửi, đội ngũ duyệt, rồi mới thanh toán. Avatar chỉ của riêng bạn.</span></p>
+      <div class="av-bonus" id="av-bonus" hidden></div>
     </div>
     <form class="av-form" id="av-form" novalidate>
       <label for="av-codigo"><span data-lang="pt">Código do Jogador</span><span data-lang="en">Player Code</span><span data-lang="es">Código de Jugador</span><span data-lang="vi">Mã Người chơi</span></label>
@@ -3387,6 +3391,9 @@ function flExigirAceiteTermos() {
     var ok=!!(c&&c.ativo)&&brl>0&&(br||usd>0);
     card.hidden=!ok;
     if(ok) document.getElementById('av-preco').innerHTML=precoHTML({id:'cosm_avp_0',cosm:true,brlNum:brl,usdNum:usd},1,br);
+    /* Bonus com que o avatar nasce (2026-12-20): vem do painel, nos 4 idiomas. */
+    var bx=document.getElementById('av-bonus'), bt=c&&c.bonus?String(c.bonus[langAtual()]||c.bonus.pt||''):'';
+    if(bx){ bx.hidden=!(ok&&bt); if(ok&&bt) bx.innerHTML='<b>'+esc(t4('Bônus do avatar equipado','Bonus while equipped','Bono con el avatar equipado','Thưởng khi trang bị'))+'</b><ul>'+bt.split(' · ').map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; }
   }
   /* Avatar personalizado: envio para analise (nada e' cobrado aqui). */
   function avatarIniciar(cfg){
