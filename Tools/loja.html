@@ -878,6 +878,22 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 .qty-value{width:38px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:16px;color:#ffe49a}
 
 .sum-rows{margin-bottom:20px}
+/* CARRINHO (2026-12-20): varios pacotes, um codigo so'. */
+.cart-box{margin:-8px 0 22px}
+.cart-add{width:100%;padding:11px 14px;background:rgba(233,185,73,.08);border:1px dashed rgba(233,185,73,.55);color:#ffe49a;font:600 13px/1.2 inherit;font-family:inherit;letter-spacing:.5px;cursor:pointer;transition:background .15s}
+.cart-add:hover,.cart-add:focus-visible{background:rgba(233,185,73,.18);outline:none}
+.cart-vazio{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.cart-h{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1.5px;color:var(--gold3);margin:16px 0 6px;font-weight:400}
+.cart-h small{font-family:inherit;font-size:13px;color:var(--muted);letter-spacing:1px}
+.cart-linha{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;color:#e8dcc0}
+.cart-linha span{min-width:0;overflow-wrap:anywhere}
+.cart-linha small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.cart-linha b{color:#ffe49a;font-weight:600;white-space:nowrap}
+.cart-tirar{width:26px;height:26px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#d9c79e;font-size:16px;line-height:1;cursor:pointer}
+.cart-tirar:hover,.cart-tirar:focus-visible{border-color:#e9b949;color:#ffe49a;outline:none}
+.cart-soma{font-size:12px;color:#d9c79e;margin:10px 0 0;line-height:1.5}
+.cart-erro{font-size:12px;color:#ff9b8a;margin:8px 0 0;line-height:1.4}
+.cart-esvaziar{margin-top:10px;background:none;border:none;color:var(--muted);font:12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .sum-row{
   display:flex;justify-content:space-between;align-items:center;
   gap:12px;padding:9px 0;
@@ -1683,6 +1699,11 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
           </div>
         </div>
         <div class="lv-limite" id="lv-limite"></div>
+      </div>
+
+      <div class="cart-box" id="cart-box">
+        <button type="button" class="cart-add" id="cart-add">+ Adicionar ao carrinho</button>
+        <div id="cart-lista" aria-live="polite"></div>
       </div>
 
       <div class="sum-rows">
@@ -2549,6 +2570,7 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
       fbq('track','Purchase',{value:isBR?pack.brlNum*pack.quantidade:pack.usdNum*pack.quantidade,currency:isBR?'BRL':'USD',content_name:pack.packId,num_items:pack.quantidade});
     }
     localStorage.removeItem('fl_pending_purchase');
+    window._flVoltouPago=true; // carrinho (2026-12-20): esvazia depois de pago
     history.replaceState(null,'',location.pathname);
   }
 })();
@@ -3157,6 +3179,7 @@ function flExigirAceiteTermos() {
       var alvo=document.getElementById('packs'); if(alvo) alvo.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(){});
   }
+  window.flCosmPacks=function(){ return COSM; }; /* o carrinho acha os pacotes por aqui */
   fetch('/pagar/loja_cosmeticos.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     COSM=((d&&d.pacotes)||[]).map(function(p){
       var n=txt(p.nome);
@@ -3182,6 +3205,153 @@ function flExigirAceiteTermos() {
     avatarIniciar(d&&d.avatar);
     avatarDoLink();
   }).catch(function(){});
+})();
+</script>
+<script>
+/* ── CARRINHO (2026-12-20) ──
+   Varios pacotes numa compra so', com UM codigo somado. O servidor monta o
+   carrinho de novo (pagar/loja_carrinho_lib.php): confere preco, maximo de cada
+   pacote, as escolhas e os tetos do codigo. Aqui so' ajuda o jogador a nao errar. */
+(function(){
+  var CHAVE='fl_carrinho', MAX_LINHAS=20;
+  var TETO={tickets:[500,'Tickets de Boost','Boost Tickets','Tickets de Boost','Vé Boost'],ur:[100,'cartas UR','UR cards','cartas UR','thẻ UR'],
+    tkD:[99,'Tickets de Desafio','Challenge Tickets','Tickets de Desafío','Vé Thử Thách'],tkS:[99,'Tickets Sombrio','Shadow Tickets','Tickets Sombríos','Vé Bóng Tối']};
+  var CAR=[];
+  try{ CAR=JSON.parse(localStorage.getItem(CHAVE)||'[]'); if(!Array.isArray(CAR)) CAR=[]; }catch(e){ CAR=[]; }
+  function gravar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(CAR)); }catch(e){} }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function todos(){ return PACKS.concat(typeof window.flCosmPacks==='function'?window.flCosmPacks():[]); }
+  function pack(id){ return todos().find(function(p){return p.id===id;})||null; }
+  /* So' as linhas cujo pacote ainda esta' a venda. */
+  function linhas(){ return CAR.map(function(l){ var p=pack(l.id); return p?{p:p,q:l.q|0||1,escolhas:l.escolhas||[]}:null; }).filter(Boolean); }
+  function ligado(){ return linhas().length>0; }
+  function nomeLinha(l){ return nomePack(l.p)+(l.q>1?' ×'+l.q:''); }
+  function totais(){
+    var t={brl:0,usd:0,usdOk:true,souls:0,stars:0,tickets:0,ur:0,tkD:0,tkS:0,n:0};
+    linhas().forEach(function(l){
+      t.brl+=precoBRL(l.p,l.q); if(l.p.usdNum>0) t.usd+=precoUSD(l.p,l.q); else t.usdOk=false;
+      t.souls+=totalSoulsFor(l.p)*l.q; t.stars+=(l.p.stars|0)*l.q;
+      t.tickets+=(l.p.tickets|0)*l.q; t.ur+=(l.p.ur|0)*l.q; t.tkD+=(l.p.tkD|0)*l.q; t.tkS+=(l.p.tkS|0)*l.q; t.n+=l.q;
+    });
+    t.brl=Math.round(t.brl*100)/100; t.usd=Math.round(t.usd*100)/100;
+    return t;
+  }
+  function estouro(t){
+    for(var k in TETO){ if(t[k]>TETO[k][0]) return t4('Um código só leva até '+TETO[k][0]+' '+TETO[k][1]+' e o carrinho soma '+t[k]+'. Divida em duas compras.',
+      'One code holds up to '+TETO[k][0]+' '+TETO[k][2]+' and the cart has '+t[k]+'. Split it into two purchases.',
+      'Un código lleva hasta '+TETO[k][0]+' '+TETO[k][3]+' y el carrito suma '+t[k]+'. Divídelo en dos compras.',
+      'Một mã chứa tối đa '+TETO[k][0]+' '+TETO[k][4]+', giỏ hàng có '+t[k]+'. Hãy chia thành hai lần mua.'); }
+    return '';
+  }
+  function pecasPagas(p,escolhas){ return (p.pecas||[]).map(function(pc){return pc.item;}).concat((escolhas||[]).filter(Boolean)); }
+  function adicionar(){
+    var p=selected; if(!p) return;
+    if(/^cosm_avp_/.test(p.id)){ alert(t4('O avatar personalizado é comprado sozinho, fora do carrinho.','The custom avatar is bought on its own, outside the cart.','El avatar personalizado se compra solo, fuera del carrito.','Avatar tùy chỉnh được mua riêng, ngoài giỏ hàng.')); return; }
+    if(p.slots&&p.slots.length&&p.escolhas.some(function(x){return !x;})){
+      alert(t4('Escolha uma peça em cada espaço do pacote.','Pick one piece for each slot of the pack.','Elige una pieza para cada espacio del paquete.','Hãy chọn một vật phẩm cho mỗi ô của gói.'));
+      var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'}); return;
+    }
+    var max=p.max||1, ja=CAR.find(function(l){return l.id===p.id;});
+    var q=(p.cosm?1:quantidade)+(ja?ja.q:0);
+    if(ja&&p.cosm){ alert(t4('Este pacote já está no carrinho (1 por compra).','This pack is already in the cart (1 per purchase).','Este paquete ya está en el carrito (1 por compra).','Gói này đã có trong giỏ (1 gói mỗi lần mua).')); return; }
+    if(q>max){ alert(t4('Até '+max+' deste pacote por compra.','Up to '+max+' of this pack per purchase.','Hasta '+max+' de este paquete por compra.','Tối đa '+max+' gói này mỗi lần mua.')); return; }
+    if(!ja&&CAR.length>=MAX_LINHAS){ alert(t4('O carrinho leva até '+MAX_LINHAS+' pacotes diferentes.','The cart holds up to '+MAX_LINHAS+' different packs.','El carrito lleva hasta '+MAX_LINHAS+' paquetes distintos.','Giỏ hàng chứa tối đa '+MAX_LINHAS+' gói khác nhau.')); return; }
+    var novas=pecasPagas(p,p.escolhas||[]);
+    var dup=linhas().find(function(l){ return l.p.id!==p.id && pecasPagas(l.p,l.escolhas).some(function(i){return novas.indexOf(i)>=0;}); });
+    if(dup){ alert(t4('Uma peça deste pacote já está em ','A piece of this pack is already in ','Una pieza de este paquete ya está en ','Một vật phẩm của gói này đã có trong ')+nomePack(dup.p)+'.'); return; }
+    var prova=CAR.filter(function(l){return l.id!==p.id;}).concat([{id:p.id,q:q,escolhas:(p.escolhas||[]).slice()}]);
+    var antes=CAR; CAR=prova; var e=estouro(totais()); CAR=antes;
+    if(e){ alert(e); return; }
+    if(ja) ja.q=q; else CAR.push({id:p.id,q:q,escolhas:(p.escolhas||[]).slice()});
+    gravar(); updateSummary();
+    var cx=document.getElementById('cart-box'); if(cx) cx.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function remover(id){ CAR=CAR.filter(function(l){return l.id!==id;}); gravar(); updateSummary(); }
+  function desenhar(){
+    var box=document.getElementById('cart-lista'), add=document.getElementById('cart-add'); if(!box) return;
+    if(add) add.textContent=t4('+ Adicionar ao carrinho','+ Add to cart','+ Añadir al carrito','+ Thêm vào giỏ');
+    var ls=linhas();
+    if(!ls.length){ box.innerHTML='<p class="cart-vazio">'+esc(t4('Quer levar mais de um pacote? Adicione ao carrinho: sai tudo num código só.','Want more than one pack? Add them to the cart: everything comes in one code.','¿Quieres más de un paquete? Añádelos al carrito: todo llega en un solo código.','Muốn mua nhiều gói? Thêm vào giỏ: tất cả trong một mã.'))+'</p>'; return; }
+    var tt=totais(), br=regionIsBR(), e=estouro(tt);
+    box.innerHTML='<h3 class="cart-h">'+esc(t4('Carrinho','Cart','Carrito','Giỏ hàng'))+' <small>'+tt.n+' '+esc(tt.n===1?t4('pacote','pack','paquete','gói'):t4('pacotes','packs','paquetes','gói'))+'</small></h3>'+
+      ls.map(function(l){
+        var pr=br||!(l.p.usdNum>0)?formatBRL(precoBRL(l.p,l.q)):formatUSD(precoUSD(l.p,l.q));
+        var esco=(l.escolhas||[]).filter(Boolean).map(function(i){ var op=null; (l.p.slots||[]).forEach(function(s){ (s.opcoes||[]).forEach(function(o){ if(o.item===i) op=o; }); }); return op?lvPecaNome(op):i; }).join(', ');
+        return '<div class="cart-linha"><span>'+esc(nomeLinha(l))+(esco?'<small>'+esc(esco)+'</small>':'')+'</span><b>'+esc(pr)+'</b>'+
+          '<button type="button" class="cart-tirar" data-cart-tirar="'+esc(l.p.id)+'" aria-label="'+esc(t4('Tirar do carrinho','Remove from cart','Quitar del carrito','Bỏ khỏi giỏ'))+'">×</button></div>';
+      }).join('')+
+      '<div class="cart-soma">'+[tt.souls?lvNum(tt.souls)+' Souls':'',tt.stars?lvNum(tt.stars)+' Stars':'',tt.tickets?lvNum(tt.tickets)+' Boost':'',tt.ur?lvNum(tt.ur)+' UR':'',tt.tkD?lvNum(tt.tkD)+' '+t4('Desafio','Challenge','Desafío','Thử Thách'):'',tt.tkS?lvNum(tt.tkS)+' '+t4('Sombrio','Shadow','Sombrío','Bóng Tối'):''].filter(Boolean).map(esc).join(' · ')+'</div>'+
+      (e?'<p class="cart-erro">'+esc(e)+'</p>':'')+
+      (!br&&!tt.usdOk?'<p class="cart-erro">'+esc(t4('Um pacote do carrinho sai só em reais (PIX ou cartão do Brasil).','A pack in the cart is only sold in reais (PIX or Brazilian card).','Un paquete del carrito solo se vende en reales (PIX o tarjeta de Brasil).','Một gói trong giỏ chỉ bán bằng real (PIX hoặc thẻ Brazil).'))+'</p>':'')+
+      '<button type="button" class="cart-esvaziar" id="cart-esvaziar">'+esc(t4('Esvaziar carrinho','Empty cart','Vaciar carrito','Xóa giỏ hàng'))+'</button>';
+    box.querySelectorAll('[data-cart-tirar]').forEach(function(b){ b.addEventListener('click',function(){ remover(b.dataset.cartTirar); }); });
+    var vz=document.getElementById('cart-esvaziar'); if(vz) vz.addEventListener('click',function(){ CAR=[]; gravar(); updateSummary(); });
+  }
+  var _resumo=updateSummary;
+  updateSummary=function(){
+    _resumo(); desenhar();
+    if(!ligado()) return;
+    var t=totais();
+    var sb=document.getElementById('sum-br'); if(sb) sb.textContent=formatBRL(t.brl);
+    var su=document.getElementById('sum-usd'); if(su) su.textContent=t.usdOk?formatUSD(t.usd):'—';
+    var st=document.getElementById('pay-opt-stripe'); if(st) st.style.display=(!t.usdOk)?'none':'';
+    var pb=document.getElementById('paybtn');
+    if(pb&&STORE_ENABLED&&!pb.disabled) pb.textContent=t4('☥ Comprar carrinho','☥ Buy cart','☥ Comprar carrito','☥ Mua giỏ hàng')+' ('+t.n+')';
+  };
+  var _form=formData;
+  formData=function(){
+    var d=_form(); if(!ligado()) return d;
+    d.pacote_id='cosm_carrinho'; d.quantidade=1; delete d.escolhas;
+    d.carrinho=linhas().map(function(l){ var x={pacote_id:l.p.id,quantidade:l.q}; if(l.p.slots&&l.p.slots.length) x.escolhas=l.escolhas.slice(); return x; });
+    return d;
+  };
+  var _validar=validate;
+  validate=function(d){
+    if(!ligado()) return _validar(d);
+    if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(d.codigo_jogo)){alert(t('Confira o Código do Jogador.','Check the Player Code.'));return false;}
+    if(!d.email||!d.email.includes('@')){alert(t('Informe um email válido.','Enter a valid email.'));return false;}
+    if(!d.nome){alert(t('Informe seu nome.','Enter your name.'));return false;}
+    if(!d.dispositivo){alert(t('Selecione o dispositivo.','Select your device.'));return false;}
+    if(!flExigirAceiteTermos())return false;
+    var tot=totais(), e=estouro(tot); if(e){ alert(e); return false; }
+    var lista=linhas().map(nomeLinha).join('\n');
+    return confirm(t4('Confirmar o carrinho para:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nTudo chega num código só. Só funciona nesse Código do Jogador, na versão 4.2 ou mais nova.',
+      'Confirm the cart for:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nEverything comes in one code. Only works with this Player Code, on version 4.2 or newer.',
+      'Confirmar el carrito para:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nTodo llega en un solo código. Solo funciona con este Código de Jugador, en la versión 4.2 o más nueva.',
+      'Xác nhận giỏ hàng cho:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nTất cả trong một mã. Chỉ dùng được với Mã Người chơi này, trên phiên bản 4.2 trở lên.'));
+  };
+  var _pagar=pay;
+  pay=function(){
+    if(!ligado()) return _pagar.apply(this, arguments);
+    if(!STORE_ENABLED){alert(t('Em breve.','Coming soon.'));return;}
+    var d=formData(); if(!validate(d)) return;
+    var tot=totais();
+    localStorage.setItem('fl_pending_purchase',JSON.stringify({packId:'cosm_carrinho',brlNum:tot.brl,usdNum:tot.usd,quantidade:1}));
+    localStorage.setItem('fl_carrinho_pagando','1');
+    if(regionIsBR()){
+      _pending=d;
+      document.getElementById('pay-choice-desc').textContent=t4('Carrinho','Cart','Carrito','Giỏ hàng')+' · '+linhas().map(nomeLinha).join(' + ')+' · '+formatBRL(tot.brl);
+      document.getElementById('pay-choice-pix-price').textContent=formatBRL(tot.brl);
+      document.getElementById('pay-choice-card-price').textContent=formatBRL(tot.brl);
+      document.getElementById('pay-choice-overlay').style.display='flex';
+      return;
+    }
+    if(!tot.usdOk){ alert(t4('Um pacote do carrinho sai só em reais (PIX ou cartão do Brasil).','A pack in the cart is only sold in reais (PIX or Brazilian card).','Un paquete del carrito solo se vende en reales (PIX o tarjeta de Brasil).','Một gói trong giỏ chỉ bán bằng real (PIX hoặc thẻ Brazil).')); return; }
+    return stripePay(d);
+  };
+  /* Compra paga: o carrinho esvazia (PIX na hora; cartao e Stripe na volta). */
+  var _conferir=checkPix;
+  checkPix=async function(){
+    await _conferir();
+    var rb=document.getElementById('redeem-box');
+    if(rb&&rb.classList.contains('visible')&&localStorage.getItem('fl_carrinho_pagando')){ CAR=[]; gravar(); localStorage.removeItem('fl_carrinho_pagando'); updateSummary(); }
+  };
+  if(window._flVoltouPago&&localStorage.getItem('fl_carrinho_pagando')){ CAR=[]; gravar(); localStorage.removeItem('fl_carrinho_pagando'); }
+  var add=document.getElementById('cart-add'); if(add) add.addEventListener('click',adicionar);
+  /* O botao guardava a funcao pay() da carga; chama sempre a atual (carrinho e cosmeticos). */
+  var pbt=document.getElementById('paybtn'); if(pbt) pbt.onclick=function(){ return pay(); };
+  window.flCarrinhoRedesenhar=function(){ updateSummary(); };
+  updateSummary();
 })();
 </script>
 </body>
