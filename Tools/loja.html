@@ -412,6 +412,69 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 
 /* ═══════ PACKS SECTION ═══════ */
 .packs-section{max-width:1280px;margin:0 auto;padding:80px 28px}
+/* ── COSMETICOS A VENDA (2026-12-19): pacotes criados no painel, lidos de
+   /pagar/loja_cosmeticos.php. A compra segue o mesmo checkout dos pacotes. ── */
+.cv-sec{max-width:1280px;margin:0 auto;padding:56px 28px 0}
+.cv-sec h2{font-family:'Cinzel',serif;color:var(--gold3);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 6px;text-align:center}
+.cv-sec .cv-sub{color:#cbbfa8;text-align:center;margin:0 auto 22px;max-width:720px;font-size:.95rem}
+.cv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.cv-card{position:relative;background:linear-gradient(160deg,rgba(60,28,70,.92),rgba(20,12,24,.96));border:1px solid rgba(233,185,73,.35);
+  border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);min-width:0}
+.cv-card.ativo{border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,185,73,.55),0 10px 30px rgba(0,0,0,.4)}
+.cv-pecas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* Capa do pacote (2026-12-19): img/loja/pack_<id>.webp, no padrao do Milenio
+   (scripts/gerar_capas_packs_loja.py). So' aparece depois de carregar; sem arquivo,
+   ficam as miniaturas das pecas. */
+.cv-capa{display:none;width:100%;aspect-ratio:1000/1480;object-fit:cover;border-radius:10px;border:1px solid rgba(233,185,73,.45);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.cv-card.com-capa .cv-capa{display:block}
+/* Capa do avatar personalizado (img/loja/pack_avatar_personalizado.webp). */
+.av-capa{display:block;width:100%;max-width:220px;margin:0 auto 12px;aspect-ratio:1000/1480;object-fit:cover;border-radius:10px;border:1px solid rgba(233,185,73,.45);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.cv-card.com-capa .cv-pecas{display:none}
+.cv-peca{background:rgba(0,0,0,.35);border-radius:12px;padding:6px;text-align:center;min-width:0}
+.cv-peca img{width:100%;aspect-ratio:240/176;object-fit:contain;display:block}
+.cv-peca b{display:block;color:#f4e6c8;font-size:.78rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.cv-peca small{display:block;color:#a99f8c;font-size:.68rem}
+.cv-peca .cv-bonus{color:#7ee2a8;font-size:.68rem}
+/* Espacos de escolha (Monte seu pacote, Moldura + avatar/verso; 2026-12-19) */
+.cv-escolha{margin-top:18px;background:rgba(0,0,0,.28);border:1px solid rgba(233,185,73,.35);border-radius:16px;padding:14px}
+.cv-escolha h3{font-family:'Cinzel',serif;color:var(--gold3);font-size:1.05rem;margin:0 0 4px}
+.cv-slot{margin-top:12px}
+.cv-slot h4{margin:0 0 8px;color:#e8d9b8;font-size:.92rem}
+.cv-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.cv-op{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(0,0,0,.35);border:2px solid transparent;border-radius:12px;padding:6px;text-align:center;min-width:0}
+.cv-op:hover,.cv-op:focus-visible{border-color:rgba(233,185,73,.6)}
+.cv-op[aria-pressed="true"]{border-color:var(--gold);background:rgba(233,185,73,.14)}
+.cv-op[disabled]{opacity:.4;cursor:not-allowed}
+.cv-op img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.cv-op b{display:block;color:#f4e6c8;font-size:.74rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.cv-op .cv-bonus{display:block;color:#7ee2a8;font-size:.64rem}
+.cv-nome{font-family:'Cinzel',serif;color:var(--gold3);font-size:1.15rem;margin:0}
+.cv-frase{color:#cbbfa8;font-size:.86rem;margin:0}
+.cv-extras{color:#e8d9b8;font-size:.84rem}
+.cv-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+.cv-preco{font-size:1.35rem;font-weight:800;color:var(--gold2)}
+.cv-fim{color:#e6a6a6;font-size:.74rem}
+.cv-btn{background:linear-gradient(180deg,#f3c95a,#c99526);color:#1b1206;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:.95rem}
+.cv-btn:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
+.cv-aviso{color:#a99f8c;font-size:.76rem;text-align:center;margin:14px auto 0;max-width:760px}
+.cv-resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
+.cv-resumo .cv-peca b{font-size:.72rem}
+/* [hidden] sempre esconde (2026-12-20): .av-card{display:grid} vencia o atributo
+   e o card do avatar aparecia desligado e sem preco. */
+[hidden]{display:none!important}
+.av-card{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media(max-width:760px){.av-card{grid-template-columns:minmax(0,1fr)}}
+.av-circ{width:180px;height:180px;border-radius:50%;margin:0 auto;border:4px solid var(--gold);background:#120a16 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#a99f8c;font-size:.8rem;text-align:center;padding:12px}
+.av-bonus{margin:10px auto 0;max-width:320px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(243,201,90,.16),rgba(243,201,90,.04));border:1px solid rgba(243,201,90,.55);font-size:.82rem;color:#f4e6c8}
+.av-bonus b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#f3c95a;margin-bottom:4px}
+.av-bonus ul{margin:0;padding-left:18px;line-height:1.45}
+.av-form{display:flex;flex-direction:column;gap:10px;min-width:0}
+.av-form label{color:#e8d9b8;font-size:.84rem}
+.av-form input[type=text],.av-form input[type=email]{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(233,185,73,.35);background:rgba(0,0,0,.35);color:#f4e6c8}
+.av-form input[type=file]{color:#e8d9b8;max-width:100%}
+.av-regras{color:#cbbfa8;font-size:.8rem;margin:0;padding-left:18px}
+.av-aceite{display:flex;gap:8px;align-items:flex-start;color:#e8d9b8;font-size:.84rem}
+.av-msg{font-size:.88rem;min-height:1.2em}.av-msg.ok{color:#7ee2a8}.av-msg.erro{color:#ff9a9a}
 .section-header{text-align:center;margin-bottom:60px}
 .section-eyebrow{
   font-size:10px;letter-spacing:5px;text-transform:uppercase;
@@ -821,6 +884,22 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 .qty-value{width:38px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:16px;color:#ffe49a}
 
 .sum-rows{margin-bottom:20px}
+/* CARRINHO (2026-12-20): varios pacotes, um codigo so'. */
+.cart-box{margin:-8px 0 22px}
+.cart-add{width:100%;padding:11px 14px;background:rgba(233,185,73,.08);border:1px dashed rgba(233,185,73,.55);color:#ffe49a;font:600 13px/1.2 inherit;font-family:inherit;letter-spacing:.5px;cursor:pointer;transition:background .15s}
+.cart-add:hover,.cart-add:focus-visible{background:rgba(233,185,73,.18);outline:none}
+.cart-vazio{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.cart-h{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1.5px;color:var(--gold3);margin:16px 0 6px;font-weight:400}
+.cart-h small{font-family:inherit;font-size:13px;color:var(--muted);letter-spacing:1px}
+.cart-linha{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;color:#e8dcc0}
+.cart-linha span{min-width:0;overflow-wrap:anywhere}
+.cart-linha small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.cart-linha b{color:#ffe49a;font-weight:600;white-space:nowrap}
+.cart-tirar{width:26px;height:26px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#d9c79e;font-size:16px;line-height:1;cursor:pointer}
+.cart-tirar:hover,.cart-tirar:focus-visible{border-color:#e9b949;color:#ffe49a;outline:none}
+.cart-soma{font-size:12px;color:#d9c79e;margin:10px 0 0;line-height:1.5}
+.cart-erro{font-size:12px;color:#ff9b8a;margin:8px 0 0;line-height:1.4}
+.cart-esvaziar{margin-top:10px;background:none;border:none;color:var(--muted);font:12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .sum-row{
   display:flex;justify-content:space-between;align-items:center;
   gap:12px;padding:9px 0;
@@ -832,6 +911,12 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 
 /* PAY OPTIONS */
 .pay-opts{display:grid;gap:8px;margin-bottom:20px}
+/* Aviso da versao do jogo (Trager, 2026-12-19): os codigos novos so' resgatam
+   na V4.2; aparece em TODA compra, antes de pagar, e na tela do codigo. */
+.aviso-versao{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;padding:12px 14px;border-radius:10px;
+  background:rgba(233,185,73,.12);border:1px solid rgba(233,185,73,.6);color:#ffe8a8;font-size:.86rem;line-height:1.4;font-weight:600}
+.aviso-versao-ic{font-size:1.1rem;line-height:1.2;color:#e9b949}
+.redeem-block .aviso-versao{margin:12px 0 0;text-align:left}
 .pay-opt{
   display:none;align-items:center;gap:14px;
   border:1px solid rgba(255,255,255,0.075);
@@ -1386,6 +1471,140 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 @media (prefers-reduced-motion:reduce){
   .lv-loja *,.lv-loja *::before,.lv-loja *::after{animation:none!important;transition:none!important}
 }
+/* ── VITRINE POR CATEGORIA (V4.2, 2026-12-20) ──
+   Barra de abas fixa logo abaixo do menu do site (--lj-topo = onde o menu fixo
+   termina, medido em JS). Ela ocupa o lugar do respiro que a cena do Solomon
+   tinha para o menu, entao a cena perde esse padding. Categoria sem pacote a
+   venda fica escondida e some da barra. */
+:root{--lj-topo:64px;--lj-barra:52px}
+.lj-abas{position:sticky;top:var(--lj-topo);z-index:250;margin-top:var(--lj-topo);
+  background:rgba(9,8,11,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(233,185,73,.22);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.lj-abas-in{max-width:1280px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
+.lj-abas-lista{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;scroll-snap-type:x proximity;padding:2px}
+.lj-abas-lista::-webkit-scrollbar{display:none}
+.lj-aba,.lj-cart{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(233,185,73,.3);background:rgba(233,185,73,.06);color:#e8d9b8;font:600 13px/1.1 'Inter',sans-serif;
+  text-decoration:none;white-space:nowrap;scroll-snap-align:start;transition:background .15s,border-color .15s,color .15s}
+.lj-aba[hidden]{display:none}
+.lj-aba:hover,.lj-aba:focus-visible,.lj-cart:hover,.lj-cart:focus-visible{background:rgba(233,185,73,.16);border-color:rgba(233,185,73,.7);color:#ffe49a}
+.lj-aba:focus-visible,.lj-cart:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+.lj-aba[aria-current="true"]{background:linear-gradient(180deg,#f3c95a,#c99526);border-color:#f3c95a;color:#1b1206}
+.lj-cart{background:rgba(0,0,0,.35);border-color:rgba(233,185,73,.55);color:#ffe49a}
+.lj-cart svg{width:18px;height:18px;flex:0 0 auto}
+.lj-cart-n{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#3a2a10;color:#ffe49a;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-variant-numeric:tabular-nums}
+.lj-cart.tem .lj-cart-n{background:linear-gradient(180deg,#f3c95a,#c99526);color:#1b1206}
+.lj-cart.pulo .lj-cart-n{animation:lj-pulo .45s ease}
+@keyframes lj-pulo{40%{transform:scale(1.35)}}
+@media (max-width:560px){.lj-cart-rotulo{display:none}.lj-aba,.lj-cart{padding:6px 11px;font-size:12.5px}.lj-abas-in{padding:6px 10px}}
+/* a barra ja da' o respiro do menu fixo */
+body section.lv-loja{padding-top:18px!important}
+/* ancoras: o titulo da secao nao fica atras do menu + barra */
+#top,.cv-sec,#packs,#cart-box,#cv-escolha{scroll-margin-top:calc(var(--lj-topo) + var(--lj-barra) + 12px)}
+/* secoes de pacote: o "section{padding-top:96px!important}" antigo (<=1000px)
+   abria um buraco entre elas */
+body section.cv-sec{padding-top:44px!important}
+.cv-sec-cab{text-align:center;margin-bottom:4px}
+.cv-sec-eyebrow{display:block;font:600 11px/1.2 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a99f8c;margin-bottom:6px}
+.cv-grade{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+@media (max-width:600px){.cv-sec{padding-left:14px;padding-right:14px}}
+/* Capa: no tamanho em que foi reduzida (180 px = arquivo -180 em 1x, -360 em 2x),
+   proporcao fixa (nada pula quando carrega), inteira (contain) e nunca maior que o card. */
+.cv-capa,.cv-card.com-capa .cv-capa{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;aspect-ratio:1000/1480;object-fit:contain;background:#120a16}
+.av-capa{max-width:180px;height:auto;object-fit:contain}
+.cv-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.cv-acoes .cv-btn{padding:10px 14px}
+.cv-add{background:rgba(233,185,73,.08);color:#ffe49a;border:1px solid rgba(233,185,73,.6);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:.92rem;font-family:inherit}
+.cv-add:hover,.cv-add:focus-visible{background:rgba(233,185,73,.2)}
+.cv-add:focus-visible{outline:3px solid #fff3c4;outline-offset:2px}
+.cv-add[aria-disabled="true"]{opacity:.65;cursor:default;border-style:dashed}
+/* Itens do Milenio: botao do carrinho embaixo de cada pacote da prateleira */
+.lv-pack-item{display:grid;gap:8px;justify-items:center;align-content:start;min-width:0}
+.lv-add{font:600 12px/1.1 'Inter',sans-serif;border:1px solid rgba(240,195,90,.5);background:rgba(240,195,90,.08);color:var(--lv-ouro-luz);
+  border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.lv-add:hover,.lv-add:focus-visible{background:rgba(240,195,90,.2);border-color:var(--lv-ouro-vivo)}
+.lv-add:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+@media (max-width:860px){.lv-prateleira .lv-pack-item{scroll-snap-align:start}}
+/* Aviso curto de "adicionado" */
+.lj-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:400;max-width:calc(100vw - 24px);box-sizing:border-box;
+  display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(14,12,10,.97);border:1px solid rgba(233,185,73,.6);
+  color:#f4e6c8;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .25s ease;pointer-events:none}
+.lj-toast.vis{transform:translate(-50%,0);pointer-events:auto}
+.lj-toast a{color:#ffe49a;font-weight:700;white-space:nowrap}
+.cv-sec h2[tabindex]:focus,.lv-vitrine-cab h1[tabindex]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.lj-toast{transition:none}.lj-cart.pulo .lj-cart-n{animation:none}}
+/* ── ABAS CLARAS + NOVIDADES DA V4.2 (2026-12-20) ──
+   Aba = icone + nome + quantos itens estao a venda + selo NOVO. Ate 560px as
+   abas quebram em 2 por linha (todas a vista, sem rolar para o lado). O selo e
+   a faixa so' aparecem com html.lj-com-novidades (ate LJ_NOVO_ATE). */
+.lj-abas-lista{flex-wrap:wrap;overflow:visible;padding:4px 2px}
+.lj-aba{position:relative;min-height:44px;padding:6px 14px 6px 8px;gap:8px;font-size:14px;border-width:1.5px;border-color:rgba(233,185,73,.45);background:rgba(233,185,73,.08)}
+.lj-aba-ic{width:28px;height:28px;flex:0 0 auto;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(233,185,73,.16);color:#f3c95a}
+.lj-aba-ic svg{width:16px;height:16px}
+.lj-aba-nome{min-width:0}
+.lj-aba-n{flex:0 0 auto;min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(233,185,73,.35);color:#ffe49a;
+  font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.lj-aba-n:empty{display:none}
+.lj-aba[aria-current="true"]{box-shadow:0 0 0 2px rgba(255,228,154,.45),0 6px 18px rgba(233,185,73,.35)}
+.lj-aba[aria-current="true"] .lj-aba-ic{background:rgba(27,18,6,.16);color:#1b1206}
+.lj-aba[aria-current="true"] .lj-aba-n{background:#1b1206;border-color:#1b1206;color:#ffe49a}
+.lj-novo,.cv-novo{display:none;align-items:center;flex:0 0 auto;padding:3px 7px;border-radius:999px;background:linear-gradient(180deg,#fff0b8,#e9b949 55%,#c99526);
+  color:#1b1206;font:800 10px/1 'Inter',sans-serif;letter-spacing:.08em;box-shadow:0 0 0 1px rgba(27,18,6,.35),0 0 12px rgba(233,185,73,.55);white-space:nowrap}
+html.lj-com-novidades .lj-novo,html.lj-com-novidades .cv-novo{display:inline-flex}
+.lj-aba[aria-current="true"] .lj-novo{background:#1b1206;color:#ffe49a;box-shadow:0 0 0 1px #ffe49a}
+/* faixa de novidades */
+.lj-novidades{max-width:1280px;margin:14px auto 0;padding:0 16px;box-sizing:border-box}
+.lj-novidades[hidden]{display:none}
+.lj-nov-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-radius:14px;border:1px solid rgba(233,185,73,.6);
+  background:linear-gradient(100deg,rgba(233,185,73,.18),rgba(60,28,70,.45));box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.lj-nov-txt{flex:1 1 320px;min-width:0;margin:0;color:#f4e6c8;font:500 14px/1.45 'Inter',sans-serif;overflow-wrap:anywhere}
+.lj-nov-txt>b{color:#ffe49a}
+.lj-nov-versao{display:block;margin-top:4px;color:#ffe8a8;font-size:12.5px;font-weight:700}
+.lj-nov-bts{display:flex;flex-wrap:wrap;gap:8px}
+.lj-nov-bt{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid rgba(233,185,73,.7);background:rgba(0,0,0,.35);
+  color:#ffe49a;font:700 13px/1.1 'Inter',sans-serif;text-decoration:none;white-space:nowrap}
+.lj-nov-bt[hidden]{display:none}
+.lj-nov-bt:hover,.lj-nov-bt:focus-visible{background:linear-gradient(180deg,#f3c95a,#c99526);color:#1b1206;border-color:#f3c95a}
+.lj-nov-bt:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+/* card de pacote novo: selo no canto e aviso da versao */
+.cv-novo{position:absolute;top:10px;left:10px;z-index:2;font-size:11px;padding:4px 9px}
+.cv-arte{display:flex;gap:6px;align-items:flex-start;margin:0;color:#f4e6c8;font-size:.8rem;line-height:1.35;overflow-wrap:anywhere}
+.cv-arte>span:first-child{color:#f3c95a}
+/* Pacote do Deus: a carta vem junto (2026-12-20, Trager) */
+.cv-carta{display:flex;flex-direction:column;gap:2px;margin:0;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,rgba(243,201,90,.22),rgba(243,201,90,.06));border:1px solid rgba(243,201,90,.7);overflow-wrap:anywhere}
+.cv-carta-selo{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f3c95a}
+.cv-carta b{font-size:.95rem;color:#fff4d6;line-height:1.25}
+.cv-carta small{font-size:.74rem;color:#e8d9b8;line-height:1.35}
+.cart-linha small.cart-carta{color:#f3c95a;font-weight:700}
+.cv-versao{display:flex;gap:6px;align-items:flex-start;margin:0;padding:7px 9px;border-radius:8px;background:rgba(233,185,73,.12);border:1px solid rgba(233,185,73,.5);
+  color:#ffe8a8;font-size:.76rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+/* aviso do resumo (V4.2): mais visivel; com item novo no carrinho, destaque */
+.aviso-versao-resumo{font-size:.92rem;border-width:2px;padding:13px 15px}
+.aviso-versao-txt{min-width:0}
+.aviso-versao-extra{display:none;color:#fff3c4}
+.aviso-versao-resumo.forte{background:rgba(233,185,73,.2);border-color:#f3c95a;box-shadow:0 0 0 3px rgba(233,185,73,.16),0 0 18px rgba(233,185,73,.25)}
+.aviso-versao-resumo.forte .aviso-versao-extra{display:inline}
+@media (max-width:560px){
+  /* abas e carrinho viram uma grade de 2 por linha (a lista some como caixa) */
+  .lj-abas-in{flex-wrap:wrap;gap:8px 6px;padding:10px 10px 8px}
+  .lj-abas-lista{display:contents}
+  .lj-aba,.lj-abas .lj-cart{flex:1 1 calc(50% - 6px);min-width:0;box-sizing:border-box}
+  .lj-aba{padding:5px 8px 5px 6px;gap:6px;font-size:12px;white-space:normal;line-height:1.15}
+  .lj-aba-nome{flex:1 1 auto;overflow-wrap:break-word;hyphens:auto}
+  .lj-abas .lj-cart{justify-content:center;min-height:44px}
+  .lj-abas .lj-cart-rotulo{display:inline}
+  .lj-aba-ic{width:22px;height:22px}.lj-aba-ic svg{width:13px;height:13px}
+  .lj-aba-n{min-width:20px;height:18px;padding:0 5px;font-size:10.5px}
+  .lj-aba .lj-novo{position:absolute;top:-8px;right:4px;font-size:8.5px;padding:2px 5px}
+  .lj-novidades{padding:0 10px;margin-top:10px}
+  .lj-nov-in{padding:10px 12px}
+  .lj-nov-txt{font-size:13px;flex-basis:100%}
+  .lj-nov-bt{font-size:12.5px;padding:6px 12px;min-height:36px}
+}
+/* 360px com promocao no ar: o preco riscado + o preco do metodo (US$) passavam
+   da largura do resumo e a pagina rolava para o lado. So' layout: o valor desce. */
+@media (max-width:420px){.pay-opt.active{flex-wrap:wrap}.pay-opt .pay-valor{min-width:0;max-width:100%}}
+@media (prefers-reduced-motion:reduce){.lj-nov-bt{transition:none}}
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261113a">
@@ -1420,12 +1639,40 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
   </div>
 </nav>
 <script src="js/site-nav.js?v=20261205a"></script>
-<script src="js/site-oferta.js?v=20261215b"></script>
+<script src="js/site-oferta.js?v=20261220a"></script>
 
 <!-- MOBILE NAV BAR -->
 <div class="mobile-nav-bar" id="mobile-nav-bar">
   <a href="https://discord.gg/forbidden-legacy" target="_blank" class="mobile-discord-bar">💬 Discord</a>
 </div>
+
+<!-- CATEGORIAS DA LOJA (V4.2): abas fixas abaixo do menu; cada uma leva a sua secao.
+     A aba de categoria sem pacote a venda fica escondida (ljSincronizarAbas). -->
+<nav class="lj-abas" id="lj-abas" aria-label="Categorias da loja">
+  <div class="lj-abas-in">
+    <div class="lj-abas-lista" id="lj-abas-lista">
+      <a class="lj-aba" href="#top" data-alvo="top"><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a3.6 3.6 0 0 1 3.6 3.6c0 2.3-1.7 4-3.6 5.1-1.9-1.1-3.6-2.8-3.6-5.1A3.6 3.6 0 0 1 12 2.5ZM12 11.2V21.5M6.5 14.2h11"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Souls e Milênio</span><span data-lang="en">Souls &amp; Millennium</span><span data-lang="es">Souls y Milenio</span><span data-lang="vi">Souls &amp; Ngàn năm</span></span><span class="lj-aba-n"></span></a>
+      <a class="lj-aba" href="#deuses" data-alvo="deuses" data-novo="1" hidden><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5h17M4.5 18.5 3 8l5 4 4-7 4 7 5-4-1.5 10.5"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Deuses</span><span data-lang="en">Gods</span><span data-lang="es">Dioses</span><span data-lang="vi">Thần</span></span><span class="lj-aba-n"></span><span class="lj-novo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span></a>
+      <a class="lj-aba" href="#cosmeticos" data-alvo="cosmeticos" data-novo="1" hidden><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 5.4 5.7.6-4.3 3.9 1.3 5.7L12 15.6l-5 3 1.3-5.7L4 9l5.7-.6Z"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Trang trí</span></span><span class="lj-aba-n"></span><span class="lj-novo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span></a>
+      <a class="lj-aba" href="#tickets-kits" data-alvo="tickets-kits" data-novo="1" hidden><span class="lj-aba-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6ZM14.5 7.5v10"/></svg></span><span class="lj-aba-nome"><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span></span><span class="lj-aba-n"></span><span class="lj-novo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span></a>
+    </div>
+    <a class="lj-cart" id="lj-cart" href="#cart-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6.3"/></svg>
+      <span class="lj-cart-rotulo"><span data-lang="pt">Carrinho</span><span data-lang="en">Cart</span><span data-lang="es">Carrito</span><span data-lang="vi">Giỏ hàng</span></span>
+      <span class="lj-cart-n" id="lj-cart-n" aria-live="polite">0</span>
+    </a>
+  </div>
+</nav>
+<!-- NOVIDADES DA V4.2: some sozinha depois de LJ_NOVO_ATE; cada botao so' aparece
+     se a aba dele estiver visivel (ljSincronizarAbas). -->
+<div class="lj-novidades" id="lj-novidades" hidden>
+  <div class="lj-nov-in">
+    <span class="lj-novo lj-nov-selo"><span data-lang="pt">NOVO</span><span data-lang="en">NEW</span><span data-lang="es">NUEVO</span><span data-lang="vi">MỚI</span></span>
+    <p class="lj-nov-txt"><b><span data-lang="pt">Novidades da 4.2:</span><span data-lang="en">New in 4.2:</span><span data-lang="es">Novedades de la 4.2:</span><span data-lang="vi">Mới trong 4.2:</span></b> <span data-lang="pt">Kits de tickets (Boost, Desafio, Sombrio), Baú do Caçador e cosméticos</span><span data-lang="en">Ticket kits (Boost, Challenge, Shadow), Hunter's Chest and cosmetics</span><span data-lang="es">Kits de tickets (Boost, Desafío, Sombrío), Cofre del Cazador y cosméticos</span><span data-lang="vi">Bộ vé (Boost, Thử Thách, Bóng Tối), Rương Thợ Săn và vật phẩm trang trí</span><span class="lj-nov-versao"><span aria-hidden="true">⚠ </span><span data-lang="pt">Só funciona a partir da versão 4.2 do jogo. Atualize antes de resgatar.</span><span data-lang="en">Only works from game version 4.2 on. Update before redeeming.</span><span data-lang="es">Solo funciona a partir de la versión 4.2 del juego. Actualiza antes de canjear.</span><span data-lang="vi">Chỉ dùng được từ phiên bản 4.2 của trò chơi. Hãy cập nhật trước khi đổi mã.</span></span></p>
+    <div class="lj-nov-bts"><a class="lj-nov-bt" href="#tickets-kits" data-alvo="tickets-kits" hidden><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span><span aria-hidden="true">→</span></a><a class="lj-nov-bt" href="#cosmeticos" data-alvo="cosmeticos" hidden><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Trang trí</span><span aria-hidden="true">→</span></a><a class="lj-nov-bt" href="#deuses" data-alvo="deuses" hidden><span data-lang="pt">Deuses</span><span data-lang="en">Gods</span><span data-lang="es">Dioses</span><span data-lang="vi">Thần</span><span aria-hidden="true">→</span></a></div>
+  </div>
+</div>
+<div class="lj-toast" id="lj-toast" role="status" aria-live="polite"></div>
 
 <!-- LOJA DO SOLOMON: cena do balcao + vitrine dos Itens do Milenio -->
 <section class="lv-loja" id="top">
@@ -1474,6 +1721,50 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 
 <!-- PACKS -->
 <main>
+<section class="cv-sec" id="deuses" hidden aria-labelledby="dz-titulo">
+  <h2 id="dz-titulo"><span data-lang="pt">Pacotes dos Deuses</span><span data-lang="en">God Packs</span><span data-lang="es">Paquetes de los Dioses</span><span data-lang="vi">Gói Thần</span></h2>
+  <p class="cv-sub"><span data-lang="pt">Obelisk, Slifer e Ra: peças exclusivas do Deus, cartas UR, Souls e tickets num pacote só. 1 de cada por compra.</span><span data-lang="en">Obelisk, Slifer and Ra: exclusive God pieces, UR cards, Souls and tickets in one pack. 1 of each per purchase.</span><span data-lang="es">Obelisk, Slifer y Ra: piezas exclusivas del Dios, cartas UR, Souls y tickets en un solo paquete. 1 de cada por compra.</span><span data-lang="vi">Obelisk, Slifer và Ra: vật phẩm độc quyền của Thần, thẻ UR, Souls và vé trong một gói. Mỗi gói 1 lần mỗi đơn.</span></p>
+  <div class="cv-grade" id="dz-grade"></div>
+</section>
+<section class="cv-sec" id="cosmeticos" hidden aria-labelledby="cv-titulo">
+  <h2 id="cv-titulo"><span data-lang="pt">Cosméticos</span><span data-lang="en">Cosmetics</span><span data-lang="es">Cosméticos</span><span data-lang="vi">Vật phẩm trang trí</span></h2>
+  <p class="cv-sub"><span data-lang="pt">Molduras, avatares e outras peças para o seu perfil. Você recebe um código por e-mail e resgata no CARD SHOP do jogo.</span><span data-lang="en">Frames, avatars and other pieces for your profile. You get a code by email and redeem it in the game's CARD SHOP.</span><span data-lang="es">Marcos, avatares y otras piezas para tu perfil. Recibes un código por correo y lo canjeas en el CARD SHOP del juego.</span><span data-lang="vi">Khung, avatar và các vật phẩm khác cho hồ sơ. Bạn nhận mã qua email và đổi tại CARD SHOP trong game.</span></p>
+  <div class="cv-grade" id="cv-grade"></div>
+  <div class="cv-escolha" id="cv-escolha" hidden aria-live="polite"></div>
+  <div class="cv-card av-card" id="av-card" hidden>
+    <div>
+      <img class="av-capa" alt="" decoding="async" loading="lazy" width="1000" height="1480" src="img/loja/pack_avatar_personalizado-180.webp" srcset="img/loja/pack_avatar_personalizado-180.webp 180w, img/loja/pack_avatar_personalizado-360.webp 360w, img/loja/pack_avatar_personalizado.webp 1000w" sizes="180px" onerror="this.remove()">
+      <div class="av-circ" id="av-circ"><span data-lang="pt">Sua imagem aparece aqui</span><span data-lang="en">Your image shows here</span><span data-lang="es">Tu imagen aparece aquí</span><span data-lang="vi">Ảnh của bạn hiện ở đây</span></div>
+      <h3 class="cv-nome" style="text-align:center;margin-top:12px"><span data-lang="pt">Avatar personalizado</span><span data-lang="en">Custom avatar</span><span data-lang="es">Avatar personalizado</span><span data-lang="vi">Avatar tùy chỉnh</span></h3>
+      <div class="cv-preco" style="text-align:center" id="av-preco"></div>
+      <p class="cv-frase" style="text-align:center"><span data-lang="pt">Você envia, a equipe aprova e só então você paga. O avatar é só seu.</span><span data-lang="en">You send it, the team approves it, and only then you pay. The avatar is yours only.</span><span data-lang="es">Lo envías, el equipo lo aprueba y solo entonces pagas. El avatar es solo tuyo.</span><span data-lang="vi">Bạn gửi, đội ngũ duyệt, rồi mới thanh toán. Avatar chỉ của riêng bạn.</span></p>
+      <div class="av-bonus" id="av-bonus" hidden></div>
+    </div>
+    <form class="av-form" id="av-form" novalidate>
+      <label for="av-codigo"><span data-lang="pt">Código do Jogador</span><span data-lang="en">Player Code</span><span data-lang="es">Código de Jugador</span><span data-lang="vi">Mã Người chơi</span></label>
+      <input type="text" id="av-codigo" name="codigo_jogo" placeholder="FL-PLAYERPC-XXXX-XXXX-XXXX" autocomplete="off" style="font-family:monospace">
+      <label for="av-email">E-mail</label>
+      <input type="email" id="av-email" name="email" placeholder="email@exemplo.com" autocomplete="email">
+      <label for="av-arte"><span data-lang="pt">Imagem (PNG, JPG ou WEBP, até 5 MB, pelo menos 256x256)</span><span data-lang="en">Image (PNG, JPG or WEBP, up to 5 MB, at least 256x256)</span><span data-lang="es">Imagen (PNG, JPG o WEBP, hasta 5 MB, al menos 256x256)</span><span data-lang="vi">Ảnh (PNG, JPG hoặc WEBP, tối đa 5 MB, tối thiểu 256x256)</span></label>
+      <input type="file" id="av-arte" name="arte" accept="image/png,image/jpeg,image/webp">
+      <ul class="av-regras">
+        <li><span data-lang="pt">A imagem é cortada em quadrado no centro e vira um círculo no jogo.</span><span data-lang="en">The image is cropped to a centered square and shown as a circle in the game.</span><span data-lang="es">La imagen se recorta en un cuadrado centrado y aparece como círculo en el juego.</span><span data-lang="vi">Ảnh được cắt vuông ở giữa và hiển thị hình tròn trong game.</span></li>
+        <li><span data-lang="pt">Sem nudez, violência explícita, ódio, dados pessoais ou propaganda. A equipe pode recusar.</span><span data-lang="en">No nudity, graphic violence, hate, personal data or advertising. The team may refuse it.</span><span data-lang="es">Sin desnudos, violencia explícita, odio, datos personales ni publicidad. El equipo puede rechazarla.</span><span data-lang="vi">Không khỏa thân, bạo lực, thù ghét, dữ liệu cá nhân hay quảng cáo. Đội ngũ có thể từ chối.</span></li>
+        <li><span data-lang="pt">Aprovado, você recebe o link de pagamento por e-mail. Recusado, nada é cobrado.</span><span data-lang="en">If approved, you get the payment link by email. If refused, nothing is charged.</span><span data-lang="es">Si se aprueba, recibes el enlace de pago por correo. Si se rechaza, no se cobra nada.</span><span data-lang="vi">Được duyệt, bạn nhận liên kết thanh toán qua email. Bị từ chối, không mất phí.</span></li>
+      </ul>
+      <label class="av-aceite"><input type="checkbox" id="av-aceite" name="aceite" value="1"> <span><span data-lang="pt">Li e aceito as regras do avatar.</span><span data-lang="en">I read and accept the avatar rules.</span><span data-lang="es">Leí y acepto las reglas del avatar.</span><span data-lang="vi">Tôi đã đọc và đồng ý quy định avatar.</span></span></label>
+      <button type="submit" class="cv-btn" id="av-enviar"><span data-lang="pt">Enviar para análise</span><span data-lang="en">Send for review</span><span data-lang="es">Enviar para revisión</span><span data-lang="vi">Gửi để duyệt</span></button>
+      <div class="av-msg" id="av-msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <p class="cv-aviso"><span data-lang="pt">No Brasil, PIX ou cartão (R$); fora dele, cartão internacional (US$). Precisa da versão mais nova do jogo para resgatar.</span><span data-lang="en">In Brazil, PIX or card (R$); elsewhere, international card (US$). You need the latest game version to redeem.</span><span data-lang="es">En Brasil, PIX o tarjeta (R$); fuera de Brasil, tarjeta internacional (US$). Necesitas la versión más nueva del juego para canjear.</span><span data-lang="vi">Tại Brazil: PIX hoặc thẻ (R$); nơi khác: thẻ quốc tế (US$). Cần phiên bản game mới nhất để đổi mã.</span></p>
+</section>
+<section class="cv-sec" id="tickets-kits" hidden aria-labelledby="tk-titulo">
+  <h2 id="tk-titulo"><span data-lang="pt">Kits de tickets</span><span data-lang="en">Ticket kits</span><span data-lang="es">Kits de tickets</span><span data-lang="vi">Bộ vé</span></h2>
+  <p class="cv-sub"><span data-lang="pt">Tickets de Boost, de Desafio (eventos) e Sombrio, separados ou em kit. Você recebe um código por e-mail, resgata no CARD SHOP do jogo e os tickets caem na sua conta.</span><span data-lang="en">Boost, Challenge (events) and Shadow Tickets, on their own or in a kit. You get a code by email, redeem it in the game's CARD SHOP and the tickets go to your account.</span><span data-lang="es">Tickets de Boost, de Desafío (eventos) y Sombríos, por separado o en kit. Recibes un código por correo, lo canjeas en el CARD SHOP del juego y los tickets llegan a tu cuenta.</span><span data-lang="vi">Vé Boost, Vé Thử Thách (sự kiện) và Vé Bóng Tối, lẻ hoặc theo bộ. Bạn nhận mã qua email, đổi tại CARD SHOP trong game và vé vào tài khoản của bạn.</span></p>
+  <div class="cv-grade" id="tk-grade"></div>
+</section>
+
 <section class="packs-section" id="packs">
   <div class="section-header">
     <div class="section-eyebrow" data-lang="pt">O código chega no seu e-mail</div>
@@ -1584,6 +1875,11 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
         <div class="lv-limite" id="lv-limite"></div>
       </div>
 
+      <div class="cart-box" id="cart-box">
+        <button type="button" class="cart-add" id="cart-add">+ Adicionar ao carrinho</button>
+        <div id="cart-lista" aria-live="polite"></div>
+      </div>
+
       <div class="sum-rows">
         <div class="sum-row region-br">
           <span data-lang="pt">Valor nacional</span><span data-lang="en">Brazil price</span><span data-lang="es">Precio en Brasil</span><span data-lang="vi">Giá tại Brazil</span>
@@ -1602,6 +1898,8 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
           <strong>FL-PLAYER</strong>
         </div>
       </div>
+
+      <div class="aviso-versao aviso-versao-resumo" id="aviso-versao-resumo" role="note"><span class="aviso-versao-ic">⚠</span><span class="aviso-versao-txt"><span data-lang="pt">Atenção: para resgatar esta compra é necessário estar com o jogo atualizado na versão 4.2.</span><span data-lang="en">Attention: to redeem this purchase, your game must be updated to version 4.2.</span><span data-lang="es">Atención: para canjear esta compra es necesario tener el juego actualizado a la versión 4.2.</span><span data-lang="vi">Lưu ý: để đổi đơn hàng này, trò chơi của bạn cần được cập nhật lên phiên bản 4.2.</span><b class="aviso-versao-extra"> <span data-lang="pt">Atualize antes de resgatar.</span><span data-lang="en">Update before redeeming.</span><span data-lang="es">Actualiza antes de canjear.</span><span data-lang="vi">Hãy cập nhật trước khi đổi mã.</span></b></span></div>
 
       <div class="pay-opts">
         <div class="pay-opt" id="pay-opt-pix">
@@ -1634,10 +1932,10 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 
       <div class="lv-aviso-p04" role="note">
         <strong data-lang="pt">Atualize o jogo antes de resgatar</strong><strong data-lang="en">Update the game before redeeming</strong><strong data-lang="es">Actualiza el juego antes de canjear</strong><strong data-lang="vi">Hãy cập nhật game trước khi đổi mã</strong>
-        <p data-lang="pt">Os novos pacotes só funcionam na <b>Beta 1.9.1 p04</b> ou mais nova. Com o jogo desatualizado o resgate não acontece, e o código continua válido para depois da atualização.</p>
-        <p data-lang="en">The new packs only work on <b>Beta 1.9.1 p04</b> or newer. With an outdated game the code won't redeem, and it stays valid for after you update.</p>
-        <p data-lang="es">Los nuevos paquetes solo funcionan en la <b>Beta 1.9.1 p04</b> o más nueva. Con el juego desactualizado el canje no ocurre, y el código sigue válido para después de actualizar.</p>
-        <p data-lang="vi">Các gói mới chỉ hoạt động trên <b>Beta 1.9.1 p04</b> trở lên. Nếu game chưa cập nhật, mã sẽ không đổi được và vẫn còn hiệu lực sau khi cập nhật.</p>
+        <p data-lang="pt">Os novos pacotes só funcionam na <b>versão 4.2</b> ou mais nova. Com o jogo desatualizado o resgate não acontece, e o código continua válido para depois da atualização.</p>
+        <p data-lang="en">The new packs only work on <b>version 4.2</b> or newer. With an outdated game the code won't redeem, and it stays valid for after you update.</p>
+        <p data-lang="es">Los nuevos paquetes solo funcionan en la <b>versión 4.2</b> o más nueva. Con el juego desactualizado el canje no ocurre, y el código sigue válido para después de actualizar.</p>
+        <p data-lang="vi">Các gói mới chỉ hoạt động trên <b>phiên bản 4.2</b> trở lên. Nếu game chưa cập nhật, mã sẽ không đổi được và vẫn còn hiệu lực sau khi cập nhật.</p>
       </div>
       <div class="aviso-jogo-limpo" role="note">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.5 8 9.5 4.6-1 8-4.5 8-9.5V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
@@ -1667,8 +1965,8 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
     </div>
     <ol class="lv-passos">
       <li><b data-lang="pt">Pague como preferir</b><b data-lang="en">Pay your way</b><b data-lang="es">Paga como prefieras</b><b data-lang="vi">Thanh toán theo cách bạn muốn</b><span data-lang="pt">PIX ou cartão no Brasil, cartão internacional em dólar.</span><span data-lang="en">PIX or card in Brazil, international card in dollars.</span><span data-lang="es">PIX o tarjeta en Brasil, tarjeta internacional en dólares.</span><span data-lang="vi">PIX hoặc thẻ tại Brazil, thẻ quốc tế bằng đô la.</span></li>
-      <li><b data-lang="pt">Receba o código</b><b data-lang="en">Get the code</b><b data-lang="es">Recibe el código</b><b data-lang="vi">Nhận mã</b><span data-lang="pt">Um código FL-SOUL chega no seu e-mail logo depois da confirmação.</span><span data-lang="en">An FL-SOUL code lands in your e-mail right after confirmation.</span><span data-lang="es">Un código FL-SOUL llega a tu correo justo después de la confirmación.</span><span data-lang="vi">Mã FL-SOUL sẽ đến email ngay sau khi xác nhận.</span></li>
-      <li><b data-lang="pt">Resgate no jogo</b><b data-lang="en">Redeem in the game</b><b data-lang="es">Canjea en el juego</b><b data-lang="vi">Đổi mã trong game</b><span data-lang="pt">Na Loja de Cartas, em Resgatar código, com a Beta 1.9.1 p04 ou mais nova.</span><span data-lang="en">In the Card Shop, under Redeem Code, on Beta 1.9.1 p04 or newer.</span><span data-lang="es">En la Tienda de Cartas, en Canjear código, con la Beta 1.9.1 p04 o más nueva.</span><span data-lang="vi">Trong Cửa Hàng Thẻ, mục Nhập mã, với Beta 1.9.1 p04 trở lên.</span></li>
+      <li><b data-lang="pt">Receba o código</b><b data-lang="en">Get the code</b><b data-lang="es">Recibe el código</b><b data-lang="vi">Nhận mã</b><span data-lang="pt">Um código FL- (FL-SOUL, FL-TICKET, FL-COSM ou FL-PACK, conforme o que você comprou) chega no seu e-mail logo depois da confirmação.</span><span data-lang="en">An FL- code (FL-SOUL, FL-TICKET, FL-COSM or FL-PACK, depending on what you bought) lands in your e-mail right after confirmation.</span><span data-lang="es">Un código FL- (FL-SOUL, FL-TICKET, FL-COSM o FL-PACK, según lo que compraste) llega a tu correo justo después de la confirmación.</span><span data-lang="vi">Mã FL- (FL-SOUL, FL-TICKET, FL-COSM hoặc FL-PACK, tùy món bạn mua) sẽ đến email ngay sau khi xác nhận.</span></li>
+      <li><b data-lang="pt">Resgate no jogo</b><b data-lang="en">Redeem in the game</b><b data-lang="es">Canjea en el juego</b><b data-lang="vi">Đổi mã trong game</b><span data-lang="pt">Na Loja de Cartas, em Resgatar código, com a versão 4.2 ou mais nova.</span><span data-lang="en">In the Card Shop, under Redeem Code, on version 4.2 or newer.</span><span data-lang="es">En la Tienda de Cartas, en Canjear código, con la versión 4.2 o más nueva.</span><span data-lang="vi">Trong Cửa Hàng Thẻ, mục Nhập mã, với phiên bản 4.2 trở lên.</span></li>
     </ol>
   </div>
 </section>
@@ -1691,6 +1989,7 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
       <div data-lang="pt">Código de resgate</div>
       <div data-lang="en">Redeem code</div><div data-lang="es">Código de canje</div><div data-lang="vi">Mã đổi thưởng</div>
       <div class="redeem-code-text" id="redeem-code"></div>
+      <div class="aviso-versao" role="note"><span class="aviso-versao-ic">⚠</span><span data-lang="pt">Atenção: para resgatar esta compra é necessário estar com o jogo atualizado na versão 4.2.</span><span data-lang="en">Attention: to redeem this purchase, your game must be updated to version 4.2.</span><span data-lang="es">Atención: para canjear esta compra es necesario tener el juego actualizado a la versión 4.2.</span><span data-lang="vi">Lưu ý: để đổi đơn hàng này, trò chơi của bạn cần được cập nhật lên phiên bản 4.2.</span></div>
       <button class="buy-btn" onclick="copyRedeem()" data-lang="pt" style="margin-top:10px">Copiar código</button>
       <button class="buy-btn" onclick="copyRedeem()" data-lang="en" style="margin-top:10px">Copy code</button><button class="buy-btn" onclick="copyRedeem()" data-lang="es" style="margin-top:10px">Copiar código</button><button class="buy-btn" onclick="copyRedeem()" data-lang="vi" style="margin-top:10px">Sao chép mã</button>
     </div>
@@ -1729,6 +2028,11 @@ s.lv-de{opacity:.55;font-size:.78em;text-decoration-thickness:2px;text-decoratio
 
 <script>
 /* ── CONFIG ── */
+/* Selo NOVO e faixa de novidades da V4.2 (2026-12-20): depois deste dia (horario
+   de Brasilia, o dia conta) nenhum selo nem a faixa aparece. Mudar so' aqui. */
+var LJ_NOVO_ATE='2027-01-10';
+function ljNovidadesAtivas(){ var fim=new Date(LJ_NOVO_ATE+'T23:59:59-03:00').getTime(); return !(fim<Date.now()); }
+document.documentElement.classList.toggle('lj-com-novidades', ljNovidadesAtivas());
 const STORE_ENABLED = true;
 /* Os 8 Itens do Milenio. Espelho de FL_SOUL_PACKS_V2 em pagar/souls_config.php:
    `souls` e a BASE e o +50% entra na compra (fl_souls_com_bonus); `tickets` e
@@ -1742,7 +2046,7 @@ const PACKS = [
           'The Millennium Necklace is the way in. That\'s 450 Souls, and I add 50% on the house: 675 in total. It comes with 1 Boost Ticket so you can get a taste.',
           'El Collar del Milenio es la puerta de entrada. Son 450 Souls, y yo pongo un 50% más por cuenta de la casa: 675 en total. Viene con 1 Ticket de Boost para que lo pruebes.',
           'Vòng cổ Ngàn năm là bước khởi đầu. 450 Souls, và ta tặng thêm 50%: tổng cộng 675. Kèm theo 1 Vé Boost để cháu dùng thử.'] },
-  { id:'milenio_balanca', souls:900,   stars:0,      tickets:2,  ur:0,  max:10, brlNum:21.90,  usdNum:8.49,   br:'R$ 21,90',  usd:'US$ 8.49',   c1:'#d9892b', c2:'#57300c',
+  { id:'milenio_balanca', /* extras V4.2: vem do servidor (loja_cosmeticos.php) */ souls:900,   stars:0,      tickets:2,  ur:0,  max:10, brlNum:21.90,  usdNum:8.49,   br:'R$ 21,90',  usd:'US$ 8.49',   c1:'#d9892b', c2:'#57300c',
     nome:['Balança do Milênio','Millennium Scale','Balanza del Milenio','Cán cân Ngàn năm'],
     frase:['O dobro do Colar, com dois tickets.','Twice the Necklace, with two tickets.','El doble del Collar, con dos tickets.','Gấp đôi Vòng cổ, kèm hai vé.'],
     selo:null,
@@ -1750,7 +2054,7 @@ const PACKS = [
           'The Scale tips in your favor: 900 Souls plus 450 bonus, and 2 Boost Tickets. Double the Souls from duplicate cards for two hours... or try your luck in the Tournament.',
           'La Balanza se inclina a tu favor: 900 Souls más 450 de bono, y 2 Tickets de Boost. Puedes duplicar las Souls de las cartas repetidas por dos horas... o probar suerte en el Torneo.',
           'Cán cân nghiêng về phía cháu: 900 Souls cộng 450 thưởng, và 2 Vé Boost. Nhân đôi Souls từ thẻ trùng trong hai giờ... hoặc thử vận may ở Giải đấu.'] },
-  { id:'milenio_chave',   souls:1500,  stars:15000,  tickets:4,  ur:0,  max:10, brlNum:29.90,  usdNum:11.99,  br:'R$ 29,90',  usd:'US$ 11.99',  c1:'#e8b840', c2:'#6b4a0e',
+  { id:'milenio_chave',   /* extras V4.2: vem do servidor (loja_cosmeticos.php) */ souls:1500,  stars:15000,  tickets:4,  ur:0,  max:10, brlNum:29.90,  usdNum:11.99,  br:'R$ 29,90',  usd:'US$ 11.99',  c1:'#e8b840', c2:'#6b4a0e',
     nome:['Chave do Milênio','Millennium Key','Llave del Milenio','Chìa khóa Ngàn năm'],
     frase:['Onde entram as Stars.','Where the Stars come in.','Donde entran las Stars.','Nơi Stars bắt đầu xuất hiện.'],
     selo:null,
@@ -1758,7 +2062,7 @@ const PACKS = [
           'The Key opens the Stars vault: 15,000 Stars, 1,500 Souls plus a 50% bonus and 4 Boost Tickets. It\'s the first pack that brings Stars.',
           'La Llave abre la bóveda de Stars: 15.000 Stars, 1.500 Souls con un 50% más de bono y 4 Tickets de Boost. Es el primer paquete que trae Stars.',
           'Chìa khóa mở kho Stars: 15.000 Stars, 1.500 Souls cộng thêm 50% thưởng và 4 Vé Boost. Đây là gói đầu tiên có Stars.'] },
-  { id:'milenio_anel',    souls:3000,  stars:30000,  tickets:8,  ur:1,  max:10, brlNum:54.90,  usdNum:21.99,  br:'R$ 54,90',  usd:'US$ 21.99',  c1:'#3fae7a', c2:'#0f3a26',
+  { id:'milenio_anel',    /* extras V4.2: vem do servidor (loja_cosmeticos.php) */ souls:3000,  stars:30000,  tickets:8,  ur:1,  max:10, brlNum:54.90,  usdNum:21.99,  br:'R$ 54,90',  usd:'US$ 21.99',  c1:'#3fae7a', c2:'#0f3a26',
     nome:['Anel do Milênio','Millennium Ring','Anillo del Milenio','Nhẫn Ngàn năm'],
     frase:['O primeiro com carta UR garantida.','The first with a guaranteed UR card.','El primero con carta UR garantizada.','Gói đầu tiên có thẻ UR chắc chắn.'],
     selo:['Primeira UR','First UR','Primera UR','UR đầu tiên'],
@@ -1766,7 +2070,7 @@ const PACKS = [
           'The Millennium Ring is where the collection really begins: 1 UR card drawn when you redeem, 3,000 Souls plus a 50% bonus, 30,000 Stars and 8 Boost Tickets.',
           'El Anillo del Milenio es donde la colección empieza de verdad: 1 carta UR sorteada al canjear, 3.000 Souls con un 50% más de bono, 30.000 Stars y 8 Tickets de Boost.',
           'Nhẫn Ngàn năm là nơi bộ sưu tập thật sự bắt đầu: 1 thẻ UR bốc ngẫu nhiên khi đổi mã, 3.000 Souls cộng thêm 50% thưởng, 30.000 Stars và 8 Vé Boost.'] },
-  { id:'milenio_olho',    souls:5700,  stars:50000,  tickets:10, ur:2,  max:10, brlNum:99.90,  usdNum:39.99,  br:'R$ 99,90',  usd:'US$ 39.99',  c1:'#4d7fd6', c2:'#12264f',
+  { id:'milenio_olho',    /* extras V4.2: vem do servidor (loja_cosmeticos.php) */ souls:5700,  stars:50000,  tickets:10, ur:2,  max:10, brlNum:99.90,  usdNum:39.99,  br:'R$ 99,90',  usd:'US$ 39.99',  c1:'#4d7fd6', c2:'#12264f',
     nome:['Olho do Milênio','Millennium Eye','Ojo del Milenio','Con mắt Ngàn năm'],
     frase:['Duas URs diferentes.','Two different URs.','Dos UR distintas.','Hai thẻ UR khác nhau.'],
     selo:null,
@@ -1774,7 +2078,7 @@ const PACKS = [
           'The Eye sees far: 2 different URs, 5,700 Souls plus a 50% bonus, 50,000 Stars and 10 Boost Tickets. Two rare cards in one go.',
           'El Ojo ve lejos: 2 UR distintas, 5.700 Souls con un 50% más de bono, 50.000 Stars y 10 Tickets de Boost. Dos cartas raras de una sola vez.',
           'Con mắt nhìn thấu xa: 2 thẻ UR khác nhau, 5.700 Souls cộng thêm 50% thưởng, 50.000 Stars và 10 Vé Boost. Hai thẻ hiếm cùng một lúc.'] },
-  { id:'milenio_cetro',   souls:8700,  stars:70000,  tickets:12, ur:3,  max:5,  brlNum:139.90, usdNum:54.99,  br:'R$ 139,90', usd:'US$ 54.99',  c1:'#9b59d0', c2:'#2e1248',
+  { id:'milenio_cetro',   /* extras V4.2: vem do servidor (loja_cosmeticos.php) */ souls:8700,  stars:70000,  tickets:12, ur:3,  max:5,  brlNum:139.90, usdNum:54.99,  br:'R$ 139,90', usd:'US$ 54.99',  c1:'#9b59d0', c2:'#2e1248',
     nome:['Cetro do Milênio','Millennium Rod','Cetro del Milenio','Quyền trượng Ngàn năm'],
     frase:['Três URs para montar deck de chefe.','Three URs to build a boss deck.','Tres UR para armar un mazo de jefe.','Ba thẻ UR để dựng bộ bài trùm.'],
     selo:null,
@@ -1782,7 +2086,7 @@ const PACKS = [
           'The Rod brings 3 different URs, 8,700 Souls plus a 50% bonus, 70,000 Stars and 12 Tickets. For those who want a boss deck without waiting.',
           'Con el Cetro vienen 3 UR distintas, 8.700 Souls con un 50% más de bono, 70.000 Stars y 12 Tickets. Para quien quiere armar un mazo de jefe sin esperar.',
           'Quyền trượng mang đến 3 thẻ UR khác nhau, 8.700 Souls cộng thêm 50% thưởng, 70.000 Stars và 12 Vé. Dành cho ai muốn có bộ bài trùm ngay.'] },
-  { id:'milenio_enigma',  souls:14700, stars:100000, tickets:16, ur:5,  max:5,  brlNum:219.90, usdNum:87.99, br:'R$ 219,90', usd:'US$ 87.99', c1:'#d2434f', c2:'#4a0d15',
+  { id:'milenio_enigma',  /* extras V4.2: vem do servidor (loja_cosmeticos.php) */ souls:14700, stars:100000, tickets:16, ur:5,  max:5,  brlNum:219.90, usdNum:87.99, br:'R$ 219,90', usd:'US$ 87.99', c1:'#d2434f', c2:'#4a0d15',
     nome:['Enigma do Milênio','Millennium Puzzle','Rompecabezas del Milenio','Câu đố Ngàn năm'],
     frase:['Cinco URs, já montado.','Five URs, already assembled.','Cinco UR, ya armado.','Năm thẻ UR, đã ghép sẵn.'],
     selo:null,
@@ -1790,7 +2094,7 @@ const PACKS = [
           'The Millennium Puzzle... my grandson put his together piece by piece. Yours comes ready: 5 different URs, 14,700 Souls plus a 50% bonus, 100,000 Stars and 16 Boost Tickets.',
           'El Rompecabezas del Milenio... mi nieto armó el suyo pieza por pieza. El tuyo viene listo: 5 UR distintas, 14.700 Souls con un 50% más de bono, 100.000 Stars y 16 Tickets de Boost.',
           'Câu đố Ngàn năm... cháu trai ta đã ghép từng mảnh. Của cháu thì có sẵn: 5 thẻ UR khác nhau, 14.700 Souls cộng thêm 50% thưởng, 100.000 Stars và 16 Vé Boost.'] },
-  { id:'milenio_trono',   souls:30000, stars:150000, tickets:20, ur:10, max:2,  brlNum:399.90, usdNum:159.99, br:'R$ 399,90', usd:'US$ 159.99', c1:'#f0c35a', c2:'#8a5a12', trono:true,
+  { id:'milenio_trono',   /* extras V4.2: vem do servidor (loja_cosmeticos.php) */ souls:30000, stars:150000, tickets:20, ur:10, max:2,  brlNum:399.90, usdNum:159.99, br:'R$ 399,90', usd:'US$ 159.99', c1:'#f0c35a', c2:'#8a5a12', trono:true,
     nome:['Trono do Faraó','Pharaoh\'s Throne','Trono del Faraón','Ngai vàng Pharaoh'],
     frase:['O maior tesouro da loja.','The shop\'s greatest treasure.','El mayor tesoro de la tienda.','Kho báu lớn nhất cửa hàng.'],
     selo:['Maior tesouro','Greatest treasure','Mayor tesoro','Kho báu lớn nhất'],
@@ -1817,8 +2121,18 @@ function bfNoAr(){
   return !(FL_BF.fim_utc && a>=FL_BF.fim_utc) && !(FL_BF.inicio_utc && a<FL_BF.inicio_utc);
 }
 function bfPct(p){
+  /* Avatar aprovado: vale a % do dia do pedido se for maior (black_friday_lib.php). */
+  var fixo=(p&&p.bfFixo)|0, agora=bfPctAgora(p);
+  return fixo>agora ? fixo : agora;
+}
+function bfPctAgora(p){
   if(!bfNoAr() || !p) return 0;
-  if(FL_BF.pacotes && FL_BF.pacotes.length && FL_BF.pacotes.indexOf(p.id)<0) return 0;
+  var lista=FL_BF.pacotes||[];
+  /* Avatar personalizado: cosm_avp_<n> entra pela marca 'cosm_avp' (black_friday_lib.php). */
+  var listado=lista.indexOf(p.id)>=0 || (/^cosm_avp_/.test(p.id) && lista.indexOf('cosm_avp')>=0);
+  if(lista.length && !listado) return 0;
+  /* Pacote de cosmetico so' entra se a promocao o listar pelo id (black_friday_lib.php). */
+  if(p.cosm && !listado) return 0;
   return FL_BF.pct|0;
 }
 function bfCentavos(unit,q,pct){ var t=Math.round(unit*100)*(q||1); return pct>0 ? t-Math.round(t*pct/100) : t; }
@@ -1878,11 +2192,24 @@ function flFusoEhBrasil() {
 window._flIsBR = flFusoEhBrasil();
 
 function isEn(){ return document.body.classList.contains('en'); }
+/* Compra concluida (cartao/Stripe): codigo por e-mail + aviso da versao, nos 4 idiomas. */
+function flMsgCompraOk(){
+  var l=(typeof window.flIdioma==='function')?window.flIdioma():(isEn()?'en':'pt');
+  var m={pt:'Pagamento confirmado. O código de resgate foi enviado por e-mail.\n\nAtenção: para resgatar esta compra é necessário estar com o jogo atualizado na versão 4.2.',
+         en:'Payment confirmed. The redeem code was sent by e-mail.\n\nAttention: to redeem this purchase, your game must be updated to version 4.2.',
+         es:'Pago confirmado. El código de canje fue enviado por correo.\n\nAtención: para canjear esta compra es necesario tener el juego actualizado a la versión 4.2.',
+         vi:'Thanh toán đã được xác nhận. Mã đổi thưởng đã được gửi qua email.\n\nLưu ý: để đổi đơn hàng này, trò chơi của bạn cần được cập nhật lên phiên bản 4.2.'};
+  return m[l]||m.pt;
+}
 function t(pt,en){ return isEn() ? en : pt; }
 /* A pagina tem 4 idiomas (ver as regras html[data-lang-ativo=...] no CSS),
    mas t() so cobre 2 — texto montado em JS caia em PT para es/vi.
    t4 le a MESMA fonte que o CSS: o data-lang-ativo do <html>. */
 function langAtual(){ return document.documentElement.getAttribute('data-lang-ativo') || 'pt'; }
+/* Peca de cosmetico (loja_cosmeticos.php): nome e efeito no idioma da pagina,
+   com o mesmo texto do jogo (fonte unica no servidor, 2026-12-19). */
+function lvPecaNome(pc){ var n=pc&&pc.nomes; return String((n&&n[langAtual()])||(pc&&pc.nome)||''); }
+function lvPecaBonus(pc){ var b=pc&&pc.bonus_textos; return String((b&&b[langAtual()])||(pc&&pc.bonus)||''); }
 function t4(pt,en,es,vi){
   var l=langAtual();
   return l==='en' ? en : l==='es' ? es : l==='vi' ? vi : pt;
@@ -2090,10 +2417,10 @@ const LV_ASSUNTOS = {
       'URs are drawn when you redeem the code, and never repeat within the same pack. Any UR in the game can come out, even Shadow Tournament exclusives. Only divine cards, Exodia pieces, cards from the event booster currently running and cards from Season 2 duelists you haven\'t defeated yet are left out.',
       'Las UR se sortean cuando canjeas el código, y nunca se repiten en el mismo paquete. Vale cualquier UR del juego, hasta las exclusivas del Torneo Sombrío. Solo quedan fuera las cartas divinas, las piezas de Exodia, las cartas del booster de evento en curso y las de duelistas de la Season 2 que aún no derrotaste.',
       'Thẻ UR được bốc khi cháu đổi mã, và không bao giờ trùng trong cùng một gói. Mọi thẻ UR trong game đều có thể ra, kể cả thẻ độc quyền của Giải Bóng Tối. Chỉ loại trừ thẻ thần, các mảnh Exodia, thẻ của booster sự kiện đang diễn ra và thẻ của đấu sĩ Season 2 mà cháu chưa đánh bại.'],
-  codigo:['Pagou, recebeu. O código chega no seu e-mail e você resgata na Loja de Cartas do jogo, com a Beta 1.9.1 p04 ou mais nova. Tudo entra na hora: Souls, Stars, Tickets de Boost e as URs.',
-          'Pay and it\'s yours. The code arrives in your e-mail and you redeem it in the game\'s Card Shop, on Beta 1.9.1 p04 or newer. Everything lands at once: Souls, Stars, Boost Tickets and the URs.',
-          'Pagas y es tuyo. El código llega a tu correo y lo canjeas en la Tienda de Cartas del juego, con la Beta 1.9.1 p04 o más nueva. Todo entra al instante: Souls, Stars, Tickets de Boost y las UR.',
-          'Thanh toán là có. Mã sẽ đến email của cháu và cháu đổi trong Cửa Hàng Thẻ của game, với Beta 1.9.1 p04 trở lên. Mọi thứ vào ngay: Souls, Stars, Vé Boost và thẻ UR.']
+  codigo:['Pagou, recebeu. O código chega no seu e-mail e você resgata na Loja de Cartas do jogo, com a versão 4.2 ou mais nova. Tudo entra na hora: Souls, Stars, Tickets de Boost e as URs.',
+          'Pay and it\'s yours. The code arrives in your e-mail and you redeem it in the game\'s Card Shop, on version 4.2 or newer. Everything lands at once: Souls, Stars, Boost Tickets and the URs.',
+          'Pagas y es tuyo. El código llega a tu correo y lo canjeas en la Tienda de Cartas del juego, con la versión 4.2 o más nueva. Todo entra al instante: Souls, Stars, Tickets de Boost y las UR.',
+          'Thanh toán là có. Mã sẽ đến email của cháu và cháu đổi trong Cửa Hàng Thẻ của game, với phiên bản 4.2 trở lên. Mọi thứ vào ngay: Souls, Stars, Vé Boost và thẻ UR.']
 };
 const LV_EMBLEMAS = {
   milenio_colar:'<circle cx="32" cy="37" r="15"/><path d="M19 12c3 7 23 7 26 0"/><path d="M22 37c5-6 15-6 20 0-5 6-15 6-20 0z"/><circle cx="32" cy="37" r="2.6" fill="currentColor"/>',
@@ -2143,7 +2470,10 @@ function lvPackHTML(p){
      ---
      a arte ja traz o Item do Milenio, entao o medalhao desenhado aqui sai. Sem arte, fica o visual antigo. */
   var LV_ARTE = { milenio_colar:1, milenio_balanca:1, milenio_chave:1, milenio_anel:1, milenio_olho:1, milenio_cetro:1, milenio_enigma:1, milenio_trono:1 };
-  return '<button type="button" class="lv-pack'+(p.trono?' lv-pack-trono':'')+'" data-pack="'+p.id+'" aria-pressed="'+ativo+'" style="--c1:'+p.c1+';--c2:'+p.c2+'">'+
+  /* Carrinho (V4.2): botao proprio embaixo do pacote (botao dentro de botao nao vale). */
+  var noCar=(typeof window.flCarrinhoQtd==='function')?window.flCarrinhoQtd(p.id):0;
+  var addTxt=t4('+ Carrinho','+ Cart','+ Carrito','+ Giỏ')+(noCar?' ('+noCar+')':'');
+  return '<div class="lv-pack-item"><button type="button" class="lv-pack'+(p.trono?' lv-pack-trono':'')+'" data-pack="'+p.id+'" aria-pressed="'+ativo+'" style="--c1:'+p.c1+';--c2:'+p.c2+'">'+
     (bfp?'<span class="lv-bf-tag">-'+bfp+'%</span>':'')+
     (LV_ARTE[p.id]
       ? '<span class="lv-pack-corpo tem-arte" style="background-image:url(img/loja/pack_'+p.id+'-360.webp?v=20261023b);background-image:image-set(url(img/loja/pack_'+p.id+'-180.webp?v=20261023b) 1x,url(img/loja/pack_'+p.id+'-360.webp?v=20261023b) 2x,url(img/loja/pack_'+p.id+'.webp?v=20261023b) 3x)">'+(p.ur?'<span class="lv-fita">'+p.ur+' UR</span>':'')
@@ -2151,7 +2481,8 @@ function lvPackHTML(p){
         '<span class="lv-medalhao"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LV_EMBLEMAS[p.id]+'</svg></span>')+
     '<span class="lv-pack-nome">'+nomePack(p)+'</span></span>'+
     '<span class="lv-pack-preco">'+preco+'</span>'+
-    '<span class="lv-pack-souls">'+lvSoulsBaseHTML(p)+'</span></button>';
+    '<span class="lv-pack-souls">'+lvSoulsBaseHTML(p)+'</span></button>'+
+    (STORE_ENABLED?'<button type="button" class="lv-add" data-add-pack="'+p.id+'" aria-label="'+t4('Adicionar ao carrinho: ','Add to cart: ','Añadir al carrito: ','Thêm vào giỏ: ')+nomePack(p)+(noCar?' ('+noCar+')':'')+'">'+addTxt+'</button>':'')+'</div>';
 }
 
 function renderPacks(){
@@ -2168,6 +2499,12 @@ function renderPacks(){
       selected=p;
       renderPacks(); updateSummary();
       lvFalar({tipo:'pack', chave:p.id});
+    });
+  });
+  document.querySelectorAll('.lv-add[data-add-pack]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var p=PACKS.find(function(x){return x.id===el.dataset.addPack;});
+      if(p && typeof window.flCarrinhoAdicionar==='function') window.flCarrinhoAdicionar(p, 1, el);
     });
   });
   var tx=document.getElementById('lv-escolhido-texto');
@@ -2238,7 +2575,14 @@ function updateSummary(){
       linha('Souls', lvNum(selected.souls*q)+' + '+lvNum(bonus*q)+' '+t4('de bônus','bonus','de bono','thưởng')+' <span class="lv-carimbo">+50%</span>', '= '+lvNum(total*q)) +
       linha('Stars', selected.stars?'':t4('A partir da Chave do Milênio','From the Millennium Key up','Desde la Llave del Milenio','Từ gói Chìa khóa trở lên'), selected.stars?lvNum(selected.stars*q):'—', !selected.stars) +
       linha(t4('Tickets de Boost','Boost Tickets','Tickets de Boost','Vé Boost'), t4('2h cada, você escolhe o bônus no jogo','2h each, you pick the bonus in the game','2h cada uno, eliges el bono en el juego','mỗi vé 2 giờ, chọn phần thưởng trong game'), lvNum(selected.tickets*q)) +
-      linha(t4('Cartas UR garantidas','Guaranteed UR cards','Cartas UR garantizadas','Thẻ UR chắc chắn'), selected.ur?t4('Diferentes entre si, sorteadas no resgate','All different, drawn when you redeem','Distintas entre sí, sorteadas al canjear','Khác nhau, bốc khi đổi mã'):t4('A partir do Anel do Milênio','From the Millennium Ring up','Desde el Anillo del Milenio','Từ gói Nhẫn trở lên'), selected.ur?lvNum(selected.ur*q):'—', !selected.ur);
+      linha(t4('Cartas UR garantidas','Guaranteed UR cards','Cartas UR garantizadas','Thẻ UR chắc chắn'), selected.ur?t4('Diferentes entre si, sorteadas no resgate','All different, drawn when you redeem','Distintas entre sí, sorteadas al canjear','Khác nhau, bốc khi đổi mã'):t4('A partir do Anel do Milênio','From the Millennium Ring up','Desde el Anillo del Milenio','Từ gói Nhẫn trở lên'), selected.ur?lvNum(selected.ur*q):'—', !selected.ur) +
+      /* Tickets da janela DESAFIOS e moldura exclusiva de pacote (2026-12-19). */
+      (selected.tkD?linha(t4('Tickets de Desafio','Challenge Tickets','Tickets de Desafío','Vé Thử Thách'), t4('Duelos com personagens especiais','Duels with special characters','Duelos con personajes especiales','Đấu với nhân vật đặc biệt'), lvNum(selected.tkD*q)):'') +
+      (selected.tkS?linha(t4('Tickets Sombrio','Shadow Tickets','Tickets Sombríos','Vé Bóng Tối'), t4('Seu próximo torneio vira o Torneio Sombrio','Your next tournament becomes the Shadow Tournament','Tu próximo torneo será el Torneo Sombrío','Giải đấu tiếp theo thành Giải Đấu Bóng Tối'), lvNum(selected.tkS*q)):'') +
+      /* Pecas extras (moldura do Tesouro/Trono): nome e efeito vem do servidor, nos 4 idiomas. */
+      (selected.extrasPecas||[]).map(function(pc){ var ef=lvPecaBonus(pc); return linha(lvPecaNome(pc), t4('Exclusiva de pacote, não vendida avulsa','Pack exclusive, not sold separately','Exclusivo de paquete, no se vende suelto','Độc quyền trong gói, không bán lẻ')+(ef?' · '+ef:''), '1'); }).join('') +
+      /* Brinde de Natal do Colar (2026-12-20): 1 por conta, enquanto a janela do painel estiver aberta. */
+      (selected.brinde?linha('&#x1F381; '+lvPecaNome(selected.brinde.peca), t4('Brinde de Natal, 1 por conta, compras até ','Christmas gift, 1 per account, purchases until ','Regalo de Navidad, 1 por cuenta, compras hasta ','Quà Giáng sinh, 1 mỗi tài khoản, mua đến ')+selected.brinde.ate.split('-').reverse().slice(0,2).join('/')+(lvPecaBonus(selected.brinde.peca)?' · '+lvPecaBonus(selected.brinde.peca):''), '1'):'');
   }
   var lim=document.getElementById('lv-limite');
   if(lim) lim.textContent=t4('Até '+selected.max+' pacotes por compra.','Up to '+selected.max+' packs per purchase.','Hasta '+selected.max+' paquetes por compra.','Tối đa '+selected.max+' gói mỗi lần mua.');
@@ -2252,9 +2596,21 @@ function updateSummary(){
   if(typeof window.flAtualizarPagamentos==='function') window.flAtualizarPagamentos();
 }
 
+/* Peca ja' comprada por este Codigo do Jogador (servidor responde 409): pergunta e repete. */
+var flConfirmarRepetidas=false;
+function flRepetidas(data, repetir){
+  if(!data||!Array.isArray(data.repetidas)||!data.repetidas.length) return false;
+  if(confirm(t4('Você já comprou: ','You already bought: ','Ya compraste: ','Bạn đã mua: ')+data.repetidas.join(', ')+'.\n'+t4('Comprar mesmo assim?','Buy anyway?','¿Comprar de todos modos?','Vẫn mua?'))){
+    flConfirmarRepetidas=true; var d=formData(); flConfirmarRepetidas=false; repetir(d);
+  }
+  return true;
+}
 function formData(){
   return{
     produto:'souls',pacote_id:selected.id,quantidade:quantidade,
+    /* Monte seu pacote: a escolha de cada espaco (o servidor confere de novo). */
+    escolhas:(selected&&selected.slots&&selected.slots.length)?selected.escolhas.slice():undefined,
+    confirmar_repetidas:!!flConfirmarRepetidas,
     codigo_jogo:document.getElementById('player-code').value.trim(),
     player_code:document.getElementById('player-code').value.trim(),
     email:document.getElementById('email').value.trim(),
@@ -2270,16 +2626,25 @@ function validate(d){
   if(!d.nome){alert(t('Informe seu nome.','Enter your name.'));return false;}
   if(!d.dispositivo){alert(t('Selecione o dispositivo.','Select your device.'));return false;}
   if(!flExigirAceiteTermos())return false;
+  if(selected&&selected.slots&&selected.slots.length&&selected.escolhas.some(function(x){return !x;})){
+    alert(t4('Escolha uma peça em cada espaço do pacote.','Pick one piece for each slot of the pack.','Elige una pieza para cada espacio del paquete.','Hãy chọn một vật phẩm cho mỗi ô của gói.'));
+    var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'});
+    return false;
+  }
   const q=quantidade, nome=nomePack(selected)+(q>1?' ×'+q:'');
   const conteudo=[lvSoulsBaseTexto(selected, q)];
   if(selected.stars) conteudo.push(lvNum(selected.stars*q)+' Stars');
   if(selected.tickets) conteudo.push(lvNum(selected.tickets*q)+' '+(selected.tickets*q===1?t4('Ticket de Boost','Boost Ticket','Ticket de Boost','Vé Boost'):t4('Tickets de Boost','Boost Tickets','Tickets de Boost','Vé Boost')));
   if(selected.ur) conteudo.push(lvNum(selected.ur*q)+' UR');
+  if(selected.tkD) conteudo.push(lvNum(selected.tkD*q)+' '+t4('Ticket(s) de Desafio','Challenge Ticket(s)','Ticket(s) de Desafío','Vé Thử Thách'));
+  if(selected.tkS) conteudo.push(lvNum(selected.tkS*q)+' '+t4('Ticket(s) Sombrio','Shadow Ticket(s)','Ticket(s) Sombrío','Vé Bóng Tối'));
+  (selected.extrasPecas||[]).forEach(function(pc){ conteudo.push(lvPecaNome(pc)); });
+  if(selected.brinde) conteudo.push(lvPecaNome(selected.brinde.peca)+' ('+t4('brinde de Natal, 1 por conta','Christmas gift, 1 per account','regalo de Navidad, 1 por cuenta','quà Giáng sinh, 1 mỗi tài khoản')+')');
   return confirm(t4(
-    `Confirmar ${nome} para:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nSó funciona nesse Código do Jogador, na Beta 1.9.1 p04 ou mais nova.`,
-    `Confirm ${nome} for:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nOnly works with this Player Code, on Beta 1.9.1 p04 or newer.`,
-    `Confirmar ${nome} para:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nSolo funciona con este Código de Jugador, en la Beta 1.9.1 p04 o más nueva.`,
-    `Xác nhận ${nome} cho:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nChỉ dùng được với Mã Người chơi này, trên Beta 1.9.1 p04 trở lên.`
+    `Confirmar ${nome} para:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nSó funciona nesse Código do Jogador, na versão 4.2 ou mais nova.`,
+    `Confirm ${nome} for:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nOnly works with this Player Code, on version 4.2 or newer.`,
+    `Confirmar ${nome} para:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nSolo funciona con este Código de Jugador, en la versión 4.2 o más nueva.`,
+    `Xác nhận ${nome} cho:\n${d.codigo_jogo}\n\n${conteudo.join(' · ')}\n\nChỉ dùng được với Mã Người chơi này, trên phiên bản 4.2 trở lên.`
   ));
 }
 let _pending=null;
@@ -2307,12 +2672,12 @@ async function asaasPay(d){
   const cpf=(document.getElementById('cpf')?.value??'').trim();
   if(cpf.replace(/\D/g,'').length!==11){alert(t('CPF obrigatório para cartão.','CPF required for card.'));document.getElementById('cpf')?.focus();return;}
   const btn=document.getElementById('paybtn');btn.disabled=true;btn.textContent=t('Processando...','Processing...');
-  try{const res=await fetch('/pagar/asaas_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,cpf,produto:'souls',pacote_id:selected.id,origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
+  try{const res=await fetch('/pagar/asaas_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,cpf,produto:'souls',pacote_id:selected.id,origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else if(res.status===409&&flRepetidas(data,function(nd){btn.disabled=!STORE_ENABLED;applyRegionMode();asaasPay(nd);}))return;else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
   btn.disabled=!STORE_ENABLED;applyRegionMode();
 }
 async function stripePay(d){
   const btn=document.getElementById('paybtn');btn.disabled=true;btn.textContent=t('Conectando...','Connecting...');
-  try{const res=await fetch('/pagar/stripe_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,currency:'usd',origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
+  try{const res=await fetch('/pagar/stripe_checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,currency:'usd',origem:flOrigem(),idioma:flIdioma()})});const data=await res.json();if(data.url)window.open(data.url,'_blank');else if(res.status===409&&flRepetidas(data,function(nd){btn.disabled=!STORE_ENABLED;applyRegionMode();stripePay(nd);}))return;else alert(data.error||t('Erro.','Error.'));}catch(e){alert(t('Erro de conexão.','Connection error.'));}
   btn.disabled=!STORE_ENABLED;applyRegionMode();
 }
 async function pixPay(d){
@@ -2324,6 +2689,7 @@ async function pixPay(d){
   try{
     const res=await fetch('/pagar/criar_pix.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,origem:flOrigem(),idioma:flIdioma()})});
     const data=await res.json();
+    if(res.status===409&&flRepetidas(data,function(nd){pixPay(nd);})){return;}
     if(!res.ok||data.erro){document.getElementById('pix-status').textContent=data.erro||t('Erro.','Error.');return;}
     pixTxid=data.txid;const pix=data.pixCopiaECola||'';
     document.getElementById('pix-copy').value=pix;
@@ -2395,7 +2761,7 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
     // Se o aviso do MP nao chegar ao servidor, esta consulta entrega o codigo
     // (mesma regra do webhook, com trava contra entrega em dobro).
     flMpConferirVenda(p.get('external_reference')||'');
-    alert(t('Pagamento confirmado. Código de Souls enviado por email.','Payment confirmed. Soul code sent by email.'));
+    alert(flMsgCompraOk());
     if(typeof fbq==='function'){
       const isBR=(typeof regionIsBR==='function')?regionIsBR():true;
       let pending=null;
@@ -2404,6 +2770,7 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
       fbq('track','Purchase',{value:isBR?pack.brlNum*pack.quantidade:pack.usdNum*pack.quantidade,currency:isBR?'BRL':'USD',content_name:pack.packId,num_items:pack.quantidade});
     }
     localStorage.removeItem('fl_pending_purchase');
+    window._flVoltouPago=true; // carrinho (2026-12-20): esvazia depois de pago
     history.replaceState(null,'',location.pathname);
   }
 })();
@@ -2728,7 +3095,12 @@ window.addEventListener('scroll',()=>document.getElementById('nav').classList.to
       var m=META[id];
       /* preco na moeda DO METODO, direto do PACKS — sem duplicar valor */
       var v=el.querySelector('.pay-valor');
-      if(v && typeof selected!=='undefined'){
+      /* Carrinho (2026-12-20): com itens no carrinho, cada metodo mostra o total DELE
+         (o que o servidor cobra), nunca o pacote escolhido no formulario. */
+      var ct=(typeof window.flCarrinhoTotais==='function')?window.flCarrinhoTotais():null;
+      if(v && ct){
+        v.innerHTML = m.moeda==='BRL' ? formatBRL(ct.brl) : (ct.usdOk ? formatUSD(ct.usd) : '—');
+      } else if(v && typeof selected!=='undefined'){
         /* com promocao no ar, precoHTML ja risca o cheio e mostra o descontado */
         var qq = (typeof quantidade!=='undefined' ? quantidade : 1);
         v.innerHTML = precoHTML(selected, qq, m.moeda==='BRL')
@@ -2808,5 +3180,552 @@ function flExigirAceiteTermos() {
 }
 </script>
 <script src="js/site-fx.js?v=20261105a" defer></script>
+<script>
+/* ── COSMETICOS A VENDA (2026-12-19) ──
+   Os pacotes vem do painel (pagar/loja_cosmeticos.php) e entram no MESMO
+   checkout: produto 'souls' com pacote_id "cosm_<id>", 1 por compra, so' em
+   reais (PIX e cartao do Brasil). O servidor confere preco e janela de novo. */
+(function(){
+  var COSM=[];
+  function txt(p){ return String(p==null?'':p); }
+  function esc(s){ return txt(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function rotuloTipo(t){
+    var R={moldura:['Moldura','Frame','Marco','Khung'],avatar:['Avatar','Avatar','Avatar','Avatar'],verso:['Verso de carta','Card sleeve','Reverso de carta','Mặt sau thẻ'],
+      painel_lp:['Painel de LP','LP panel','Panel de LP','Bảng LP'],titulo:['Título','Title','Título','Danh hiệu'],arena:['Arena','Arena','Arena','Đấu trường'],
+      emote:['Emote','Emote','Emote','Biểu cảm'],entrada:['Entrada de carta','Card entrance','Entrada de carta','Hiệu ứng ra bài'],companheiro:['Companheiro','Companion','Compañero','Bạn đồng hành']};
+    return (R[t]||[t,t,t,t])[lvIdx()];
+  }
+  function pecaHTML(pc){
+    return '<div class="cv-peca">'+(pc.img?'<img src="'+esc(pc.img)+'" alt="" loading="lazy">':'')+
+      '<b>'+esc(lvPecaNome(pc))+'</b><small>'+esc(rotuloTipo(pc.tipo))+'</small>'+(lvPecaBonus(pc)?'<span class="cv-bonus">'+esc(lvPecaBonus(pc))+'</span>':'')+'</div>';
+  }
+  /* Pacotes dos Deuses (2026-12-20): trazem a arte alternativa do Deus. O servidor
+     manda p.artes (quantas); enquanto nao manda, vale o id do pacote. */
+  function temArte(p){ return Number(p&&p.artes)>0 || /^cosm_pacote_(slifer|ra|obelisk)$/.test(String(p&&p.id||'')); }
+  /* A carta que o Pacote do Deus entrega (nome do jogo, igual nos 4 idiomas). */
+  function cartaDoDeus(p){ var m=/^cosm_pacote_(slifer|ra|obelisk)$/.exec(String(p&&p.id||'')); return m?{slifer:'Slifer the Sky Dragon',ra:'The Winged Dragon of Ra',obelisk:'Obelisk the Tormentor'}[m[1]]:''; }
+  window.flCartaDoDeus=cartaDoDeus;
+  function extrasTexto(p){
+    var e=[];
+    if(p.pecas.length) e.push(p.pecas.length+' '+(p.pecas.length===1?t4('peça','piece','pieza','vật phẩm'):t4('peças','pieces','piezas','vật phẩm')));
+    if(cartaDoDeus(p)) e.push(t4('carta ','card ','carta ','lá bài ')+cartaDoDeus(p)+t4(' com arte alternativa',' with alternate art',' con arte alternativo',' với ảnh thay thế'));
+    else if(temArte(p)) e.push(t4('arte alternativa','alternate art','arte alternativo','ảnh thay thế'));
+    if(p.slots&&p.slots.length) e.push(t4('você escolhe ','you pick ','eliges ','bạn chọn ')+p.slots.map(function(s,k){
+      var esc=p.escolhas&&p.escolhas[k]; var op=esc&&s.opcoes.find(function(o){return o.item===esc;});
+      return op?lvPecaNome(op):rotuloTipo(s.tipo).toLowerCase(); }).join(' + '));
+    if(p.souls) e.push(lvNum(p.souls)+' Souls');
+    if(p.stars) e.push(lvNum(p.stars)+' Stars');
+    /* Tickets da janela DESAFIOS do jogo (2026-12-19): caem na conta ao resgatar. */
+    if(p.tkS) e.push(p.tkS+' '+(p.tkS===1?t4('Ticket Sombrio','Shadow Ticket','Ticket Sombrío','Vé Bóng Tối'):t4('Tickets Sombrio','Shadow Tickets','Tickets Sombríos','Vé Bóng Tối')));
+    if(p.tkD) e.push(p.tkD+' '+(p.tkD===1?t4('Ticket de Desafio','Challenge Ticket','Ticket de Desafío','Vé Thử Thách'):t4('Tickets de Desafio','Challenge Tickets','Tickets de Desafío','Vé Thử Thách')));
+    /* Pacotes dos Deuses (2026-12-19): Ticket de Boost e UR, como os do Milenio. */
+    if(p.tickets) e.push(p.tickets+' '+(p.tickets===1?t4('Ticket de Boost','Boost Ticket','Ticket de Boost','Vé Boost'):t4('Tickets de Boost','Boost Tickets','Tickets de Boost','Vé Boost')));
+    if(p.ur) e.push(p.ur+' '+(p.ur===1?t4('UR aleatória','random UR','UR aleatoria','UR ngẫu nhiên'):t4('URs aleatórias','random URs','URs aleatorias','UR ngẫu nhiên')));
+    return e.join(' + ');
+  }
+  /* Espacos de escolha do pacote selecionado: uma grade por espaco. A mesma peca
+     nao entra em dois espacos (o servidor tambem recusa). */
+  function renderEscolha(){
+    var box=document.getElementById('cv-escolha'); if(!box) return;
+    var p=(selected&&selected.cosm&&selected.slots&&selected.slots.length)?selected:null;
+    box.hidden=!p; if(!p){ box.innerHTML=''; return; }
+    var titulo={moldura:['Escolha a moldura','Pick the frame','Elige el marco','Chọn khung'],avatar:['Escolha o avatar','Pick the avatar','Elige el avatar','Chọn avatar'],verso:['Escolha o verso','Pick the card sleeve','Elige el reverso','Chọn mặt sau thẻ'],painel_lp:['Escolha o painel de LP','Pick the LP panel','Elige el panel de LP','Chọn bảng LP']};
+    box.innerHTML='<h3>'+esc(nomePack(p))+'</h3><p class="cv-frase">'+esc(t4('Monte o seu: escolha uma peça em cada espaço.','Build yours: pick one piece for each slot.','Arma el tuyo: elige una pieza para cada espacio.','Tự chọn: mỗi ô một vật phẩm.'))+'</p>'+
+      p.slots.map(function(s,k){
+        return '<div class="cv-slot" role="group" aria-label="'+esc((titulo[s.tipo]||[s.tipo,s.tipo,s.tipo,s.tipo])[lvIdx()])+'"><h4>'+esc((titulo[s.tipo]||[s.tipo,s.tipo,s.tipo,s.tipo])[lvIdx()])+'</h4><div class="cv-ops">'+
+          s.opcoes.map(function(o){
+            var usado=p.escolhas.some(function(x,j){return j!==k&&x===o.item;});
+            return '<button type="button" class="cv-op" data-slot="'+k+'" data-item="'+esc(o.item)+'" aria-pressed="'+(p.escolhas[k]===o.item?'true':'false')+'"'+(usado?' disabled':'')+'>'+
+              (o.img?'<img src="'+esc(o.img)+'" alt="" loading="lazy">':'')+'<b>'+esc(lvPecaNome(o))+'</b>'+(lvPecaBonus(o)?'<span class="cv-bonus">'+esc(lvPecaBonus(o))+'</span>':'')+'</button>';
+          }).join('')+'</div></div>';
+      }).join('');
+    box.querySelectorAll('.cv-op').forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=+b.dataset.slot; p.escolhas[k]=(p.escolhas[k]===b.dataset.item)?'':b.dataset.item;
+        renderEscolha(); updateSummary();
+        var nb=box.querySelector('.cv-op[data-slot="'+k+'"][data-item="'+b.dataset.item.replace(/"/g,'')+'"]'); if(nb) nb.focus();
+      });
+    });
+  }
+  function fimTexto(p){
+    if(!p.fim) return '';
+    var d=new Date(p.fim*1000);
+    return t4('Até ','Until ','Hasta ','Đến ')+d.toLocaleDateString(langAtual()==='en'?'en-US':'pt-BR',{day:'2-digit',month:'2-digit'});
+  }
+  function render(){
+    var sec=document.getElementById('cosmeticos'), g=document.getElementById('cv-grade');
+    if(!sec||!g) return;
+    /* Vitrine por categoria (V4.2): Deuses, Cosmeticos e Kits de tickets. */
+    var kits=COSM.filter(function(p){return categoria(p)==='tickets';}),
+        deuses=COSM.filter(function(p){return categoria(p)==='deuses';}),
+        pecas=COSM.filter(function(p){return categoria(p)==='cosmeticos';});
+    avatarAtualizar(); /* card do avatar segue a regiao atual */
+    var avc=document.getElementById('av-card'); sec.hidden=!pecas.length && (!avc || avc.hidden);
+    var tsec=document.getElementById('tickets-kits'), tg=document.getElementById('tk-grade');
+    if(tsec&&tg){ tsec.hidden=!kits.length; tg.innerHTML=kits.map(cardHTML).join(''); }
+    var dsec=document.getElementById('deuses'), dg=document.getElementById('dz-grade');
+    if(dsec&&dg){ dsec.hidden=!deuses.length; dg.innerHTML=deuses.map(cardHTML).join(''); }
+    g.innerHTML=pecas.map(cardHTML).join('');
+    renderEscolha();
+    [g,tg,dg].forEach(function(gr){ if(gr) ligarCards(gr); });
+    if(typeof window.ljSincronizarAbas==='function') window.ljSincronizarAbas();
+  }
+  /* Categoria do pacote: o painel manda secao "tickets" (kits); "deuses" se um dia
+     vier do painel, ou os pacotes dos Deuses pelo id (cosm_pacote_<deus>). */
+  function categoria(p){
+    if(p.secao==='tickets') return 'tickets';
+    if(p.secao==='deuses' || /^cosm_pacote_(obelisk|slifer|ra)$/.test(p.id)) return 'deuses';
+    return 'cosmeticos';
+  }
+  function cardHTML(p){
+      var capa='img/loja/pack_'+encodeURIComponent(p.id);
+      var noCar=(typeof window.flCarrinhoQtd==='function')?window.flCarrinhoQtd(p.id):0;
+      var avp=/^cosm_avp_/.test(p.id);
+      var novo=/^cosm_/.test(p.id);
+      return '<article class="cv-card com-capa'+(selected&&selected.id===p.id?' ativo':'')+'">'+
+        (novo?'<span class="cv-novo">'+esc(t4('NOVO','NEW','NUEVO','MỚI'))+'</span>':'')+
+        /* Capa: 180 px na tela (arquivo -180 em 1x, -360 em 2x), proporcao fixa no HTML. */
+        '<img class="cv-capa" alt="" decoding="async" loading="lazy" width="1000" height="1480" src="'+capa+'-180.webp" srcset="'+capa+'-180.webp 180w, '+capa+'-360.webp 360w, '+capa+'.webp 1000w" sizes="180px">'+
+        '<div class="cv-pecas">'+p.pecas.map(pecaHTML).join('')+(p.slots||[]).map(function(s){ return '<div class="cv-peca"><b>'+esc(rotuloTipo(s.tipo))+'</b><small>'+esc(t4('à sua escolha','your choice','a tu elección','tùy bạn chọn'))+' · '+s.opcoes.length+' '+esc(t4('opções','options','opciones','lựa chọn'))+'</small></div>'; }).join('')+'</div>'+
+        '<h3 class="cv-nome">'+esc(p.nome[0])+'</h3>'+(p.texto?'<p class="cv-frase">'+esc(p.texto)+'</p>':'')+
+        '<div class="cv-extras">'+esc(extrasTexto(p))+'</div>'+
+        (cartaDoDeus(p)?'<div class="cv-carta"><span class="cv-carta-selo">🃏 '+esc(t4('Inclui a carta','Card included','Incluye la carta','Có kèm lá bài'))+'</span><b>'+esc(cartaDoDeus(p))+'</b><small>'+
+          esc(t4('Com a arte alternativa exclusiva. Se você já tem a carta, ela ganha essa arte nova.','With the exclusive alternate art. If you already own the card, it gets this new art.','Con el arte alternativo exclusivo. Si ya tienes la carta, recibe este arte nuevo.','Kèm ảnh thay thế độc quyền. Nếu bạn đã có lá bài, lá bài sẽ nhận ảnh mới này.'))+'</small></div>':
+        temArte(p)?'<p class="cv-arte"><span aria-hidden="true">✦</span><span>'+esc(t4('Arte alternativa do Deus (quem não tem a carta recebe a carta com essa arte)','God alternate art (if you don\'t own the card, you get the card with this art)','Arte alternativo del Dios (si no tienes la carta, recibes la carta con ese arte)','Ảnh minh họa thay thế của Thần (nếu chưa có lá bài, bạn nhận lá bài với ảnh này)'))+'</span></p>':'')+
+        (novo?'<p class="cv-versao"><span aria-hidden="true">⚠</span><span>'+esc(t4('Só funciona a partir da versão 4.2 do jogo. Atualize antes de resgatar.','Only works from game version 4.2 on. Update before redeeming.','Solo funciona a partir de la versión 4.2 del juego. Actualiza antes de canjear.','Chỉ dùng được từ phiên bản 4.2 của trò chơi. Hãy cập nhật trước khi đổi mã.'))+'</span></p>':'')+
+        '<div class="cv-rodape"><div><div class="cv-preco">'+precoHTML(p,1,(regionIsBR()||!(p.usdNum>0)))+'</div><div class="cv-fim">'+esc(fimTexto(p))+'</div></div>'+
+        '<div class="cv-acoes"><button type="button" class="cv-btn" data-cv="'+esc(p.id)+'">'+t4('Escolher','Choose','Elegir','Chọn')+'</button>'+
+        (avp||!STORE_ENABLED?'':'<button type="button" class="cv-add" data-cv-add="'+esc(p.id)+'"'+(noCar?' aria-disabled="true"':'')+' aria-label="'+esc((noCar?t4('Já está no carrinho: ','Already in the cart: ','Ya está en el carrito: ','Đã có trong giỏ: '):t4('Adicionar ao carrinho: ','Add to cart: ','Añadir al carrito: ','Thêm vào giỏ: '))+p.nome[0])+'">'+
+          esc(noCar?t4('No carrinho ✓','In cart ✓','En el carrito ✓','Trong giỏ ✓'):t4('+ Carrinho','+ Cart','+ Carrito','+ Giỏ'))+'</button>')+
+        '</div></div></article>';
+  }
+  function ligarCards(g){
+    g.querySelectorAll('.cv-capa').forEach(function(img){
+      var card=img.closest('.cv-card');
+      /* Sem arquivo de capa: some a imagem e voltam as miniaturas das pecas. */
+      function falhou(){ if(card) card.classList.remove('com-capa'); img.remove(); }
+      if(img.complete && !img.naturalWidth && img.currentSrc) falhou();
+      else img.addEventListener('error', falhou);
+    });
+    g.querySelectorAll('[data-cv-add]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var p=COSM.find(function(x){return x.id===b.dataset.cvAdd;}); if(!p) return;
+        if(b.getAttribute('aria-disabled')==='true'){ if(typeof window.flCarrinhoAviso==='function') window.flCarrinhoAviso(t4('Este pacote já está no carrinho (1 por compra).','This pack is already in the cart (1 per purchase).','Este paquete ya está en el carrito (1 por compra).','Gói này đã có trong giỏ (1 gói mỗi lần mua).')); return; }
+        /* Monte seu pacote: sem as escolhas, abre a escolha em vez de adicionar. */
+        if(p.slots&&p.slots.length&&p.escolhas.some(function(x){return !x;})){
+          quantidade=1; selected=p; renderPacks(); updateSummary(); render();
+          if(typeof window.flCarrinhoAviso==='function') window.flCarrinhoAviso(t4('Escolha uma peça em cada espaço e toque em + Carrinho de novo.','Pick one piece for each slot and tap + Cart again.','Elige una pieza para cada espacio y toca + Carrito otra vez.','Chọn một vật phẩm cho mỗi ô rồi bấm + Giỏ lần nữa.'));
+          var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'});
+          return;
+        }
+        if(typeof window.flCarrinhoAdicionar==='function') window.flCarrinhoAdicionar(p, 1, b);
+      });
+    });
+    g.querySelectorAll('[data-cv]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var p=COSM.find(function(x){return x.id===b.dataset.cv;}); if(!p) return;
+        quantidade=1; selected=p;
+        renderPacks(); updateSummary(); render();
+        lvFalar({tipo:'pack', chave:p.id});
+        var alvo=document.getElementById(p.slots&&p.slots.length?'cv-escolha':'packs'); if(alvo) alvo.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  }
+  /* Pacote de cosmetico no lugar dos pacotes de Souls, sem mudar o fluxo deles. */
+  var _total=totalSoulsFor; totalSoulsFor=function(p){ return p&&p.cosm ? p.souls : _total(p); };
+  var _base=lvSoulsBaseHTML; lvSoulsBaseHTML=function(p,q){ return p&&p.cosm ? esc(extrasTexto(p)) : _base(p,q); };
+  var _baseT=lvSoulsBaseTexto; lvSoulsBaseTexto=function(p,q){ return p&&p.cosm ? extrasTexto(p) : _baseT(p,q); };
+  var _resumo=updateSummary;
+  updateSummary=function(){
+    _resumo();
+    var cosm=!!(selected&&selected.cosm);
+    var qty=document.getElementById('qty-value'); var linhaQty=qty?qty.closest('.qty-row, .qty, .lv-qtd, div'):null;
+    ['qty-minus','qty-plus'].forEach(function(id){ var el=document.getElementById(id); if(el) el.disabled = cosm || el.disabled; });
+    var lim=document.getElementById('lv-limite'); if(lim&&cosm) lim.textContent=t4('1 por compra.','1 per purchase.','1 por compra.','1 gói mỗi lần mua.');
+    /* Pacote de cosmetico sem preco em US$ nao vende pela Stripe. */
+    var semUsd=cosm&&!(selected.usdNum>0);
+    var st=document.getElementById('pay-opt-stripe'); if(st){ st.style.display=semUsd?'none':''; var ex=st.nextElementSibling; if(ex&&ex.classList.contains('pay-extra')) ex.style.display=semUsd?'none':''; }
+    var usd=document.getElementById('sum-usd'); if(usd&&semUsd) usd.textContent='—';
+    var pb=document.getElementById('paybtn');
+    if(pb&&STORE_ENABLED&&!pb.disabled) pb.textContent = cosm ? t4('☥ Comprar pacote','☥ Buy pack','☥ Comprar paquete','☥ Mua gói') : (regionIsBR()?t('☥ Comprar Souls','☥ Buy Souls'):t('☥ Comprar via Stripe','☥ Pay with Stripe'));
+    if(cosm){
+      var c=document.getElementById('sum-bonus');
+      if(c) c.innerHTML='<div class="cv-resumo">'+selected.pecas.map(pecaHTML).join('')+'</div>'+
+        (selected.souls?'<div class="lv-linha"><span>Souls</span><b>'+lvNum(selected.souls)+'</b></div>':'')+
+        (selected.stars?'<div class="lv-linha"><span>Stars</span><b>'+lvNum(selected.stars)+'</b></div>':'');
+    }
+    render();
+  };
+  var _validar=validate;
+  validate=function(d){
+    if(!(selected&&selected.cosm)) return _validar(d);
+    if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(d.codigo_jogo)){alert(t('Confira o Código do Jogador.','Check the Player Code.'));return false;}
+    if(!d.email||!d.email.includes('@')){alert(t('Informe um email válido.','Enter a valid email.'));return false;}
+    if(!d.nome){alert(t('Informe seu nome.','Enter your name.'));return false;}
+    if(!d.dispositivo){alert(t('Selecione o dispositivo.','Select your device.'));return false;}
+    if(!flExigirAceiteTermos())return false;
+    var lista=selected.pecas.map(function(pc){return pc.nome;}).join(', ');
+    return confirm(t4(
+      'Confirmar '+selected.nome[0]+' para:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nSó funciona nesse Código do Jogador, na versão mais nova do jogo.',
+      'Confirm '+selected.nome[0]+' for:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nOnly works with this Player Code, on the latest game version.',
+      'Confirmar '+selected.nome[0]+' para:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nSolo funciona con este Código de Jugador, en la versión más nueva del juego.',
+      'Xác nhận '+selected.nome[0]+' cho:\n'+d.codigo_jogo+'\n\n'+lista+(selected.souls?'\n+ '+lvNum(selected.souls)+' Souls':'')+'\n\nChỉ dùng được với Mã Người chơi này, trên phiên bản game mới nhất.'));
+  };
+  var _pagar=pay;
+  pay=function(){
+    if(selected&&selected.cosm&&!regionIsBR()&&!(selected.usdNum>0)){
+      alert(t4('Este pacote sai só por PIX ou cartão do Brasil (R$).','This pack is only sold by PIX or Brazilian card (R$).','Este paquete solo se vende por PIX o tarjeta de Brasil (R$).','Gói này chỉ bán qua PIX hoặc thẻ Brazil (R$).'));
+      return;
+    }
+    return _pagar.apply(this, arguments);
+  };
+  var _redesenhar=flRedesenhar; flRedesenhar=function(){ _redesenhar(); render(); };
+  /* Avatar personalizado: o card so' aparece ligado no painel E com preco valido
+     na moeda da regiao (R$ > 0 no Brasil; US$ > 0 fora dele). Sem isso ficava a
+     venda sem preco (2026-12-20). render() recalcula (regiao muda = render). */
+  var AV_CFG=null;
+  function avNum(v){ return parseFloat(String(v==null?'':v).replace(',','.'))||0; }
+  function avatarAtualizar(){
+    var card=document.getElementById('av-card'); if(!card) return;
+    var c=AV_CFG, brl=c?avNum(c.brl):0, usd=c?avNum(c.usd):0, br=regionIsBR();
+    var ok=!!(c&&c.ativo)&&brl>0&&(br||usd>0);
+    card.hidden=!ok;
+    if(ok) document.getElementById('av-preco').innerHTML=precoHTML({id:'cosm_avp_0',cosm:true,brlNum:brl,usdNum:usd},1,br);
+    /* Bonus com que o avatar nasce (2026-12-20): vem do painel, nos 4 idiomas. */
+    var bx=document.getElementById('av-bonus'), bt=c&&c.bonus?String(c.bonus[langAtual()]||c.bonus.pt||''):'';
+    if(bx){ bx.hidden=!(ok&&bt); if(ok&&bt) bx.innerHTML='<b>'+esc(t4('Bônus do avatar equipado','Bonus while equipped','Bono con el avatar equipado','Thưởng khi trang bị'))+'</b><ul>'+bt.split(' · ').map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; }
+  }
+  /* Avatar personalizado: envio para analise (nada e' cobrado aqui). */
+  function avatarIniciar(cfg){
+    var card=document.getElementById('av-card'); if(!card) return;
+    if(!(cfg&&cfg.ativo&&avNum(cfg.brl)>0)) return;
+    AV_CFG=cfg; render();
+    var arte=document.getElementById('av-arte'), circ=document.getElementById('av-circ'), msg=document.getElementById('av-msg');
+    arte.addEventListener('change',function(){
+      var f=arte.files&&arte.files[0]; msg.textContent=''; msg.className='av-msg';
+      if(!f){ circ.style.backgroundImage=''; return; }
+      if(f.size>5*1024*1024){ msg.textContent=t4('A imagem tem que ter até 5 MB.','The image must be up to 5 MB.','La imagen debe tener hasta 5 MB.','Ảnh tối đa 5 MB.'); msg.className='av-msg erro'; arte.value=''; return; }
+      var u=URL.createObjectURL(f); circ.textContent=''; circ.style.backgroundImage='url("'+u+'")';
+    });
+    document.getElementById('av-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var cod=document.getElementById('av-codigo').value.trim().toUpperCase(), em=document.getElementById('av-email').value.trim();
+      var erro='';
+      if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/.test(cod)) erro=t('Confira o Código do Jogador.','Check the Player Code.');
+      else if(!em||em.indexOf('@')<0) erro=t('Informe um email válido.','Enter a valid email.');
+      else if(!(arte.files&&arte.files[0])) erro=t4('Escolha uma imagem.','Choose an image.','Elige una imagen.','Chọn một ảnh.');
+      else if(!document.getElementById('av-aceite').checked) erro=t4('Aceite as regras do avatar.','Accept the avatar rules.','Acepta las reglas del avatar.','Hãy đồng ý quy định avatar.');
+      if(erro){ msg.textContent=erro; msg.className='av-msg erro'; return; }
+      var fd=new FormData(); fd.append('codigo_jogo',cod); fd.append('email',em); fd.append('arte',arte.files[0]); fd.append('aceite','1');
+      fd.append('idioma',langAtual()); fd.append('nome',(document.getElementById('nome')||{}).value||'');
+      var b=document.getElementById('av-enviar'); b.disabled=true; msg.className='av-msg'; msg.textContent=t4('Enviando...','Sending...','Enviando...','Đang gửi...');
+      fetch('/pagar/avatar_personalizado.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(d){
+        b.disabled=false;
+        if(d&&d.ok){ msg.className='av-msg ok'; msg.textContent=t4('Recebido! A equipe vai analisar e você recebe a resposta por e-mail.','Received! The team will review it and you will get the answer by email.','¡Recibido! El equipo lo revisará y recibirás la respuesta por correo.','Đã nhận! Đội ngũ sẽ duyệt và bạn nhận phản hồi qua email.'); document.getElementById('av-form').reset(); }
+        else { msg.className='av-msg erro'; msg.textContent=(d&&d.erro)||t('Não foi possível enviar.','Could not send.'); }
+      }).catch(function(){ b.disabled=false; msg.className='av-msg erro'; msg.textContent=t('Não foi possível enviar.','Could not send.'); });
+    });
+  }
+  /* Link do e-mail (loja.html?avatar=<token>): o avatar aprovado entra como pacote. */
+  function avatarDoLink(){
+    var m=/[?&]avatar=([a-f0-9]{32})/.exec(location.search); if(!m) return;
+    fetch('/pagar/avatar_personalizado.php?token='+m[1],{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok) return;
+      var p={id:d.pacote_id, cosm:true, bfFixo:(d.promo_pct|0), souls:0, stars:0, tickets:0, ur:0, max:1, brlNum:parseFloat(d.brl)||0, usdNum:parseFloat(d.usd)||0,
+        br:formatBRL(parseFloat(d.brl)||0), usd:(parseFloat(d.usd)>0?formatUSD(parseFloat(d.usd)):'—'), nome:['Seu avatar personalizado','Your custom avatar','Tu avatar personalizado','Avatar tùy chỉnh của bạn'],
+        texto:d.a_venda?t4('Aprovado pela equipe. Pague para receber o código de resgate.','Approved by the team. Pay to get your redeem code.','Aprobado por el equipo. Paga para recibir el código.','Đã duyệt. Thanh toán để nhận mã đổi.'):t4('Este avatar já foi pago.','This avatar has already been paid for.','Este avatar ya fue pagado.','Avatar này đã được thanh toán.'),
+        fim:0, pecas:[{item:'avatar', tipo:'avatar', nome:t4('Avatar personalizado','Custom avatar','Avatar personalizado','Avatar tùy chỉnh'), img:d.img}], c1:'#c9a227', c2:'#3a1d4a',
+        fala:['Seu avatar foi aprovado! Confira o Código do Jogador e pague para receber o código de resgate.','Your avatar was approved! Check the Player Code and pay to get the redeem code.','¡Tu avatar fue aprobado! Revisa el Código de Jugador y paga para recibir el código.','Avatar của bạn đã được duyệt! Kiểm tra Mã Người chơi và thanh toán để nhận mã.']};
+      if(!d.a_venda){ COSM.unshift(p); render(); return; }
+      COSM.unshift(p);
+      var pc=document.getElementById('player-code'); if(pc&&!pc.value) pc.value=d.codigo_jogo;
+      var em=document.getElementById('email'); if(em&&!em.value) em.value=d.email;
+      quantidade=1; selected=p; renderPacks(); updateSummary(); render();
+      lvFalar({tipo:'pack', chave:p.id});
+      var alvo=document.getElementById('packs'); if(alvo) alvo.scrollIntoView({behavior:'smooth',block:'start'});
+    }).catch(function(){});
+  }
+  window.flCosmPacks=function(){ return COSM; }; /* o carrinho acha os pacotes por aqui */
+  fetch('/pagar/loja_cosmeticos.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    COSM=((d&&d.pacotes)||[]).map(function(p){
+      var n=txt(p.nome);
+      return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:Math.max(0,p.tickets_boost|0), ur:Math.max(0,p.ur|0), max:1,
+        tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0), artes:Math.max(0,Number(p.artes)||0),
+        brlNum:parseFloat(p.brl)||0, usdNum:parseFloat(p.usd)||0, br:formatBRL(parseFloat(p.brl)||0), usd:(parseFloat(p.usd)>0?formatUSD(parseFloat(p.usd)):'—'),
+        nome:[n,n,n,n], texto:txt(p.texto), fim:p.fim|0, pecas:p.pecas||[], c1:'#c9a227', c2:'#3a1d4a', secao:p.secao==='tickets'?'tickets':'cosmeticos',
+        slots:(p.slots||[]).filter(function(s){return s&&Array.isArray(s.opcoes);}), escolhas:(p.slots||[]).map(function(){return '';}),
+        fala:p.secao==='tickets'
+          ? [n+': '+txt(p.texto||'tickets para a janela DESAFIOS e para os seus boosts.'), n+': tickets for the CHALLENGES window and your boosts.', n+': tickets para la ventana DESAFÍOS y tus boosts.', n+': vé cho cửa sổ THỬ THÁCH và boost của bạn.']
+          : [n+': '+txt(p.texto||'peças exclusivas de fim de ano para o seu perfil.'), n+': year-end pieces for your profile.', n+': piezas de fin de año para tu perfil.', n+': vật phẩm cuối năm cho hồ sơ của bạn.']};
+    });
+    /* Extras dos pacotes do Milenio (tickets e moldura): so' o que o servidor
+       entrega agora. Desligados = o site nao mostra nada a mais. */
+    var mil=(d&&d.milenio)||{};
+    PACKS.forEach(function(pk){
+      var e=mil[pk.id];
+      pk.tkD=e?Math.max(0,e.tickets_desafio|0):0; pk.tkS=e?Math.max(0,e.tickets_sombrio|0):0;
+      pk.extrasPecas=e&&Array.isArray(e.pecas)?e.pecas:[];
+      pk.brinde=(pk.id==='milenio_colar'&&d&&d.colar_brinde&&d.colar_brinde.peca)?d.colar_brinde:null;
+    });
+    renderPacks(); if(selected) updateSummary();
+    render();
+    avatarIniciar(d&&d.avatar);
+    avatarDoLink();
+  }).catch(function(){});
+})();
+</script>
+<script>
+/* ── CARRINHO (2026-12-20) ──
+   Varios pacotes numa compra so', com UM codigo somado. O servidor monta o
+   carrinho de novo (pagar/loja_carrinho_lib.php): confere preco, maximo de cada
+   pacote, as escolhas e os tetos do codigo. Aqui so' ajuda o jogador a nao errar. */
+(function(){
+  var CHAVE='fl_carrinho', MAX_LINHAS=20;
+  var TETO={tickets:[500,'Tickets de Boost','Boost Tickets','Tickets de Boost','Vé Boost'],ur:[100,'cartas UR','UR cards','cartas UR','thẻ UR'],
+    tkD:[99,'Tickets de Desafio','Challenge Tickets','Tickets de Desafío','Vé Thử Thách'],tkS:[99,'Tickets Sombrio','Shadow Tickets','Tickets Sombríos','Vé Bóng Tối']};
+  var CAR=[];
+  try{ CAR=JSON.parse(localStorage.getItem(CHAVE)||'[]'); if(!Array.isArray(CAR)) CAR=[]; }catch(e){ CAR=[]; }
+  function gravar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(CAR)); }catch(e){} }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function todos(){ return PACKS.concat(typeof window.flCosmPacks==='function'?window.flCosmPacks():[]); }
+  function pack(id){ return todos().find(function(p){return p.id===id;})||null; }
+  /* So' as linhas cujo pacote ainda esta' a venda. */
+  function linhas(){ return CAR.map(function(l){ var p=pack(l.id); return p?{p:p,q:l.q|0||1,escolhas:l.escolhas||[]}:null; }).filter(Boolean); }
+  function ligado(){ return linhas().length>0; }
+  function nomeLinha(l){ return nomePack(l.p)+(l.q>1?' ×'+l.q:''); }
+  function totais(){
+    var t={brl:0,usd:0,usdOk:true,souls:0,stars:0,tickets:0,ur:0,tkD:0,tkS:0,n:0};
+    linhas().forEach(function(l){
+      t.brl+=precoBRL(l.p,l.q); if(l.p.usdNum>0) t.usd+=precoUSD(l.p,l.q); else t.usdOk=false;
+      t.souls+=totalSoulsFor(l.p)*l.q; t.stars+=(l.p.stars|0)*l.q;
+      t.tickets+=(l.p.tickets|0)*l.q; t.ur+=(l.p.ur|0)*l.q; t.tkD+=(l.p.tkD|0)*l.q; t.tkS+=(l.p.tkS|0)*l.q; t.n+=l.q;
+    });
+    t.brl=Math.round(t.brl*100)/100; t.usd=Math.round(t.usd*100)/100;
+    return t;
+  }
+  function estouro(t){
+    for(var k in TETO){ if(t[k]>TETO[k][0]) return t4('Um código só leva até '+TETO[k][0]+' '+TETO[k][1]+' e o carrinho soma '+t[k]+'. Divida em duas compras.',
+      'One code holds up to '+TETO[k][0]+' '+TETO[k][2]+' and the cart has '+t[k]+'. Split it into two purchases.',
+      'Un código lleva hasta '+TETO[k][0]+' '+TETO[k][3]+' y el carrito suma '+t[k]+'. Divídelo en dos compras.',
+      'Một mã chứa tối đa '+TETO[k][0]+' '+TETO[k][4]+', giỏ hàng có '+t[k]+'. Hãy chia thành hai lần mua.'); }
+    return '';
+  }
+  function pecasPagas(p,escolhas){ return (p.pecas||[]).map(function(pc){return pc.item;}).concat((escolhas||[]).filter(Boolean)); }
+  /* Adiciona p (qBase unidades). Os mesmos limites de antes: avatar fora, escolhas
+     completas, cosmetico 1 por compra, maximo de cada pacote, 20 linhas, peca
+     repetida e tetos do codigo. Devolve true se entrou. */
+  function adicionarPack(p, qBase){
+    if(!p) return false;
+    if(/^cosm_avp_/.test(p.id)){ alert(t4('O avatar personalizado é comprado sozinho, fora do carrinho.','The custom avatar is bought on its own, outside the cart.','El avatar personalizado se compra solo, fuera del carrito.','Avatar tùy chỉnh được mua riêng, ngoài giỏ hàng.')); return false; }
+    if(p.slots&&p.slots.length&&p.escolhas.some(function(x){return !x;})){
+      alert(t4('Escolha uma peça em cada espaço do pacote.','Pick one piece for each slot of the pack.','Elige una pieza para cada espacio del paquete.','Hãy chọn một vật phẩm cho mỗi ô của gói.'));
+      var ce=document.getElementById('cv-escolha'); if(ce) ce.scrollIntoView({behavior:'smooth',block:'start'}); return false;
+    }
+    var max=p.max||1, ja=CAR.find(function(l){return l.id===p.id;});
+    var q=(p.cosm?1:Math.max(1,qBase|0))+(ja?ja.q:0);
+    if(ja&&p.cosm){ alert(t4('Este pacote já está no carrinho (1 por compra).','This pack is already in the cart (1 per purchase).','Este paquete ya está en el carrito (1 por compra).','Gói này đã có trong giỏ (1 gói mỗi lần mua).')); return false; }
+    if(q>max){ alert(t4('Até '+max+' deste pacote por compra.','Up to '+max+' of this pack per purchase.','Hasta '+max+' de este paquete por compra.','Tối đa '+max+' gói này mỗi lần mua.')); return false; }
+    if(!ja&&CAR.length>=MAX_LINHAS){ alert(t4('O carrinho leva até '+MAX_LINHAS+' pacotes diferentes.','The cart holds up to '+MAX_LINHAS+' different packs.','El carrito lleva hasta '+MAX_LINHAS+' paquetes distintos.','Giỏ hàng chứa tối đa '+MAX_LINHAS+' gói khác nhau.')); return false; }
+    var novas=pecasPagas(p,p.escolhas||[]);
+    var dup=linhas().find(function(l){ return l.p.id!==p.id && pecasPagas(l.p,l.escolhas).some(function(i){return novas.indexOf(i)>=0;}); });
+    if(dup){ alert(t4('Uma peça deste pacote já está em ','A piece of this pack is already in ','Una pieza de este paquete ya está en ','Một vật phẩm của gói này đã có trong ')+nomePack(dup.p)+'.'); return false; }
+    var prova=CAR.filter(function(l){return l.id!==p.id;}).concat([{id:p.id,q:q,escolhas:(p.escolhas||[]).slice()}]);
+    var antes=CAR; CAR=prova; var e=estouro(totais()); CAR=antes;
+    if(e){ alert(e); return false; }
+    if(ja) ja.q=q; else CAR.push({id:p.id,q:q,escolhas:(p.escolhas||[]).slice()});
+    gravar(); renderPacks(); updateSummary();
+    return true;
+  }
+  function adicionar(){
+    if(adicionarPack(selected, quantidade)){ var cx=document.getElementById('cart-box'); if(cx) cx.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  }
+  /* Aviso curto (role=status) com atalho para o carrinho. */
+  var toastTimer=null;
+  function aviso(msg, comLink){
+    var el=document.getElementById('lj-toast'); if(!el) return;
+    el.innerHTML='<span>'+esc(msg)+'</span>'+(comLink?'<a href="#cart-box">'+esc(t4('Ver carrinho','View cart','Ver carrito','Xem giỏ'))+'</a>':'');
+    el.classList.add('vis'); clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ el.classList.remove('vis'); }, 3200);
+  }
+  window.flCarrinhoAviso=function(msg){ aviso(msg,false); };
+  window.flCarrinhoQtd=function(id){ var l=CAR.find(function(x){return x.id===id;}); return l?(l.q|0||1):0; };
+  /* Totais do carrinho para quem desenha o preco de cada metodo (null = carrinho vazio). */
+  window.flCarrinhoTotais=function(){ return ligado()?totais():null; };
+  /* Botao "+ Carrinho" de cada pacote (vitrine): nao rola a pagina, so' avisa. */
+  window.flCarrinhoAdicionar=function(p, q, origem){
+    if(!adicionarPack(p, q)) return false;
+    aviso(nomePack(p)+' '+t4('no carrinho','added to cart','en el carrito','đã vào giỏ')+' ('+window.flCarrinhoQtd(p.id)+')', true);
+    var c=document.getElementById('lj-cart'); if(c){ c.classList.remove('pulo'); void c.offsetWidth; c.classList.add('pulo'); }
+    if(origem&&origem.dataset){ var sel=origem.dataset.addPack?'[data-add-pack="'+origem.dataset.addPack+'"]':(origem.dataset.cvAdd?'[data-cv-add="'+origem.dataset.cvAdd+'"]':''); var nb=sel&&document.querySelector(sel); if(nb) nb.focus(); }
+    return true;
+  };
+  function remover(id){ CAR=CAR.filter(function(l){return l.id!==id;}); gravar(); renderPacks(); updateSummary(); }
+  /* Contador da barra de abas (soma das quantidades). */
+  function contador(){
+    var n=0; linhas().forEach(function(l){ n+=l.q; });
+    var el=document.getElementById('lj-cart-n'); if(el) el.textContent=String(n);
+    var c=document.getElementById('lj-cart');
+    if(c){ c.classList.toggle('tem', n>0); c.setAttribute('aria-label', t4('Carrinho','Cart','Carrito','Giỏ hàng')+': '+n+' '+(n===1?t4('pacote','pack','paquete','gói'):t4('pacotes','packs','paquetes','gói'))); }
+  }
+  function desenhar(){
+    contador();
+    var av=document.getElementById('aviso-versao-resumo');
+    if(av) av.classList.toggle('forte', linhas().some(function(l){ return /^cosm_/.test(l.p.id); }) || !!(selected&&/^cosm_/.test(String(selected.id||''))));
+    var box=document.getElementById('cart-lista'), add=document.getElementById('cart-add'); if(!box) return;
+    if(add) add.textContent=t4('+ Adicionar ao carrinho','+ Add to cart','+ Añadir al carrito','+ Thêm vào giỏ');
+    var ls=linhas();
+    if(!ls.length){ box.innerHTML='<p class="cart-vazio">'+esc(t4('Quer levar mais de um pacote? Adicione ao carrinho: sai tudo num código só.','Want more than one pack? Add them to the cart: everything comes in one code.','¿Quieres más de un paquete? Añádelos al carrito: todo llega en un solo código.','Muốn mua nhiều gói? Thêm vào giỏ: tất cả trong một mã.'))+'</p>'; return; }
+    var tt=totais(), br=regionIsBR(), e=estouro(tt);
+    box.innerHTML='<h3 class="cart-h">'+esc(t4('Carrinho','Cart','Carrito','Giỏ hàng'))+' <small>'+tt.n+' '+esc(tt.n===1?t4('pacote','pack','paquete','gói'):t4('pacotes','packs','paquetes','gói'))+'</small></h3>'+
+      ls.map(function(l){
+        var pr=br||!(l.p.usdNum>0)?formatBRL(precoBRL(l.p,l.q)):formatUSD(precoUSD(l.p,l.q));
+        var esco=(l.escolhas||[]).filter(Boolean).map(function(i){ var op=null; (l.p.slots||[]).forEach(function(s){ (s.opcoes||[]).forEach(function(o){ if(o.item===i) op=o; }); }); return op?lvPecaNome(op):i; }).join(', ');
+        var cdd=(typeof window.flCartaDoDeus==='function')?window.flCartaDoDeus(l.p):'';
+        return '<div class="cart-linha"><span>'+esc(nomeLinha(l))+(esco?'<small>'+esc(esco)+'</small>':'')+(cdd?'<small class="cart-carta">🃏 '+esc(t4('Inclui a carta ','Includes the card ','Incluye la carta ','Kèm lá bài ')+cdd)+'</small>':'')+'</span><b>'+esc(pr)+'</b>'+
+          '<button type="button" class="cart-tirar" data-cart-tirar="'+esc(l.p.id)+'" aria-label="'+esc(t4('Tirar do carrinho','Remove from cart','Quitar del carrito','Bỏ khỏi giỏ'))+'">×</button></div>';
+      }).join('')+
+      '<div class="cart-soma">'+[tt.souls?lvNum(tt.souls)+' Souls':'',tt.stars?lvNum(tt.stars)+' Stars':'',tt.tickets?lvNum(tt.tickets)+' Boost':'',tt.ur?lvNum(tt.ur)+' UR':'',tt.tkD?lvNum(tt.tkD)+' '+t4('Desafio','Challenge','Desafío','Thử Thách'):'',tt.tkS?lvNum(tt.tkS)+' '+t4('Sombrio','Shadow','Sombrío','Bóng Tối'):''].filter(Boolean).map(esc).join(' · ')+'</div>'+
+      (e?'<p class="cart-erro">'+esc(e)+'</p>':'')+
+      (!br&&!tt.usdOk?'<p class="cart-erro">'+esc(t4('Um pacote do carrinho sai só em reais (PIX ou cartão do Brasil).','A pack in the cart is only sold in reais (PIX or Brazilian card).','Un paquete del carrito solo se vende en reales (PIX o tarjeta de Brasil).','Một gói trong giỏ chỉ bán bằng real (PIX hoặc thẻ Brazil).'))+'</p>':'')+
+      '<button type="button" class="cart-esvaziar" id="cart-esvaziar">'+esc(t4('Esvaziar carrinho','Empty cart','Vaciar carrito','Xóa giỏ hàng'))+'</button>';
+    box.querySelectorAll('[data-cart-tirar]').forEach(function(b){ b.addEventListener('click',function(){ remover(b.dataset.cartTirar); }); });
+    var vz=document.getElementById('cart-esvaziar'); if(vz) vz.addEventListener('click',function(){ CAR=[]; gravar(); renderPacks(); updateSummary(); });
+  }
+  var _resumo=updateSummary;
+  updateSummary=function(){
+    _resumo(); desenhar();
+    if(!ligado()) return;
+    var t=totais();
+    var sb=document.getElementById('sum-br'); if(sb) sb.textContent=formatBRL(t.brl);
+    var su=document.getElementById('sum-usd'); if(su) su.textContent=t.usdOk?formatUSD(t.usd):'—';
+    var st=document.getElementById('pay-opt-stripe'); if(st) st.style.display=(!t.usdOk)?'none':'';
+    var pb=document.getElementById('paybtn');
+    if(pb&&STORE_ENABLED&&!pb.disabled) pb.textContent=t4('☥ Comprar carrinho','☥ Buy cart','☥ Comprar carrito','☥ Mua giỏ hàng')+' ('+t.n+')';
+    if(typeof window.flAtualizarPagamentos==='function') window.flAtualizarPagamentos();
+  };
+  var _form=formData;
+  formData=function(){
+    var d=_form(); if(!ligado()) return d;
+    d.pacote_id='cosm_carrinho'; d.quantidade=1; delete d.escolhas;
+    d.carrinho=linhas().map(function(l){ var x={pacote_id:l.p.id,quantidade:l.q}; if(l.p.slots&&l.p.slots.length) x.escolhas=l.escolhas.slice(); return x; });
+    return d;
+  };
+  var _validar=validate;
+  validate=function(d){
+    if(!ligado()) return _validar(d);
+    if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/i.test(d.codigo_jogo)){alert(t('Confira o Código do Jogador.','Check the Player Code.'));return false;}
+    if(!d.email||!d.email.includes('@')){alert(t('Informe um email válido.','Enter a valid email.'));return false;}
+    if(!d.nome){alert(t('Informe seu nome.','Enter your name.'));return false;}
+    if(!d.dispositivo){alert(t('Selecione o dispositivo.','Select your device.'));return false;}
+    if(!flExigirAceiteTermos())return false;
+    var tot=totais(), e=estouro(tot); if(e){ alert(e); return false; }
+    var lista=linhas().map(nomeLinha).join('\n');
+    return confirm(t4('Confirmar o carrinho para:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nTudo chega num código só. Só funciona nesse Código do Jogador, na versão 4.2 ou mais nova.',
+      'Confirm the cart for:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nEverything comes in one code. Only works with this Player Code, on version 4.2 or newer.',
+      'Confirmar el carrito para:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nTodo llega en un solo código. Solo funciona con este Código de Jugador, en la versión 4.2 o más nueva.',
+      'Xác nhận giỏ hàng cho:\n'+d.codigo_jogo+'\n\n'+lista+'\n\nTất cả trong một mã. Chỉ dùng được với Mã Người chơi này, trên phiên bản 4.2 trở lên.'));
+  };
+  var _pagar=pay;
+  pay=function(){
+    if(!ligado()) return _pagar.apply(this, arguments);
+    if(!STORE_ENABLED){alert(t('Em breve.','Coming soon.'));return;}
+    var d=formData(); if(!validate(d)) return;
+    var tot=totais();
+    localStorage.setItem('fl_pending_purchase',JSON.stringify({packId:'cosm_carrinho',brlNum:tot.brl,usdNum:tot.usd,quantidade:1}));
+    localStorage.setItem('fl_carrinho_pagando','1');
+    if(regionIsBR()){
+      _pending=d;
+      document.getElementById('pay-choice-desc').textContent=t4('Carrinho','Cart','Carrito','Giỏ hàng')+' · '+linhas().map(nomeLinha).join(' + ')+' · '+formatBRL(tot.brl);
+      document.getElementById('pay-choice-pix-price').textContent=formatBRL(tot.brl);
+      document.getElementById('pay-choice-card-price').textContent=formatBRL(tot.brl);
+      document.getElementById('pay-choice-overlay').style.display='flex';
+      return;
+    }
+    if(!tot.usdOk){ alert(t4('Um pacote do carrinho sai só em reais (PIX ou cartão do Brasil).','A pack in the cart is only sold in reais (PIX or Brazilian card).','Un paquete del carrito solo se vende en reales (PIX o tarjeta de Brasil).','Một gói trong giỏ chỉ bán bằng real (PIX hoặc thẻ Brazil).')); return; }
+    return stripePay(d);
+  };
+  /* Compra paga: o carrinho esvazia (PIX na hora; cartao e Stripe na volta). */
+  var _conferir=checkPix;
+  checkPix=async function(){
+    await _conferir();
+    var rb=document.getElementById('redeem-box');
+    if(rb&&rb.classList.contains('visible')&&localStorage.getItem('fl_carrinho_pagando')){ CAR=[]; gravar(); localStorage.removeItem('fl_carrinho_pagando'); renderPacks(); updateSummary(); }
+  };
+  if(window._flVoltouPago&&localStorage.getItem('fl_carrinho_pagando')){ CAR=[]; gravar(); localStorage.removeItem('fl_carrinho_pagando'); }
+  var add=document.getElementById('cart-add'); if(add) add.addEventListener('click',adicionar);
+  /* O botao guardava a funcao pay() da carga; chama sempre a atual (carrinho e cosmeticos). */
+  var pbt=document.getElementById('paybtn'); if(pbt) pbt.onclick=function(){ return pay(); };
+  window.flCarrinhoRedesenhar=function(){ updateSummary(); };
+  renderPacks(); updateSummary();
+})();
+</script>
+<script>
+/* ── BARRA DE CATEGORIAS (V4.2, 2026-12-20) ──
+   Fica logo abaixo do menu fixo do site (que muda de altura no celular): mede
+   onde ele termina e guarda em --lj-topo. Aba de categoria escondida = secao
+   sem pacote a venda. A aba da secao que esta' na tela fica marcada. */
+(function(){
+  var raiz=document.documentElement, barra=document.getElementById('lj-abas');
+  if(!barra) return;
+  function medir(){
+    var fundo=0;
+    ['nav','mobile-nav-bar'].forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      var cs=getComputedStyle(el); if(cs.display==='none'||cs.position!=='fixed') return;
+      var r=el.getBoundingClientRect(); if(r.height>0) fundo=Math.max(fundo, r.bottom);
+    });
+    raiz.style.setProperty('--lj-topo', Math.round(fundo||64)+'px');
+    raiz.style.setProperty('--lj-barra', Math.round(barra.offsetHeight||52)+'px');
+  }
+  function abas(){ return Array.prototype.slice.call(barra.querySelectorAll('.lj-aba[data-alvo]')); }
+  /* Itens a venda na secao: pacotes do Milenio, cards da vitrine e o avatar personalizado. */
+  function contar(s){ return s.querySelectorAll('.lv-pack[data-pack], .cv-grade > .cv-card').length + (s.querySelector('#av-card:not([hidden])')?1:0); }
+  var faixa=document.getElementById('lj-novidades');
+  window.ljSincronizarAbas=function(){
+    abas().forEach(function(a){
+      var s=document.getElementById(a.dataset.alvo); a.hidden=!s||s.hidden;
+      var n=a.hidden?0:contar(s), el=a.querySelector('.lj-aba-n');
+      if(el) el.textContent=n?String(n):'';
+      a.title=n?n+' '+(n===1?t4('item à venda','item for sale','artículo a la venta','vật phẩm đang bán'):t4('itens à venda','items for sale','artículos a la venta','vật phẩm đang bán')):'';
+    });
+    if(faixa){
+      var algum=false;
+      Array.prototype.forEach.call(faixa.querySelectorAll('[data-alvo]'), function(b){ var s=document.getElementById(b.dataset.alvo); b.hidden=!s||s.hidden; if(!b.hidden) algum=true; });
+      faixa.hidden=!(ljNovidadesAtivas()&&algum);
+    }
+    barra.setAttribute('aria-label', t4('Categorias da loja','Shop categories','Categorías de la tienda','Danh mục cửa hàng'));
+    medir(); marcar();
+  };
+  /* Marca a ultima secao visivel cujo topo ja passou da barra. */
+  var pendente=false;
+  function marcar(){
+    pendente=false;
+    var linha=barra.getBoundingClientRect().bottom+40, atual=null;
+    abas().forEach(function(a){
+      if(a.hidden) return; var s=document.getElementById(a.dataset.alvo); if(!s) return;
+      if(s.getBoundingClientRect().top<=linha) atual=a;
+    });
+    if(!atual){ var vis=abas().filter(function(a){return !a.hidden;}); atual=vis[0]||null; }
+    abas().forEach(function(a){ if(a===atual) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    /* a aba marcada fica visivel na barra rolavel do celular */
+    if(atual){ var l=document.getElementById('lj-abas-lista'), ar=atual.getBoundingClientRect(), lr=l.getBoundingClientRect();
+      if(ar.left<lr.left||ar.right>lr.right) l.scrollLeft+=(ar.left-lr.left)-8; }
+  }
+  window.addEventListener('scroll', function(){ if(!pendente){ pendente=true; requestAnimationFrame(marcar); } }, {passive:true});
+  window.addEventListener('resize', function(){ medir(); marcar(); });
+  /* Clique na aba: foco vai para o titulo da secao (teclado e leitor de tela). */
+  function focarSecao(e){
+    var a=e.target.closest('[data-alvo]'); if(!a) return;
+    var s=document.getElementById(a.dataset.alvo);
+    var h=s&&Array.prototype.slice.call(s.querySelectorAll('h1,h2')).find(function(x){ return x.offsetParent!==null; });
+    if(h){ h.setAttribute('tabindex','-1'); setTimeout(function(){ h.focus({preventScroll:true}); }, 0); }
+  }
+  barra.addEventListener('click', focarSecao);
+  if(faixa) faixa.addEventListener('click', focarSecao);
+  var _redesenhar=flRedesenhar; flRedesenhar=function(){ _redesenhar(); window.ljSincronizarAbas(); };
+  medir(); window.ljSincronizarAbas();
+  window.addEventListener('load', medir);
+})();
+</script>
 </body>
 </html>
