@@ -3401,11 +3401,36 @@ function flExigirAceiteTermos() {
     if(!(cfg&&cfg.ativo&&avNum(cfg.brl)>0)) return;
     AV_CFG=cfg; render();
     var arte=document.getElementById('av-arte'), circ=document.getElementById('av-circ'), msg=document.getElementById('av-msg');
+    /* iPhone (Safari e Chrome, 2026-12-23): o arquivo escolhido na galeria as
+       vezes nao pode mais ser lido na hora do envio e o fetch cai ("Nao foi
+       possivel enviar"), e foto de camera passa de 5 MB. A imagem e' copiada e
+       reduzida AQUI, na escolha (lado maior ate' 1600 px; o servidor recorta
+       512x512), e o envio manda essa copia. */
+    var AV_BLOB=null, AV_NOME='avatar.png', AV_LADO=1600;
+    function avPronta(b,nome){ AV_BLOB=b; AV_NOME=nome; var u=URL.createObjectURL(b); circ.textContent=''; circ.style.backgroundImage='url("'+u+'")'; }
+    function avErro(txt){ AV_BLOB=null; msg.textContent=txt; msg.className='av-msg erro'; arte.value=''; circ.style.backgroundImage=''; }
     arte.addEventListener('change',function(){
-      var f=arte.files&&arte.files[0]; msg.textContent=''; msg.className='av-msg';
+      var f=arte.files&&arte.files[0]; msg.textContent=''; msg.className='av-msg'; AV_BLOB=null;
       if(!f){ circ.style.backgroundImage=''; return; }
-      if(f.size>5*1024*1024){ msg.textContent=t4('A imagem tem que ter até 5 MB.','The image must be up to 5 MB.','La imagen debe tener hasta 5 MB.','Ảnh tối đa 5 MB.'); msg.className='av-msg erro'; arte.value=''; return; }
-      var u=URL.createObjectURL(f); circ.textContent=''; circ.style.backgroundImage='url("'+u+'")';
+      var base=(f.name||'avatar').replace(/\.[^.]+$/,'')||'avatar';
+      var url=URL.createObjectURL(f), img=new Image();
+      img.onload=function(){
+        var w=img.naturalWidth, h=img.naturalHeight; URL.revokeObjectURL(url);
+        if(w<256||h<256){ avErro(t4('A imagem precisa ter pelo menos 256x256.','The image must be at least 256x256.','La imagen debe tener al menos 256x256.','Ảnh phải tối thiểu 256x256.')); return; }
+        var k=Math.min(1,AV_LADO/Math.max(w,h)), c=document.createElement('canvas');
+        c.width=Math.round(w*k); c.height=Math.round(h*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        var png=f.type==='image/png'||f.type==='image/webp';
+        c.toBlob(function(b){
+          if(b&&b.size<=5*1024*1024){ avPronta(b,base+(png?'.png':'.jpg')); return; }
+          c.toBlob(function(b2){
+            if(b2&&b2.size<=5*1024*1024) avPronta(b2,base+'.jpg');
+            else avErro(t4('A imagem tem que ter até 5 MB.','The image must be up to 5 MB.','La imagen debe tener hasta 5 MB.','Ảnh tối đa 5 MB.'));
+          },'image/jpeg',0.85);
+        },png?'image/png':'image/jpeg',0.92);
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); avErro(t4('Não consegui abrir essa imagem. Use PNG ou JPG.','Could not open this image. Use PNG or JPG.','No pude abrir esta imagen. Usa PNG o JPG.','Không mở được ảnh này. Dùng PNG hoặc JPG.')); };
+      img.src=url;
     });
     document.getElementById('av-form').addEventListener('submit',function(e){
       e.preventDefault();
@@ -3413,17 +3438,19 @@ function flExigirAceiteTermos() {
       var erro='';
       if(!/^FL-PLAYER(?:PC|AND|MAC|LNX|IOS)?(?:-[0-9A-F]{4}){3,4}$/.test(cod)) erro=t('Confira o Código do Jogador.','Check the Player Code.');
       else if(!em||em.indexOf('@')<0) erro=t('Informe um email válido.','Enter a valid email.');
-      else if(!(arte.files&&arte.files[0])) erro=t4('Escolha uma imagem.','Choose an image.','Elige una imagen.','Chọn một ảnh.');
+      else if(!AV_BLOB) erro=t4('Escolha uma imagem.','Choose an image.','Elige una imagen.','Chọn một ảnh.');
       else if(!document.getElementById('av-aceite').checked) erro=t4('Aceite as regras do avatar.','Accept the avatar rules.','Acepta las reglas del avatar.','Hãy đồng ý quy định avatar.');
       if(erro){ msg.textContent=erro; msg.className='av-msg erro'; return; }
-      var fd=new FormData(); fd.append('codigo_jogo',cod); fd.append('email',em); fd.append('arte',arte.files[0]); fd.append('aceite','1');
+      var fd=new FormData(); fd.append('codigo_jogo',cod); fd.append('email',em); fd.append('arte',AV_BLOB,AV_NOME); fd.append('aceite','1');
       fd.append('idioma',langAtual()); fd.append('nome',(document.getElementById('nome')||{}).value||'');
       var b=document.getElementById('av-enviar'); b.disabled=true; msg.className='av-msg'; msg.textContent=t4('Enviando...','Sending...','Enviando...','Đang gửi...');
-      fetch('/pagar/avatar_personalizado.php',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(d){
+      fetch('/pagar/avatar_personalizado.php',{method:'POST',body:fd}).then(function(r){
+        return r.text().then(function(tx){ try{ return JSON.parse(tx); }catch(e){ return {ok:false, erro:t4('O servidor não respondeu direito (código ','The server did not answer properly (code ','El servidor no respondió bien (código ','Máy chủ phản hồi lỗi (mã ')+r.status+'). '+t4('Tente de novo.','Try again.','Inténtalo de nuevo.','Thử lại.')}; } });
+      }).then(function(d){
         b.disabled=false;
-        if(d&&d.ok){ msg.className='av-msg ok'; msg.textContent=t4('Recebido! A equipe vai analisar e você recebe a resposta por e-mail.','Received! The team will review it and you will get the answer by email.','¡Recibido! El equipo lo revisará y recibirás la respuesta por correo.','Đã nhận! Đội ngũ sẽ duyệt và bạn nhận phản hồi qua email.'); document.getElementById('av-form').reset(); }
+        if(d&&d.ok){ msg.className='av-msg ok'; msg.textContent=t4('Recebido! A equipe vai analisar e você recebe a resposta por e-mail.','Received! The team will review it and you will get the answer by email.','¡Recibido! El equipo lo revisará y recibirás la respuesta por correo.','Đã nhận! Đội ngũ sẽ duyệt và bạn nhận phản hồi qua email.'); document.getElementById('av-form').reset(); AV_BLOB=null; circ.style.backgroundImage=''; }
         else { msg.className='av-msg erro'; msg.textContent=(d&&d.erro)||t('Não foi possível enviar.','Could not send.'); }
-      }).catch(function(){ b.disabled=false; msg.className='av-msg erro'; msg.textContent=t('Não foi possível enviar.','Could not send.'); });
+      }).catch(function(){ b.disabled=false; msg.className='av-msg erro'; msg.textContent=t4('Não foi possível enviar: a conexão caiu. Tente de novo.','Could not send: the connection dropped. Try again.','No se pudo enviar: se cayó la conexión. Inténtalo de nuevo.','Không gửi được: mất kết nối. Thử lại.'); });
     });
   }
   /* Link do e-mail (loja.html?avatar=<token>): o avatar aprovado entra como pacote. */
