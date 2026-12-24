@@ -1303,17 +1303,20 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
   .offer-bar-close{ grid-area:x; }
 }
 @media (max-width:560px){
-  .offer-bar{ column-gap:11px; padding:9px 12px calc(9px + env(safe-area-inset-bottom, 0px)); }
-  .offer-bar-t{ font-size:15px; }
+  /* Celular (2026-12-24): duas linhas que cabem em 360 px nos 4 idiomas, com e
+     sem o preco riscado. Em cima o nome, o link de ativar e o X (44 px);
+     embaixo o preco e o botao (44 px). Mesmo desenho de js/site-oferta.js. */
+  .offer-bar{
+    grid-template-columns:auto minmax(0,1fr) 44px; grid-template-areas:"t d x" "p b b";
+    justify-content:stretch; column-gap:10px; row-gap:2px;
+    padding:4px 4px calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
+  }
+  .offer-bar-t{ font-size:16px; align-self:center; }
+  .offer-bar-dev{ align-self:center; justify-self:end; text-align:right; white-space:normal; min-width:0; }
   .offer-bar-dev-a{ font-size:11.5px; }
-  .offer-bar-price{ font-size:21px; }
-  .offer-bar-btn{ font-size:14px; padding:10px 15px; letter-spacing:1px; }
-}
-@media (max-width:400px){
-  /* celular pequeno (360 px): em espanhol e vietnamita o link passava da borda */
-  .offer-bar{ column-gap:8px; padding-left:10px; padding-right:10px; }
-  .offer-bar-dev-a{ font-size:11px; }
-  .offer-bar-btn{ padding:10px 12px; }
+  .offer-bar-price{ font-size:22px; align-self:center; }
+  .offer-bar-btn{ justify-self:end; align-self:center; min-height:44px; font-size:15px; padding:0 16px; margin-right:8px; letter-spacing:1px; }
+  .offer-bar-close{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; padding:0; font-size:18px; }
 }
 @media (prefers-reduced-motion: reduce){
   .offer-bar{ transition:none; }

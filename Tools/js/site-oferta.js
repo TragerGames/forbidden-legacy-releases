@@ -73,16 +73,21 @@
     '.fl-oferta-link:focus-visible,.fl-oferta-bt:focus-visible{outline:2px solid rgba(233,185,73,.6);outline-offset:3px;border-radius:8px}',
     '.fl-oferta-x{background:none;border:0;color:#6f6a62;font-size:19px;cursor:pointer;padding:4px 6px;line-height:1;border-radius:8px}',
     '.fl-oferta-x:hover{color:#bcb6aa}',
-    'body.fl-oferta-on{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important}',
+    'body.fl-oferta-on{padding-bottom:var(--fl-oferta-h,calc(70px + env(safe-area-inset-bottom,0px))) !important}',
     '@media (max-width:820px){.fl-oferta{gap:14px}.fl-oferta-link{padding-left:14px}.fl-oferta-q{display:none}}',
     '@media (max-width:919px){.fl-oferta-sup{display:none}}',
     '@media (max-width:720px){.fl-oferta{display:grid;grid-template-columns:auto auto auto auto;grid-template-areas:"t p b x" "d p b x";justify-content:center;align-items:center;column-gap:16px;row-gap:1px}',
     '  .fl-oferta-txt{display:contents}.fl-oferta-t{grid-area:t;align-self:end}.fl-oferta-s{display:none}',
     '  .fl-oferta-link{grid-area:d;align-self:start;padding-left:0;border-left:0}.fl-oferta-a{font-size:12px}',
     '  .fl-oferta-preco{grid-area:p}.fl-oferta-bt{grid-area:b}.fl-oferta-x{grid-area:x}}',
-    '@media (max-width:560px){.fl-oferta{column-gap:11px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}.fl-oferta-t{font-size:14.5px}',
-    '  .fl-oferta-a{font-size:11.5px}.fl-oferta-preco{font-size:19px}.fl-oferta-bt{font-size:13.5px;padding:10px 14px}}',
-    '@media (max-width:400px){.fl-oferta{column-gap:8px;padding-left:10px;padding-right:10px}.fl-oferta-a{font-size:11px}.fl-oferta-bt{padding:10px 11px}}',
+    /* Celular (2026-12-24): duas linhas que cabem em 360 px nos 4 idiomas, com e sem o preco riscado.
+       Em cima o nome, o link de ativar e o X (44 px); embaixo o preco e o botao (44 px). */
+    '@media (max-width:560px){.fl-oferta{grid-template-columns:auto minmax(0,1fr) 44px;grid-template-areas:"t d x" "p b b";justify-content:stretch;column-gap:10px;row-gap:2px;',
+    '  padding:4px 4px calc(10px + env(safe-area-inset-bottom,0px)) 12px}',
+    '  .fl-oferta-t{font-size:15px;align-self:center}.fl-oferta-link{align-self:center;justify-self:end;text-align:right;white-space:normal;min-width:0}',
+    '  .fl-oferta-a{font-size:11.5px}.fl-oferta-preco{font-size:20px;align-self:center}',
+    '  .fl-oferta-bt{justify-self:end;align-self:center;min-height:44px;font-size:14px;padding:0 16px;margin-right:8px}',
+    '  .fl-oferta-x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;font-size:18px}}',
     '@media (prefers-reduced-motion:reduce){.fl-oferta{transition:none}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -115,7 +120,11 @@
 
   function mostrar(sim) {
     barra.classList.toggle('show', sim);
-    if (document.body) document.body.classList.toggle('fl-oferta-on', sim);
+    if (document.body) {
+      document.body.classList.toggle('fl-oferta-on', sim);
+      /* a folga do rodape acompanha a altura real da barra (no celular ela tem 2 linhas) */
+      if (sim && barra.offsetHeight) document.body.style.setProperty('--fl-oferta-h', barra.offsetHeight + 'px');
+    }
   }
   barra.querySelector('.fl-oferta-x').addEventListener('click', function () {
     mostrar(false);
