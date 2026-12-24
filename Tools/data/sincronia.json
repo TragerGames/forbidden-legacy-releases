@@ -1,6 +1,7 @@
 {
  "gerado_por": "Tools/sincronizar_site.py (repo do jogo)",
- "jogo_commit": "0cccfc2e",
+ "jogo_commit": "55c258be",
+ "gerado_em": "2026-12-24 17:32:57.285248",
  "arquivos": {
   "card_ids.json": {
    "fontes": "4972927d2dde7215b57f",
@@ -23,7 +24,7 @@
    "sha256": "567b9e6dde0f92b82b24400ee4a40d5fd7d41ab2713c19052807c163437b68cb"
   },
   "fusoes.json": {
-   "fontes": "b65d07050c490a1d8d76",
+   "fontes": "aaa6c9b86b97627d23ab",
    "sha256": "fca2e0d9f5a0f219a6f52c892a54913acd2207a4c3c9c9bd7ddf1dfe49d5e80d"
   },
   "pvp_formato": "13938e12a463fbd8c87a"
