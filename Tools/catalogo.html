@@ -51,10 +51,19 @@
   --border:     rgba(233,185,73,.13);
   --text-muted: #8b867d;
   --text-body:  #8b867d;
+  /* compat */
+  --ouro:#e9b949; --ouro-brt:#e8b840; --ouro-soft:#ffe4a0; --ouro-esc:#b8862a;
+  --painel:#0d0b0e; --painel2:#120e12; --texto:#bcb6aa; --texto-dim:#8b867d;
+  --linha:rgba(233,185,73,.1); --verde:#5fd081; --azul:#77b9ff; --roxo:#ba76e8; --cobre:#d87030;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', 'Segoe UI', sans-serif; background: var(--dark); color: var(--text-body); min-height:100vh; overflow-x:hidden; }
-a { text-decoration: none; color: inherit; }
+body { font-family:'Inter','Segoe UI',Arial,sans-serif; background:var(--dark); color:var(--text-body); min-height:100vh; overflow-x:hidden; }
+body::before {
+  content:""; position:fixed; inset:0; z-index:-2;
+  background: radial-gradient(ellipse at 50% 0,rgba(233,185,73,.12),transparent 48%),
+              linear-gradient(180deg,#050508 0,var(--dark) 58%,#010104 100%);
+}
+a { color:inherit; text-decoration:none; }
 
 /* ── NAV ── */
 nav {
@@ -73,7 +82,7 @@ nav.scrolled { background: rgba(9,8,10,.97); border-bottom-color: var(--border);
   font-size: 18px; letter-spacing: 3px; color: var(--gold);
   text-shadow: 0 0 16px rgba(233,185,73,.4);
 }
-.nav-links { display: flex; gap: 20px; align-items: center; }
+.nav-links { display: flex; gap: 22px; align-items: center; }
 .nav-links a { font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; transition: color .2s; }
 .nav-links a:hover { color: var(--gold); }
 .nav-links a.active { color: var(--gold-light); }
@@ -82,178 +91,6 @@ nav.scrolled { background: rgba(9,8,10,.97); border-bottom-color: var(--border);
   color: var(--dark); background: var(--gold); padding: 7px 20px; border-radius: 2px; transition: background .2s;
 }
 .nav-cta:hover { background: var(--gold-light); }
-
-/* ── HERO ── */
-.page-hero {
-  padding: 120px 20px 48px; text-align: center;
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(to bottom, rgba(9,8,10,0) 40%, var(--dark) 100%),
-              radial-gradient(ellipse at 50% 30%, rgba(233,185,73,.10) 0%, transparent 70%);
-  position: relative;
-}
-.page-hero::before {
-  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:1px; height:80px;
-  background:linear-gradient(180deg,transparent,rgba(233,185,73,.25),transparent);
-}
-.page-hero-label { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:16px; }
-.page-hero-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(36px,6vw,72px); color: var(--gold); letter-spacing:2px;
-  text-shadow: 0 0 40px rgba(233,185,73,.3); margin-bottom:8px;
-}
-.page-hero-sub { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:24px; }
-.page-hero-desc { max-width:620px; margin:0 auto; font-size:15px; line-height:1.8; color:var(--text-muted); }
-
-/* ── CONTEÚDO ── */
-.page-content { max-width:1280px; margin:0 auto; padding:36px 20px 80px; }
-
-/* ── TOOLBAR ── */
-.cat-toolbar {
-  position: sticky; top: 62px; z-index: 90;
-  background: rgba(9,8,10,.96); backdrop-filter: blur(6px);
-  border: 1px solid var(--border); border-radius: 6px;
-  padding: 16px 18px; margin-bottom: 40px;
-}
-.cat-search {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--dark2); border: 1px solid var(--border); border-radius: 4px;
-  padding: 10px 14px; margin-bottom: 14px;
-}
-.cat-search input {
-  flex: 1; background: transparent; border: none; outline: none;
-  color: var(--text-body); font-size: 14px; font-family: 'Inter', sans-serif;
-}
-.cat-search input::placeholder { color: var(--text-muted); }
-.cat-search-icon { color: var(--gold-dim); font-size: 15px; }
-.cat-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-.cat-filter-row:last-child { margin-bottom: 0; }
-.cat-filter-label {
-  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-dim);
-  margin-right: 4px; flex-shrink: 0;
-}
-.cat-chip {
-  border: 1px solid var(--border); background: var(--dark2); color: var(--text-muted);
-  font-size: 11px; letter-spacing: .5px; padding: 6px 13px; border-radius: 20px; cursor: pointer;
-  transition: all .15s; font-family: 'Inter', sans-serif; white-space: nowrap;
-}
-.cat-chip:hover { border-color: rgba(255,255,255,0.175); color: var(--text-body); }
-.cat-chip.active { background: rgba(233,185,73,.14); border-color: var(--gold); color: var(--gold-light); }
-.cat-chip-icon { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px 5px 8px; }
-.cat-chip-icon img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
-.cat-chip-icon.cat-chip-rarity img { width: 28px; height: 14px; object-fit: contain; }
-/* So icone, sem nome do lado — usada no filtro de Raça pra caber mais botoes
-   na tela (title="" cobre a identificacao via tooltip no hover/toque longo). */
-.cat-chip-icon-only { padding: 6px 10px; }
-.cat-chip-icon-only img { width: 22px; height: 22px; }
-.cat-count { font-size: 11px; color: var(--text-muted); margin-left: auto; white-space: nowrap; }
-
-/* ── GRID ── */
-.cat-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 34px 16px;
-}
-.cat-card {
-  cursor: pointer; text-align: center; transition: transform .15s;
-}
-.cat-card:hover { transform: translateY(-3px); }
-.cat-card-img-wrap { position: relative; }
-.cat-card img {
-  width: 100%; aspect-ratio: 110/160; object-fit: cover; border-radius: 4px; display: block;
-  border: 2px solid rgba(255,255,255,.08); background: #050408;
-}
-.cat-card.r-N img  { border-color: rgba(153,153,153,.5); }
-.cat-card.r-R img  { border-color: rgba(136,170,221,.6); }
-.cat-card.r-SR img { border-color: rgba(255,154,60,.65); }
-.cat-card.r-UR img { border-color: rgba(210,123,255,.8); }
-/* Etiqueta de raridade — FORA da carta, encostada por cima da borda superior
-   (igual carta_deck_builder.gd: offset_top negativo, bottom no 0 — o selo fica
-   inteiro acima do card, com a base tocando a borda de cima).
-   Seletor com 2 classes de proposito, pra especificidade vencer ".cat-card img"
-   (senao aquela regra generica de width:100% prevalece e o selo cobre a carta inteira).
-   IMPORTANTE: ".cat-card img" tambem seta background/border/border-radius (pensados
-   pra arte da carta) — como especificidade e por PROPRIEDADE, nao por regra inteira,
-   preciso zerar essas 3 propriedades aqui, senao a etiqueta ganha uma "caixa" escura
-   com borda em volta (era exatamente isso que estava acontecendo). */
-.cat-card-img-wrap .cat-card-rarity-badge {
-  position: absolute; bottom: 100%; right: 4%; margin-bottom: 3px; width: 22%; aspect-ratio: 30/16;
-  object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
-  background: transparent; border: none; border-radius: 0;
-}
-.cat-card-name { font-size: 10px; color: var(--text-muted); margin-top: 4px; line-height: 1.3; }
-.cat-card-stats { font-size: 9px; color: var(--gold-dim); margin-top: 1px; font-weight: 600; }
-.cat-card-icons { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; }
-.cat-card-icons img { width: 26px; height: 26px; object-fit: contain; }
-.cat-empty { grid-column: 1/-1; text-align: center; padding: 40px 0; font-size: 13px; color: var(--text-muted); }
-.cat-load-more {
-  display: block; margin: 22px auto 0; padding: 10px 26px;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--gold-dim); color: var(--gold-light);
-  font-size: 12px; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; cursor: pointer;
-  font-family: 'Inter', sans-serif; transition: background .2s, border-color .2s;
-}
-.cat-load-more:hover { background: rgba(233,185,73,.16); border-color: var(--gold); }
-
-/* ── MODAL DE CARTA ── */
-.cat-modal-overlay {
-  display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.88);
-  align-items: center; justify-content: center; padding: 20px;
-}
-.cat-modal-overlay.open { display: flex; }
-.cat-modal {
-  background: var(--dark2); border: 1px solid var(--gold-dim); border-radius: 8px;
-  max-width: 560px; width: 100%; max-height: 88vh;
-  overflow-y: auto; overflow-x: hidden;
-  padding: 26px; position: relative;
-  display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 22px;
-}
-.cat-modal-close {
-  position: absolute; top: 10px; right: 14px; background: none; border: none;
-  color: var(--text-muted); font-size: 20px; cursor: pointer; line-height: 1;
-}
-.cat-modal-close:hover { color: var(--gold); }
-.cat-modal-img-wrap { position: relative; }
-.cat-modal-img {
-  width: 100%; aspect-ratio: 110/160; object-fit: cover; border-radius: 6px;
-  border: 2px solid var(--gold-dim); background: #050408; display: block;
-}
-.cat-modal-rarity-badge {
-  position: absolute; bottom: 100%; right: 4%; margin-bottom: 4px; width: 22%; aspect-ratio: 30/16;
-  object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,.7));
-}
-/* Alternar entre a arte normal e a Full Art. O modal SEMPRE abre na versao
-   normal — a Full Art e uma recompensa do jogo, nao a face padrao da carta. */
-.cat-modal-versao {
-  display: none; width: 100%; margin-top: 8px; gap: 6px;
-  background: rgba(0,0,0,.35); border: 1px solid var(--gold-dim);
-  border-radius: 6px; padding: 3px;
-}
-.cat-modal-versao.on { display: flex; flex-wrap: wrap; }
-.cat-modal-versao button {
-  flex: 1 1 45%; background: none; border: none; cursor: pointer;
-  font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .4px;
-  color: #9a9a9a; padding: 6px 4px; border-radius: 4px; transition: all .15s;
-}
-.cat-modal-versao button:hover { color: #e8e8e8; }
-.cat-modal-versao button.active {
-  background: linear-gradient(180deg, rgba(224,170,24,.22), rgba(200,150,10,.12));
-  color: var(--gold-light); box-shadow: inset 0 0 0 1px rgba(224,170,24,.35);
-}
-.cat-modal-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold-light); letter-spacing: 1px; line-height: 1.15; margin-bottom: 4px; }
-.cat-modal-rarity { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 3px 10px; border-radius: 3px; margin-bottom: 12px; }
-.cat-modal-rarity.r-N  { color: #999;    background: rgba(153,153,153,.12); }
-.cat-modal-rarity.r-R  { color: #6fa8ff; background: rgba(111,168,255,.12); }
-.cat-modal-rarity.r-SR { color: #ff9a3c; background: rgba(255,154,60,.12); }
-.cat-modal-rarity.r-UR { color: #d27bff; background: rgba(210,123,255,.14); }
-.cat-modal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-bottom: 14px; }
-.cat-modal-fact-label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-dim); }
-.cat-modal-fact-value { font-size: 13px; color: var(--text-body); display: flex; align-items: center; gap: 6px; }
-.cat-modal-fact-value img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
-.cat-modal-desc { font-size: 12px; line-height: 1.7; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px; white-space: pre-line; }
-@media(max-width:520px) {
-  .cat-modal { grid-template-columns: minmax(0, 1fr); }
-  .cat-modal-img-wrap { max-width: 160px; margin: 0 auto; }
-  /* alvo de toque maior no celular — 27px de altura era apertado pro dedo */
-  .cat-modal-versao button { padding: 10px 4px; font-size: 12px; }
-}
 
 /* ── LANG ── */
 /* ── IDIOMAS ──────────────────────────────────────────────────────────
@@ -319,8 +156,6 @@ html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !im
   .lang-pick-btn .lang-nome { display: none; }   /* na nav estreita fica só a bandeira */
   .lang-menu { right: 0; }
 }
-
-/* ── LANG BUTTONS ── */
 .topbar-right { display:flex; gap:8px; align-items:center; }
 .lang-btn {
   background:transparent; border:1px solid var(--gold-dim); color:var(--text-muted);
@@ -328,6 +163,129 @@ html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !im
   transition:all .2s; font-family:'Inter',sans-serif;
 }
 .lang-btn.active { border-color:var(--gold); color:var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  max-width:1180px; margin:0 auto;
+  padding:110px 22px 42px;
+  display:grid; grid-template-columns:1fr 400px; gap:42px; align-items:center;
+}
+.eyebrow { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(42px,7vw,76px); line-height:.95;
+  color:var(--gold-light); letter-spacing:2px; margin-bottom:18px;
+}
+.hero-desc { font-size:16px; line-height:1.8; color:var(--text-body); max-width:700px; margin-bottom:20px; }
+.hero-note {
+  border:1px solid var(--border); background:rgba(13,11,14,.82);
+  padding:14px 16px; color:var(--text-muted); font-size:13px; line-height:1.6; max-width:720px;
+}
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+.hero-btn {
+  display:inline-flex; align-items:center; justify-content:center; min-height:40px;
+  padding:0 16px; border:1px solid var(--gold); color:var(--gold-light);
+  background:rgba(255,255,255,0.04); font-size:12px; text-transform:uppercase; letter-spacing:1.5px;
+  transition: background .2s, border-color .2s;
+}
+.hero-btn:hover { background:rgba(233,185,73,.14); }
+.hero-btn.secondary { border-color:var(--border); color:var(--text-body); background:rgba(13,11,14,.82); }
+.hero-btn.secondary:hover { border-color:rgba(255,255,255,0.14); }
+.hero-panel {
+  border:1px solid rgba(255,255,255,0.14); background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(3,3,6,.98));
+  padding:22px; box-shadow:0 28px 70px rgba(0,0,0,.42); position:relative; overflow:hidden;
+}
+.hero-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.35),transparent);
+}
+.hero-panel-title { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); margin-bottom:16px; }
+.hero-stat {
+  display:flex; align-items:baseline; justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.06); padding:13px 0;
+}
+.hero-stat strong { font-size:30px; color:var(--gold-light); font-weight:700; }
+.hero-stat span { color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; text-align:right; }
+
+/* ── PAGE CONTENT ── */
+.page { max-width:1180px; margin:0 auto; padding:26px 22px 82px; }
+.quick-nav { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 26px; }
+.quick-nav a {
+  min-height:36px; display:inline-flex; align-items:center; padding:0 13px;
+  border:1px solid var(--border); background:rgba(13,11,14,.88);
+  font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted);
+  transition: color .2s, border-color .2s;
+}
+.quick-nav a:hover { color:var(--gold-light); border-color:rgba(255,255,255,0.14); }
+.section-head { display:flex; justify-content:space-between; gap:22px; align-items:flex-end; margin:48px 0 18px; }
+.section-title {
+  font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold-light); line-height:1.1; letter-spacing:1px;
+}
+.section-copy { font-size:14px; line-height:1.7; color:var(--text-muted); max-width:760px; margin-top:8px; }
+.cat-count {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:var(--text-muted);
+  border:1px solid var(--border); padding:7px 10px; background:rgba(13,11,14,.75); white-space:nowrap;
+}
+
+/* ── INFO GRID ── */
+.info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:36px; }
+.info-card {
+  border:1px solid var(--border); background:rgba(13,11,14,.84);
+  padding:20px; position:relative; overflow:hidden;
+}
+.info-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.info-title { font-size:12px; text-transform:uppercase; letter-spacing:1.4px; color:var(--gold-light); font-weight:700; margin-bottom:8px; }
+.info-card p { font-size:13px; line-height:1.65; color:var(--text-muted); }
+
+/* ── ACHIEVEMENT GRID ── */
+.achievement-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.ach-card {
+  background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(9,8,11,.98));
+  border:1px solid rgba(255,255,255,0.1); padding:18px;
+  position:relative; overflow:hidden; min-height:238px;
+  transition: border-color .2s;
+}
+.ach-card:hover { border-color:rgba(255,255,255,0.175); }
+.ach-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--cat-color,var(--gold)),transparent);
+}
+.ach-top { display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; }
+.ach-icon {
+  width:44px; height:44px; display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,0.15); background:var(--dark);
+  color:var(--gold-light); font-size:22px; flex:0 0 auto;
+}
+.ach-title { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--gold-light); line-height:1.2; margin-bottom:4px; letter-spacing:.5px; }
+.ach-category { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--cat-color,var(--gold)); font-weight:700; }
+.ach-desc { font-size:13px; line-height:1.65; color:var(--text-body); margin-bottom:14px; }
+.ach-detail { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; }
+.detail-box { border:1px solid var(--border); background:rgba(5,4,7,.42); padding:10px; }
+.detail-label { font-size:10px; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-bottom:5px; }
+.detail-value { font-size:13px; line-height:1.45; color:var(--text-body); }
+.reward { color:#92e28f; font-weight:700; }
+.cat-duels { --cat-color:var(--cobre); }
+.cat-story { --cat-color:var(--roxo); }
+.cat-collection { --cat-color:var(--azul); }
+.cat-combat { --cat-color:var(--gold-light); }
+
+/* ── TICKETS ── */
+.tickets {
+  margin-top:36px; border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.025); padding:24px;
+  display:grid; grid-template-columns:220px 1fr; gap:22px; align-items:center;
+  position:relative; overflow:hidden;
+}
+.tickets::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.4),transparent);
+}
+.ticket-number { font-family:'Bebas Neue',sans-serif; font-size:48px; line-height:1; color:var(--gold-light); }
+.ticket-label { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); }
+.tickets p { font-size:14px; line-height:1.75; color:var(--text-body); }
 
 /* ── FOOTER ── */
 footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
@@ -340,10 +298,30 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
 .footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 .footer-bottom span { font-size:11px; color:#5f5b55; }
 
+@media(max-width:940px){
+  .hero { grid-template-columns:1fr; }
+  .hero-panel { max-width:520px; }
+  .achievement-grid { grid-template-columns:1fr; }
+  .info-grid { grid-template-columns:1fr; }
+  .tickets { grid-template-columns:1fr; }
+}
+@media(max-width:700px){
+  nav { padding:12px 20px; }
+  .nav-links { display:none; }
+  .hero { padding-top:80px; }
+  .hero h1 { font-size:40px; }
+  .section-head { align-items:flex-start; flex-direction:column; }
+  .ach-detail { grid-template-columns:1fr; }
+  footer { padding:32px 20px; }
+}
+
 /* ── STARS ── */
-.stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.stars {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
 .stars::before, .stars::after {
-  content: ''; position: absolute; inset: 0;
+  content: '';
+  position: absolute; inset: 0;
   background-image:
     radial-gradient(1px 1px at 12% 18%, rgba(233,185,73,.7) 0%, transparent 100%),
     radial-gradient(1px 1px at 28% 55%, rgba(233,185,73,.4) 0%, transparent 100%),
@@ -418,20 +396,7 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
   nav#nav { padding: 12px 20px; }
   .nav-links, nav#nav .nav-cta { display: none !important; }
   .mobile-nav-bar { display: flex; }
-  .page-hero { padding-top: 96px; }
-  .cat-toolbar { top: 0; }
-  .cat-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
-  footer { padding: 32px 20px; }
-
-  /* Filtro em faixa horizontal rolavel — sem isso, RAÇA (22 botoes) sozinha
-     ja empurra a grade de cartas pra fora da tela no celular. */
-  .cat-filter-row {
-    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; padding-bottom: 2px; margin-bottom: 8px;
-  }
-  .cat-filter-row::-webkit-scrollbar { display: none; }
-  .cat-filter-label { position: sticky; left: 0; background: var(--dark); padding-right: 6px; z-index: 1; }
-  .cat-count { margin-left: 10px; }
+  .page-hero, .hero { padding-top: 96px; }
 }
 /* -- Barra do topo: menus agrupados (2026-09-23) -----------------
    Antes eram 12 links soltos e a barra precisava de ~1500px: em tela de
@@ -469,11 +434,21 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 @media(max-width:1000px){
   .nav-links,nav#nav .nav-cta,.discord-nav-badge{display:none!important}
   .mobile-nav-bar{display:flex}
-  .page-hero { padding-top: 96px; }
+  .page-hero, .hero { padding-top: 96px; }
 }
 
 
 
+
+
+
+/* ── Fixed nav clearance ── */
+body > nav#nav ~ * .quick-nav,
+.quick-nav { position: relative !important; top: auto !important; }
+.page { padding-top: 0; }
+
+
+/* ── BILINGUAL SHOW/HIDE RULES ── */
 
 
 
@@ -484,17 +459,14 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
    no mobile — o desktop continua exatamente como estava. */
 @media (max-width:768px){
   html .nav-links a{font-size:11px}
-  html .page-hero-label{font-size:11px}
-  html .page-hero-sub{font-size:11px}
-  html .cat-filter-label{font-size:11px}
-  html .cat-chip{font-size:12px}
-  html .cat-count{font-size:12px}
-  html .cat-card-name{font-size:11px}
-  html .cat-card-stats{font-size:11px}
-  html .cat-modal-versao button{font-size:12px}
-  html .cat-modal-rarity{font-size:12px}
-  html .cat-modal-fact-label{font-size:11px}
   html .lang-btn{font-size:12px}
+  html .eyebrow{font-size:11px}
+  html .hero-panel-title{font-size:11px}
+  html .quick-nav a{font-size:12px}
+  html .cat-count{font-size:12px}
+  html .ach-category{font-size:11px}
+  html .detail-label{font-size:11px}
+  html .ticket-label{font-size:12px}
   html .footer-brand p{font-size:12px}
   html .footer-col h4{font-size:11px}
   html .footer-bottom span{font-size:12px}
@@ -502,144 +474,6 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
   html .mobile-discord-bar{font-size:12px}
   html .mobile-nav-links a{font-size:12px}
 }
-
-/* ═══ REFORMA VISUAL — padrao da Loja e do Championship ══════════════ */
-:root{
-  --mola:cubic-bezier(.34,1.56,.64,1); --suave:cubic-bezier(.4,0,.2,1);
-  --r-n:#a3a7b3; --r-r:#6fa8ff; --r-sr:#ff9a3c; --r-ur:#d27bff;
-}
-body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:radial-gradient(1200px 640px at 50% -10%, rgba(233,185,73,.10), transparent 62%)}
-.page-content{position:relative; z-index:1}
-
-/* barra de filtros */
-.cat-toolbar{border-radius:12px!important; backdrop-filter:blur(10px)}
-.cat-search{border-radius:8px!important; transition:border-color .25s, box-shadow .25s}
-.cat-search:focus-within{border-color:var(--gold)!important; box-shadow:0 0 0 3px rgba(233,185,73,.1)}
-.cat-chip{transition:all .18s!important}
-.cat-chip:hover{transform:translateY(-1px)}
-.cat-chip.active[data-filter-rar="N"]{border-color:var(--r-n);color:var(--r-n);background:rgba(140,140,140,.12)}
-.cat-chip.active[data-filter-rar="R"]{border-color:var(--r-r);color:var(--r-r);background:rgba(136,170,221,.12)}
-.cat-chip.active[data-filter-rar="SR"]{border-color:var(--r-sr);color:var(--r-sr);background:rgba(255,154,60,.12)}
-.cat-chip.active[data-filter-rar="UR"]{border-color:var(--r-ur);color:var(--r-ur);background:rgba(210,123,255,.14)}
-
-/* cartas da grade */
-.cat-card{
-  position:relative; background:none; border:none; padding:0;
-  opacity:0; transform:translateY(12px);
-  animation:catSobe .42s var(--suave) forwards; animation-delay:var(--atraso,0s);
-}
-@keyframes catSobe{to{opacity:1; transform:none}}
-.cat-card:hover{transform:none}          /* a elevacao passa para o wrapper */
-.cat-card-img-wrap{
-  border-radius:8px;
-  transition:transform .34s var(--mola), box-shadow .34s var(--suave);
-}
-.cat-card img{
-  /* height:auto e obrigatorio: o <img> nao tem atributo de altura aqui, mas
-     a regra antiga tambem nao garantia — sem isto o aspect-ratio pode ser
-     ignorado e a carta sai quase quadrada. */
-  height:auto!important; border-radius:8px;
-}
-.cat-card:hover .cat-card-img-wrap{transform:translateY(-7px) scale(1.03)}
-.cat-card.r-N:hover  .cat-card-img-wrap{box-shadow:0 12px 28px rgba(140,140,140,.22)}
-.cat-card.r-R:hover  .cat-card-img-wrap{box-shadow:0 12px 28px rgba(136,170,221,.3)}
-.cat-card.r-SR:hover .cat-card-img-wrap{box-shadow:0 12px 30px rgba(255,154,60,.32)}
-.cat-card.r-UR:hover .cat-card-img-wrap{box-shadow:0 14px 32px rgba(210,123,255,.36)}
-.cat-card-name mark{background:rgba(232,184,64,.24); color:var(--gold-light); border-radius:2px; padding:0 1px}
-
-/* selos no canto da carta */
-.cat-selos{position:absolute; top:6px; left:6px; z-index:2; display:flex;
-  flex-direction:column; gap:3px; align-items:flex-start; pointer-events:none}
-.cat-selo{font-size:7.5px; font-weight:700; letter-spacing:.7px; text-transform:uppercase;
-  padding:2px 6px; border-radius:3px; background:rgba(6,3,10,.9); border:1px solid}
-.cat-selo.exc{border-color:rgba(155,89,182,.55); color:#c9a3e8}
-.cat-selo.fa{border-color:rgba(232,184,64,.5); color:var(--gold-light)}
-.cat-selo.cu{border-color:rgba(90,180,150,.5); color:#9fd4bf}
-.cat-selo.alt{border-color:rgba(111,168,255,.55); color:#a9c8ff}
-
-/* modal */
-.cat-modal{
-  max-width:830px!important; border-radius:14px!important;
-  background:linear-gradient(178deg,var(--dark3),var(--dark2) 60%)!important;
-  animation:catEntra .32s var(--mola);
-}
-@keyframes catEntra{from{opacity:0; transform:translateY(18px) scale(.97)}to{opacity:1; transform:none}}
-.cat-modal-img{height:auto!important}
-.cat-modal-name{font-size:27px!important}
-
-/* ═══ ONDE CONSEGUIR ═════════════════════════════════════════════════ */
-.cat-stats{display:flex; justify-content:center; flex-wrap:wrap; margin:22px auto 0;
-  max-width:660px; border:1px solid var(--border); border-radius:12px; overflow:hidden}
-.cat-stat{flex:1; min-width:104px; padding:13px 10px; background:var(--dark2);
-  text-align:center; border-right:1px solid var(--border); position:relative}
-.cat-stat:last-child{border-right:none}
-.cat-stat-n{font-family:'Bebas Neue',sans-serif; font-size:25px; line-height:1;
-  color:var(--gold-light); font-variant-numeric:tabular-nums}
-.cat-stat[data-r="N"] .cat-stat-n{color:var(--r-n)} .cat-stat[data-r="R"] .cat-stat-n{color:var(--r-r)}
-.cat-stat[data-r="SR"] .cat-stat-n{color:var(--r-sr)} .cat-stat[data-r="UR"] .cat-stat-n{color:var(--r-ur)}
-.cat-stat-l{font-size:9px; letter-spacing:2px; text-transform:uppercase;
-  color:var(--text-muted); margin-top:4px}
-.cat-stat-bar{position:absolute; left:0; right:0; bottom:0; height:2px; background:currentColor;
-  opacity:.35; transform:scaleX(0); transform-origin:left; transition:transform .9s var(--suave)}
-.cat-stat[data-r="N"] .cat-stat-bar{color:var(--r-n)} .cat-stat[data-r="R"] .cat-stat-bar{color:var(--r-r)}
-.cat-stat[data-r="SR"] .cat-stat-bar{color:var(--r-sr)} .cat-stat[data-r="UR"] .cat-stat-bar{color:var(--r-ur)}
-
-.cat-pills{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:9px;
-  padding-top:9px; border-top:1px solid rgba(255,255,255,0.06)}
-.cat-pills:empty{display:none}
-.cat-pill{display:inline-flex; align-items:center; gap:6px; font-size:11px; padding:4px 9px;
-  border-radius:5px; background:rgba(233,185,73,.1); border:1px solid rgba(255,255,255,0.14);
-  color:var(--gold-light); animation:catPop .3s var(--mola)}
-@keyframes catPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
-.cat-pill button{background:none;border:none;color:inherit;cursor:pointer;font-size:13px;
-  line-height:1;opacity:.7;padding:0}
-.cat-pill button:hover{opacity:1}
-
-.cat-origem{border-top:1px solid var(--border); margin-top:16px; padding-top:14px}
-.cat-origem-tit{font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1.4px;
-  color:var(--gold); margin-bottom:12px; display:flex; align-items:center; gap:9px}
-.cat-origem-tit::before{content:''; width:3px; height:14px; border-radius:2px;
-  background:linear-gradient(180deg,var(--gold),transparent)}
-.cat-fonte{margin-bottom:12px}.cat-fonte:last-child{margin-bottom:0}
-.cat-fonte-rot{display:flex; align-items:center; gap:7px; font-size:9.5px; letter-spacing:1.6px;
-  text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; font-weight:600}
-.cat-fonte-rot svg{width:12px;height:12px;flex-shrink:0}
-.cat-tags{display:flex; flex-wrap:wrap; gap:6px}
-.cat-tag{font-size:11.5px; padding:5px 11px; border-radius:6px; background:var(--dark3);
-  border:1px solid var(--border); color:var(--text-body); display:inline-flex; align-items:center;
-  gap:6px; cursor:pointer; font-family:inherit; transition:all .2s;
-  opacity:0; transform:translateY(7px);
-  animation:catSobe .38s var(--suave) forwards; animation-delay:var(--atraso,0s)}
-.cat-tag:hover{transform:translateY(-2px); border-color:var(--gold)}
-.cat-tag b{color:var(--gold-light); font-weight:600; font-size:10.5px; font-variant-numeric:tabular-nums}
-.cat-tag.booster{border-color:rgba(255,255,255,0.13); background:rgba(255,255,255,0.03)}
-.cat-tag.npc{border-color:rgba(90,140,220,.24); background:rgba(90,140,220,.05); color:#a8c4e8}
-.cat-tag.evento{border-color:rgba(220,120,60,.3); background:rgba(220,120,60,.07); color:#e0a878}
-.cat-tag .seta{opacity:0; margin-left:-4px; transition:opacity .2s, margin .2s; font-size:10px}
-.cat-tag:hover .seta{opacity:.8; margin-left:0}
-.cat-aviso{display:flex; gap:11px; padding:11px 13px; border-radius:8px; font-size:12px;
-  line-height:1.6; background:rgba(155,89,182,.07); border:1px solid rgba(155,89,182,.26);
-  color:#cbb0e8; margin-bottom:11px}
-.cat-aviso.fusao{background:rgba(90,180,150,.06); border-color:rgba(90,180,150,.24); color:#9fd4bf}
-.cat-aviso svg{width:15px;height:15px;flex-shrink:0;margin-top:1px}
-.cat-aviso b{color:#fff;font-weight:600}
-.cat-sem-origem{font-size:12px; color:var(--text-muted); line-height:1.65; font-style:italic}
-.cat-rel{border-top:1px solid var(--border); margin-top:15px; padding-top:13px}
-.cat-rel-tit{font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase;
-  color:var(--text-muted); margin-bottom:9px; font-weight:600}
-.cat-rel-lista{display:flex; flex-wrap:wrap; gap:8px; padding-bottom:4px}
-.cat-rel-c{flex-shrink:0; width:56px; cursor:pointer; background:none; border:none; padding:0}
-.cat-rel-c img{width:100%; height:auto; aspect-ratio:110/160; object-fit:cover; border-radius:4px;
-  border:1px solid var(--border); display:block; transition:transform .25s, border-color .25s}
-.cat-rel-c:hover img{transform:translateY(-3px); border-color:var(--gold)}
-.cat-nav{position:absolute; top:50%; transform:translateY(-50%); z-index:1010;
-  width:38px; height:38px; border-radius:50%; background:rgba(9,8,10,.92);
-  border:1px solid var(--border); color:var(--gold); font-size:17px; cursor:pointer;
-  display:grid; place-items:center; transition:all .2s}
-.cat-nav:hover{border-color:var(--gold); background:rgba(233,185,73,.14)}
-.cat-nav.ant{left:14px} .cat-nav.prox{right:14px}
-@media(min-width:1000px){ .cat-nav.ant{left:calc(50% - 470px)} .cat-nav.prox{right:calc(50% - 470px)} }
 
 /* ═══ BARRA DE ROLAGEM — padrao do site ══════════════════════════════
    Vale para a pagina e para qualquer area rolavel (listas, cofre,
@@ -661,9 +495,9 @@ body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261224bb">
 <link rel="stylesheet" href="css/site-v3.css?v=20261224c">
-<link rel="stylesheet" href="css/jogo.css?v=20261119a">
+<link rel="stylesheet" href="css/cartas-v3.css?v=20261224h">
 </head>
-<body class="fl2 jg pg-cat">
+<body class="fl2">
 
 <nav id="nav">
   <a class="nav-logo" href="/" aria-label="Forbidden Legacy — página inicial">
@@ -699,110 +533,17 @@ body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0
   <a href="https://discord.gg/forbidden-legacy" target="_blank" class="mobile-discord-bar">💬 Discord</a>
 </div>
 
-<!-- HERO -->
-<div class="page-hero" data-arte="conheca-carta-detalhe">
-  <div class="stars"></div>
-  <div class="page-hero-label">☥ v4.2</div>
-  <h1 class="page-hero-title" data-lang="pt">Catálogo de Cartas</h1>
-  <h1 class="page-hero-title" data-lang="en">Card Catalog</h1><h1 class="page-hero-title" data-lang="es">Catálogo de Cartas</h1><h1 class="page-hero-title" data-lang="vi">Danh mục thẻ bài</h1>
-  <div class="page-hero-sub" data-lang="pt">Todas as cartas do jogo em um só lugar</div>
-  <div class="page-hero-sub" data-lang="en">Every card in the game, in one place</div><div class="page-hero-sub" data-lang="es">Todas las cartas del juego en un solo lugar</div><div class="page-hero-sub" data-lang="vi">Tất cả thẻ bài của trò chơi ở một nơi</div>
-  <p class="page-hero-desc" data-lang="pt">
-    Busque por nome, filtre por tipo, raça e raridade, e clique em qualquer carta para ver a arte ampliada e todas as informações — exatamente como no seletor de deck dentro do jogo.
-  </p>
-  <p class="page-hero-desc" data-lang="en">
-    Search by name, filter by type, race and rarity, and click any card to see the full artwork and all its information — just like the deck builder inside the game.
-  </p><p class="page-hero-desc" data-lang="es">Busca por nombre, filtra por tipo, raza y rareza, y haz clic en cualquier carta para ver la ilustración ampliada y toda la información — igual que en el selector de mazo dentro del juego.</p><p class="page-hero-desc" data-lang="vi">Tìm theo tên, lọc theo loại, chủng loại và độ hiếm, rồi nhấn vào thẻ bất kỳ để xem tranh phóng to cùng đầy đủ thông tin — giống hệt trình chọn bài trong trò chơi.</p>
+<header class="ph ph-cv ph-cat"><div class="ph-bg" aria-hidden="true"></div><div class="cv-leque" aria-hidden="true"><img src="img/cartas_grande/red-eyes_b_dragon.webp" alt="" style="--i:-2" decoding="async"><img src="img/cartas_grande/dark_magician_girl.webp" alt="" style="--i:-1" decoding="async"><img src="img/cartas_grande/blue-eyes_white_dragon.webp" alt="" style="--i:0" decoding="async"><img src="img/cartas_grande/dark_magician.webp" alt="" style="--i:1" decoding="async"><img src="img/cartas_grande/black_luster_soldier.webp" alt="" style="--i:2" decoding="async"></div><div class="ph-in"><h1 data-lang="pt">Catálogo de cartas</h1><h1 data-lang="en">Card catalog</h1><h1 data-lang="es">Catálogo de cartas</h1><h1 data-lang="vi">Danh mục lá bài</h1><p data-lang="pt">Todas as cartas do jogo, com efeito, limite na banlist e onde conseguir cada uma.</p><p data-lang="en">Every card in the game, with its effect, banlist limit and where to get it.</p><p data-lang="es">Todas las cartas del juego, con efecto, límite en la banlist y dónde conseguir cada una.</p><p data-lang="vi">Mọi lá bài trong trò chơi, kèm hiệu ứng, giới hạn banlist và nơi nhận.</p><div class="ph-bts"><a class="bt bt-n" href="montar_deck.html"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 256c-13.47 0-26.94-2.39-37.44-7.17l-148-67.49C63.79 178.26 48 169.25 48 152.24s15.79-26 22.58-29.12l149.28-68.07c20.57-9.4 51.61-9.4 72.19 0l149.37 68.07c6.79 3.09 22.58 12.1 22.58 29.12s-15.79 26-22.58 29.11l-148 67.48C282.94 253.61 269.47 256 256 256zm176.76-100.86z"/><path d="M441.36 226.81L426.27 220l-38.77 17.74-94 43c-10.5 4.8-24 7.19-37.44 7.19s-26.93-2.39-37.42-7.19l-94.07-43L85.79 220l-15.22 6.84C63.79 229.93 48 239 48 256s15.79 26.08 22.56 29.17l148 67.63C229 357.6 242.49 360 256 360s26.94-2.4 37.44-7.19l147.87-67.61c6.81-3.09 22.69-12.11 22.69-29.2s-15.77-26.07-22.64-29.19z"/><path d="M441.36 330.8l-15.09-6.8-38.77 17.73-94 42.95c-10.5 4.78-24 7.18-37.44 7.18s-26.93-2.39-37.42-7.18l-94.07-43L85.79 324l-15.22 6.84C63.79 333.93 48 343 48 360s15.79 26.07 22.56 29.15l148 67.59C229 461.52 242.54 464 256 464s26.88-2.48 37.38-7.27l147.92-67.57c6.82-3.08 22.7-12.1 22.7-29.16s-15.77-26.07-22.64-29.2z"/></svg><span data-lang="pt">Monte seu Deck</span><span data-lang="en">Deck Builder</span><span data-lang="es">Arma tu Mazo</span><span data-lang="vi">Tạo bộ bài</span></a></div></div></header>
+<main>
+<div class="cv cv-cat">
+<aside class="cv-lado" id="cv-lado"><div class="cv-folha"><div class="cv-folha-t"><span data-lang="pt">Filtros</span><span data-lang="en">Filters</span><span data-lang="es">Filtros</span><span data-lang="vi">Bộ lọc</span><button type="button" id="cv-fecha" aria-label="Fechar">✕</button></div><div id="cv-filtros"></div><div class="cv-folha-f"><button type="button" class="bt bt-o" id="cv-ver"></button></div></div></aside>
+<div>
+<div class="cv-barra" id="cv-topo"><form class="cv-busca" role="search"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z"/></svg><input type="search" id="cv-q" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar"></form><button type="button" class="cv-abre" id="cv-abre"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 144h226.75a48 48 0 0090.5 0H448a16 16 0 000-32h-66.75a48 48 0 00-90.5 0H64a16 16 0 000 32zM448 368h-66.75a48 48 0 00-90.5 0H64a16 16 0 000 32h226.75a48 48 0 0090.5 0H448a16 16 0 000-32zM448 240H221.25a48 48 0 00-90.5 0H64a16 16 0 000 32h66.75a48 48 0 0090.5 0H448a16 16 0 000-32z"/></svg><span data-lang="pt">Filtros</span><span data-lang="en">Filters</span><span data-lang="es">Filtros</span><span data-lang="vi">Bộ lọc</span><i id="cv-abre-n" hidden></i></button><label class="cv-ef"><input type="checkbox" id="cv-ef"><span data-lang="pt">Buscar também no efeito</span><span data-lang="en">Search the effect text too</span><span data-lang="es">Buscar también en el efecto</span><span data-lang="vi">Tìm cả trong hiệu ứng</span></label><div class="cv-linha"><b id="cv-conta" aria-live="polite"></b><div class="cv-tags" id="cv-tags"></div></div></div>
+<div class="cv-grade" id="cv-grade"></div>
+<button type="button" class="cv-mais" id="cv-mais" hidden></button>
 </div>
-
-<!-- CONTEÚDO -->
-<div class="page-content">
-
-  <div class="cat-stats" id="cat-stats"></div>
-
-  <div class="cat-toolbar">
-    <div class="cat-search">
-      <span class="cat-search-icon">🔍</span><img class="jg-ico jg-lupa" src="img/ui/lupa.webp" alt="" aria-hidden="true">
-      <input type="text" id="cat-search-input" data-lang-pt-placeholder="Buscar carta pelo nome…" data-lang-en-placeholder="Search card by name…" placeholder="Buscar carta pelo nome…">
-    </div>
-    <div class="cat-filter-row">
-      <span class="cat-filter-label" data-lang="pt">Tipo</span>
-      <span class="cat-filter-label" data-lang="en">Type</span><span class="cat-filter-label" data-lang="es">Tipo</span><span class="cat-filter-label" data-lang="vi">Loại</span>
-      <button class="cat-chip active" data-filter-type="ALL" data-lang="pt">Todos</button>
-      <button class="cat-chip active" data-filter-type="ALL" data-lang="en">All</button><button class="cat-chip active" data-filter-type="ALL" data-lang="es">Todos</button><button class="cat-chip active" data-filter-type="ALL" data-lang="vi">Tất cả</button>
-      <button class="cat-chip" data-filter-type="Monster" data-lang="pt">Monstro</button>
-      <button class="cat-chip" data-filter-type="Monster" data-lang="en">Monster</button><button class="cat-chip" data-filter-type="Monster" data-lang="es">Monstruo</button><button class="cat-chip" data-filter-type="Monster" data-lang="vi">Quái thú</button>
-      <button class="cat-chip" data-filter-type="Spell" data-lang="pt">Magia</button>
-      <button class="cat-chip" data-filter-type="Spell" data-lang="en">Spell</button><button class="cat-chip" data-filter-type="Spell" data-lang="es">Magia</button><button class="cat-chip" data-filter-type="Spell" data-lang="vi">Phép</button>
-      <button class="cat-chip" data-filter-type="Trap" data-lang="pt">Armadilha</button>
-      <button class="cat-chip" data-filter-type="Trap" data-lang="en">Trap</button><button class="cat-chip" data-filter-type="Trap" data-lang="es">Trampa</button><button class="cat-chip" data-filter-type="Trap" data-lang="vi">Bẫy</button>
-      <button class="cat-chip" data-filter-type="Equip">Equip</button>
-      <button class="cat-chip" data-filter-type="Field" data-lang="pt">Campo</button>
-      <button class="cat-chip" data-filter-type="Field" data-lang="en">Field</button><button class="cat-chip" data-filter-type="Field" data-lang="es">Campo</button><button class="cat-chip" data-filter-type="Field" data-lang="vi">Sân</button>
-    </div>
-    <div class="cat-filter-row" id="cat-race-row">
-      <span class="cat-filter-label" data-lang="pt">Raça</span>
-      <span class="cat-filter-label" data-lang="en">Race</span><span class="cat-filter-label" data-lang="es">Raza</span><span class="cat-filter-label" data-lang="vi">Chủng loại</span>
-      <button class="cat-chip active" data-filter-race="ALL" data-lang="pt">Todas</button>
-      <button class="cat-chip active" data-filter-race="ALL" data-lang="en">All</button><button class="cat-chip active" data-filter-race="ALL" data-lang="es">Todas</button><button class="cat-chip active" data-filter-race="ALL" data-lang="vi">Tất cả</button>
-    </div>
-    <div class="cat-filter-row">
-      <span class="cat-filter-label" data-lang="pt">Raridade</span>
-      <span class="cat-filter-label" data-lang="en">Rarity</span><span class="cat-filter-label" data-lang="es">Rareza</span><span class="cat-filter-label" data-lang="vi">Độ hiếm</span>
-      <button class="cat-chip active" data-filter-rarity="ALL" data-lang="pt">Todas</button>
-      <button class="cat-chip active" data-filter-rarity="ALL" data-lang="en">All</button><button class="cat-chip active" data-filter-rarity="ALL" data-lang="es">Todas</button><button class="cat-chip active" data-filter-rarity="ALL" data-lang="vi">Tất cả</button>
-      <button class="cat-chip cat-chip-icon cat-chip-rarity" data-filter-rarity="N"><img src="img/raridade/rarity_C.webp?v=7" alt="N" width="30" height="16"><span>N</span></button>
-      <button class="cat-chip cat-chip-icon cat-chip-rarity" data-filter-rarity="R"><img src="img/raridade/rarity_R.webp?v=7" alt="R" width="30" height="16"><span>R</span></button>
-      <button class="cat-chip cat-chip-icon cat-chip-rarity" data-filter-rarity="SR"><img src="img/raridade/rarity_SR.webp?v=7" alt="SR" width="30" height="16"><span>SR</span></button>
-      <button class="cat-chip cat-chip-icon cat-chip-rarity" data-filter-rarity="UR"><img src="img/raridade/rarity_UR.webp?v=7" alt="UR" width="30" height="16"><span>UR</span></button>
-      <button class="cat-chip" data-filter-fullart="1" data-lang="pt">✨ Full Art</button>
-      <button class="cat-chip" data-filter-fullart="1" data-lang="en">✨ Full Art</button><button class="cat-chip" data-filter-fullart="1" data-lang="es">✨ Full Art</button><button class="cat-chip" data-filter-fullart="1" data-lang="vi">✨ Full Art</button>
-      <button class="cat-chip" data-filter-alt="1" data-lang="pt" title="Artes alternativas: prêmios do Leilão KaibaCorp e da Torre">🎨 Arte alternativa</button>
-      <button class="cat-chip" data-filter-alt="1" data-lang="en" title="Alternate arts: prizes from the KaibaCorp Auction and the Tower">🎨 Alternate art</button><button class="cat-chip" data-filter-alt="1" data-lang="es" title="Artes alternativos: premios de la Subasta KaibaCorp y de la Torre">🎨 Arte alternativo</button><button class="cat-chip" data-filter-alt="1" data-lang="vi" title="Tranh thay thế: phần thưởng Đấu giá KaibaCorp và Tháp">🎨 Tranh thay thế</button>
-      <button class="cat-chip" data-filter-custom="1" data-lang="pt" title="Cartas originais criadas para o Forbidden Legacy">⭐ Custom</button>
-      <button class="cat-chip" data-filter-custom="1" data-lang="en" title="Original cards created for Forbidden Legacy">⭐ Custom</button><button class="cat-chip" data-filter-custom="1" data-lang="es" title="Original cards created for Forbidden Legacy">⭐ Custom</button><button class="cat-chip" data-filter-custom="1" data-lang="vi" title="Original cards created for Forbidden Legacy">⭐ Custom</button>
-      <span class="cat-count" id="cat-count">—</span>
-    </div>
-    <div class="cat-filter-row" id="cat-origem-row">
-      <span class="cat-filter-label" data-lang="pt">Origem</span><span class="cat-filter-label" data-lang="en">Source</span><span class="cat-filter-label" data-lang="es">Origen</span><span class="cat-filter-label" data-lang="vi">Nguồn</span>
-    </div>
-    <div class="cat-pills" id="cat-pills">
-    </div>
-  </div>
-
-  <div class="cat-grid" id="cat-grid">
-    <div class="cat-empty" data-lang="pt">Carregando catálogo…</div>
-    <div class="cat-empty" data-lang="en">Loading catalog…</div><div class="cat-empty" data-lang="es">Cargando catálogo…</div><div class="cat-empty" data-lang="vi">Đang tải danh mục…</div>
-  </div>
-
 </div>
-
-<!-- MODAL DE CARTA -->
-<button class="cat-nav ant" id="cat-nav-ant" onclick="catNavega(-1)" aria-label="Anterior" style="display:none">‹</button>
-<button class="cat-nav prox" id="cat-nav-prox" onclick="catNavega(1)" aria-label="Próxima" style="display:none">›</button>
-<div class="cat-modal-overlay" id="cat-modal-overlay" onclick="if(event.target===this) closeCardModal()">
-  <div class="cat-modal">
-    <button class="cat-modal-close" onclick="closeCardModal()">✕</button>
-    <div class="cat-modal-img-wrap">
-      <img class="cat-modal-img" id="cat-modal-img" src="" alt="">
-      <img class="cat-modal-rarity-badge" id="cat-modal-rarity-badge" src="" alt="" style="display:none">
-      <div class="cat-modal-versao" id="cat-modal-versao">
-        <button type="button" id="cat-ver-normal" class="active" onclick="setCardVersion('normal')">
-          <span data-lang="pt">🃏 Normal</span><span data-lang="en">🃏 Normal</span><span data-lang="es">🃏 Normal</span><span data-lang="vi">🃏 Thường</span>
-        </button>
-        <button type="button" id="cat-ver-full" onclick="setCardVersion('full')">
-          <span data-lang="pt">✨ Full Art</span><span data-lang="en">✨ Full Art</span><span data-lang="es">✨ Full Art</span><span data-lang="vi">✨ Full Art</span>
-        </button>
-      </div>
-    </div>
-    <div>
-      <div class="cat-modal-name" id="cat-modal-name"></div>
-      <div class="cat-modal-rarity" id="cat-modal-rarity"></div>
-      <div class="cat-modal-facts" id="cat-modal-facts"></div>
-      <div class="cat-modal-desc" id="cat-modal-desc"></div>
-    </div>
-  </div>
-</div>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -844,400 +585,16 @@ body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0
 </footer>
 
 <script>
-// ── CATÁLOGO ──
-(function() {
-  const grid = document.getElementById('cat-grid');
-  const countEl = document.getElementById('cat-count');
-  const searchInput = document.getElementById('cat-search-input');
-  let cartas = [];
-  let versaoCache = '';
-  let filtroTipo = 'ALL';
-  let filtroRaridade = 'ALL';
-  let filtroRaca = 'ALL';
-  let filtroFullArt = false;
-  let filtroAlt = false;
-  let filtroCustom = false;
-  let termoBusca = '';
-
-  /* Escolhe o campo do idioma ativo, caindo para ingles e depois portugues
-   quando a traducao daquele item nao existe. Os nomes de campo mudam de
-   arquivo para arquivo (desc_pt no catalogo, pt nas conquistas), por isso
-   os quatro sao passados explicitamente. */
-function flCampo(obj, pt, en, es, vi) {
-  if (!obj) return '';
-  var l = document.documentElement.getAttribute('data-lang-ativo') || 'pt';
-  var chave = { pt: pt, en: en, es: es, vi: vi }[l] || en;
-  return obj[chave] || obj[en] || obj[pt] || '';
-}
-
-function isEn() { return document.body.classList.contains('en'); }
-
-  function cardHtml(c) {
-    const nome = isEn() ? c.nome : c.nome_pt;
-    const stats = (c.atk !== undefined)
-      ? '<div class="cat-card-stats">' + (c.atk || '0') + ' / ' + (c.def || '0') + '</div>'
-      : '';
-    const badgeArquivo = c.raridade_arquivo || c.raridade;
-    const badge = badgeArquivo
-      ? '<img class="cat-card-rarity-badge" src="img/raridade/rarity_' + badgeArquivo + '.webp?v=7" alt="' + c.raridade + '" loading="lazy" onerror="this.style.display=\'none\'">'
-      : '';
-    const icones = [];
-    if (c.icone_atributo) icones.push('<img src="img/atributos/' + c.icone_atributo + '.webp" alt="' + c.atributo + '" title="' + c.atributo + '" loading="lazy">');
-    if (c.icone_tipo) icones.push('<img src="img/tipos/' + c.icone_tipo + '.webp" alt="' + c.tipo + '" title="' + c.tipo + '" loading="lazy">');
-    const icoTipoCarta = { Spell: 'ed_magia', Trap: 'ed_armadilha', Equip: 'ed_equip', Field: 'ed_campo' }[c.card_type];
-    const nomeTipoCarta = { Spell: ['Magia', 'Spell'], Trap: ['Armadilha', 'Trap'], Equip: ['Equip', 'Equip'], Field: ['Campo', 'Field'] }[c.card_type];
-    const linhaIcones = '<div class="cat-card-meta">' + icones.join('') +
-      (icoTipoCarta && !icones.length ? '<img src="img/ui/' + icoTipoCarta + '.webp" alt="" loading="lazy">' : '') +
-      (c.atk !== undefined ? '<span class="cat-atk">' + (c.atk || '0') + '</span><span class="cat-def">' + (c.def || '0') + '</span>'
-        : (nomeTipoCarta ? '<span class="cat-tipo-txt">' + nomeTipoCarta[isEn() ? 1 : 0] + '</span>' : '')) + '</div>';
-    const altGrade = (filtroAlt && c.artes_alt && c.artes_alt.length) ? c.artes_alt[0] : null;
-    const pastaImg = (filtroFullArt && c.full_art) ? 'img/cartas_full/' : 'img/cartas/';
-    const srcImg = altGrade ? 'img/cartas_alt/' + altGrade.id + '.webp?v=' + versaoCache : pastaImg + c.slug + '.webp?v=' + versaoCache;
-    const o = window.catOrigemDe ? catOrigemDe(c.nome) : null;
-    const selos =
-      (o && o.x ? '<span class="cat-selo exc">Exclusiva</span>' : '') +
-      (c.full_art ? '<span class="cat-selo fa">FA</span>' : '') +
-      (c.artes_alt && c.artes_alt.length ? '<span class="cat-selo alt">ALT</span>' : '') +
-      (c.custom ? '<span class="cat-selo cu">✦</span>' : '');
-    return (
-      '<div class="cat-card r-' + c.raridade + '" data-slug="' + c.slug + '">' +
-        '<div class="cat-card-img-wrap">' +
-          (selos ? '<span class="cat-selos">' + selos + '</span>' : '') +
-          '<img src="' + srcImg + '" alt="' + nome + '" loading="lazy" onerror="this.style.opacity=0.15">' +
-          badge +
-        '</div>' +
-        '<div class="cat-card-name" title="' + String(nome).replace(/"/g, '&quot;') + '">' + nome + '</div>' +
-        linhaIcones +
-      '</div>'
-    );
-  }
-
-  function passaFiltro(c) {
-    /* filtro de origem (booster / duelista / fusao / exclusiva) — vive no
-       bloco da reforma, no fim do arquivo, e e opcional: se origens.json
-       ainda nao carregou, catPassaExtra devolve true. */
-    if (window.catPassaExtra && !window.catPassaExtra(c)) return false;
-    if (filtroFullArt && !c.full_art) return false;
-    if (filtroAlt && !(c.artes_alt && c.artes_alt.length)) return false;
-    if (filtroCustom && !c.custom) return false;
-    if (filtroTipo !== 'ALL' && c.card_type !== filtroTipo) return false;
-    if (filtroRaridade !== 'ALL' && c.raridade !== filtroRaridade) return false;
-    if (filtroRaca !== 'ALL' && c.tipo !== filtroRaca) return false;
-    if (termoBusca) {
-      const alvo = (c.nome + ' ' + c.nome_pt).toLowerCase();
-      if (!alvo.includes(termoBusca)) return false;
-    }
-    return true;
-  }
-
-  const PAGINA = 90;
-  let renderLimit = PAGINA;
-
-  // Renderiza so um lote por vez (nao as 960 de uma vez) — evita centenas de
-  // imagens carregando/decodificando simultaneamente e deixa scroll/mobile leve.
-  function render(manterLimite) {
-    if (!manterLimite) renderLimit = PAGINA;
-    const oldBtn = document.querySelector('.cat-load-more');
-    if (oldBtn) oldBtn.remove();
-
-    const filtradas = cartas.filter(passaFiltro);
-    countEl.textContent = filtradas.length + (isEn() ? ' cards' : ' cartas');
-    if (filtradas.length === 0) {
-      grid.innerHTML = '<div class="cat-empty">' + (isEn() ? 'No cards match these filters.' : 'Nenhuma carta encontrada com esses filtros.') + '</div>';
-      return;
-    }
-    const visiveis = filtradas.slice(0, renderLimit);
-    grid.innerHTML = visiveis.map(cardHtml).join('');
-    grid.querySelectorAll('.cat-card').forEach((el, i) => {
-      el.style.setProperty('--atraso', Math.min(i, 22) * 0.02 + 's');
-    });
-    grid.querySelectorAll('.cat-card').forEach(el => {
-      el.addEventListener('click', () => openCardModal(el.getAttribute('data-slug')));
-    });
-    if (filtradas.length > renderLimit) {
-      const restante = filtradas.length - renderLimit;
-      const btn = document.createElement('button');
-      btn.className = 'cat-load-more';
-      btn.textContent = (isEn() ? 'Load more (' : 'Carregar mais (') + restante + (isEn() ? ' remaining)' : ' restantes)');
-      btn.addEventListener('click', () => { renderLimit += PAGINA; render(true); });
-      grid.after(btn);
-    }
-  }
-
-  function popularRacas() {
-    const racaIcone = {};
-    cartas.filter(c => c.card_type === 'Monster').forEach(c => {
-      if (c.icone_tipo && !racaIcone[c.tipo]) racaIcone[c.tipo] = c.icone_tipo;
-    });
-    const racas = Object.keys(racaIcone).sort();
-    const row = document.getElementById('cat-race-row');
-    racas.forEach(r => {
-      const btn = document.createElement('button');
-      btn.className = 'cat-chip cat-chip-icon cat-chip-icon-only';
-      btn.setAttribute('data-filter-race', r);
-      btn.title = r;
-      btn.innerHTML = '<img src="img/tipos/' + racaIcone[r] + '.webp" alt="' + r + '">';
-      row.appendChild(btn);
-    });
-    ligarFiltroRaca();
-  }
-
-  function ligarFiltroRaca() {
-    document.querySelectorAll('[data-filter-race]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        filtroRaca = btn.getAttribute('data-filter-race');
-        document.querySelectorAll('[data-filter-race]').forEach(b => b.classList.toggle('active', b.getAttribute('data-filter-race') === filtroRaca));
-        render();
-      });
-    });
-  }
-
-  document.querySelectorAll('[data-filter-type]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filtroTipo = btn.getAttribute('data-filter-type');
-      document.querySelectorAll('[data-filter-type]').forEach(b => b.classList.toggle('active', b.getAttribute('data-filter-type') === filtroTipo));
-      render();
-    });
-  });
-  document.querySelectorAll('[data-filter-rarity]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filtroRaridade = btn.getAttribute('data-filter-rarity');
-      document.querySelectorAll('[data-filter-rarity]').forEach(b => b.classList.toggle('active', b.getAttribute('data-filter-rarity') === filtroRaridade));
-      render();
-    });
-  });
-  document.querySelectorAll('[data-filter-fullart]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filtroFullArt = !filtroFullArt;
-      document.querySelectorAll('[data-filter-fullart]').forEach(b => b.classList.toggle('active', filtroFullArt));
-      render();
-    });
-  });
-  document.querySelectorAll('[data-filter-alt]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filtroAlt = !filtroAlt;
-      document.querySelectorAll('[data-filter-alt]').forEach(b => b.classList.toggle('active', filtroAlt));
-      render();
-    });
-  });
-  document.querySelectorAll('[data-filter-custom]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filtroCustom = !filtroCustom;
-      document.querySelectorAll('[data-filter-custom]').forEach(b => b.classList.toggle('active', filtroCustom));
-      render();
-    });
-  });
-
-  let buscaTimeout = null;
-  searchInput.addEventListener('input', () => {
-    clearTimeout(buscaTimeout);
-    buscaTimeout = setTimeout(() => {
-      termoBusca = searchInput.value.trim().toLowerCase();
-      render();
-    }, 180);
-  });
-
-  window.__catalogoRender = render;
-
-  /* icones HD do jogo nos filtros (os mesmos do Editor de Deck) */
-  (function () {
-    const ico = { ALL: 'cartas', Monster: 'ed_espadas', Spell: 'ed_magia', Trap: 'ed_armadilha', Equip: 'ed_equip', Field: 'ed_campo' };
-    document.querySelectorAll('[data-filter-type]').forEach(b => {
-      const n = ico[b.getAttribute('data-filter-type')]; if (!n) return;
-      b.insertAdjacentHTML('afterbegin', '<img class="jg-ico" src="img/ui/' + n + '.webp" alt="" aria-hidden="true">');
-    });
-    document.querySelectorAll('[data-filter-fullart]').forEach(b => { b.textContent = b.textContent.replace('✨', '').trim(); b.insertAdjacentHTML('afterbegin', '<img class="jg-ico" src="img/ui/carta_especial.webp" alt="" aria-hidden="true">'); });
-    document.querySelectorAll('[data-filter-custom]').forEach(b => { b.textContent = b.textContent.replace('⭐', '').trim(); b.insertAdjacentHTML('afterbegin', '<img class="jg-ico" src="img/ui/stars.webp" alt="" aria-hidden="true">'); });
-  })();
-
-  fetch('data/catalogo.json?t=' + Date.now())
-    .then(r => r.json())
-    .then(data => {
-      cartas = data.cartas || [];
-      versaoCache = data.versao || '';
-      popularRacas();
-      render();
-      /* o bloco da reforma vive em outro <script> e precisa ler estes
-         tres; sem isto as estatisticas e o filtro de origem ficam vazios */
-      window.cartas = cartas;
-      window.render = render;
-      window.passaFiltro = passaFiltro;
-      document.dispatchEvent(new CustomEvent('catalogo-pronto'));
-    })
-    .catch(() => {
-      grid.innerHTML = '<div class="cat-empty">' + (isEn() ? 'Could not load the catalog right now.' : 'Não foi possível carregar o catálogo agora.') + '</div>';
-    });
-
-  // ── MODAL ──
-  const overlay = document.getElementById('cat-modal-overlay');
-  const modalImg = document.getElementById('cat-modal-img');
-  const modalRarityBadge = document.getElementById('cat-modal-rarity-badge');
-  const modalName = document.getElementById('cat-modal-name');
-  const modalRarity = document.getElementById('cat-modal-rarity');
-  const modalFacts = document.getElementById('cat-modal-facts');
-  const modalDesc = document.getElementById('cat-modal-desc');
-
-  function factHtml(labelPt, labelEn, value, iconSrc, iconAlt, extraSrc, extraAlt) {
-    if (!value) return '';
-    let icone = iconSrc ? '<img src="' + iconSrc + '" alt="' + (iconAlt || '') + '">' : '';
-    /* icone adicional de subtipo (Continua) ao lado do de Magia/Armadilha */
-    if (extraSrc) icone += '<img src="' + extraSrc + '" alt="' + (extraAlt || '') +
-      '" title="' + (extraAlt || '') + '" style="margin-left:-2px">';
-    return (
-      '<div><div class="cat-modal-fact-label">' + (isEn() ? labelEn : labelPt) + '</div>' +
-      '<div class="cat-modal-fact-value">' + icone + '<span>' + value + '</span></div></div>'
-    );
-  }
-
-  // Carta aberta no modal e qual versao esta sendo exibida. O modal SEMPRE
-  // comeca na arte normal, mesmo quando existe Full Art: antes ele abria
-  // direto na Full Art e nao havia como ver a carta como ela aparece no jogo
-  // pra quem ainda nao desbloqueou.
-  let cartaAberta = null;
-  let versaoAtual = 'normal';
-
-  // Artes alternativas (premios do Leilao e da Torre): cada uma vira um
-  // botao a mais no alternador, com valor 'alt:<id>'.
-  const ROTULO_ALT = {
-    pt: ['🎨 Arte alt.', '🎨 Full Art alt.'], en: ['🎨 Alt art', '🎨 Alt Full Art'],
-    es: ['🎨 Arte alt.', '🎨 Full Art alt.'], vi: ['🎨 Tranh thay thế', '🎨 Full Art thay thế']
-  };
-  function montarBotoesAlt(c) {
-    document.querySelectorAll('#cat-modal-versao .cat-ver-alt').forEach(b => b.remove());
-    const seletor = document.getElementById('cat-modal-versao');
-    if (!seletor || !c.artes_alt) return;
-    const varias = c.artes_alt.filter(a => !a.full).length > 1;
-    c.artes_alt.forEach((a, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-ver-alt';
-      b.setAttribute('data-ver', 'alt:' + a.id);
-      b.innerHTML = Object.keys(ROTULO_ALT).map(l =>
-        '<span data-lang="' + l + '">' + ROTULO_ALT[l][a.full ? 1 : 0] + (varias && !a.full ? ' ' + (i + 1) : '') + '</span>').join('');
-      b.addEventListener('click', () => setCardVersion('alt:' + a.id));
-      seletor.appendChild(b);
-    });
-  }
-
-  window.setCardVersion = function(v) {
-    if (!cartaAberta) return;
-    if (v === 'full' && !cartaAberta.full_art) v = 'normal';
-    let alt = null;
-    if (v.indexOf('alt:') === 0) {
-      alt = (cartaAberta.artes_alt || []).find(a => 'alt:' + a.id === v) || null;
-      if (!alt) v = 'normal';
-    }
-    versaoAtual = v;
-    if (alt) {
-      modalImg.src = 'img/cartas_alt_grande/' + alt.id + '.webp?v=' + versaoCache;
-    } else {
-      const pasta = v === 'full' ? 'img/cartas_full_grande/' : 'img/cartas_grande/';
-      modalImg.src = pasta + cartaAberta.slug + '.webp?v=' + versaoCache;
-    }
-    const bn = document.getElementById('cat-ver-normal');
-    const bf = document.getElementById('cat-ver-full');
-    if (bn) bn.classList.toggle('active', v === 'normal');
-    if (bf) bf.classList.toggle('active', v === 'full');
-    document.querySelectorAll('#cat-modal-versao .cat-ver-alt').forEach(b => b.classList.toggle('active', b.getAttribute('data-ver') === v));
-  };
-
-  window.openCardModal = function(slug) {
-    const c = cartas.find(x => x.slug === slug);
-    if (!c) return;
-    cartaAberta = c;
-    // Fora do filtro Full Art abre na arte NORMAL (a carta como o jogador ve
-    // no jogo). Com o filtro ligado, o jogador esta justamente navegando as
-    // Full Arts, entao abre nela — mas o alternador fica disponivel nos dois.
-    const abrirEmFull = !!(c.full_art && filtroFullArt);
-    versaoAtual = abrirEmFull ? 'full' : 'normal';
-    modalImg.src = (abrirEmFull ? 'img/cartas_full_grande/' : 'img/cartas_grande/') + c.slug + '.webp?v=' + versaoCache;
-    modalImg.alt = c.nome;
-    // alternador so existe quando a carta TEM Full Art
-    const seletor = document.getElementById('cat-modal-versao');
-    if (seletor) {
-      const temAlt = !!(c.artes_alt && c.artes_alt.length);
-      seletor.classList.toggle('on', !!c.full_art || temAlt);
-      const bn = document.getElementById('cat-ver-normal');
-      const bf = document.getElementById('cat-ver-full');
-      if (bn) bn.classList.toggle('active', !abrirEmFull);
-      if (bf) { bf.classList.toggle('active', abrirEmFull); bf.style.display = c.full_art ? '' : 'none'; }
-      montarBotoesAlt(c);
-      // Com o filtro de arte alternativa ligado, abre direto na primeira.
-      if (filtroAlt && temAlt) setCardVersion('alt:' + c.artes_alt[0].id);
-    }
-    const badgeArquivo = c.raridade_arquivo || c.raridade;
-    if (badgeArquivo) {
-      modalRarityBadge.src = 'img/raridade/rarity_' + badgeArquivo + '.webp?v=7';
-      modalRarityBadge.alt = c.raridade;
-      modalRarityBadge.style.display = '';
-    } else {
-      modalRarityBadge.style.display = 'none';
-    }
-    window.cartaAbertaSlug = c.slug;
-    modalName.textContent = isEn() ? c.nome : c.nome_pt;
-    modalRarity.className = 'cat-modal-rarity r-' + c.raridade;
-    modalRarity.textContent = c.raridade;
-    const facts = [];
-    const iconeAttrSrc = c.icone_atributo ? 'img/atributos/' + c.icone_atributo + '.webp' : '';
-    const iconeTipoSrc = c.icone_tipo ? 'img/tipos/' + c.icone_tipo + '.webp' : '';
-    const ehMonstro = c.card_type === 'Monster';
-    /* Magia/Armadilha continua: o jogo grava o subtipo na propria coluna
-       Tipo ("trap continuous"), sempre ao lado da palavra-base. */
-    const ehContinua = !ehMonstro && String(c.tipo || '').toLowerCase().indexOf('continu') >= 0;
-    const rotContinua = { pt: 'Contínua', en: 'Continuous', es: 'Continua', vi: 'Liên tục' };
-    const langAtual = document.documentElement.getAttribute('data-lang-ativo') || 'pt';
-    facts.push(factHtml('Tipo', 'Card Type',
-      ehMonstro ? (isEn() ? 'Monster' : 'Monstro')
-                : c.card_type + (ehContinua ? ' · ' + (rotContinua[langAtual] || rotContinua.pt) : ''),
-      ehMonstro ? '' : iconeAttrSrc, c.atributo,
-      ehContinua ? 'img/tipos/continuous.webp' : '', rotContinua[langAtual] || rotContinua.pt));
-    if (ehMonstro) {
-      facts.push(factHtml('Raça', 'Race', c.tipo, iconeTipoSrc, c.tipo));
-      facts.push(factHtml('Atributo', 'Attribute', c.atributo, iconeAttrSrc, c.atributo));
-      facts.push(factHtml('Nível', 'Level', c.nivel));
-      facts.push(factHtml('ATK / DEF', 'ATK / DEF', (c.atk || '0') + ' / ' + (c.def || '0')));
-    }
-    modalFacts.innerHTML = facts.join('');
-    const desc = flCampo(c, 'desc_pt', 'desc_en', 'desc_es', 'desc_vi');
-    modalDesc.textContent = desc || (isEn() ? 'No effect text for this card.' : 'Sem texto de efeito para esta carta.');
-    /* painel "Onde conseguir" — anexado depois da descricao, no mesmo
-       container, para nao mexer no layout do modal */
-    if (window.catBlocoOrigem) {
-      var _ant = document.getElementById('cat-origem-box');
-      if (_ant) _ant.remove();
-      var _box = document.createElement('div');
-      _box.id = 'cat-origem-box';
-      _box.innerHTML = catBlocoOrigem(c);
-      modalDesc.parentNode.insertBefore(_box, modalDesc.nextSibling);
-    }
-    try { history.replaceState(null, '', '#' + c.slug); } catch (e) {}
-    ['cat-nav-ant','cat-nav-prox'].forEach(function(id){
-      var b = document.getElementById(id); if (b) b.style.display = 'grid';
-    });
-    overlay.classList.add('open');
-  };
-
-  window.closeCardModal = function() {
-    /* as setas vivem FORA do overlay (para poderem ficar nas bordas da
-       tela), entao somem junto com ele na mao */
-    ['cat-nav-ant','cat-nav-prox'].forEach(function(id){
-      var b = document.getElementById(id); if (b) b.style.display = 'none';
-    });
-    window.cartaAbertaSlug = null;
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    overlay.classList.remove('open');
-  };
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeCardModal();
-  });
-})();
-
 // Nav scroll
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
 
-// Idioma
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
 var FL_IDIOMAS = {
   pt: { nome: 'Português', locale: 'pt-BR', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009b3a"/><path d="M15 2.4 27.6 10.5 15 18.6 2.4 10.5Z" fill="#fedf00"/><circle cx="15" cy="10.5" r="4.5" fill="#002776"/></svg>' },
   en: { nome: 'English', locale: 'en', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/></svg>' },
@@ -1335,16 +692,6 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fech
   if (sup.length < 2) { var p = document.getElementById('lang-pick'); if (p) p.remove(); }
   setLang(lang, false);
 })();
-window.setLang = setLang;
-
-(function() {
-  const saved = localStorage.getItem('fl_lang');
-  if (saved) { setLang(saved, false); return; }
-  fetch('https://api.country.is/')
-    .then(r => r.json())
-    .then(d => { if (d.country && d.country !== 'BR') setLang('en', false); })
-    .catch(() => {});
-})();
 </script>
 
 <script>
@@ -1371,249 +718,6 @@ window.setLang = setLang;
     .catch(function () {});
 })();
 </script>
-
-<script>
-/* ── ONDE CONSEGUIR + navegacao por origem ────────────────────────────
-   Estende o catalogo por fora: nao altera cardHtml/passaFiltro/render,
-   so encadeia neles. origens.json e carregado sob demanda (51 KB). */
-(function(){
-  var ORIG=null, filtroBooster=null, filtroNpc=null, filtroOrigem='';
-  var T={
-    onde:['Onde conseguir','Where to get it','Dónde conseguirla','Nhận ở đâu'],
-    boosters:['Boosters da loja','Shop boosters','Boosters de la tienda','Booster cửa hàng'],
-    duelistas:['Duelistas que soltam','Duelists who drop it','Duelistas que la sueltan','Đấu thủ rơi ra'],
-    dSombrio:['Duelistas do Torneio Sombrio que soltam','Shadow Tournament duelists who drop it','Duelistas del Torneo Sombrío que la sueltan','Đấu thủ Giải Bóng Tối rơi ra'],
-    dEvento:['Duelistas de evento que soltam','Event duelists who drop it','Duelistas de evento que la sueltan','Đấu thủ sự kiện rơi ra'],
-    notaEvento:['Esses duelistas soltam a carta no Free Duel quando um evento temporário os libera e na Torre Infinita, mesmo fora do evento.',
-                'These duelists drop the card in Free Duel when a limited-time event unlocks them, and in the Infinite Tower even outside the event.',
-                'Estos duelistas sueltan la carta en el Free Duel cuando un evento temporal los libera y en la Torre Infinita, incluso fuera del evento.',
-                'Các đấu thủ này rơi thẻ trong Free Duel khi sự kiện có thời hạn mở khóa họ, và trong Tháp Vô Tận kể cả ngoài sự kiện.'],
-    souls:['Souls','Souls','Souls','Souls'],
-    sem:['Esta carta não está em booster nem no drop de duelistas — em geral são prêmios, cartas de evento encerrado ou material só de fusão.',
-         'This card is not in any booster or duelist drop — usually prizes, cards from a closed event, or fusion-only material.',
-         'Esta carta no está en booster ni en el drop de duelistas — suelen ser premios, cartas de evento cerrado o material solo de fusión.',
-         'Thẻ này không có trong booster hay drop của đấu thủ — thường là phần thưởng, thẻ sự kiện đã đóng, hoặc chỉ dùng để hợp thể.'],
-    sombrio:['<b>Exclusiva do Torneio Sombrio.</b> Não sai em booster da loja nem no Championship comum — só na premiação do evento secreto.',
-             '<b>Shadow Tournament exclusive.</b> Not in shop boosters or the regular Championship — only in the secret event’s prize.',
-             '<b>Exclusiva del Torneo Sombrío.</b> No sale en boosters de la tienda ni en el Championship común — solo en la premiación del evento secreto.',
-             '<b>Độc quyền Giải Bóng Tối.</b> Không có trong booster cửa hàng hay Championship thường — chỉ ở phần thưởng sự kiện bí mật.'],
-    sombrioDrop:['<b>Exclusiva do Torneio Sombrio.</b> Não sai em booster da loja nem no Championship comum — vem da premiação do evento secreto e do drop dos duelistas abaixo.',
-                 '<b>Shadow Tournament exclusive.</b> Not in shop boosters or the regular Championship — it comes from the secret event’s prize and from the drops of the duelists below.',
-                 '<b>Exclusiva del Torneo Sombrío.</b> No sale en boosters de la tienda ni en el Championship común — viene de la premiación del evento secreto y del drop de los duelistas de abajo.',
-                 '<b>Độc quyền Giải Bóng Tối.</b> Không có trong booster cửa hàng hay Championship thường — đến từ phần thưởng sự kiện bí mật và từ drop của các đấu thủ bên dưới.'],
-    travada:['<b>Travada até você derrotar o duelista dela na campanha.</b> Depois disso entra normalmente nos pools de booster, drop e prêmio.',
-             '<b>Locked until you beat its duelist in the campaign.</b> After that it enters the booster, drop and prize pools normally.',
-             '<b>Bloqueada hasta que derrotes a su duelista en la campaña.</b> Después entra normalmente en los pools de booster, drop y premio.',
-             '<b>Khóa đến khi bạn hạ đấu thủ của nó trong chiến dịch.</b> Sau đó nó vào các pool booster, drop và phần thưởng như bình thường.'],
-    fusao:['<b>Também sai por fusão.</b> Combinando as cartas certas você chega nela sem depender de sorte de booster.',
-           '<b>Also obtainable by fusion.</b> With the right combination you get it without relying on booster luck.',
-           '<b>También sale por fusión.</b> Con la combinación correcta la consigues sin depender de la suerte del booster.',
-           '<b>Cũng có thể hợp thể.</b> Kết hợp đúng thẻ, bạn có nó mà không cần may mắn từ booster.'],
-    outras:['Outras cartas de ','Other cards from ','Otras cartas de ','Thẻ khác từ '],
-    custom:['<b>Carta Custom — sai do Booster Sombrio.</b> Toda Custom é elegível ao bônus de 5% que o Booster Sombrio entrega ao ser aberto. É por aí que ela vem pronta.',
-            '<b>Custom card — comes from the Shadow Booster.</b> Every Custom is eligible for the 5% bonus the Shadow Booster grants when opened. That is how you get it ready-made.',
-            '<b>Carta Custom — sale del Booster Sombrío.</b> Toda Custom es elegible al bono del 5% que el Booster Sombrío entrega al abrirse. Así es como la consigues lista.',
-            '<b>Thẻ Custom — đến từ Booster Bóng Tối.</b> Mọi thẻ Custom đều đủ điều kiện cho phần thưởng 5% khi mở Booster Bóng Tối. Đó là cách bạn có sẵn thẻ này.'],
-    soFusao:['Fora isso, a única forma de ter esta carta é <b>fundindo</b> — ela não aparece em booster da loja nem cai de duelista.',
-             'Otherwise, the only way to have this card is by <b>fusing</b> — it is not in shop boosters and no duelist drops it.',
-             'Fuera de eso, la única forma de tener esta carta es <b>fusionando</b> — no aparece en boosters de la tienda ni la suelta ningún duelista.',
-             'Ngoài ra, cách duy nhất để có thẻ này là <b>hợp thể</b> — nó không có trong booster cửa hàng và không đấu thủ nào làm rơi.'],
-    fOrigem:[['Qualquer','Booster','Drop de duelista','Fusão','Exclusiva'],
-             ['Any','Booster','Duelist drop','Fusion','Exclusive'],
-             ['Cualquiera','Booster','Drop de duelista','Fusión','Exclusiva'],
-             ['Bất kỳ','Booster','Drop đấu thủ','Hợp thể','Độc quyền']],
-    cartas:['cartas','cards','cartas','thẻ'],
-    booster:['Booster: ','Booster: ','Booster: ','Booster: '],
-    duelista:['Duelista: ','Duelist: ','Duelista: ','Đấu thủ: ']
-  };
-  function L(){ var l=document.documentElement.getAttribute('data-lang-ativo')||'pt';
-    return l==='en'?1:l==='es'?2:l==='vi'?3:0; }
-  var ICO={
-    b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>',
-    n:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.1 3.4-6.4 7.5-6.4s7.5 2.3 7.5 6.4"/></svg>',
-    f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="12" r="5"/><circle cx="15.5" cy="12" r="5"/></svg>',
-    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1"/></svg>'
-  };
-  window.catOrigemDe=function(nome){ return (ORIG&&ORIG.cartas[nome])||null; };
-  /* "Drop de duelista" vale para o drop comum (n) e para o dos duelistas de
-     evento e do Torneio Sombrio (e). */
-  function catTemOrigem(o,v){ return !!(o&&(o[v]||(v==='n'&&o.e))); }
-
-  /* estatisticas por raridade */
-  function stats(){
-    var el=document.getElementById('cat-stats'); if(!el||!window.cartas) return;
-    var por={}; cartas.forEach(function(c){var r=(c.raridade||'N').toUpperCase(); por[r]=(por[r]||0)+1});
-    var itens=[['', T.cartas[L()], cartas.length]];
-    ['UR','SR','R','N'].forEach(function(r){ itens.push([r,r,por[r]||0]) });
-    el.innerHTML=itens.map(function(i){
-      var selo = i[0] ? '<img class="cat-stat-selo" src="img/raridade/rarity_'+(i[0]==='N'?'C':i[0])+'.webp?v=7" alt="'+i[0]+'">' : '<img class="jg-ico" src="img/ui/livro.webp?v=7" alt="" style="width:30px;height:30px">';
-      return '<div class="cat-stat"'+(i[0]?' data-r="'+i[0]+'"':'')+'>'+ selo +
-        '<div class="cat-stat-n" data-alvo="'+i[2]+'">0</div>'+
-        '<div class="cat-stat-l">'+i[1]+'</div><div class="cat-stat-bar"></div></div>';
-    }).join('');
-    var reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    el.querySelectorAll('.cat-stat').forEach(function(sEl,i){
-      var n=sEl.querySelector('.cat-stat-n'), alvo=+n.dataset.alvo;
-      if(reduz){ n.textContent=alvo.toLocaleString('pt-BR'); }
-      else { var t0=performance.now(); (function p(t){
-        var k=Math.min(1,(t-t0)/850), e=1-Math.pow(1-k,3);
-        n.textContent=Math.round(alvo*e).toLocaleString('pt-BR');
-        if(k<1) requestAnimationFrame(p); })(t0);
-        /* rAF nao roda com a aba em segundo plano: sem esta trava a
-           contagem fica em 0 para sempre se a pagina abrir escondida */
-        setTimeout(function(){ n.textContent=alvo.toLocaleString('pt-BR') },1000); }
-      var bar=sEl.querySelector('.cat-stat-bar');
-      setTimeout(function(){ bar.style.transform='scaleX('+(i===0?1:alvo/cartas.length)+')' },120+i*90);
-    });
-  }
-
-  /* filtro de origem */
-  function montarOrigem(){
-    var row=document.getElementById('cat-origem-row'); if(!row||!ORIG) return;
-    row.querySelectorAll('.cat-chip').forEach(function(b){b.remove()});
-    var rot=T.fOrigem[L()], vals=['','b','n','f','x'];
-    vals.forEach(function(v,i){
-      var b=document.createElement('button');
-      b.className='cat-chip'+(filtroOrigem===v?' active':'');
-      var n=v?cartas.filter(function(c){return catTemOrigem(catOrigemDe(c.nome),v)}).length:cartas.length;
-      b.innerHTML=rot[i]+' <span style="font-size:9.5px;opacity:.7">'+n+'</span>';
-      b.onclick=function(){ filtroOrigem=v; filtroBooster=filtroNpc=null; montarOrigem(); render(); pills(); };
-      row.appendChild(b);
-    });
-  }
-  function pills(){
-    var el=document.getElementById('cat-pills'); if(!el) return;
-    el.innerHTML='';
-    function add(txt,limpa){
-      var p=document.createElement('span'); p.className='cat-pill';
-      p.innerHTML=txt+' <button aria-label="x">✕</button>';
-      p.querySelector('button').onclick=function(){ limpa(); montarOrigem(); render(); pills(); };
-      el.appendChild(p);
-    }
-    if(filtroBooster!==null&&ORIG){var b=ORIG.boosters[filtroBooster];
-      if(b) add(T.booster[L()]+b[['pt','en','es','vi'][L()]],function(){filtroBooster=null})}
-    if(filtroNpc!==null&&ORIG){var n=ORIG.npcs[filtroNpc];
-      if(n) add(T.duelista[L()]+n.nome,function(){filtroNpc=null})}
-  }
-
-  /* encadeia no passaFiltro existente, sem reescrever */
-  var passaOriginal=window.passaFiltro;
-  window.catPassaExtra=function(c){
-    if(!ORIG) return true;
-    var o=catOrigemDe(c.nome);
-    if(filtroOrigem && !catTemOrigem(o,filtroOrigem)) return false;
-    if(filtroBooster!==null && !(o&&o.b&&o.b.indexOf(filtroBooster)>=0)) return false;
-    if(filtroNpc!==null && !(o&&(o.n||[]).concat(o.e||[]).indexOf(filtroNpc)>=0)) return false;
-    return true;
-  };
-
-  window.catVerBooster=function(i){ filtroBooster=i; filtroNpc=null; filtroOrigem='';
-    if(window.closeCardModal) closeCardModal();
-    montarOrigem(); render(); pills(); window.scrollTo({top:0,behavior:'smooth'}); };
-  window.catVerNpc=function(i){ filtroNpc=i; filtroBooster=null; filtroOrigem='';
-    if(window.closeCardModal) closeCardModal();
-    montarOrigem(); render(); pills(); window.scrollTo({top:0,behavior:'smooth'}); };
-
-  /* o painel do modal */
-  window.catBlocoOrigem=function(c){
-    if(!ORIG) return '';
-    var i=L(), o=catOrigemDe(c.nome);
-    var h='<div class="cat-origem"><div class="cat-origem-tit">'+T.onde[i]+'</div>';
-    if(!o) return h+'<p class="cat-sem-origem">'+T.sem[i]+'</p></div>';
-    var k=0;
-    if(o.x==='sombrio') h+='<div class="cat-aviso">'+ICO.x+'<div>'+(o.e?T.sombrioDrop:T.sombrio)[i]+'</div></div>';
-    else if(o.x&&o.x.indexOf('npc:')===0) h+='<div class="cat-aviso">'+ICO.x+'<div>'+T.travada[i]+'</div></div>';
-    if(o.b&&o.b.length){
-      h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.b+' '+T.boosters[i]+'</div><div class="cat-tags">';
-      o.b.forEach(function(bi){ var b=ORIG.boosters[bi]; if(!b) return;
-        h+='<button class="cat-tag booster'+(b.evento?' evento':'')+'" style="--atraso:'+(k++*0.04)+
-           's" onclick="catVerBooster('+bi+')">'+b[['pt','en','es','vi'][i]]+
-           '<b>'+b.custo+' '+T.souls[i]+'</b><span class="seta">→</span></button>'; });
-      h+='</div></div>';
-    }
-    if(o.n&&o.n.length){
-      h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.n+' '+T.duelistas[i]+'</div><div class="cat-tags">';
-      o.n.forEach(function(ni){ var p=ORIG.npcs[ni]; if(!p) return;
-        h+='<button class="cat-tag npc" style="--atraso:'+(k++*0.04)+
-           's" onclick="catVerNpc('+ni+')">'+p.nome+'<span class="seta">→</span></button>'; });
-      h+='</div></div>';
-    }
-    /* Duelistas de evento e do Torneio Sombrio (data/origens.json, "e"):
-       o Sombrio primeiro, depois os de evento temporario. */
-    if(o.e&&o.e.length){
-      [['sb',T.dSombrio],['',T.dEvento]].forEach(function(g){
-        var ids=o.e.filter(function(ni){ var p=ORIG.npcs[ni]; return p&&(g[0]?p.sb:!p.sb); });
-        if(!ids.length) return;
-        h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.n+' '+g[1][i]+'</div><div class="cat-tags">';
-        ids.forEach(function(ni){ var p=ORIG.npcs[ni];
-          h+='<button class="cat-tag npc evento" style="--atraso:'+(k++*0.04)+
-             's" onclick="catVerNpc('+ni+')">'+p.nome+'<span class="seta">→</span></button>'; });
-        h+='</div></div>';
-      });
-      h+='<p class="cat-sem-origem" style="margin-top:6px">'+T.notaEvento[i]+'</p>';
-    }
-    /* ORDEM: primeiro de onde a carta vem PRONTA (exclusiva, booster,
-       duelista, bonus Custom), e so entao "tambem sai por fusao" — fusao
-       e um caminho a mais, nunca a resposta de "onde consigo esta carta". */
-    if(o.cs) h+='<div class="cat-aviso" style="background:rgba(90,180,150,.06);border-color:rgba(90,180,150,.26);color:#9fd4bf">'+
-      ICO.x+'<div>'+T.custom[i]+'</div></div>';
-    if(o.f){
-      var soFusao = !o.b && !o.n && !o.e && !o.cs;
-      h+='<div class="cat-aviso fusao" style="margin-top:11px;margin-bottom:0">'+ICO.f+'<div>'+
-         T.fusao[i]+(soFusao?(' '+T.soFusao[i]):'')+'</div></div>';
-    }
-    h+='</div>';
-    /* outras cartas do mesmo booster */
-    if(o.b&&o.b.length){
-      var bi=o.b[0], b=ORIG.boosters[bi];
-      if(b){
-        var irmas=cartas.filter(function(x){ if(x.slug===c.slug) return false;
-          var oo=catOrigemDe(x.nome); return oo&&oo.b&&oo.b.indexOf(bi)>=0; }).slice(0,14);
-        if(irmas.length){
-          h+='<div class="cat-rel"><div class="cat-rel-tit">'+T.outras[i]+b[['pt','en','es','vi'][i]]+'</div><div class="cat-rel-lista">'+
-            irmas.map(function(x){ return '<button class="cat-rel-c" onclick="openCardModal(\''+x.slug+'\')" title="'+
-              String(x.nome_pt||x.nome).replace(/"/g,'&quot;')+'"><img src="img/cartas/'+x.slug+'.webp" alt="" loading="lazy"></button>'; }).join('')+
-            '</div></div>';
-        }
-      }
-    }
-    return h;
-  };
-
-  /* navegacao entre cartas do modal */
-  window.catNavega=function(d){
-    var lista=(window.cartas||[]).filter(function(c){
-      return (!window.passaFiltro||passaFiltro(c)) && catPassaExtra(c); });
-    if(!lista.length||!window.cartaAbertaSlug) return;
-    var i=lista.findIndex(function(c){return c.slug===window.cartaAbertaSlug});
-    if(i<0) return;
-    openCardModal(lista[(i+d+lista.length)%lista.length].slug);
-  };
-  document.addEventListener('keydown',function(e){
-    var ov=document.getElementById('cat-modal-overlay');
-    if(!ov||!ov.classList.contains('open')) return;
-    if(e.key==='ArrowLeft') catNavega(-1);
-    if(e.key==='ArrowRight') catNavega(1);
-  });
-
-  /* carrega o dado e liga tudo */
-  var _dados=null, _pronto=false;
-  function ligar(){
-    if(!_dados||!_pronto||!window.cartas) return;
-    ORIG=_dados; stats(); montarOrigem();
-    if(window.render) render();
-    var h=location.hash.slice(1);
-    if(h&&window.openCardModal) openCardModal(h);
-  }
-  document.addEventListener('catalogo-pronto',function(){ _pronto=true; ligar(); });
-  fetch('data/origens.json?t=' + Date.now()).then(function(r){return r.json()})
-    .then(function(d){ _dados=d; ligar(); })
-    .catch(function(){ _pronto&&stats(); });
-
-  new MutationObserver(function(){ stats(); montarOrigem(); pills(); })
-    .observe(document.documentElement,{attributes:true,attributeFilter:['data-lang-ativo']});
-})();
-</script>
 <script>
 /* Menus da barra: quem tem mouse abre por hover (CSS). Aqui entra o toque e o
    teclado, com Esc e clique fora fechando. */
@@ -1637,6 +741,8 @@ window.setLang = setLang;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaTodos(); });
 })();
 </script>
+<script src="js/cartas-v3.js?v=20261224h"></script>
+<script src="js/catalogo-v3.js?v=20261224h"></script>
 <script src="js/site-fx.js?v=20261105a" defer></script>
 </body>
 </html>

@@ -52,17 +52,18 @@
   --text-muted: #8b867d;
   --text-body:  #8b867d;
   /* compat */
-  --ouro:      #e9b949;
-  --ouro-brt:  #e8b840;
-  --ouro-esc:  #b8862a;
-  --texto:     #bcb6aa;
-  --texto-dim: #8b867d;
-  --painel:    #0d0b0e;
-  --painel2:   #120e12;
+  --ouro:#e9b949; --ouro-brt:#e8b840; --ouro-soft:#ffe4a0; --ouro-esc:#b8862a;
+  --painel:#0d0b0e; --painel2:#120e12; --texto:#bcb6aa; --texto-dim:#8b867d;
+  --linha:rgba(233,185,73,.1); --verde:#5fd081; --azul:#77b9ff; --roxo:#ba76e8; --cobre:#d87030;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', 'Segoe UI', sans-serif; background: var(--dark); color: var(--text-body); min-height:100vh; overflow-x:hidden; }
-a { text-decoration: none; color: inherit; }
+body { font-family:'Inter','Segoe UI',Arial,sans-serif; background:var(--dark); color:var(--text-body); min-height:100vh; overflow-x:hidden; }
+body::before {
+  content:""; position:fixed; inset:0; z-index:-2;
+  background: radial-gradient(ellipse at 50% 0,rgba(233,185,73,.12),transparent 48%),
+              linear-gradient(180deg,#050508 0,var(--dark) 58%,#010104 100%);
+}
+a { color:inherit; text-decoration:none; }
 
 /* ── NAV ── */
 nav {
@@ -90,196 +91,6 @@ nav.scrolled { background: rgba(9,8,10,.97); border-bottom-color: var(--border);
   color: var(--dark); background: var(--gold); padding: 7px 20px; border-radius: 2px; transition: background .2s;
 }
 .nav-cta:hover { background: var(--gold-light); }
-
-/* ── HERO ── */
-.page-hero {
-  padding: 120px 20px 60px; text-align: center;
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(to bottom, rgba(9,8,10,0) 40%, var(--dark) 100%),
-              radial-gradient(ellipse at 50% 30%, rgba(233,185,73,.10) 0%, transparent 70%);
-  position: relative;
-}
-.page-hero::before {
-  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:1px; height:80px;
-  background:linear-gradient(180deg,transparent,rgba(233,185,73,.25),transparent);
-}
-.page-hero-label { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:16px; }
-.page-hero-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(36px,6vw,72px); color: var(--gold); letter-spacing:2px;
-  text-shadow: 0 0 40px rgba(233,185,73,.3); margin-bottom:8px;
-}
-.page-hero-sub { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:24px; }
-.page-hero-desc { max-width:620px; margin:0 auto; font-size:15px; line-height:1.8; color:var(--text-muted); }
-
-/* ── CONTEÚDO ── */
-.page-content { max-width:1100px; margin:0 auto; padding:72px 20px 80px; }
-.section-label { text-align:center; font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:12px; }
-.section-title {
-  text-align:center; font-family:'Bebas Neue',sans-serif;
-  font-size:32px; color:var(--gold); letter-spacing:1px; margin-bottom:40px;
-}
-.section-title::after { content:''; display:block; width:48px; height:2px; background:var(--gold); margin:8px auto 0; }
-
-/* ── REVEAL ── */
-.reveal { opacity:0; transform:translateY(22px); transition:opacity .6s ease,transform .6s ease; }
-.reveal.visible { opacity:1; transform:translateY(0); }
-/* legacy data-reveal support */
-[data-reveal] { opacity:0; transform:translateY(24px); transition:opacity .6s ease,transform .6s ease; }
-[data-reveal].revealed { opacity:1; transform:translateY(0); }
-
-/* ── FEATURE CARDS ── */
-.features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:20px; }
-.features-grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
-.feature-card {
-  background:var(--dark2); border:1px solid var(--border);
-  border-radius:4px; padding:26px 22px;
-  transition:border-color .25s; position:relative; overflow:hidden;
-}
-.feature-card::before {
-  content:''; position:absolute; top:0; left:0; right:0; height:1px;
-  background:linear-gradient(90deg,transparent,rgba(233,185,73,.25),transparent);
-}
-.feature-card:hover { border-color:rgba(255,255,255,0.14); }
-.feature-icon { font-size:24px; margin-bottom:12px; }
-.feature-title { font-size:14px; font-weight:600; color:var(--gold-light); margin-bottom:14px; letter-spacing:.5px; }
-.feature-list { list-style:none; }
-.feature-list li { font-size:13px; color:var(--text-muted); line-height:1.7; padding:2px 0; }
-.feature-list li::before { content:'▸ '; color:var(--gold-dim); }
-
-/* ── TABELA DE RARIDADE ── */
-.rarity-table { width:100%; border-collapse:collapse; margin-top:10px; }
-.rarity-table th { font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--gold-dim); text-align:left; padding:6px 8px; border-bottom:1px solid var(--border); }
-.rarity-table td { font-size:13px; color:var(--text-muted); padding:7px 8px; border-bottom:1px solid rgba(255,255,255,0.06); }
-.rarity-table tr:last-child td { border-bottom:none; }
-.badge-n  { color:#999; font-weight:700; }
-.badge-r  { color:#6fa8ff; font-weight:700; }
-.badge-sr { color:#ff9a3c; font-weight:700; }
-.badge-ur { color:#d27bff; font-weight:700; }
-
-/* ── CICLO DE SOULS ── */
-.cycle-banner {
-  background:rgba(255,255,255,0.025); border:1px solid var(--border);
-  border-radius:4px; padding:28px 32px; margin-top:20px; text-align:center;
-  position:relative; overflow:hidden;
-}
-.cycle-banner::before {
-  content:''; position:absolute; top:0; left:0; right:0; height:1px;
-  background:linear-gradient(90deg,transparent,rgba(233,185,73,.3),transparent);
-}
-.cycle-steps { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px; }
-.cycle-step { background:var(--dark2); border:1px solid var(--border); border-radius:4px; padding:12px 20px; font-size:13px; color:var(--text-muted); }
-.cycle-arrow { color:var(--gold-dim); font-size:18px; }
-
-/* ── EM EVOLUÇÃO ── */
-.features-evolving {
-  background:rgba(255,255,255,0.02); border:1px solid var(--border);
-  border-radius:4px; padding:22px 26px; margin-top:32px;
-  color:var(--text-muted); font-size:14px; line-height:1.8;
-}
-.features-evolving strong { color:var(--gold-light); }
-
-/* ── BOOSTER BROWSER (droplist) ── */
-.booster-tiles-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:16px;
-  margin-bottom:8px;
-}
-.booster-tile {
-  cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden;
-  background:var(--dark2); transition:border-color .2s, transform .2s; text-align:center;
-  position:relative;
-}
-.booster-tile:hover { transform:translateY(-3px); }
-.booster-tile.active { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 0 18px rgba(233,185,73,.25); }
-.booster-tile-img {
-  width:100%; aspect-ratio:2/3; object-fit:cover; display:block; background:#050408;
-}
-.booster-tile-placeholder {
-  width:100%; aspect-ratio:2/3; display:flex; align-items:center; justify-content:center;
-  font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:1px; text-align:center; padding:8px;
-  color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.6);
-}
-.booster-tile-event-tag {
-  position:absolute; top:6px; left:6px; background:rgba(200,40,40,.85); color:#fff;
-  font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:2px 6px; border-radius:2px;
-}
-.booster-tile-name { font-size:11px; color:var(--text-body); padding:8px 6px 2px; line-height:1.3; }
-.booster-tile-price { font-size:11px; color:var(--gold-light); font-weight:600; padding:0 6px 10px; }
-
-/* Faixa reutilizavel pra marcar um booster como indisponivel no momento
-   (ex.: "EM BREVE" antes do lancamento, "EXPIRADO" depois do evento acabar).
-   Ver RIBBON_OVERRIDES no JS — so adicionar uma entrada la ativa a faixa. */
-.booster-tile.locked { cursor: not-allowed; }
-.booster-tile.locked .booster-tile-img,
-.booster-tile.locked .booster-tile-placeholder { filter: grayscale(.55) brightness(.6); }
-.booster-tile-ribbon {
-  position: absolute; top: 16%; left: -8%; right: -8%; z-index: 6;
-  text-align: center; padding: 5px 0; font-family: 'Bebas Neue', sans-serif;
-  font-size: 12px; letter-spacing: 2px; color: #fff;
-  transform: rotate(-9deg); box-shadow: 0 2px 10px rgba(0,0,0,.55);
-}
-.booster-tile-ribbon.em-breve { background: rgba(70,120,210,.95); }
-.booster-tile-ribbon.expirado { background: rgba(180,35,35,.95); }
-
-.booster-tile-media { position: relative; }
-.booster-tile-countdown {
-  position: absolute; left: 0; right: 0; bottom: 6px; z-index: 6;
-  display: flex; justify-content: center;
-}
-.booster-tile-countdown span {
-  background: rgba(233,185,73,.95); color: #0f0f12;
-  font-size: 9px; font-weight: 700; letter-spacing: .4px;
-  padding: 3px 8px; border-radius: 3px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.5);
-}
-.booster-detail-countdown {
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 4px; padding: 10px 14px; margin: 10px 0; font-size: 12.5px;
-  color: var(--gold-light); line-height: 1.6;
-}
-
-.booster-detail-panel {
-  margin-top:24px; background:var(--dark2); border:1px solid var(--border); border-radius:6px;
-  padding:24px 26px; scroll-margin-top:110px;
-}
-.booster-detail-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
-.booster-detail-title { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:1px; }
-.booster-detail-sub { font-size:12px; color:var(--text-muted); margin-bottom:18px; line-height:1.7; }
-.booster-detail-event-note {
-  background:rgba(200,48,16,.08); border:1px solid rgba(200,60,20,.3); border-radius:4px;
-  padding:10px 14px; margin-bottom:16px; font-size:12px; color:#d59070; line-height:1.6;
-}
-.card-thumb-grid {
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(76px,1fr)); gap:10px;
-  max-height:520px; overflow-y:auto; padding-right:6px; margin-bottom:16px;
-}
-.card-thumb { text-align:center; }
-.card-thumb img {
-  width:100%; aspect-ratio:110/160; object-fit:cover; border-radius:3px; display:block;
-  border:2px solid rgba(255,255,255,.08); background:#050408;
-}
-.card-thumb.r-N img  { border-color:rgba(153,153,153,.5); }
-.card-thumb.r-R img  { border-color:rgba(136,170,221,.6); }
-.card-thumb.r-SR img { border-color:rgba(255,154,60,.65); }
-.card-thumb.r-UR img { border-color:rgba(210,123,255,.8); }
-.card-thumb-name { font-size:9px; color:var(--text-muted); margin-top:3px; line-height:1.25; }
-.card-thumb-stats { font-size:8px; color:var(--gold-dim); margin-top:1px; font-weight:600; }
-.card-thumb-rarity { font-size:8px; font-weight:700; letter-spacing:.5px; }
-.card-thumb.r-N  .card-thumb-rarity { color:#999; }
-.card-thumb.r-R  .card-thumb-rarity { color:#6fa8ff; }
-.card-thumb.r-SR .card-thumb-rarity { color:#ff9a3c; }
-.card-thumb.r-UR .card-thumb-rarity { color:#d27bff; }
-.booster-detail-outros {
-  font-size:12px; color:var(--text-muted); line-height:1.7; border-top:1px solid var(--border); padding-top:14px;
-}
-
-/* ── NOTA DE AVISO ── */
-.notice-box {
-  background:rgba(200,48,16,.05); border:1px solid rgba(160,60,20,.3);
-  border-radius:4px; padding:14px 18px; margin-top:12px;
-  font-size:13px; color:#c08060; line-height:1.6;
-}
 
 /* ── LANG ── */
 /* ── IDIOMAS ──────────────────────────────────────────────────────────
@@ -345,8 +156,6 @@ html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !im
   .lang-pick-btn .lang-nome { display: none; }   /* na nav estreita fica só a bandeira */
   .lang-menu { right: 0; }
 }
-
-/* ── LANG BUTTONS ── */
 .topbar-right { display:flex; gap:8px; align-items:center; }
 .lang-btn {
   background:transparent; border:1px solid var(--gold-dim); color:var(--text-muted);
@@ -354,6 +163,129 @@ html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !im
   transition:all .2s; font-family:'Inter',sans-serif;
 }
 .lang-btn.active { border-color:var(--gold); color:var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  max-width:1180px; margin:0 auto;
+  padding:110px 22px 42px;
+  display:grid; grid-template-columns:1fr 400px; gap:42px; align-items:center;
+}
+.eyebrow { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(42px,7vw,76px); line-height:.95;
+  color:var(--gold-light); letter-spacing:2px; margin-bottom:18px;
+}
+.hero-desc { font-size:16px; line-height:1.8; color:var(--text-body); max-width:700px; margin-bottom:20px; }
+.hero-note {
+  border:1px solid var(--border); background:rgba(13,11,14,.82);
+  padding:14px 16px; color:var(--text-muted); font-size:13px; line-height:1.6; max-width:720px;
+}
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+.hero-btn {
+  display:inline-flex; align-items:center; justify-content:center; min-height:40px;
+  padding:0 16px; border:1px solid var(--gold); color:var(--gold-light);
+  background:rgba(255,255,255,0.04); font-size:12px; text-transform:uppercase; letter-spacing:1.5px;
+  transition: background .2s, border-color .2s;
+}
+.hero-btn:hover { background:rgba(233,185,73,.14); }
+.hero-btn.secondary { border-color:var(--border); color:var(--text-body); background:rgba(13,11,14,.82); }
+.hero-btn.secondary:hover { border-color:rgba(255,255,255,0.14); }
+.hero-panel {
+  border:1px solid rgba(255,255,255,0.14); background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(3,3,6,.98));
+  padding:22px; box-shadow:0 28px 70px rgba(0,0,0,.42); position:relative; overflow:hidden;
+}
+.hero-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.35),transparent);
+}
+.hero-panel-title { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); margin-bottom:16px; }
+.hero-stat {
+  display:flex; align-items:baseline; justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.06); padding:13px 0;
+}
+.hero-stat strong { font-size:30px; color:var(--gold-light); font-weight:700; }
+.hero-stat span { color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; text-align:right; }
+
+/* ── PAGE CONTENT ── */
+.page { max-width:1180px; margin:0 auto; padding:26px 22px 82px; }
+.quick-nav { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 26px; }
+.quick-nav a {
+  min-height:36px; display:inline-flex; align-items:center; padding:0 13px;
+  border:1px solid var(--border); background:rgba(13,11,14,.88);
+  font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted);
+  transition: color .2s, border-color .2s;
+}
+.quick-nav a:hover { color:var(--gold-light); border-color:rgba(255,255,255,0.14); }
+.section-head { display:flex; justify-content:space-between; gap:22px; align-items:flex-end; margin:48px 0 18px; }
+.section-title {
+  font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold-light); line-height:1.1; letter-spacing:1px;
+}
+.section-copy { font-size:14px; line-height:1.7; color:var(--text-muted); max-width:760px; margin-top:8px; }
+.cat-count {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:var(--text-muted);
+  border:1px solid var(--border); padding:7px 10px; background:rgba(13,11,14,.75); white-space:nowrap;
+}
+
+/* ── INFO GRID ── */
+.info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:36px; }
+.info-card {
+  border:1px solid var(--border); background:rgba(13,11,14,.84);
+  padding:20px; position:relative; overflow:hidden;
+}
+.info-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.info-title { font-size:12px; text-transform:uppercase; letter-spacing:1.4px; color:var(--gold-light); font-weight:700; margin-bottom:8px; }
+.info-card p { font-size:13px; line-height:1.65; color:var(--text-muted); }
+
+/* ── ACHIEVEMENT GRID ── */
+.achievement-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.ach-card {
+  background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(9,8,11,.98));
+  border:1px solid rgba(255,255,255,0.1); padding:18px;
+  position:relative; overflow:hidden; min-height:238px;
+  transition: border-color .2s;
+}
+.ach-card:hover { border-color:rgba(255,255,255,0.175); }
+.ach-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--cat-color,var(--gold)),transparent);
+}
+.ach-top { display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; }
+.ach-icon {
+  width:44px; height:44px; display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,0.15); background:var(--dark);
+  color:var(--gold-light); font-size:22px; flex:0 0 auto;
+}
+.ach-title { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--gold-light); line-height:1.2; margin-bottom:4px; letter-spacing:.5px; }
+.ach-category { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--cat-color,var(--gold)); font-weight:700; }
+.ach-desc { font-size:13px; line-height:1.65; color:var(--text-body); margin-bottom:14px; }
+.ach-detail { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; }
+.detail-box { border:1px solid var(--border); background:rgba(5,4,7,.42); padding:10px; }
+.detail-label { font-size:10px; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-bottom:5px; }
+.detail-value { font-size:13px; line-height:1.45; color:var(--text-body); }
+.reward { color:#92e28f; font-weight:700; }
+.cat-duels { --cat-color:var(--cobre); }
+.cat-story { --cat-color:var(--roxo); }
+.cat-collection { --cat-color:var(--azul); }
+.cat-combat { --cat-color:var(--gold-light); }
+
+/* ── TICKETS ── */
+.tickets {
+  margin-top:36px; border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.025); padding:24px;
+  display:grid; grid-template-columns:220px 1fr; gap:22px; align-items:center;
+  position:relative; overflow:hidden;
+}
+.tickets::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.4),transparent);
+}
+.ticket-number { font-family:'Bebas Neue',sans-serif; font-size:48px; line-height:1; color:var(--gold-light); }
+.ticket-label { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); }
+.tickets p { font-size:14px; line-height:1.75; color:var(--text-body); }
 
 /* ── FOOTER ── */
 footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
@@ -366,13 +298,20 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
 .footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 .footer-bottom span { font-size:11px; color:#5f5b55; }
 
-@media(max-width:700px) {
+@media(max-width:940px){
+  .hero { grid-template-columns:1fr; }
+  .hero-panel { max-width:520px; }
+  .achievement-grid { grid-template-columns:1fr; }
+  .info-grid { grid-template-columns:1fr; }
+  .tickets { grid-template-columns:1fr; }
+}
+@media(max-width:700px){
   nav { padding:12px 20px; }
   .nav-links { display:none; }
-  .features-grid { grid-template-columns:1fr; }
-  .features-grid-2 { grid-template-columns:1fr; }
-  .cycle-steps { flex-direction:column; gap:8px; }
-  .cycle-arrow { transform:rotate(90deg); }
+  .hero { padding-top:80px; }
+  .hero h1 { font-size:40px; }
+  .section-head { align-items:flex-start; flex-direction:column; }
+  .ach-detail { grid-template-columns:1fr; }
   footer { padding:32px 20px; }
 }
 
@@ -503,6 +442,12 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 
 
 
+/* ── Fixed nav clearance ── */
+body > nav#nav ~ * .quick-nav,
+.quick-nav { position: relative !important; top: auto !important; }
+.page { padding-top: 0; }
+
+
 /* ── BILINGUAL SHOW/HIDE RULES ── */
 
 
@@ -514,18 +459,14 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
    no mobile — o desktop continua exatamente como estava. */
 @media (max-width:768px){
   html .nav-links a{font-size:11px}
-  html .page-hero-label{font-size:11px}
-  html .page-hero-sub{font-size:11px}
-  html .section-label{font-size:11px}
-  html .rarity-table th{font-size:12px}
-  html .booster-tile-event-tag{font-size:11px}
-  html .booster-tile-name{font-size:12px}
-  html .booster-tile-price{font-size:12px}
-  html .booster-tile-countdown span{font-size:11px}
-  html .card-thumb-name{font-size:11px}
-  html .card-thumb-stats{font-size:11px}
-  html .card-thumb-rarity{font-size:11px}
   html .lang-btn{font-size:12px}
+  html .eyebrow{font-size:11px}
+  html .hero-panel-title{font-size:11px}
+  html .quick-nav a{font-size:12px}
+  html .cat-count{font-size:12px}
+  html .ach-category{font-size:11px}
+  html .detail-label{font-size:11px}
+  html .ticket-label{font-size:12px}
   html .footer-brand p{font-size:12px}
   html .footer-col h4{font-size:11px}
   html .footer-bottom span{font-size:12px}
@@ -550,443 +491,13 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
   background: linear-gradient(180deg, var(--gold, #e9b949), var(--gold-dim, #b8862a));
 }
 ::-webkit-scrollbar-corner { background: transparent; }
-
-/* ═══ DETALHE DA CARTA — mesmo modal do catalogo (catalogo.html). Copiado de
-   la: ao mudar o visual do modal no catalogo, mudar aqui tambem. ═══ */
-/* ── MODAL DE CARTA ── */
-.cat-modal-overlay {
-  display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.88);
-  align-items: center; justify-content: center; padding: 20px;
-}
-.cat-modal-overlay.open { display: flex; }
-.cat-modal {
-  background: var(--dark2); border: 1px solid var(--gold-dim); border-radius: 8px;
-  max-width: 560px; width: 100%; max-height: 88vh;
-  overflow-y: auto; overflow-x: hidden;
-  padding: 26px; position: relative;
-  display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 22px;
-}
-.cat-modal-close {
-  position: absolute; top: 10px; right: 14px; background: none; border: none;
-  color: var(--text-muted); font-size: 20px; cursor: pointer; line-height: 1;
-}
-.cat-modal-close:hover { color: var(--gold); }
-.cat-modal-img-wrap { position: relative; }
-.cat-modal-img {
-  width: 100%; aspect-ratio: 110/160; object-fit: cover; border-radius: 6px;
-  border: 2px solid var(--gold-dim); background: #050408; display: block;
-}
-.cat-modal-rarity-badge {
-  position: absolute; bottom: 100%; right: 4%; margin-bottom: 4px; width: 22%; aspect-ratio: 30/16;
-  object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,.7));
-}
-/* Alternar entre a arte normal e a Full Art. O modal SEMPRE abre na versao
-   normal — a Full Art e uma recompensa do jogo, nao a face padrao da carta. */
-.cat-modal-versao {
-  display: none; width: 100%; margin-top: 8px; gap: 6px;
-  background: rgba(0,0,0,.35); border: 1px solid var(--gold-dim);
-  border-radius: 6px; padding: 3px;
-}
-.cat-modal-versao.on { display: flex; }
-.cat-modal-versao button {
-  flex: 1; background: none; border: none; cursor: pointer;
-  font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: .4px;
-  color: #9a9a9a; padding: 6px 4px; border-radius: 4px; transition: all .15s;
-}
-.cat-modal-versao button:hover { color: #e8e8e8; }
-.cat-modal-versao button.active {
-  background: linear-gradient(180deg, rgba(224,170,24,.22), rgba(200,150,10,.12));
-  color: var(--gold-light); box-shadow: inset 0 0 0 1px rgba(224,170,24,.35);
-}
-.cat-modal-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold-light); letter-spacing: 1px; line-height: 1.15; margin-bottom: 4px; }
-.cat-modal-rarity { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 3px 10px; border-radius: 3px; margin-bottom: 12px; }
-.cat-modal-rarity.r-N  { color: #999;    background: rgba(153,153,153,.12); }
-.cat-modal-rarity.r-R  { color: #6fa8ff; background: rgba(111,168,255,.12); }
-.cat-modal-rarity.r-SR { color: #ff9a3c; background: rgba(255,154,60,.12); }
-.cat-modal-rarity.r-UR { color: #d27bff; background: rgba(210,123,255,.14); }
-.cat-modal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-bottom: 14px; }
-.cat-modal-fact-label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-dim); }
-.cat-modal-fact-value { font-size: 13px; color: var(--text-body); display: flex; align-items: center; gap: 6px; }
-.cat-modal-fact-value img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
-.cat-modal-desc { font-size: 12px; line-height: 1.7; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px; white-space: pre-line; }
-@media(max-width:520px) {
-  .cat-modal { grid-template-columns: minmax(0, 1fr); }
-  .cat-modal-img-wrap { max-width: 160px; margin: 0 auto; }
-  /* alvo de toque maior no celular — 27px de altura era apertado pro dedo */
-  .cat-modal-versao button { padding: 10px 4px; font-size: 12px; }
-}
-
-/* ── LANG ── */
-/* ── IDIOMAS ──────────────────────────────────────────────────────────
-   Uma regra por idioma, e todas apenas ESCONDEM. O elemento do idioma
-   ativo nunca recebe regra de display, então conserva o display natural
-   que o resto da folha deu a ele.
-
-   Isto substituiu uma matriz de body.en [data-lang=en]{display:block} +
-   span{inline} + li{flex}, que precisava readivinhar o display de cada
-   tipo de elemento: toda tag nova exigia mais uma linha, e a regra de
-   span forçava a inline até os spans que o layout fazia block — ou
-   seja, o inglês herdava um bug de layout que o português não tinha.
-
-   O marcador vive no <html>, não no <body>, para o script do <head>
-   resolver o idioma antes do primeiro pixel. */
-html[data-lang-ativo="pt"] [data-lang]:not([data-lang="pt"]) { display: none !important; }
-html[data-lang-ativo="en"] [data-lang]:not([data-lang="en"]) { display: none !important; }
-html[data-lang-ativo="es"] [data-lang]:not([data-lang="es"]) { display: none !important; }
-html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !important; }
-
-/* ── SELETOR DE IDIOMA ────────────────────────────────────────────── */
-.lang-pick { position: relative; display: inline-block; }
-.lang-pick-btn {
-  display: flex; align-items: center; gap: 7px;
-  /* "Tiếng Việt" tem espaco e quebraria em duas linhas, esticando a
-     altura do botao e empurrando o Founder para fora da barra. */
-  white-space: nowrap;
-  background: transparent; border: 1px solid var(--gold-dim, #b8862a);
-  color: var(--text-muted, #8b867d);
-  padding: 4px 9px; border-radius: 3px; cursor: pointer;
-  font-size: 11px; letter-spacing: .6px; font-family: 'Inter', sans-serif;
-  transition: border-color .2s, color .2s;
-}
-.lang-pick-btn:hover, .lang-pick.aberto .lang-pick-btn {
-  border-color: var(--gold, #e9b949); color: var(--gold-light, #e8b840);
-}
-.lang-pick-btn svg, .lang-opt svg {
-  width: 18px; height: 12.6px; border-radius: 1px; flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.35);
-}
-.lang-caret { font-size: 8px; opacity: .7; transition: transform .2s; }
-.lang-pick.aberto .lang-caret { transform: rotate(180deg); }
-.lang-menu {
-  position: absolute; top: calc(100% + 6px); right: 0; z-index: 3000;
-  min-width: 158px; padding: 4px;
-  background: #121014; border: 1px solid var(--gold-dim, #b8862a);
-  border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.65);
-  display: none; flex-direction: column; gap: 1px;
-}
-.lang-pick.aberto .lang-menu { display: flex; }
-.lang-opt {
-  display: flex; align-items: center; gap: 9px; width: 100%;
-  background: transparent; border: none; cursor: pointer;
-  padding: 8px 10px; border-radius: 3px; text-align: left;
-  color: var(--text-body, #8b867d); font-size: 12.5px;
-  font-family: 'Inter', sans-serif; white-space: nowrap;
-  transition: background .15s, color .15s;
-}
-.lang-opt:hover { background: rgba(233,185,73,.12); color: var(--gold-light, #e8b840); }
-.lang-opt[aria-selected="true"] { color: var(--gold-light, #e8b840); }
-.lang-opt[aria-selected="true"]::after { content: '\2713'; margin-left: auto; font-size: 11px; }
-@media (max-width: 560px) {
-  .lang-pick-btn .lang-nome { display: none; }   /* na nav estreita fica só a bandeira */
-  .lang-menu { right: 0; }
-}
-
-/* ── LANG BUTTONS ── */
-.topbar-right { display:flex; gap:8px; align-items:center; }
-.lang-btn {
-  background:transparent; border:1px solid var(--gold-dim); color:var(--text-muted);
-  padding:4px 10px; border-radius:3px; cursor:pointer; font-size:11px; letter-spacing:1px;
-  transition:all .2s; font-family:'Inter',sans-serif;
-}
-.lang-btn.active { border-color:var(--gold); color:var(--gold); }
-
-/* ── FOOTER ── */
-footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
-.footer-top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px; margin-bottom:32px; }
-.footer-brand .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--gold); margin-bottom:6px; letter-spacing:2px; }
-.footer-brand p { font-size:11px; color:var(--text-muted); max-width:240px; line-height:1.6; }
-.footer-col h4 { font-size:10px; letter-spacing:2px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:12px; }
-.footer-col a { display:block; font-size:12px; color:var(--text-muted); margin-bottom:6px; transition:color .2s; }
-.footer-col a:hover { color:var(--gold); }
-.footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-.footer-bottom span { font-size:11px; color:#5f5b55; }
-
-/* ── STARS ── */
-.stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.stars::before, .stars::after {
-  content: ''; position: absolute; inset: 0;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(233,185,73,.7) 0%, transparent 100%),
-    radial-gradient(1px 1px at 28% 55%, rgba(233,185,73,.4) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 48% 30%, rgba(255,255,255,.35) 0%, transparent 100%),
-    radial-gradient(1px 1px at 68% 12%, rgba(233,185,73,.55) 0%, transparent 100%),
-    radial-gradient(1px 1px at 82% 50%, rgba(255,255,255,.25) 0%, transparent 100%),
-    radial-gradient(1px 1px at 18% 78%, rgba(233,185,73,.35) 0%, transparent 100%),
-    radial-gradient(1px 1px at 58% 72%, rgba(255,255,255,.2) 0%, transparent 100%),
-    radial-gradient(1px 1px at 36% 88%, rgba(233,185,73,.4) 0%, transparent 100%),
-    radial-gradient(1px 1px at 88% 28%, rgba(255,255,255,.3) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 52% 6%, rgba(233,185,73,.75) 0%, transparent 100%),
-    radial-gradient(1px 1px at 76% 85%, rgba(233,185,73,.5) 0%, transparent 100%),
-    radial-gradient(1px 1px at 5% 40%, rgba(233,185,73,.4) 0%, transparent 100%),
-    radial-gradient(1px 1px at 94% 65%, rgba(233,185,73,.3) 0%, transparent 100%);
-  animation: twinkle 5s ease-in-out infinite alternate;
-}
-.stars::after {
-  background-image:
-    radial-gradient(1px 1px at 7% 32%, rgba(233,185,73,.5) 0%, transparent 100%),
-    radial-gradient(1px 1px at 32% 15%, rgba(255,255,255,.3) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 60% 40%, rgba(233,185,73,.6) 0%, transparent 100%),
-    radial-gradient(1px 1px at 78% 20%, rgba(255,255,255,.25) 0%, transparent 100%),
-    radial-gradient(1px 1px at 44% 62%, rgba(233,185,73,.45) 0%, transparent 100%),
-    radial-gradient(1px 1px at 10% 65%, rgba(255,255,255,.2) 0%, transparent 100%),
-    radial-gradient(1px 1px at 70% 48%, rgba(233,185,73,.35) 0%, transparent 100%),
-    radial-gradient(1px 1px at 91% 10%, rgba(233,185,73,.5) 0%, transparent 100%);
-  animation: twinkle 3.5s ease-in-out infinite alternate-reverse;
-}
-@keyframes twinkle { 0%{opacity:.45} 100%{opacity:1} }
-
-/* ── DISCORD NAV BADGE ── */
-.discord-nav-badge { display:none; align-items:center; gap:5px; font-size:10px; color:#7289da; text-decoration:none; border:1px solid rgba(88,101,242,0.3); border-radius:3px; padding:4px 9px; background:rgba(88,101,242,0.08); transition:background .2s; }
-.discord-nav-badge:hover { background:rgba(88,101,242,0.18); color:#99aaf5; }
-.discord-nav-badge .dc-dot { width:6px; height:6px; border-radius:50%; display:inline-block; }
-.discord-nav-badge .dc-dot.online  { background:#3ba55c; }
-.discord-nav-badge .dc-dot.offline { background:#747f8d; }
-
-/* ── MOBILE NAV BAR ── */
-.mobile-nav-bar {
-  display: none;
-  position: fixed; top: 52px; left: 0; right: 0; z-index: 198;
-  background: rgba(5,4,7,0.97); border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px); flex-direction: column;
-}
-.mobile-discord-bar {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 5px 16px; background: rgba(88,101,242,0.07);
-  border-bottom: 1px solid rgba(88,101,242,0.15);
-  font-size: 11px; color: #7289da; text-decoration: none;
-  letter-spacing: .3px;
-}
-.mobile-discord-bar .dc-dot { width:6px; height:6px; border-radius:50%; display:inline-block; }
-.mobile-discord-bar .dc-dot.online  { background:#3ba55c; }
-.mobile-discord-bar .dc-dot.offline { background:#747f8d; }
-.mobile-nav-links {
-  display: flex; overflow-x: auto; gap: 0;
-  scrollbar-width: none; -ms-overflow-style: none;
-}
-.mobile-nav-links::-webkit-scrollbar { display: none; }
-.mobile-nav-links a {
-  flex-shrink: 0; padding: 10px 16px;
-  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--text-muted); text-decoration: none;
-  border-right: 1px solid var(--border); white-space: nowrap;
-  transition: color .2s, background .2s;
-}
-.mobile-nav-links a:hover, .mobile-nav-links a:active { color: var(--gold); background: rgba(200,144,32,0.06); }
-.mobile-nav-links a.nav-cta { color: var(--gold-light); background: rgba(200,144,32,0.05); }
-
-/* ── RESPONSIVE ── */
-@media(max-width:700px) {
-  nav#nav { padding: 12px 20px; }
-  .nav-links, nav#nav .nav-cta { display: none !important; }
-  .mobile-nav-bar { display: flex; }
-  .page-hero { padding-top: 96px; }
-  .cat-toolbar { top: 0; }
-  .cat-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
-  footer { padding: 32px 20px; }
-
-  /* Filtro em faixa horizontal rolavel — sem isso, RAÇA (22 botoes) sozinha
-     ja empurra a grade de cartas pra fora da tela no celular. */
-  .cat-filter-row {
-    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; padding-bottom: 2px; margin-bottom: 8px;
-  }
-  .cat-filter-row::-webkit-scrollbar { display: none; }
-  .cat-filter-label { position: sticky; left: 0; background: var(--dark); padding-right: 6px; z-index: 1; }
-  .cat-count { margin-left: 10px; }
-}
-/* -- Barra do topo: menus agrupados (2026-09-23) -----------------
-   Antes eram 12 links soltos e a barra precisava de ~1500px: em tela de
-   notebook os nomes quebravam em duas linhas, encostavam na logo e o botao
-   FOUNDER saia da tela. Agora sao 4 menus + Loja. A barra rolavel do celular
-   continua com a lista inteira e assume abaixo de 1000px. */
-.nav-links{flex-wrap:nowrap;gap:24px}
-.nav-links a{white-space:nowrap}
-.nav-logo{flex-shrink:0}
-nav#nav{gap:16px}
-nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
-.nav-grupo{position:relative}
-.nav-grupo-bt{display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;
-  font-family:'Inter',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--muted);padding:8px 0;transition:color .2s}
-.nav-grupo-bt:hover,.nav-grupo.aberto .nav-grupo-bt,.nav-grupo.tem-ativo .nav-grupo-bt{color:var(--gold)}
-.nav-caret{width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;
-  transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;opacity:.7}
-.nav-grupo.aberto .nav-caret{transform:rotate(225deg) translate(-3px,-3px)}
-.nav-drop{position:absolute;top:calc(100% + 10px);left:-14px;min-width:238px;z-index:5;
-  display:none;flex-direction:column;padding:8px;background:rgba(9,8,10,.985);
-  border:1px solid rgba(255,255,255,0.11);box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.nav-drop::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.nav-grupo.aberto .nav-drop{display:flex}
-.nav-drop a{display:flex;flex-direction:column;gap:2px;padding:9px 12px;
-  font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#bcb6aa;
-  border-left:2px solid transparent;transition:background .18s,color .18s,border-color .18s}
-.nav-drop a:hover,.nav-drop a:focus-visible{background:rgba(233,185,73,.09);color:var(--gold2);border-left-color:var(--gold)}
-.nav-drop a.ativo{color:var(--gold2);border-left-color:var(--gold)}
-.nav-drop a small{font-size:10.5px;letter-spacing:.2px;text-transform:none;color:var(--muted);opacity:.85}
-.nav-solo{font-size:10px;letter-spacing:1.5px}
-.nav-solo.ativo{color:var(--gold)}
-@media(hover:hover){.nav-grupo:hover .nav-drop{display:flex}.nav-grupo:hover .nav-grupo-bt{color:var(--gold)}}
-@media(max-width:1000px){
-  .nav-links,nav#nav .nav-cta,.discord-nav-badge{display:none!important}
-  .mobile-nav-bar{display:flex}
-  .page-hero { padding-top: 96px; }
-}
-
-
-
-
-
-
-/* ── PISO DE LEITURA NO CELULAR ─────────────────────────────────
-   Medido em 390px: a home tinha 331 textos abaixo de 12px, o menor
-   em 9px. Abaixo disso o texto vira ruído no celular, e a maior
-   parte do público chega pelo Discord no telefone. Só eleva o piso
-   no mobile — o desktop continua exatamente como estava. */
-@media (max-width:768px){
-  html .nav-links a{font-size:11px}
-  html .page-hero-label{font-size:11px}
-  html .page-hero-sub{font-size:11px}
-  html .cat-filter-label{font-size:11px}
-  html .cat-chip{font-size:12px}
-  html .cat-count{font-size:12px}
-  html .cat-card-name{font-size:11px}
-  html .cat-card-stats{font-size:11px}
-  html .cat-modal-versao button{font-size:12px}
-  html .cat-modal-rarity{font-size:12px}
-  html .cat-modal-fact-label{font-size:11px}
-  html .lang-btn{font-size:12px}
-  html .footer-brand p{font-size:12px}
-  html .footer-col h4{font-size:11px}
-  html .footer-bottom span{font-size:12px}
-  html /* ── DISCORD NAV BADGE ── */ .discord-nav-badge{font-size:11px}
-  html .mobile-discord-bar{font-size:12px}
-  html .mobile-nav-links a{font-size:12px}
-}
-
-/* ═══ REFORMA VISUAL — padrao da Loja e do Championship ══════════════ */
-:root{
-  --mola:cubic-bezier(.34,1.56,.64,1); --suave:cubic-bezier(.4,0,.2,1);
-  --r-n:#a3a7b3; --r-r:#6fa8ff; --r-sr:#ff9a3c; --r-ur:#d27bff;
-}
-body::before{content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:radial-gradient(1200px 640px at 50% -10%, rgba(233,185,73,.10), transparent 62%)}
-.page-content{position:relative; z-index:1}
-
-/* barra de filtros */
-.cat-toolbar{border-radius:12px!important; backdrop-filter:blur(10px)}
-.cat-search{border-radius:8px!important; transition:border-color .25s, box-shadow .25s}
-.cat-search:focus-within{border-color:var(--gold)!important; box-shadow:0 0 0 3px rgba(233,185,73,.1)}
-.cat-chip{transition:all .18s!important}
-.cat-chip:hover{transform:translateY(-1px)}
-.cat-chip.active[data-filter-rar="N"]{border-color:var(--r-n);color:var(--r-n);background:rgba(140,140,140,.12)}
-.cat-chip.active[data-filter-rar="R"]{border-color:var(--r-r);color:var(--r-r);background:rgba(136,170,221,.12)}
-.cat-chip.active[data-filter-rar="SR"]{border-color:var(--r-sr);color:var(--r-sr);background:rgba(255,154,60,.12)}
-.cat-chip.active[data-filter-rar="UR"]{border-color:var(--r-ur);color:var(--r-ur);background:rgba(210,123,255,.14)}
-
-/* cartas da grade */
-.cat-card{
-  position:relative; background:none; border:none; padding:0;
-  opacity:0; transform:translateY(12px);
-  animation:catSobe .42s cubic-bezier(.22,1,.36,1) forwards; animation-delay:var(--atraso,0s);
-}
-@keyframes catSobe{to{opacity:1; transform:none}}
-.cat-card:hover{transform:none}          /* a elevacao passa para o wrapper */
-.cat-card-img-wrap{
-  border-radius:8px;
-  transition:transform .34s cubic-bezier(.34,1.56,.64,1), box-shadow .34s cubic-bezier(.22,1,.36,1);
-}
-.cat-card img{
-  /* height:auto e obrigatorio: o <img> nao tem atributo de altura aqui, mas
-     a regra antiga tambem nao garantia — sem isto o aspect-ratio pode ser
-     ignorado e a carta sai quase quadrada. */
-  height:auto!important; border-radius:8px;
-}
-.cat-card:hover .cat-card-img-wrap{transform:translateY(-7px) scale(1.03)}
-.cat-card.r-N:hover  .cat-card-img-wrap{box-shadow:0 12px 28px rgba(140,140,140,.22)}
-.cat-card.r-R:hover  .cat-card-img-wrap{box-shadow:0 12px 28px rgba(136,170,221,.3)}
-.cat-card.r-SR:hover .cat-card-img-wrap{box-shadow:0 12px 30px rgba(255,154,60,.32)}
-.cat-card.r-UR:hover .cat-card-img-wrap{box-shadow:0 14px 32px rgba(210,123,255,.36)}
-.cat-card-name mark{background:rgba(232,184,64,.24); color:var(--gold-light); border-radius:2px; padding:0 1px}
-
-/* selos no canto da carta */
-.cat-selos{position:absolute; top:6px; left:6px; z-index:2; display:flex;
-  flex-direction:column; gap:3px; align-items:flex-start; pointer-events:none}
-.cat-selo{font-size:7.5px; font-weight:700; letter-spacing:.7px; text-transform:uppercase;
-  padding:2px 6px; border-radius:3px; background:rgba(6,3,10,.9); border:1px solid}
-.cat-selo.exc{border-color:rgba(155,89,182,.55); color:#c9a3e8}
-.cat-selo.fa{border-color:rgba(232,184,64,.5); color:var(--gold-light)}
-.cat-selo.cu{border-color:rgba(90,180,150,.5); color:#9fd4bf}
-
-/* modal */
-.cat-modal{
-  max-width:830px!important; border-radius:14px!important;
-  background:linear-gradient(178deg,var(--dark3),var(--dark2) 60%)!important;
-  animation:catEntra .32s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes catEntra{from{opacity:0; transform:translateY(18px) scale(.97)}to{opacity:1; transform:none}}
-.cat-modal-img{height:auto!important}
-.cat-modal-name{font-size:27px!important}
-
-.cat-origem{border-top:1px solid var(--border); margin-top:16px; padding-top:14px}
-.cat-origem-tit{font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1.4px;
-  color:var(--gold); margin-bottom:12px; display:flex; align-items:center; gap:9px}
-.cat-origem-tit::before{content:''; width:3px; height:14px; border-radius:2px;
-  background:linear-gradient(180deg,var(--gold),transparent)}
-.cat-fonte{margin-bottom:12px}.cat-fonte:last-child{margin-bottom:0}
-.cat-fonte-rot{display:flex; align-items:center; gap:7px; font-size:9.5px; letter-spacing:1.6px;
-  text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; font-weight:600}
-.cat-fonte-rot svg{width:12px;height:12px;flex-shrink:0}
-.cat-tags{display:flex; flex-wrap:wrap; gap:6px}
-.cat-tag{font-size:11.5px; padding:5px 11px; border-radius:6px; background:var(--dark3);
-  border:1px solid var(--border); color:var(--text-body); display:inline-flex; align-items:center;
-  gap:6px; cursor:pointer; font-family:inherit; transition:all .2s;
-  opacity:0; transform:translateY(7px);
-  animation:catSobe .38s cubic-bezier(.22,1,.36,1) forwards; animation-delay:var(--atraso,0s)}
-.cat-tag:hover{transform:translateY(-2px); border-color:var(--gold)}
-.cat-tag b{color:var(--gold-light); font-weight:600; font-size:10.5px; font-variant-numeric:tabular-nums}
-.cat-tag.booster{border-color:rgba(255,255,255,0.13); background:rgba(255,255,255,0.03)}
-.cat-tag.npc{border-color:rgba(90,140,220,.24); background:rgba(90,140,220,.05); color:#a8c4e8}
-.cat-tag.evento{border-color:rgba(220,120,60,.3); background:rgba(220,120,60,.07); color:#e0a878}
-.cat-tag .seta{opacity:0; margin-left:-4px; transition:opacity .2s, margin .2s; font-size:10px}
-.cat-tag:hover .seta{opacity:.8; margin-left:0}
-.cat-aviso{display:flex; gap:11px; padding:11px 13px; border-radius:8px; font-size:12px;
-  line-height:1.6; background:rgba(155,89,182,.07); border:1px solid rgba(155,89,182,.26);
-  color:#cbb0e8; margin-bottom:11px}
-.cat-aviso.fusao{background:rgba(90,180,150,.06); border-color:rgba(90,180,150,.24); color:#9fd4bf}
-.cat-aviso svg{width:15px;height:15px;flex-shrink:0;margin-top:1px}
-.cat-aviso b{color:#fff;font-weight:600}
-.cat-sem-origem{font-size:12px; color:var(--text-muted); line-height:1.65; font-style:italic}
-.cat-nav{position:absolute; top:50%; transform:translateY(-50%); z-index:1010;
-  width:38px; height:38px; border-radius:50%; background:rgba(9,8,10,.92);
-  border:1px solid var(--border); color:var(--gold); font-size:17px; cursor:pointer;
-  display:grid; place-items:center; transition:all .2s}
-.cat-nav:hover{border-color:var(--gold); background:rgba(233,185,73,.14)}
-.cat-nav.ant{left:14px} .cat-nav.prox{right:14px}
-@media(min-width:1000px){ .cat-nav.ant{left:calc(50% - 470px)} .cat-nav.prox{right:calc(50% - 470px)} }
-
-.cat-modal{
-  max-width:830px!important; border-radius:14px!important;
-  background:linear-gradient(178deg,var(--dark3),var(--dark2) 60%)!important;
-  animation:catEntra .32s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes catEntra{from{opacity:0; transform:translateY(18px) scale(.97)}to{opacity:1; transform:none}}
-@keyframes catSobe{to{opacity:1; transform:none}}
-.cat-modal-img{height:auto!important}
-.cat-modal-name{font-size:27px!important}
-.cat-nav{position:fixed!important}
-.cat-tag{cursor:default}
-button.cat-tag{cursor:pointer}
-.card-thumb{cursor:pointer}
-.card-thumb img{transition:transform .2s, border-color .2s}
-.card-thumb:hover img{transform:translateY(-3px)}
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261224bb">
 <link rel="stylesheet" href="css/site-v3.css?v=20261224c">
-<link rel="stylesheet" href="css/jogo.css?v=20261119a">
+<link rel="stylesheet" href="css/cartas-v3.css?v=20261224h">
 </head>
-<body class="fl2 jg pg-bst">
+<body class="fl2">
 
 <nav id="nav">
   <a class="nav-logo" href="/" aria-label="Forbidden Legacy — página inicial">
@@ -1022,325 +533,10 @@ button.cat-tag{cursor:pointer}
   <a href="https://discord.gg/forbidden-legacy" target="_blank" class="mobile-discord-bar">💬 Discord</a>
 </div>
 
-<!-- HERO -->
-<div class="page-hero" data-arte="conheca-abertura-booster">
-  <div class="stars"></div>
-  <div class="page-hero-label">☥ v4.2</div>
-  <h1 class="page-hero-title" data-lang="pt">Booster Packs</h1>
-  <h1 class="page-hero-title" data-lang="en">Booster Packs</h1><h1 class="page-hero-title" data-lang="es">Booster Packs</h1><h1 class="page-hero-title" data-lang="vi">Booster Pack</h1>
-  <div class="page-hero-sub" data-lang="pt">Expanda sua coleção com pools temáticos</div>
-  <div class="page-hero-sub" data-lang="en">Expand your collection with themed pools</div><div class="page-hero-sub" data-lang="es">Expande tu colección con pools temáticos</div><div class="page-hero-sub" data-lang="vi">Mở rộng bộ sưu tập với các nhóm theo chủ đề</div>
-  <p class="page-hero-desc" data-lang="pt">
-    Os Boosters são uma nova forma de expandir sua coleção em Forbidden Legacy. Cada pacote possui um tema próprio e pode entregar monstros marcantes, cartas raras e recursos importantes para fortalecer seus decks.
-  </p>
-  <p class="page-hero-desc" data-lang="en">
-    Boosters are a new way to expand your collection in Forbidden Legacy. Each pack has its own theme and may contain iconic monsters, rare cards, and valuable resources for strengthening your decks.
-  </p><p class="page-hero-desc" data-lang="es">Los Boosters son una nueva forma de ampliar tu colección en Forbidden Legacy. Cada paquete tiene un tema propio y puede entregar monstruos memorables, cartas raras y recursos importantes para fortalecer tus mazos.</p><p class="page-hero-desc" data-lang="vi">Booster là cách mới để mở rộng bộ sưu tập trong Forbidden Legacy. Mỗi gói có chủ đề riêng và có thể mang lại quái thú ấn tượng, thẻ hiếm và những tài nguyên quan trọng để tăng sức mạnh bộ bài.</p>
-</div>
-
-<!-- CONTEÚDO -->
-<div class="page-content">
-
-  <!-- Loja de boosters primeiro, como o Card Shop do jogo (Trager, 2026-11-13) -->
-  <section class="bst-loja" aria-label="Boosters">
-    <div class="bst-loja-topo">
-      <div class="bst-loja-tit"><img class="jg-ico" src="img/ui/pacote.webp" alt="" aria-hidden="true"><span data-lang="pt">Boosters</span><span data-lang="en">Boosters</span><span data-lang="es">Boosters</span><span data-lang="vi">Booster</span></div>
-      <div class="bst-loja-dica"><img class="jg-ico" src="img/ui/souls.webp" alt="" aria-hidden="true"><span data-lang="pt">Escolha um booster e abasteça com Souls no Card Shop do jogo. Clique num pacote para ver as cartas que podem sair.</span><span data-lang="en">Pick a booster and fill it with Souls in the in-game Card Shop. Click a pack to see the cards it can drop.</span><span data-lang="es">Elige un booster y llénalo con Souls en el Card Shop del juego. Haz clic en un sobre para ver las cartas que pueden salir.</span><span data-lang="vi">Chọn một booster và nạp Souls trong Card Shop của trò chơi. Nhấn vào một gói để xem các thẻ có thể ra.</span></div>
-    </div>
-  <div id="booster-browser" class="reveal" data-reveal>
-    <div id="booster-tiles" class="booster-tiles-grid">
-      <div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--text-muted)" data-lang="pt">Carregando boosters…</div>
-      <div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--text-muted)" data-lang="en">Loading boosters…</div><div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--text-muted)" data-lang="es">Cargando boosters…</div><div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--text-muted)" data-lang="vi">Đang tải booster…</div>
-    </div>
-    <div id="booster-detail" class="booster-detail-panel" style="display:none"></div>
-  </div>
-  </section>
-
-  <details class="bst-info">
-    <summary><img class="jg-ico" src="img/ui/pergaminho.webp" alt="" aria-hidden="true"><span class="bst-info-t"><span data-lang="pt">Como funcionam os boosters</span><span data-lang="en">How boosters work</span><span data-lang="es">Cómo funcionan los boosters</span><span data-lang="vi">Booster hoạt động thế nào</span></span><small><span data-lang="pt">preço, cartas por abertura, chances de raridade e Souls</span><span data-lang="en">price, cards per opening, rarity odds and Souls</span><span data-lang="es">precio, cartas por apertura, probabilidades y Souls</span><span data-lang="vi">giá, số thẻ mỗi lần mở, tỉ lệ độ hiếm và Souls</span></small></summary>
-    <div class="bst-info-corpo">
-  <div class="features-grid reveal" data-reveal>
-
-    <div class="feature-card">
-      <div class="feature-icon">🔓</div>
-      <div class="feature-title" data-lang="pt">Como Abrir um Booster</div>
-      <div class="feature-title" data-lang="en">How to Open a Booster</div><div class="feature-title" data-lang="es">Cómo Abrir un Booster</div><div class="feature-title" data-lang="vi">Cách mở Booster</div>
-      <ul class="feature-list" data-lang="pt">
-        <li>Cada Booster tem seu <strong style="color:var(--gold)">próprio preço em Souls</strong> (100 a 250, veja abaixo), calculado pela quantidade de cartas UR disponíveis naquele pacote</li>
-        <li>Adicione Souls aos poucos e acompanhe a barra de progresso diretamente no Card Shop</li>
-        <li>O progresso é individual — Souls de um pack não afetam outro</li>
-        <li>Ao completar a barra, o pack fica disponível para abertura</li>
-        <li>Bestas Divinas <strong>não</strong> podem ser obtidas em Boosters</li>
-      </ul>
-      <ul class="feature-list" data-lang="en">
-        <li>Each Booster has its <strong style="color:var(--gold)">own Souls price</strong> (100 to 250, see below), calculated from how many UR cards are available in that pack</li>
-        <li>Add Souls gradually and track the progress bar directly in the Card Shop</li>
-        <li>Progress is stored per pack — Souls deposited into one pack stay there</li>
-        <li>Once the bar is full, the pack is ready to open</li>
-        <li>Divine Beasts <strong>cannot</strong> be obtained from Boosters</li>
-      </ul><ul class="feature-list" data-lang="es"><li>Cada Booster tiene su <strong style="color:var(--gold)">propio precio en Souls</strong> (100 a 250, ver abajo), calculado por la cantidad de cartas UR disponibles en ese paquete</li> <li>Añade Souls poco a poco y sigue la barra de progreso directamente en la Tienda de Cartas</li> <li>El progreso es individual — las Souls de un pack no afectan a otro</li> <li>Al completar la barra, el pack queda disponible para abrir</li> <li>Las Bestias Divinas <strong>no</strong> pueden obtenerse en Boosters</li></ul><ul class="feature-list" data-lang="vi"><li>Mỗi Booster có <strong style="color:var(--gold)">giá Souls riêng</strong> (100 đến 250, xem bên dưới), tính theo số thẻ UR có trong gói đó</li> <li>Nạp Souls từng chút và theo dõi thanh tiến độ ngay tại Cửa Hàng Thẻ</li> <li>Tiến độ là riêng biệt — Souls của gói này không ảnh hưởng tới gói khác</li> <li>Khi thanh đầy, gói sẵn sàng để mở</li> <li>Thần Thú <strong>không</strong> thể nhận được từ Booster</li></ul>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">🃏</div>
-      <div class="feature-title" data-lang="pt">10 Cartas por Abertura</div>
-      <div class="feature-title" data-lang="en">10 Cards per Opening</div><div class="feature-title" data-lang="es">10 Cartas por Apertura</div><div class="feature-title" data-lang="vi">10 thẻ mỗi lần mở</div>
-      <table class="rarity-table" data-lang="pt">
-        <thead><tr><th>Slots</th><th>Conteúdo</th></tr></thead>
-        <tbody>
-          <tr><td>4 cartas</td><td>Monstros do <strong>tipo-tema</strong> do Booster (ex.: Warrior)</td></tr>
-          <tr><td>3 cartas</td><td>Monstros de <strong>outros tipos</strong> — qualquer tipo do jogo</td></tr>
-          <tr><td>3 cartas</td><td>Magia, Trap, Equip ou Campo — catálogo geral</td></tr>
-        </tbody>
-      </table>
-      <table class="rarity-table" data-lang="en">
-        <thead><tr><th>Slots</th><th>Contents</th></tr></thead>
-        <tbody>
-          <tr><td>4 cards</td><td>Monsters of the Booster's <strong>theme type</strong> (e.g. Warrior)</td></tr>
-          <tr><td>3 cards</td><td>Monsters of <strong>other types</strong> — any type in the game</td></tr>
-          <tr><td>3 cards</td><td>Spell, Trap, Equip or Field — full catalog</td></tr>
-        </tbody>
-      </table><table class="rarity-table" data-lang="es"><thead><tr><th>Espacios</th><th>Contenido</th></tr></thead> <tbody> <tr><td>4 cartas</td><td>Monstruos del <strong>tipo-tema</strong> del Booster (ej.: Warrior)</td></tr> <tr><td>3 cartas</td><td>Monstruos de <strong>otros tipos</strong> — cualquier tipo del juego</td></tr> <tr><td>3 cartas</td><td>Magia, Trampa, Equipo o Campo — catálogo general</td></tr> </tbody></table><table class="rarity-table" data-lang="vi"><thead><tr><th>Ô</th><th>Nội dung</th></tr></thead> <tbody> <tr><td>4 thẻ</td><td>Quái thú thuộc <strong>loại chủ đề</strong> của Booster (vd: Warrior)</td></tr> <tr><td>3 thẻ</td><td>Quái thú <strong>loại khác</strong> — bất kỳ loại nào trong trò chơi</td></tr> <tr><td>3 thẻ</td><td>Phép, Bẫy, Trang bị hoặc Sân — danh mục chung</td></tr> </tbody></table>
-      <ul class="feature-list" style="margin-top:14px" data-lang="pt">
-        <li>As 4 cartas do tema e as 3 de outros tipos usam as mesmas chances de raridade — o que muda é só o pool de onde saem</li>
-        <li>Os 3 slots de suporte usam o catálogo completo de Magias, Armadilhas, Equipamentos e Campos</li>
-      </ul>
-      <ul class="feature-list" style="margin-top:14px" data-lang="en">
-        <li>The 4 theme cards and the 3 other-type cards use the same rarity odds — only the source pool changes</li>
-        <li>The 3 support slots use the full catalog of Spells, Traps, Equips and Fields</li>
-      </ul><ul class="feature-list" style="margin-top:14px" data-lang="es"><li>Las 4 cartas del tema y las 3 de otros tipos usan las mismas probabilidades de rareza — lo único que cambia es el pool del que salen</li> <li>Los 3 espacios de soporte usan el catálogo completo de Magias, Trampas, Equipos y Campos</li></ul><ul class="feature-list" style="margin-top:14px" data-lang="vi"><li>4 thẻ theo chủ đề và 3 thẻ loại khác dùng chung tỉ lệ độ hiếm — chỉ khác nhau ở nhóm thẻ mà chúng được rút ra</li> <li>3 ô hỗ trợ dùng toàn bộ danh mục Phép, Bẫy, Trang bị và Sân</li></ul>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">📊</div>
-      <div class="feature-title" data-lang="pt">Chances de Raridade</div>
-      <div class="feature-title" data-lang="en">Rarity Rates</div><div class="feature-title" data-lang="es">Probabilidades de Rareza</div><div class="feature-title" data-lang="vi">Tỉ lệ độ hiếm</div>
-      <div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px" data-lang="pt">Slots comuns (4 no total: 2 do tema + 2 de outros tipos)</div>
-      <div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px" data-lang="en">Common slots (4 total: 2 theme + 2 other types)</div><div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px" data-lang="es">Espacios comunes (4 en total: 2 del tema + 2 de otros tipos)</div><div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px" data-lang="vi">Ô thường (tổng 4: 2 theo chủ đề + 2 loại khác)</div>
-      <table class="rarity-table"><tbody>
-        <tr><td><span class="badge-n">N</span></td><td>70%</td></tr>
-        <tr><td><span class="badge-r">R</span></td><td>30%</td></tr>
-      </tbody></table>
-      <div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="pt">Slots especiais (3 no total: 2 do tema + 1 de outros tipos)</div>
-      <div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="en">Special slots (3 total: 2 theme + 1 other type)</div><div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="es">Espacios especiales (3 en total: 2 del tema + 1 de otros tipos)</div><div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="vi">Ô đặc biệt (tổng 3: 2 theo chủ đề + 1 loại khác)</div>
-      <table class="rarity-table"><tbody>
-        <tr><td><span class="badge-r">R</span></td><td>82%</td></tr>
-        <tr><td><span class="badge-sr">SR</span></td><td>15%</td></tr>
-        <tr><td><span class="badge-ur">UR</span></td><td>3%</td></tr>
-      </tbody></table>
-      <div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="pt">Slots de suporte (3 no total)</div>
-      <div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="en">Support slots (3 total)</div><div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="es">Espacios de soporte (3 en total)</div><div style="font-size:11px;color:var(--gold-dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px" data-lang="vi">Ô hỗ trợ (tổng 3)</div>
-      <table class="rarity-table"><tbody>
-        <tr><td><span class="badge-r">R</span></td><td>79%</td></tr>
-        <tr><td><span class="badge-sr">SR</span></td><td>20%</td></tr>
-        <tr><td><span class="badge-ur">UR</span></td><td>1%</td></tr>
-      </tbody></table>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.6" data-lang="pt">Não existe carta de suporte com raridade N no jogo — por isso as Magias/Traps/Equips/Campos só saem R, SR ou UR.</p>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.6" data-lang="en">There are no Normal-rarity support cards in the game — that's why Spells/Traps/Equips/Fields only come as R, SR or UR.</p><p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.6" data-lang="es">No existe carta de soporte con rareza N en el juego — por eso las Magias/Trampas/Equipos/Campos solo salen R, SR o UR.</p><p style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.6" data-lang="vi">Trong trò chơi không có thẻ hỗ trợ độ hiếm N — vì vậy Phép/Bẫy/Trang bị/Sân chỉ ra R, SR hoặc UR.</p>
-    </div>
-
-  </div>
-
-  <div class="features-grid-2 reveal" data-reveal>
-
-    <div class="feature-card">
-      <div class="feature-icon">🛡️</div>
-      <div class="feature-title" data-lang="pt">Sistema de Garantia</div>
-      <div class="feature-title" data-lang="en">Guaranteed Rarity System</div><div class="feature-title" data-lang="es">Sistema de Garantía</div><div class="feature-title" data-lang="vi">Hệ thống đảm bảo</div>
-      <ul class="feature-list" data-lang="pt">
-        <li>Se <strong>3 aberturas consecutivas</strong> não entregarem SR nem UR, a <strong style="color:var(--gold)">4ª abertura garante uma SR</strong></li>
-        <li>Obter uma SR ou UR reinicia o contador da garantia</li>
-        <li><strong style="color:var(--gold)">Todo booster tem garantia de UR:</strong> se 9 aberturas seguidas do mesmo pacote não trouxerem uma UR do tema dele, a 10ª garante uma. A tela do pacote mostra quantas faltam</li><li><strong style="color:var(--gold)">Marca de Escolha:</strong> nos boosters de evento, cada abertura soma 1 marca daquele pacote. Com 250 marcas você escolhe qualquer UR dele, e a marca não some quando o evento termina</li>
-      </ul>
-      <ul class="feature-list" data-lang="en">
-        <li>If <strong>3 consecutive openings</strong> contain no SR or UR, the <strong style="color:var(--gold)">4th opening guarantees an SR</strong></li>
-        <li>Obtaining an SR or UR resets the guarantee counter</li>
-        <li><strong style="color:var(--gold)">Every booster has a UR guarantee:</strong> if 9 openings in a row of the same pack bring no UR from its theme, the 10th guarantees one. The pack screen shows how many are left</li><li><strong style="color:var(--gold)">Pick Token:</strong> on event boosters, each opening adds 1 token for that pack. With 250 tokens you pick any UR from it, and the tokens are kept after the event ends</li>
-      </ul><ul class="feature-list" data-lang="es"><li>Si <strong>3 aperturas consecutivas</strong> no entregan SR ni UR, la <strong style="color:var(--gold)">4ª apertura garantiza una SR</strong></li> <li>Obtener una SR o UR reinicia el contador de la garantía</li> <li><strong style="color:var(--gold)">Todo booster tiene garantía de UR:</strong> si 9 aperturas seguidas del mismo paquete no traen una UR de su tema, la 10ª garantiza una. La pantalla del paquete muestra cuántas faltan</li><li><strong style="color:var(--gold)">Marca de Elección:</strong> en los boosters de evento, cada apertura suma 1 marca de ese paquete. Con 250 marcas eliges cualquier UR de él, y la marca no desaparece cuando termina el evento</li></ul><ul class="feature-list" data-lang="vi"><li>Nếu <strong>3 lần mở liên tiếp</strong> không ra SR hay UR, <strong style="color:var(--gold)">lần mở thứ 4 đảm bảo một SR</strong></li> <li>Nhận được SR hoặc UR sẽ đặt lại bộ đếm đảm bảo</li> <li><strong style="color:var(--gold)">Mọi booster đều đảm bảo UR:</strong> nếu 9 lần mở liên tiếp cùng một gói không ra UR thuộc chủ đề của nó, lần thứ 10 sẽ đảm bảo một thẻ. Màn hình gói hiển thị còn bao nhiêu lần</li><li><strong style="color:var(--gold)">Dấu chọn:</strong> với booster sự kiện, mỗi lần mở cộng 1 dấu cho gói đó. Đủ 250 dấu, bạn chọn bất kỳ UR nào của gói, và dấu vẫn được giữ khi sự kiện kết thúc</li></ul>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">♻️</div>
-      <div class="feature-title" data-lang="pt">Cartas Repetidas</div>
-      <div class="feature-title" data-lang="en">Duplicate Cards</div><div class="feature-title" data-lang="es">Cartas Repetidas</div><div class="feature-title" data-lang="vi">Thẻ trùng lặp</div>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.6" data-lang="pt">
-        Cartas são adicionadas à coleção até o limite permitido (geralmente 3 cópias). Cópias excedentes são convertidas automaticamente direto em Souls:
-      </p>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.6" data-lang="en">
-        Cards are added to your collection up to the allowed limit (usually 3 copies). Extra copies are automatically converted directly into Souls:
-      </p><p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.6" data-lang="es">Las cartas se añaden a la colección hasta el límite permitido (normalmente 3 copias). Las copias excedentes se convierten automáticamente en Souls:</p><p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;line-height:1.6" data-lang="vi">Thẻ được thêm vào bộ sưu tập cho tới giới hạn cho phép (thường là 3 bản). Bản dư sẽ tự động chuyển thành Souls:</p>
-      <table class="rarity-table" data-lang="pt">
-        <thead><tr><th>Raridade</th><th>Conversão</th></tr></thead>
-        <tbody>
-          <tr><td><span class="badge-n">N</span></td><td>1 Star</td></tr>
-          <tr><td><span class="badge-r">R</span></td><td>1 Soul + 3 Stars</td></tr>
-          <tr><td><span class="badge-sr">SR</span></td><td>3 Souls + 3 Stars</td></tr>
-          <tr><td><span class="badge-ur">UR</span></td><td>5 Souls + 5 Stars</td></tr>
-        </tbody>
-      </table>
-      <table class="rarity-table" data-lang="en">
-        <thead><tr><th>Rarity</th><th>Conversion</th></tr></thead>
-        <tbody>
-          <tr><td><span class="badge-n">N</span></td><td>1 Star</td></tr>
-          <tr><td><span class="badge-r">R</span></td><td>1 Soul + 3 Stars</td></tr>
-          <tr><td><span class="badge-sr">SR</span></td><td>3 Souls + 3 Stars</td></tr>
-          <tr><td><span class="badge-ur">UR</span></td><td>5 Souls + 5 Stars</td></tr>
-        </tbody>
-      </table><table class="rarity-table" data-lang="es"><thead><tr><th>Rareza</th><th>Conversión</th></tr></thead> <tbody> <tr><td><span class="badge-n">N</span></td><td>1 Star</td></tr> <tr><td><span class="badge-r">R</span></td><td>1 Soul + 3 Stars</td></tr> <tr><td><span class="badge-sr">SR</span></td><td>3 Souls + 3 Stars</td></tr> <tr><td><span class="badge-ur">UR</span></td><td>5 Souls + 5 Stars</td></tr> </tbody></table><table class="rarity-table" data-lang="vi"><thead><tr><th>Độ hiếm</th><th>Quy đổi</th></tr></thead> <tbody> <tr><td><span class="badge-n">N</span></td><td>1 Star</td></tr> <tr><td><span class="badge-r">R</span></td><td>1 Soul + 3 Stars</td></tr> <tr><td><span class="badge-sr">SR</span></td><td>3 Souls + 3 Stars</td></tr> <tr><td><span class="badge-ur">UR</span></td><td>5 Souls + 5 Stars</td></tr> </tbody></table>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.5" data-lang="pt">A tela de abertura identifica visualmente todas as cartas convertidas.</p>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.5" data-lang="en">Converted cards are clearly identified on the Booster results screen.</p><p style="font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.5" data-lang="es">La pantalla de apertura identifica visualmente todas las cartas convertidas.</p><p style="font-size:12px;color:var(--text-muted);margin-top:10px;line-height:1.5" data-lang="vi">Màn hình mở gói hiển thị rõ mọi thẻ đã được chuyển đổi.</p>
-    </div>
-
-  </div>
-
-  <div class="cycle-banner reveal" data-reveal>
-    <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px" data-lang="pt">O Ciclo da Coleção</div>
-    <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px" data-lang="en">The Collection Cycle</div><div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px" data-lang="es">El Ciclo de la Colección</div><div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px" data-lang="vi">Vòng lặp sưu tầm</div>
-    <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px" data-lang="pt">
-      Cartas repetidas viram <strong style="color:var(--gold)">Souls direto</strong>, sem etapa intermediária — pronto pra abastecer o próximo booster.
-    </div>
-    <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px" data-lang="en">
-      Duplicate cards turn into <strong style="color:var(--gold)">Souls directly</strong>, no extra step — ready to fund your next booster.
-    </div><div style="font-size:13px;color:var(--text-muted);margin-bottom:4px" data-lang="es">Las cartas repetidas se convierten en <strong style="color:var(--gold)">Souls directamente</strong>, sin paso intermedio — listas para el próximo booster.</div><div style="font-size:13px;color:var(--text-muted);margin-bottom:4px" data-lang="vi">Thẻ trùng lặp chuyển thẳng thành <strong style="color:var(--gold)">Souls</strong>, không qua bước trung gian — sẵn sàng cho booster tiếp theo.</div>
-    <div class="cycle-steps">
-      <div class="cycle-step" data-lang="pt">🃏 Cartas repetidas</div>
-      <div class="cycle-step" data-lang="en">🃏 Duplicate cards</div><div class="cycle-step" data-lang="es">🃏 Cartas repetidas</div><div class="cycle-step" data-lang="vi">🃏 Thẻ trùng lặp</div>
-      <div class="cycle-arrow">→</div>
-      <div class="cycle-step" data-lang="pt">💛 Souls</div>
-      <div class="cycle-step" data-lang="en">💛 Souls</div><div class="cycle-step" data-lang="es">💛 Souls</div><div class="cycle-step" data-lang="vi">💛 Souls</div>
-      <div class="cycle-arrow">→</div>
-      <div class="cycle-step" data-lang="pt">📦 Novos Boosters</div>
-      <div class="cycle-step" data-lang="en">📦 New Boosters</div><div class="cycle-step" data-lang="es">📦 Nuevos Boosters</div><div class="cycle-step" data-lang="vi">📦 Booster mới</div>
-    </div>
-  </div>
-
-  <div class="features-grid-2" style="margin-top:20px" data-reveal>
-
-    <div class="feature-card">
-      <div class="feature-icon">🗺️</div>
-      <div class="feature-title" data-lang="pt">Pools por Tipo</div>
-      <div class="feature-title" data-lang="en">Type Pools</div><div class="feature-title" data-lang="es">Pools por Tipo</div><div class="feature-title" data-lang="vi">Nhóm theo Loại</div>
-      <ul class="feature-list" data-lang="pt">
-        <li>13 Boosters permanentes, um por tipo de monstro (Warrior, Dragon, Spellcaster, Zombie e outros), além de pacotes especiais temporários</li>
-        <li>Escolher um pack específico garante 4 das 10 cartas do tipo desejado — as outras 6 vêm de qualquer lugar do catálogo</li>
-        <li>Os 3 slots de suporte mantêm cada abertura variada, usando o catálogo completo de Magias, Traps, Equips e Campos</li>
-        <li>Novos Boosters e novas cartas serão adicionados conforme o conteúdo de Forbidden Legacy crescer</li>
-      </ul>
-      <ul class="feature-list" data-lang="en">
-        <li>13 permanent Boosters, one per monster type (Warrior, Dragon, Spellcaster, Zombie and more), plus temporary special packs</li>
-        <li>Choosing a specific pack guarantees 4 of the 10 cards from the type you want — the other 6 come from anywhere in the catalog</li>
-        <li>The 3 support slots keep every opening varied using the full Spell, Trap, Equip and Field catalog</li>
-        <li>New Boosters and additional cards will be added as Forbidden Legacy continues to grow</li>
-      </ul><ul class="feature-list" data-lang="es"><li>13 Boosters permanentes, uno por tipo de monstruo (Warrior, Dragon, Spellcaster, Zombie y otros), además de paquetes especiales temporales</li> <li>Elegir un pack específico garantiza 4 de las 10 cartas del tipo deseado — las otras 6 vienen de cualquier parte del catálogo</li> <li>Los 3 espacios de soporte mantienen cada apertura variada, usando el catálogo completo de Magias, Trampas, Equipos y Campos</li> <li>Se añadirán nuevos Boosters y nuevas cartas conforme crezca el contenido de Forbidden Legacy</li></ul><ul class="feature-list" data-lang="vi"><li>13 Booster cố định, mỗi loại quái thú một gói (Warrior, Dragon, Spellcaster, Zombie và các loại khác), cùng các gói đặc biệt tạm thời</li> <li>Chọn một gói cụ thể đảm bảo 4 trong 10 thẻ thuộc loại mong muốn — 6 thẻ còn lại đến từ bất kỳ đâu trong danh mục</li> <li>3 ô hỗ trợ giữ cho mỗi lần mở luôn đa dạng, dùng toàn bộ danh mục Phép, Bẫy, Trang bị và Sân</li> <li>Booster mới và thẻ mới sẽ được thêm khi nội dung của Forbidden Legacy mở rộng</li></ul>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">⭐</div>
-      <div class="feature-title" data-lang="pt">Como Conseguir Souls</div>
-      <div class="feature-title" data-lang="en">How to Get Souls</div><div class="feature-title" data-lang="es">Cómo Conseguir Souls</div><div class="feature-title" data-lang="vi">Cách nhận Souls</div>
-      <ul class="feature-list" data-lang="pt">
-        <li>Vença duelos no Free Duel e na campanha para ganhar <strong style="color:var(--gold)">Stars</strong></li>
-        <li>Cartas repetidas acima do limite viram Souls automaticamente (veja a tabela de conversão acima)</li>
-        <li>Founders receberam <strong style="color:var(--gold)">300 Souls</strong> como brinde de lançamento da Beta 1.4</li>
-        <li>Rank S ao final do duelo entrega 10 Stars — caça o ranking mais alto!</li>
-      </ul>
-      <ul class="feature-list" data-lang="en">
-        <li>Win duels in Free Duel and the campaign to earn <strong style="color:var(--gold)">Stars</strong></li>
-        <li>Duplicate cards over the limit automatically turn into Souls (see the conversion table above)</li>
-        <li>Founders received <strong style="color:var(--gold)">300 Souls</strong> as the Beta 1.4 launch gift</li>
-        <li>Rank S at the end of a duel awards 10 Stars — aim for the highest rank!</li>
-      </ul><ul class="feature-list" data-lang="es"><li>Gana duelos en el Free Duel y en la campaña para conseguir <strong style="color:var(--gold)">Stars</strong></li> <li>Las cartas repetidas por encima del límite se vuelven Souls automáticamente (mira la tabla de conversión arriba)</li> <li>Los Founders recibieron <strong style="color:var(--gold)">300 Souls</strong> como regalo de lanzamiento de la Beta 1.4</li> <li>El Rango S al final del duelo entrega 10 Stars — ¡busca el rango más alto!</li></ul><ul class="feature-list" data-lang="vi"><li>Thắng các trận ở Free Duel và cốt truyện để nhận <strong style="color:var(--gold)">Stars</strong></li> <li>Thẻ trùng lặp vượt giới hạn tự động chuyển thành Souls (xem bảng quy đổi phía trên)</li> <li>Founder đã nhận <strong style="color:var(--gold)">300 Souls</strong> làm quà ra mắt Beta 1.4</li> <li>Hạng S khi kết thúc trận cho 10 Stars — hãy săn hạng cao nhất!</li></ul>
-    </div>
-
-  </div>
-
-    </div>
-  </details>
-
-
-<!-- MODAL DE CARTA -->
-<button class="cat-nav ant" id="cat-nav-ant" onclick="catNavega(-1)" aria-label="Anterior" style="display:none">‹</button>
-<button class="cat-nav prox" id="cat-nav-prox" onclick="catNavega(1)" aria-label="Próxima" style="display:none">›</button>
-<div class="cat-modal-overlay" id="cat-modal-overlay" onclick="if(event.target===this) closeCardModal()">
-  <div class="cat-modal">
-    <button class="cat-modal-close" onclick="closeCardModal()">✕</button>
-    <div class="cat-modal-img-wrap">
-      <img class="cat-modal-img" id="cat-modal-img" src="" alt="">
-      <img class="cat-modal-rarity-badge" id="cat-modal-rarity-badge" src="" alt="" style="display:none">
-      <div class="cat-modal-versao" id="cat-modal-versao">
-        <button type="button" id="cat-ver-normal" class="active" onclick="setCardVersion('normal')">
-          <span data-lang="pt">🃏 Normal</span><span data-lang="en">🃏 Normal</span><span data-lang="es">🃏 Normal</span><span data-lang="vi">🃏 Thường</span>
-        </button>
-        <button type="button" id="cat-ver-full" onclick="setCardVersion('full')">
-          <span data-lang="pt">✨ Full Art</span><span data-lang="en">✨ Full Art</span><span data-lang="es">✨ Full Art</span><span data-lang="vi">✨ Full Art</span>
-        </button>
-      </div>
-    </div>
-    <div>
-      <div class="cat-modal-name" id="cat-modal-name"></div>
-      <div class="cat-modal-rarity" id="cat-modal-rarity"></div>
-      <div class="cat-modal-facts" id="cat-modal-facts"></div>
-      <div class="cat-modal-desc" id="cat-modal-desc"></div>
-    </div>
-  </div>
-</div>
-
-
-  <div class="notice-box" data-reveal>
-    <span data-lang="pt">⚠️ <strong style="color:var(--gold-light)">Bestas Divinas não estão disponíveis em Boosters.</strong> Slifer, Obelisk e Ra podem ser encontrados apenas por outras vias dentro do jogo.</span>
-    <span data-lang="en">⚠️ <strong style="color:var(--gold-light)">Divine Beasts are not available in Boosters.</strong> Slifer, Obelisk and Ra can only be found through other means within the game.</span><span data-lang="es">⚠️ <strong style="color:var(--gold-light)">Las Bestias Divinas no están disponibles en Boosters.</strong> Slifer, Obelisk y Ra solo se consiguen por otras vías dentro del juego.</span><span data-lang="vi">⚠️ <strong style="color:var(--gold-light)">Thần Thú không xuất hiện trong Booster.</strong> Slifer, Obelisk và Ra chỉ có thể nhận qua các cách khác trong trò chơi.</span>
-  </div>
-
-  <div class="features-evolving" data-reveal>
-    <span data-lang="pt">🛠️ <strong>Sistema em evolução.</strong> Novos Boosters com temas diferentes chegarão nas próximas versões. Os pools de cartas são revisados junto com cada atualização — mais NPCs desbloqueados, mais cartas disponíveis nos pacotes. O sistema foi desenhado para que jogadores que duelam bastante nunca fiquem sem opção de abastecer packs.</span>
-    <span data-lang="en">🛠️ <strong>System in active evolution.</strong> New Boosters with different themes will arrive in future updates. Card pools are reviewed alongside each release — more unlocked NPCs mean more cards available in packs. The system is designed so players who duel frequently always have a way to supply their packs.</span><span data-lang="es">🛠️ <strong>Sistema en evolución.</strong> Nuevos Boosters con temas distintos llegarán en próximas versiones. Los pools de cartas se revisan junto con cada actualización — más NPCs desbloqueados, más cartas disponibles en los paquetes. El sistema fue diseñado para que quien duela mucho nunca se quede sin forma de abastecer packs.</span><span data-lang="vi">🛠️ <strong>Hệ thống đang phát triển.</strong> Các Booster mới với chủ đề khác sẽ đến trong những phiên bản tới. Nhóm thẻ được rà soát cùng mỗi bản cập nhật — thêm NPC được mở khóa, thêm thẻ có trong các gói. Hệ thống được thiết kế để người chơi nhiều không bao giờ hết cách nạp cho gói bài.</span>
-  </div>
-
-  <div style="text-align:center;margin-top:48px" data-reveal>
-    <a href="index.html#download" style="display:inline-flex;align-items:center;gap:10px;padding:16px 40px;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.175);color:var(--gold);border-radius:2px;text-decoration:none;transition:all .25s">
-      <span>⬇</span>
-      <span data-lang="pt">BAIXAR GRÁTIS — v4.2</span>
-      <span data-lang="en">DOWNLOAD FREE — v4.2</span><span data-lang="es">DESCARGAR GRATIS — v4.2</span><span data-lang="vi">TẢI MIỄN PHÍ — v4.2</span>
-    </a>
-  </div>
-
-</div>
-
-<!-- COOKIE BANNER (preserved) -->
-<div id="cookie-banner" style="
-  display:none; position:fixed; bottom:0; left:0; right:0; z-index:9999;
-  background:rgba(9,8,10,.97); border-top:1px solid var(--gold-dim);
-  padding:14px 24px; align-items:center; justify-content:space-between;
-  gap:16px; flex-wrap:wrap; font-size:13px; color:var(--text-muted);
-  backdrop-filter:blur(6px);">
-  <span data-lang="pt">🍪 Este site armazena preferências no seu navegador (idioma, formulário) e realiza chamadas externas para Discord e processamento de doações. Ao continuar, você concorda. <a href="#" onclick="cookiePolitica(event)" style="color:var(--gold)">Saiba mais</a></span>
-  <span data-lang="en">🍪 This site stores preferences in your browser (language, form data) and makes external calls to Discord and donation processors. By continuing, you agree. <a href="#" onclick="cookiePolitica(event)" style="color:var(--gold)">Learn more</a></span><span data-lang="es">🍪 Este sitio almacena preferencias en tu navegador (idioma, formulario) y realiza llamadas externas a Discord y a los procesadores de pago. Al continuar, aceptas. <a href="#" onclick="cookiePolitica(event)" style="color:var(--gold)">Saber más</a></span><span data-lang="vi">🍪 Trang này lưu tùy chọn trong trình duyệt của bạn (ngôn ngữ, biểu mẫu) và gọi ra ngoài tới Discord và các đơn vị xử lý thanh toán. Khi tiếp tục, bạn đồng ý. <a href="#" onclick="cookiePolitica(event)" style="color:var(--gold)">Tìm hiểu thêm</a></span>
-  <button onclick="cookieAceitar()" style="background:rgba(233,185,73,.15);border:1px solid var(--gold-dim);color:var(--gold-light);padding:7px 20px;border-radius:3px;cursor:pointer;font-size:13px;font-family:monospace;white-space:nowrap;flex-shrink:0">
-    <span data-lang="pt">✓ Entendi</span><span data-lang="en">✓ Got it</span><span data-lang="es">✓ Entendido</span><span data-lang="vi">✓ Đã hiểu</span>
-  </button>
-</div>
-
-<div id="cookie-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.88);align-items:center;justify-content:center;padding:20px">
-  <div style="background:var(--dark2);border:1px solid var(--gold-dim);border-radius:6px;padding:32px;max-width:500px;width:100%;position:relative">
-    <button onclick="document.getElementById('cookie-modal').style.display='none'" style="position:absolute;top:12px;right:16px;background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer">✕</button>
-    <h3 style="color:var(--gold);margin:0 0 16px;font-size:16px" data-lang="pt">O que este site armazena</h3>
-    <h3 style="color:var(--gold);margin:0 0 16px;font-size:16px" data-lang="en">What this site stores</h3><h3 style="color:var(--gold);margin:0 0 16px;font-size:16px" data-lang="es">Qué almacena este sitio</h3><h3 style="color:var(--gold);margin:0 0 16px;font-size:16px" data-lang="vi">Trang này lưu những gì</h3>
-    <ul style="color:var(--text-muted);font-size:13px;line-height:1.8;padding-left:18px;margin:0 0 16px" data-lang="pt">
-      <li><strong style="color:var(--gold-light)">fl_lang</strong> — preferência de idioma (PT/EN)</li>
-      <li><strong style="color:var(--gold-light)">fl_form_v1</strong> — campos do formulário de compra</li>
-      <li><strong style="color:var(--gold-light)">fl_cookie_ok</strong> — registro de aceite deste aviso</li>
-      <li><strong style="color:var(--gold-light)">APIs externas</strong> — Discord (contador) e api.country.is (país)</li>
-    </ul>
-    <ul style="color:var(--text-muted);font-size:13px;line-height:1.8;padding-left:18px;margin:0 0 16px" data-lang="en">
-      <li><strong style="color:var(--gold-light)">fl_lang</strong> — language preference (PT/EN)</li>
-      <li><strong style="color:var(--gold-light)">fl_form_v1</strong> — purchase form fields</li>
-      <li><strong style="color:var(--gold-light)">fl_cookie_ok</strong> — acceptance record</li>
-      <li><strong style="color:var(--gold-light)">External APIs</strong> — Discord (counter) and api.country.is (country)</li>
-    </ul><ul style="color:var(--text-muted);font-size:13px;line-height:1.8;padding-left:18px;margin:0 0 16px" data-lang="es"><li><strong style="color:var(--gold-light)">fl_lang</strong> — preferencia de idioma (PT/EN)</li> <li><strong style="color:var(--gold-light)">fl_form_v1</strong> — campos del formulario de compra</li> <li><strong style="color:var(--gold-light)">fl_cookie_ok</strong> — registro de aceptación de este aviso</li> <li><strong style="color:var(--gold-light)">APIs externas</strong> — Discord (contador) y api.country.is (país)</li></ul><ul style="color:var(--text-muted);font-size:13px;line-height:1.8;padding-left:18px;margin:0 0 16px" data-lang="vi"><li><strong style="color:var(--gold-light)">fl_lang</strong> — tùy chọn ngôn ngữ (PT/EN)</li> <li><strong style="color:var(--gold-light)">fl_form_v1</strong> — các trường của biểu mẫu mua hàng</li> <li><strong style="color:var(--gold-light)">fl_cookie_ok</strong> — ghi nhận việc bạn chấp nhận thông báo này</li> <li><strong style="color:var(--gold-light)">API bên ngoài</strong> — Discord (bộ đếm) và api.country.is (quốc gia)</li></ul>
-    <p style="color:var(--text-muted);font-size:12px;margin:0" data-lang="pt">Nenhum dado é vendido ou compartilhado com terceiros além dos processadores citados.</p>
-    <p style="color:var(--text-muted);font-size:12px;margin:0" data-lang="en">No data is sold or shared with third parties beyond the processors mentioned above.</p><p style="color:var(--text-muted);font-size:12px;margin:0" data-lang="es">Ningún dato se vende ni se comparte con terceros más allá de los procesadores citados.</p><p style="color:var(--text-muted);font-size:12px;margin:0" data-lang="vi">Không dữ liệu nào được bán hay chia sẻ với bên thứ ba ngoài các đơn vị xử lý đã nêu.</p>
-  </div>
-</div>
+<header class="ph ph-cv ph-bo est"><div class="ph-bg" aria-hidden="true"></div><div class="cv-leque pac" aria-hidden="true"><img src="img/boosters/booster-warrior.webp" alt="" style="--i:-2" decoding="async"><img src="img/boosters/booster-spellcaster.webp" alt="" style="--i:-1" decoding="async"><img src="img/boosters/booster-dragons-of-the-cosmos.webp" alt="" style="--i:0" decoding="async"><img src="img/boosters/booster-dragon.webp" alt="" style="--i:1" decoding="async"><img src="img/boosters/booster-fiend.webp" alt="" style="--i:2" decoding="async"></div><div class="ph-in"><h1 data-lang="pt">Boosters</h1><h1 data-lang="en">Boosters</h1><h1 data-lang="es">Boosters</h1><h1 data-lang="vi">Booster</h1><p data-lang="pt">Cada pacote traz 10 cartas e tem um tema. Escolha um para ver tudo o que pode sair.</p><p data-lang="en">Each pack has 10 cards and a theme. Pick one to see everything it can bring.</p><p data-lang="es">Cada paquete trae 10 cartas y tiene un tema. Elige uno para ver todo lo que puede salir.</p><p data-lang="vi">Mỗi gói có 10 lá bài và một chủ đề. Chọn một gói để xem tất cả những gì có thể nhận.</p><div class="ph-bts"><a class="bt bt-n" href="loja.html?v=p04#souls"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M480 448h-12a4 4 0 01-4-4V273.51a4 4 0 00-5.24-3.86 104.92 104.92 0 01-28.32 4.78c-1.18 0-2.3.05-3.4.05a108.22 108.22 0 01-52.85-13.64 8.23 8.23 0 00-8 0 108.18 108.18 0 01-52.84 13.64 106.11 106.11 0 01-52.46-13.79 8.21 8.21 0 00-8.09 0 108.14 108.14 0 01-53.16 13.8 106.19 106.19 0 01-52.77-14 8.25 8.25 0 00-8.16 0 106.19 106.19 0 01-52.77 14c-1.09 0-2.19 0-3.37-.05h-.06a104.91 104.91 0 01-29.28-5.09 4 4 0 00-5.23 3.8V444a4 4 0 01-4 4H32.5c-8.64 0-16.1 6.64-16.48 15.28A16 16 0 0032 480h447.5c8.64 0 16.1-6.64 16.48-15.28A16 16 0 00480 448zm-256-68a4 4 0 01-4 4h-88a4 4 0 01-4-4v-64a12 12 0 0112-12h72a12 12 0 0112 12zm156 68h-72a4 4 0 01-4-4V316a12 12 0 0112-12h56a12 12 0 0112 12v128a4 4 0 01-4 4zM492.57 170.28l-42.92-98.49C438.41 47.62 412.74 32 384.25 32H127.7c-28.49 0-54.16 15.62-65.4 39.79l-42.92 98.49c-9 19.41 2.89 39.34 2.9 39.35l.28.45c.49.78 1.36 2 1.89 2.78.05.06.09.13.14.2l5 6.05a7.45 7.45 0 00.6.65l5 4.83.42.36a69.65 69.65 0 009.39 6.78v.05a74 74 0 0036 10.67h2.47a76.08 76.08 0 0051.89-20.31l.33-.31a7.94 7.94 0 0110.89 0l.33.31a77.3 77.3 0 00104.46 0 8 8 0 0110.87 0 77.31 77.31 0 00104.21.23 7.88 7.88 0 0110.71 0 76.81 76.81 0 0052.31 20.08h2.49a71.35 71.35 0 0035-10.7c.95-.57 1.86-1.17 2.78-1.77A71.33 71.33 0 00488 212.17l1.74-2.63q.26-.4.48-.84c1.66-3.38 10.56-20.76 2.35-38.42z"/></svg><span data-lang="pt">Conseguir Souls</span><span data-lang="en">Get Souls</span><span data-lang="es">Conseguir Souls</span><span data-lang="vi">Nhận Souls</span></a></div></div></header>
+<main>
+<div class="cv bo est" id="bo-topo"><div id="bo-tela"></div><section class="bo-como" id="bo-como"><h2 data-lang="pt">Como funcionam</h2><h2 data-lang="en">How they work</h2><h2 data-lang="es">Cómo funcionan</h2><h2 data-lang="vi">Cách hoạt động</h2><div><div class="bo-k l2"><h3 data-lang="pt">Chances de raridade</h3><h3 data-lang="en">Rarity odds</h3><h3 data-lang="es">Probabilidades de rareza</h3><h3 data-lang="vi">Tỉ lệ độ hiếm</h3><table class="bo-tab"><thead><tr><th></th><th><span data-lang="pt">4 vagas comuns</span><span data-lang="en">4 common slots</span><span data-lang="es">4 espacios comunes</span><span data-lang="vi">4 ô thường</span></th><th><span data-lang="pt">3 vagas especiais</span><span data-lang="en">3 special slots</span><span data-lang="es">3 espacios especiales</span><span data-lang="vi">3 ô đặc biệt</span></th><th><span data-lang="pt">3 vagas de magia, armadilha, equipamento ou campo</span><span data-lang="en">3 spell, trap, equip or field slots</span><span data-lang="es">3 espacios de magia, trampa, equipo o campo</span><span data-lang="vi">3 ô phép, bẫy, trang bị hoặc môi trường</span></th></tr></thead><tbody><tr><td><img src="img/raridade/rarity_UR.webp?v=7" alt="UR"></td><td class="z">0%</td><td>3%</td><td>1%</td></tr><tr><td><img src="img/raridade/rarity_SR.webp?v=7" alt="SR"></td><td class="z">0%</td><td>15%</td><td>20%</td></tr><tr><td><img src="img/raridade/rarity_R.webp?v=7" alt="R"></td><td>30%</td><td>82%</td><td>79%</td></tr><tr><td><img src="img/raridade/rarity_C.webp?v=7" alt="N"></td><td>70%</td><td class="z">0%</td><td class="z">0%</td></tr></tbody></table><p style="margin-top:14px" data-lang="pt">Das 10 cartas, 4 são do tema do pacote e 3 são monstros de outros tipos. Bestas Divinas não saem em boosters.</p><p style="margin-top:14px" data-lang="en">Of the 10 cards, 4 match the pack theme and 3 are monsters of other types. Divine Beasts are not in boosters.</p><p style="margin-top:14px" data-lang="es">De las 10 cartas, 4 son del tema del paquete y 3 son monstruos de otros tipos. Las Bestias Divinas no salen en boosters.</p><p style="margin-top:14px" data-lang="vi">Trong 10 lá, 4 lá theo chủ đề của gói và 3 lá là quái thú loại khác. Thần Thú không có trong booster.</p></div><div class="bo-k "><h3 data-lang="pt">Cartas repetidas</h3><h3 data-lang="en">Duplicate cards</h3><h3 data-lang="es">Cartas repetidas</h3><h3 data-lang="vi">Lá bài trùng</h3><table class="bo-tab"><thead><tr><th></th><th><span data-lang="pt">Vira</span><span data-lang="en">Becomes</span><span data-lang="es">Se convierte en</span><span data-lang="vi">Đổi thành</span></th></tr></thead><tbody><tr><td><img src="img/raridade/rarity_UR.webp?v=7" alt="UR"></td><td>5 Souls + 5 Stars</td></tr><tr><td><img src="img/raridade/rarity_SR.webp?v=7" alt="SR"></td><td>3 Souls + 3 Stars</td></tr><tr><td><img src="img/raridade/rarity_R.webp?v=7" alt="R"></td><td>1 Soul + 3 Stars</td></tr><tr><td><img src="img/raridade/rarity_C.webp?v=7" alt="N"></td><td>1 Star</td></tr></tbody></table><p style="margin-top:14px" data-lang="pt">Vale para cópias acima do limite da coleção. Não há etapa extra: o valor cai na hora.</p><p style="margin-top:14px" data-lang="en">Applies to copies above the collection limit. There is no extra step: you get the value right away.</p><p style="margin-top:14px" data-lang="es">Vale para copias por encima del límite de la colección. Sin pasos extra: el valor llega al instante.</p><p style="margin-top:14px" data-lang="vi">Áp dụng cho bản sao vượt giới hạn bộ sưu tập. Không cần thêm bước nào: bạn nhận ngay.</p></div><div class="bo-k "><h3 data-lang="pt">Garantias</h3><h3 data-lang="en">Guarantees</h3><h3 data-lang="es">Garantías</h3><h3 data-lang="vi">Đảm bảo</h3><p data-lang="pt"><strong>SR:</strong> depois de 3 aberturas sem SR nem UR, a 4ª garante uma SR.</p><p data-lang="en"><strong>SR:</strong> after 3 openings without an SR or UR, the 4th guarantees an SR.</p><p data-lang="es"><strong>SR:</strong> tras 3 aperturas sin SR ni UR, la 4ª garantiza una SR.</p><p data-lang="vi"><strong>SR:</strong> sau 3 lần mở không có SR hay UR, lần thứ 4 chắc chắn có SR.</p><p data-lang="pt"><strong>UR:</strong> depois de 9 aberturas do mesmo pacote sem UR do tema, a 10ª garante uma.</p><p data-lang="en"><strong>UR:</strong> after 9 openings of the same pack without a theme UR, the 10th guarantees one.</p><p data-lang="es"><strong>UR:</strong> tras 9 aperturas del mismo paquete sin UR del tema, la 10ª garantiza una.</p><p data-lang="vi"><strong>UR:</strong> sau 9 lần mở cùng một gói mà không có UR theo chủ đề, lần thứ 10 chắc chắn có một lá.</p></div><div class="bo-k "><h3 data-lang="pt">Marca de Escolha</h3><h3 data-lang="en">Pick Token</h3><h3 data-lang="es">Marca de Elección</h3><h3 data-lang="vi">Dấu Lựa Chọn</h3><p data-lang="pt">Nos boosters de evento, cada abertura soma 1 marca daquele pacote. Com <strong>250 marcas</strong> você escolhe qualquer UR dele.</p><p data-lang="en">On event boosters, each opening adds 1 token for that pack. With <strong>250 tokens</strong> you pick any UR from it.</p><p data-lang="es">En los boosters de evento, cada apertura suma 1 marca de ese paquete. Con <strong>250 marcas</strong> eliges cualquier UR de él.</p><p data-lang="vi">Với booster sự kiện, mỗi lần mở cộng 1 dấu của gói đó. Với <strong>250 dấu</strong>, bạn chọn một lá UR bất kỳ trong gói.</p></div><div class="bo-k "><h3 data-lang="pt">Encha aos poucos</h3><h3 data-lang="en">Fill it bit by bit</h3><h3 data-lang="es">Llénalo poco a poco</h3><h3 data-lang="vi">Nạp dần dần</h3><p data-lang="pt">Coloque Souls no pacote quando quiser. A barra guarda o progresso de cada um, e ele abre quando ela enche.</p><p data-lang="en">Add Souls to a pack whenever you like. The bar keeps each pack’s progress, and the pack opens when the bar is full.</p><p data-lang="es">Pon Souls en el paquete cuando quieras. La barra guarda el progreso de cada uno, y se abre cuando se llena.</p><p data-lang="vi">Nạp Souls vào gói bất cứ lúc nào. Thanh tiến độ lưu riêng từng gói, và gói mở khi thanh đầy.</p></div></div></section></div>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -1382,507 +578,16 @@ button.cat-tag{cursor:pointer}
 </footer>
 
 <script>
-// ── BOOSTER BROWSER (droplist) ──
-(function() {
-  const tilesEl = document.getElementById('booster-tiles');
-  const detailEl = document.getElementById('booster-detail');
-  if (!tilesEl || !detailEl) return;
-
-  let boostersData = [];
-  let activeId = null;
-  let versaoCache = '';
-
-  // Faixa manual de "indisponivel no momento" — nao vem do JSON exportado do
-  // jogo, e um controle so do site pra coordenar o lancamento com o anuncio.
-  // Pra travar/destravar um booster, so editar esta tabela. Boosters com
-  // transicao automatica por horario (ver LAUNCH_UTC abaixo) NAO precisam de
-  // entrada aqui — o estado deles e calculado sozinho.
-  const RIBBON_OVERRIDES = {
-    'especial_black_luster_soldier': {
-      texto_pt: 'ENCERRADO', texto_en: 'ENDED', classe: 'expirado', bloqueado: true,
-    },
-    'especial_elemental_hero': {
-      texto_pt: 'ENCERRADO', texto_en: 'ENDED', classe: 'expirado', bloqueado: true,
-    },
-    /* Undead Halloween (Beta 2.2): evento encerrado (2026-11-12). Um revival
-       ligado no painel depois disso ainda vence esta tabela e reabre o pacote. */
-    'especial_undead_halloween': {
-      texto_pt: 'ENCERRADO', texto_en: 'ENDED', classe: 'expirado', bloqueado: true,
-    },
-    /* Ragnarok of Time (Timelords + Nordic, v3.0): evento encerrado em
-       18/11 15:00 (Brasilia). Um revival ligado no painel ainda vence esta
-       tabela e reabre o pacote. */
-    'especial_timelords_nordic': {
-      texto_pt: 'ENCERRADO', texto_en: 'ENDED', classe: 'expirado', bloqueado: true,
-    },
-    /* Titans of the Abyss (v3.1): EM BREVE ate o Trager ligar o evento no
-       painel (18/11 15:00 Brasilia). Com o evento ativo, o revival la embaixo
-       vence esta tabela e o pacote libera sozinho. */
-    'especial_titans_of_the_abyss': {
-      texto_pt: 'EM BREVE', texto_en: 'COMING SOON', classe: 'em-breve', bloqueado: true,
-    },
-  };
-
-  // Virada do Patch 63 (2026-08-26 11:30 Brasília / 14:30 UTC, mesmo instante
-  // configurado em EVENTO_CYBER_DRAGON_INICIO_ISO no card_shop_rules.gd do
-  // jogo): Darklord + Red-Eyes saem de circulacao E o Cyber Dragon entra,
-  // no mesmo timestamp. Um so relogio pros tres — nunca duplicar o instante.
-  /* Toda janela de booster desta pagina e escrita em HORARIO DE BRASILIA, que
-     e como o lancamento e anunciado. UTC-3 fixo — o Brasil nao tem horario de
-     verao desde 2019. Antes as datas viviam em UTC com um comentario dizendo
-     "isto e 11:30 de Brasilia": toda edicao exigia refazer a conta de cabeca,
-     e um erro de tres horas nao apareceria em teste nenhum. */
-  function brt(ano, mes, dia, hora, min) {
-    return Date.UTC(ano, mes, dia, hora + 3, min, 0);
-  }
-
-  const LAUNCH_UTC = brt(2026, 7, 26, 11, 30);   // virada do Patch 63
-  const ENDING_IDS = ['especial_darklord', 'especial_red_eyes'];
-  const STARTING_IDS = ['especial_cyber_dragon'];
-
-  /* Fim PUBLICO da janela de cada booster — o que o jogador do SITE ve, em
-     horario de Brasilia.
-     Um evento do painel que COMECOU depois deste instante reativa o pacote
-     normalmente (revival): azulejo destravado, cartas a mostra, contagem ate
-     o fim daquele evento e ENCERRADO de volta quando ele acabar.
-     Um evento que ja corria ANTES dele nao reativa — e o caso do evento em
-     paralelo que fica ligado para os moderadores testarem a build nova, e que
-     nao pode segurar o pacote no ar para quem esta na build antiga. Quem faz
-     essa distincao e eventoAtivoDoBooster, pelo inicio do evento. */
-  const FIM_PUBLICO = {
-    // janela original de 15 dias: 26/08 11:30 BRT + 15 dias
-    'especial_cyber_dragon': { quando: brt(2026, 8, 10, 11, 30) },
-    /* EVENTO_ELEMENTAL_DRAGONS_INICIO_ISO 2026-09-09 14:30 UTC = 09/09 11:30
-       BRT, mais EVENTO_ELEMENTAL_DRAGONS_DURACAO_DIAS = 15. Estendido ate as
-       15h de 24/09 pelo Felipe, junto do evento do painel que liga o pacote no
-       jogo ate o mesmo horario. */
-    'especial_elemental_dragons': { quando: brt(2026, 8, 24, 15, 0) },
-  };
-
-  /* Trava de LANCAMENTO: o pacote existe no boosters.json (o painel de eventos
-     le a lista deste arquivo, entao ele precisa estar la para poder ser
-     ligado), mas ainda nao foi anunciado ao publico. Diferente do resto, esta
-     trava vence ATE o painel de eventos — ligar o evento para testar com os
-     moderadores nao pode estrear o pacote no site sem querer.
-     PARA LANCAR: apagar a linha do booster aqui. */
-  const TRAVA_LANCAMENTO = [];
-
-  /* Escolhe o campo do idioma ativo, caindo para ingles e depois portugues
-   quando a traducao daquele item nao existe. Os nomes de campo mudam de
-   arquivo para arquivo (desc_pt no catalogo, pt nas conquistas), por isso
-   os quatro sao passados explicitamente. */
-function flCampo(obj, pt, en, es, vi) {
-  if (!obj) return '';
-  var l = document.documentElement.getAttribute('data-lang-ativo') || 'pt';
-  var chave = { pt: pt, en: en, es: es, vi: vi }[l] || en;
-  return obj[chave] || obj[en] || obj[pt] || '';
-}
-
-function isEn() { return document.body.classList.contains('en'); }
-
-  function formatCountdown(ms, modo) {
-    if (ms <= 0) return null;
-    const prefixo = modo === 'starts'
-      ? (isEn() ? 'Opens in ' : 'Abre em ')
-      : (isEn() ? 'Ends in ' : 'Termina em ');
-    const totalMin = Math.floor(ms / 60000);
-    const days = Math.floor(totalMin / 1440);
-    const hours = Math.floor((totalMin % 1440) / 60);
-    const mins = totalMin % 60;
-    if (days > 0) return prefixo + days + (isEn() ? 'd ' : 'd ') + hours + 'h';
-    if (hours > 0) return prefixo + hours + 'h ' + mins + 'm';
-    return prefixo + mins + 'm';
-  }
-
-  /* ── BOOSTER LIGADO PELO PAINEL DE EVENTOS ───────────────────────────────
-     Fonte: pagar/eventos_ativos.php, o MESMO endpoint que o jogo consulta.
-     Sem isto o site precisaria repetir na mão a data de cada reativação, e
-     era exatamente essa cópia que fazia a página e o jogo discordarem.
-
-     O relógio é o do SERVIDOR (campo servidor_utc da resposta), não o do
-     visitante: um navegador com a hora errada mostraria um contador que não
-     bate com o do jogo. */
-  let EVENTOS_BOOSTER = {};   // id do booster -> { inicio, fim } em ms
-  let AGENDADOS_BOOSTER = {}; // id do booster -> inicio (ms) do proximo evento marcado
-  /* So vira true quando o painel RESPONDEU. E ela que deixa um booster de
-     evento sem janela fixa aparecer como ENCERRADO: sem resposta (rede caiu)
-     a pagina nao sabe se ele esta no ar e nao afirma que acabou. */
-  let EVENTOS_CARREGADOS = false;
-  let RELOGIO_OFFSET_MS = 0;  // servidor - navegador
-
-  function agoraMs() { return Date.now() + RELOGIO_OFFSET_MS; }
-
-  function carregarEventosBooster() {
-    return fetch('pagar/eventos_ativos.php?t=' + Date.now(), { cache: 'no-store' })
-      .then(r => r.json())
-      .then(doc => {
-        if (doc && doc.servidor_utc) {
-          RELOGIO_OFFSET_MS = (doc.servidor_utc * 1000) - Date.now();
-        }
-        const mapa = {};
-        (doc && doc.eventos ? doc.eventos : []).forEach(ev => {
-          const fim = (ev.fim_utc || 0) * 1000;
-          const inicio = (ev.inicio_utc || 0) * 1000;
-          (ev.efeitos || []).forEach(ef => {
-            if (ef.token !== 'BOOSTER_EVENTO_ATIVO') return;
-            const id = (ef.booster_id || '').trim();
-            if (!id || !fim) return;
-            /* Dois eventos ligando o mesmo booster: vale o que termina por
-               último, igual à regra do jogo. O início vem junto porque é ele
-               que distingue um revival de um evento que já corria em paralelo
-               à janela antiga (ver eventoAtivoDoBooster). */
-            if (!mapa[id] || fim > mapa[id]) mapa[id] = { inicio: inicio, fim: fim };
-          });
-        });
-        EVENTOS_BOOSTER = mapa;
-        /* Evento ja marcado no painel que ainda nao comecou: o pacote mostra
-           EM BREVE com a contagem ate a abertura, igual a tela do jogo. */
-        const agendados = {};
-        (doc && doc.eventos_agendados ? doc.eventos_agendados : []).forEach(ev => {
-          const inicio = (ev.inicio_utc || 0) * 1000;
-          (ev.efeitos || []).forEach(ef => {
-            if (ef.token !== 'BOOSTER_EVENTO_ATIVO') return;
-            const id = (ef.booster_id || '').trim();
-            if (!id || !inicio) return;
-            if (!agendados[id] || inicio < agendados[id]) agendados[id] = inicio;
-          });
-        });
-        AGENDADOS_BOOSTER = agendados;
-        EVENTOS_CARREGADOS = !!(doc && Array.isArray(doc.eventos));
-      })
-      /* Falha de rede é silenciosa: a página volta a mostrar só as janelas
-         fixas, que é o comportamento de antes deste bloco existir. */
-      .catch(() => {});
-  }
-
-  function eventoAtivoDoBooster(id) {
-    const ev = EVENTOS_BOOSTER[id];
-    if (!ev || !(ev.fim > agoraMs())) return 0;
-    /* Evento que ja estava rodando ANTES de a janela publica do pacote fechar
-       nao o reativa aqui: e o caso do evento em paralelo que fica ligado para
-       os moderadores testarem a build nova, e ele nao pode segurar o pacote no
-       ar para quem esta na build antiga. Um evento criado DEPOIS do fim e um
-       revival de verdade, e vale normalmente. */
-    const fimPublico = FIM_PUBLICO[id];
-    if (fimPublico && ev.inicio && ev.inicio < fimPublico.quando) return 0;
-    return ev.fim;
-  }
-
-  // Estado dinamico (ribbon/travamento/contagem) dos boosters presos ao
-  // LAUNCH_UTC. Retorna null pros demais (usam so RIBBON_OVERRIDES estatico).
-  /* Pacote fora da loja com evento ja marcado no painel (lancamento novo ou
-     reedicao de um encerrado): EM BREVE com a contagem ate a abertura. */
-  function dynamicState(b) {
-    /* PACOTE QUE AINDA NAO ESTREOU (Trager, 2026-12-05: "a imagem do booster com
-       ele travado e em breve pode aparecer la. Mas as cartas nao"). O exportador
-       do jogo manda "em_breve" + "estreia_utc" (UTC) e o pacote SEM cartas e sem
-       descricao: aqui ele fica EM BREVE, travado (sem clique, sem detalhe), com a
-       contagem ate a estreia. Vence tudo, ate o painel: o arquivo nao tem cartas
-       para mostrar. Na estreia, exportar de novo tira o "em_breve". */
-    if (b.em_breve) {
-      const estreia = Date.parse(String(b.estreia_utc || '').trim().replace(' ', 'T') + (/[zZ]$/.test(String(b.estreia_utc || '').trim()) ? '' : 'Z'));
-      return { ribbon: { texto_pt: 'EM BREVE', texto_en: 'COMING SOON', classe: 'em-breve' }, locked: true,
-        countdownModo: (estreia > agoraMs()) ? 'starts' : null, alvoMs: estreia };
-    }
-    const estado = estadoSemAgendado(b);
-    const abre = AGENDADOS_BOOSTER[b.id];
-    if (b.evento && abre && abre > agoraMs() && !TRAVA_LANCAMENTO.includes(b.id)) {
-      const ribbon = estado ? estado.ribbon : RIBBON_OVERRIDES[b.id];
-      const noAr = estado ? !estado.locked : !ribbon;
-      if (!noAr) {
-        return { ribbon: { texto_pt: 'EM BREVE', texto_en: 'COMING SOON', classe: 'em-breve' }, locked: true, countdownModo: 'starts', alvoMs: abre };
-      }
-    }
-    return estado;
-  }
-
-  function estadoSemAgendado(b) {
-    /* Trava de lancamento vem ANTES de tudo, inclusive do painel: enquanto o
-       pacote nao foi anunciado, nem um evento ligado para teste pode estrea-lo
-       no site. */
-    if (TRAVA_LANCAMENTO.includes(b.id)) {
-      return { ribbon: { texto_pt: 'EM BREVE', texto_en: 'COMING SOON', classe: 'em-breve' }, locked: true, countdownModo: null };
-    }
-    /* Um REVIVAL pelo painel vence as tabelas fixas: azulejo destravado, as
-       cartas a mostra e contagem ate o fim daquele evento. Evento paralelo a
-       uma janela ja encerrada nao chega aqui — eventoAtivoDoBooster o filtra. */
-    const fimEvento = eventoAtivoDoBooster(b.id);
-    if (fimEvento) {
-      return { ribbon: null, locked: false, countdownModo: "ends", alvoMs: fimEvento };
-    }
-    /* Sem revival: antes do fim da janela publica conta ate ele; depois,
-       ENCERRADO. */
-    const fimPublico = FIM_PUBLICO[b.id];
-    if (fimPublico) {
-      if (agoraMs() >= fimPublico.quando) {
-        return { ribbon: { texto_pt: 'ENCERRADO', texto_en: 'ENDED', classe: 'expirado' }, locked: true, countdownModo: null };
-      }
-      return { ribbon: null, locked: false, countdownModo: 'ends', alvoMs: fimPublico.quando };
-    }
-    const restante = LAUNCH_UTC - agoraMs();
-    if (ENDING_IDS.includes(b.id)) {
-      if (restante <= 0) {
-        return { ribbon: { texto_pt: 'ENCERRADO', texto_en: 'ENDED', classe: 'expirado' }, locked: true, countdownModo: null };
-      }
-      return { ribbon: null, locked: false, countdownModo: 'ends' };
-    }
-    if (STARTING_IDS.includes(b.id)) {
-      if (restante > 0) {
-        return { ribbon: { texto_pt: 'EM BREVE', texto_en: 'COMING SOON', classe: 'em-breve' }, locked: true, countdownModo: 'starts' };
-      }
-      return { ribbon: null, locked: false, countdownModo: null };
-    }
-    /* Booster de evento SEM janela fixa nas tabelas acima (Dark Magician,
-       Searing Inferno e todo pacote novo daqui pra frente): no jogo quem liga
-       e desliga e so o painel de eventos, entao aqui tambem. Painel ligado ja
-       caiu no revival la em cima; marcado para depois vira EM BREVE; fora
-       disso o pacote nao esta na loja e a pagina diz ENCERRADO. Antes ele
-       ficava destravado para sempre, como se ainda estivesse a venda. */
-    if (b.evento && !RIBBON_OVERRIDES[b.id] && EVENTOS_CARREGADOS) {
-      return { ribbon: { texto_pt: 'ENCERRADO', texto_en: 'ENDED', classe: 'expirado' }, locked: true, countdownModo: null };
-    }
-    return null;
-  }
-
-  function countdownTextFor(id) {
-    const b = boostersData.find(x => x.id === id);
-    if (!b) return null;
-    const dyn = dynamicState(b);
-    if (!dyn || !dyn.countdownModo) return null;
-    return formatCountdown((dyn.alvoMs || LAUNCH_UTC) - agoraMs(), dyn.countdownModo);
-  }
-
-  function tileHtml(b) {
-    const nome = flCampo(b, 'nome_pt', 'nome_en', 'nome_es', 'nome_vi');
-    const packImg = b.imagem || ('img/boosters/' + b.id + '.png');
-    const dyn = dynamicState(b);
-    const ribbon = dyn ? dyn.ribbon : RIBBON_OVERRIDES[b.id];
-    /* etiqueta so' no temporario que esta' a venda: encerrado e EM BREVE ja'
-       tem a faixa deles (antes a etiqueta ficava escondida atras da faixa) */
-    const eventTag = (b.evento && !ribbon)
-      ? '<span class="booster-tile-event-tag">' + ({en:'LIMITED',es:'TEMPORAL',vi:'GIỚI HẠN'}[document.documentElement.getAttribute('data-lang-ativo')] || 'TEMPORÁRIO') + '</span>'
-      : '';
-    const locked = dyn ? dyn.locked : !!(ribbon && ribbon.bloqueado);
-    const ribbonHtml = ribbon
-      ? '<div class="booster-tile-ribbon ' + ribbon.classe + '">' + (isEn() ? ribbon.texto_en : ribbon.texto_pt) + '</div>'
-      : '';
-    const countdownTxt = countdownTextFor(b.id);
-    const countdownHtml = countdownTxt
-      ? '<div class="booster-tile-countdown"><span data-countdown-id="' + b.id + '">' + countdownTxt + '</span></div>'
-      : '';
-    return (
-      '<div class="booster-tile' + (locked ? ' locked' : '') + '" data-id="' + b.id + '" style="border-color:' + hexA(b.cor, .35) + '">' +
-        '<div class="booster-tile-media">' +
-          eventTag +
-          ribbonHtml +
-          '<img class="booster-tile-img" src="' + packImg + '" alt="' + nome + '" loading="lazy" ' +
-            'onerror="this.outerHTML=\'<div class=&quot;booster-tile-placeholder&quot; style=&quot;background:linear-gradient(160deg,' + b.cor + 'cc,#0d0b0e)&quot;>' + b.tipo_label + '</div>\'">' +
-          countdownHtml +
-        '</div>' +
-        '<div class="booster-tile-name">' + nome + '</div>' +
-        '<div class="booster-tile-price"><span class="bst-preco"><img src="img/ui/souls.webp" alt="" aria-hidden="true">' + b.custo_souls + ' Souls</span></div>' +
-      '</div>'
-    );
-  }
-
-  function hexA(hex, alpha) {
-    const h = hex.replace('#', '');
-    const r = parseInt(h.substring(0,2), 16), g = parseInt(h.substring(2,4), 16), b = parseInt(h.substring(4,6), 16);
-    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
-  }
-
-  /* ORDEM DOS AZULEJOS (pedido do Felipe, 2026-09-24; Trager, 2026-12-05: o
-     EM BREVE "tem que aparecer ... o primeiro da lista"): os EM BREVE primeiro,
-     depois o temporario NO AR, depois os temporarios encerrados e por ultimo os fixos.
-     Decidido pelo ESTADO de cada um (dynamicState), nao por listas de id, e
-     refeito a cada renderTiles: quando um pacote muda de estado com a pagina
-     aberta, ele muda de lugar junto. Sort estavel: dentro de cada grupo vale a
-     ordem do boosters.json. */
-  function grupoDeOrdem(b) {
-    if (!b.evento) return 3;
-    const dyn = dynamicState(b);
-    const ribbon = dyn ? dyn.ribbon : RIBBON_OVERRIDES[b.id];
-    if (ribbon && ribbon.classe === 'em-breve') return 0;
-    if (ribbon && ribbon.classe === 'expirado') return 2;
-    return 1;
-  }
-  function ordenarBoosters() {
-    boostersData = boostersData.slice().sort((a, b) => grupoDeOrdem(a) - grupoDeOrdem(b));
-  }
-
-  function renderTiles() {
-    /* Registrada para o setLang refazer os tiles no idioma novo — sem isto
-       os nomes ficam presos no idioma em que a pagina carregou. */
-    window.flRedesenhar = renderTiles;
-    ordenarBoosters();
-    tilesEl.innerHTML = boostersData.map(tileHtml).join('');
-    tilesEl.querySelectorAll('.booster-tile').forEach(el => {
-      if (el.classList.contains('locked')) return; // sem clique enquanto bloqueado
-      el.addEventListener('click', () => selectBooster(el.getAttribute('data-id')));
-    });
-  }
-
-  function cardThumbHtml(c) {
-    const stats = (c.atk !== undefined || c.def !== undefined)
-      ? '<div class="card-thumb-stats">' + (c.atk || '0') + ' / ' + (c.def || '0') + '</div>'
-      : '';
-    return (
-      '<div class="card-thumb r-' + c.raridade + '" data-slug="' + c.slug + '" role="button" tabindex="0">' +
-        '<img src="img/cartas/' + c.slug + '.webp?v=' + versaoCache + '" alt="' + c.nome + '" loading="lazy" ' +
-          'onerror="this.style.opacity=0.15">' +
-        '<div class="card-thumb-name">' + c.nome + '</div>' +
-        stats +
-        '<div class="card-thumb-rarity"><img src="img/raridade/rarity_' + (c.raridade_arquivo || (c.raridade === 'N' ? 'C' : c.raridade)) + '.webp?v=7" alt="' + c.raridade + '"></div>' +
-      '</div>'
-    );
-  }
-
-  function selectBooster(id) {
-    const b = boostersData.find(x => x.id === id);
-    if (!b) return;
-    activeId = id;
-    tilesEl.querySelectorAll('.booster-tile').forEach(el => {
-      el.classList.toggle('active', el.getAttribute('data-id') === id);
-    });
-
-    const nome = flCampo(b, 'nome_pt', 'nome_en', 'nome_es', 'nome_vi');
-    const desc = flCampo(b, 'desc_pt', 'desc_en', 'desc_es', 'desc_vi');
-    const tipoLabelTxt = isEn()
-      ? (b.total_tema + ' ' + b.tipo_label + ' cards possible in this pack')
-      : (b.total_tema + ' cartas de ' + b.tipo_label + ' possíveis neste pacote');
-    const outrosTxt = isEn()
-      ? 'Every opening also includes 3 cards of <strong style="color:var(--gold-light)">other monster types</strong> and 3 <strong style="color:var(--gold-light)">support cards</strong> (Spells, Traps, Equips, Fields), drawn randomly from the full Forbidden Legacy catalog — not limited to the cards shown above.'
-      : 'Toda abertura também inclui 3 cartas de <strong style="color:var(--gold-light)">outros tipos de monstro</strong> e 3 <strong style="color:var(--gold-light)">cartas de suporte</strong> (Magias, Armadilhas, Equipamentos, Campos), sorteadas aleatoriamente entre todo o catálogo de Forbidden Legacy — não se limitam às cartas mostradas acima.';
-    const eventoTxt = (b.evento && !ENDING_IDS.includes(b.id))
-      ? '<div class="booster-detail-event-note">' + (isEn()
-          ? '⏳ <strong>Limited-time pack</strong> — available for ' + (b.duracao_dias || 7) + ' days only. Once the event ends, these cards leave circulation until a future re-release.'
-          : '⏳ <strong>Pacote temporário</strong> — disponível por apenas ' + (b.duracao_dias || 7) + ' dias. Depois disso, estas cartas saem de circulação até uma futura reedição.'
-        ) + '</div>'
-      : (b.evento
-          ? '<div class="booster-detail-event-note">' + (isEn()
-              ? '⏳ <strong>Limited-time pack</strong> — once the event ends, these cards leave circulation until a future re-release.'
-              : '⏳ <strong>Pacote temporário</strong> — depois que o evento terminar, estas cartas saem de circulação até uma futura reedição.'
-            ) + '</div>'
-          : '');
-    const countdownDetailTxt = ENDING_IDS.includes(b.id)
-      ? '<div class="booster-detail-countdown" data-countdown-detail-id="' + b.id + '">⏰ ' + (formatCountdown(LAUNCH_UTC - Date.now(), 'ends') || '') +
-          (isEn()
-            ? ' — leaves the shop on <strong>Aug 26</strong> at <strong>11:30 (Brasília time)</strong>.'
-            : ' — sai da loja em <strong>26/08</strong> às <strong>11:30 (horário de Brasília)</strong>.')
-        + '</div>'
-      : '';
-    const garantiaUrTxt = b.garantia_ur_aberturas
-      ? '<div class="booster-detail-event-note">' + (isEn()
-          ? '💎 <strong>UR guarantee</strong> — in each ' + b.garantia_ur_aberturas + '-opening cycle without a UR, the final opening guarantees 1 theme UR.'
-          : '💎 <strong>Garantia de UR</strong> — a cada ciclo de ' + b.garantia_ur_aberturas + ' aberturas sem UR, a última abertura garante 1 UR do tema.'
-        ) + '</div>'
-      : '';
-
-    detailEl.innerHTML = (
-      '<div class="booster-detail-head">' +
-        '<div class="booster-detail-title" style="color:' + b.cor + '">' + nome + '</div>' +
-        '<div style="font-size:12px;color:var(--gold-light);font-weight:600">' + b.custo_souls + ' Souls</div>' +
-      '</div>' +
-      '<div class="booster-detail-sub">' + desc + '<br>' + tipoLabelTxt + '</div>' +
-      eventoTxt +
-      countdownDetailTxt +
-      garantiaUrTxt +
-      '<div class="card-thumb-grid">' + b.cartas_tema.map(cardThumbHtml).join('') + '</div>' +
-      '<div class="booster-detail-outros">' + outrosTxt + '</div>'
-    );
-    detailEl.style.display = 'block';
-    /* Clicar numa carta abre o detalhe completo, igual ao catalogo; as setas
-       andam pelas cartas deste pacote. */
-    const slugsDoPacote = b.cartas_tema.map(c => c.slug);
-    detailEl.querySelectorAll('.card-thumb[data-slug]').forEach(el => {
-      const abrir = () => window.openCardModal && openCardModal(el.getAttribute('data-slug'), slugsDoPacote);
-      el.addEventListener('click', abrir);
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
-    });
-    window.flSelecionarBooster = selectBooster;
-    detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function abrirBoosterDoLink() {
-    var alvo = decodeURIComponent((location.hash || '').slice(1));
-    if (!alvo || !boostersData.some(function (b) { return b.id === alvo; })) return;
-    var tile = document.querySelector('.booster-tile[data-id="' + alvo + '"]');
-    if (tile && !tile.classList.contains('locked')) selectBooster(alvo);
-    else if (tile) tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  carregarEventosBooster()
-    .then(() => fetch('data/boosters.json?t=' + Date.now()))
-    .then(r => r.json())
-    .then(data => {
-      boostersData = (data.boosters || []).slice();
-      versaoCache = data.versao || '';
-      pastLaunch = Date.now() >= LAUNCH_UTC;
-      renderTiles();
-      /* Link direto (boosters.html#<id do booster>): o pop-up de novidades do
-         jogo manda o jogador para as cartas de um booster novo. */
-      abrirBoosterDoLink();
-    })
-    .catch(() => {
-      tilesEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--text-muted)">Não foi possível carregar os boosters agora.</div>';
-    });
-
-  /* O tique so atualiza o TEXTO da contagem (re-renderizar as tiles perde o
-     azulejo selecionado). Mas quando um booster muda de ESTADO — EM BREVE
-     vira ativo, ativo vira ENCERRADO, um evento do painel comeca ou termina —
-     a tile inteira precisa ser refeita.
-     Antes isso so era detectado na virada de LAUNCH_UTC. Quem estivesse com a
-     pagina aberta no instante em que uma janela terminava via a contagem
-     sumir e o azulejo continuar destravado, sem a faixa ENCERRADO, ate
-     recarregar. A assinatura abaixo cobre QUALQUER virada, de qualquer
-     booster, e so dispara o re-render quando ela muda de fato. */
-  function assinaturaEstados() {
-    return boostersData.map(b => {
-      const d = dynamicState(b);
-      if (!d) return b.id + ':-';
-      return b.id + ':' + (d.ribbon ? d.ribbon.classe : '-')
-           + (d.locked ? 'L' : '') + (d.countdownModo || '');
-    }).join('|');
-  }
-  let assinatura = null;
-  /* O painel tambem e relido com a pagina aberta: um evento que liga, abre ou
-     termina por la (ou e marcado para depois) aparece sem recarregar. */
-  setInterval(carregarEventosBooster, 5 * 60 * 1000);
-  setInterval(() => {
-    if (boostersData.length) {
-      const agora = assinaturaEstados();
-      if (assinatura !== null && agora !== assinatura) {
-        assinatura = agora;
-        renderTiles();
-        return;
-      }
-      assinatura = agora;
-    }
-    document.querySelectorAll('[data-countdown-id]').forEach(el => {
-      const txt = countdownTextFor(el.getAttribute('data-countdown-id'));
-      if (txt) { el.textContent = txt; } else { el.remove(); }
-    });
-    document.querySelectorAll('[data-countdown-detail-id]').forEach(el => {
-      const txt = countdownTextFor(el.getAttribute('data-countdown-detail-id'));
-      if (!txt) { el.remove(); return; }
-      el.innerHTML = '⏰ ' + txt + (isEn()
-        ? ' — leaves the shop on <strong>Aug 26</strong> at <strong>11:30 (Brasília time)</strong>.'
-        : ' — sai da loja em <strong>26/08</strong> às <strong>11:30 (horário de Brasília)</strong>.');
-    });
-  }, 30000);
-})();
-
 // Nav scroll
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
 
-// Reveal (.reveal class)
+// Reveal
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
 }, { threshold: 0.07 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-// Idioma
 var FL_IDIOMAS = {
   pt: { nome: 'Português', locale: 'pt-BR', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009b3a"/><path d="M15 2.4 27.6 10.5 15 18.6 2.4 10.5Z" fill="#fedf00"/><circle cx="15" cy="10.5" r="4.5" fill="#002776"/></svg>' },
   en: { nome: 'English', locale: 'en', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/></svg>' },
@@ -1980,267 +685,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fech
   if (sup.length < 2) { var p = document.getElementById('lang-pick'); if (p) p.remove(); }
   setLang(lang, false);
 })();
-window.setLang = setLang;
-
-(function() {
-  const saved = localStorage.getItem('fl_lang');
-  if (saved) { setLang(saved, false); return; }
-  fetch('https://api.country.is/')
-    .then(r => r.json())
-    .then(d => { if (d.country && d.country !== 'BR') setLang('en', false); })
-    .catch(() => {});
-})();
-
-// Scroll reveal (data-reveal)
-(function() {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
-    el.setAttribute('data-reveal', '');
-    el.style.transitionDelay = (i * 0.1) + 's';
-    io.observe(el);
-  });
-})();
-
-// Cookie / LGPD
-(function() {
-  if (!localStorage.getItem('fl_cookie_ok')) {
-    const b = document.getElementById('cookie-banner');
-    if (b) b.style.display = 'flex';
-  }
-})();
-function cookieAceitar() {
-  localStorage.setItem('fl_cookie_ok', '1');
-  const b = document.getElementById('cookie-banner');
-  if (b) b.style.display = 'none';
-}
-function cookiePolitica(e) {
-  e.preventDefault();
-  const m = document.getElementById('cookie-modal');
-  if (m) m.style.display = 'flex';
-}
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    const m = document.getElementById('cookie-modal');
-    if (m) m.style.display = 'none';
-  }
-});
 </script>
-<script>
-/* ── DETALHE DA CARTA ─────────────────────────────────────────────────
-   O mesmo modal do catalogo (catalogo.html): arte normal/Full Art, tipo,
-   raca, atributo, nivel, ATK/DEF, efeito e "Onde conseguir". Os dados vem
-   dos MESMOS arquivos do catalogo (data/catalogo.json e data/origens.json),
-   carregados so na primeira carta aberta. Mudou o modal do catalogo? Mudar
-   aqui tambem: os textos (T) e icones (ICO) abaixo sao copia de la. */
-(function(){
-  var cartas=null, ORIG=null, versaoCache='', carregando=null;
-  var T={
-    onde:['Onde conseguir','Where to get it','Dónde conseguirla','Nhận ở đâu'],
-    boosters:['Boosters da loja','Shop boosters','Boosters de la tienda','Booster cửa hàng'],
-    duelistas:['Duelistas que soltam','Duelists who drop it','Duelistas que la sueltan','Đấu thủ rơi ra'],
-    souls:['Souls','Souls','Souls','Souls'],
-    sem:['Esta carta não está em booster nem no drop de duelistas — em geral são prêmios, cartas de evento encerrado ou material só de fusão.',
-         'This card is not in any booster or duelist drop — usually prizes, cards from a closed event, or fusion-only material.',
-         'Esta carta no está en booster ni en el drop de duelistas — suelen ser premios, cartas de evento cerrado o material solo de fusión.',
-         'Thẻ này không có trong booster hay drop của đấu thủ — thường là phần thưởng, thẻ sự kiện đã đóng, hoặc chỉ dùng để hợp thể.'],
-    sombrio:['<b>Exclusiva do Torneio Sombrio.</b> Não sai em booster da loja nem no Championship comum — só na premiação do evento secreto.',
-             '<b>Shadow Tournament exclusive.</b> Not in shop boosters or the regular Championship — only in the secret event’s prize.',
-             '<b>Exclusiva del Torneo Sombrío.</b> No sale en boosters de la tienda ni en el Championship común — solo en la premiación del evento secreto.',
-             '<b>Độc quyền Giải Bóng Tối.</b> Không có trong booster cửa hàng hay Championship thường — chỉ ở phần thưởng sự kiện bí mật.'],
-    travada:['<b>Travada até você derrotar o duelista dela na campanha.</b> Depois disso entra normalmente nos pools de booster, drop e prêmio.',
-             '<b>Locked until you beat its duelist in the campaign.</b> After that it enters the booster, drop and prize pools normally.',
-             '<b>Bloqueada hasta que derrotes a su duelista en la campaña.</b> Después entra normalmente en los pools de booster, drop y premio.',
-             '<b>Khóa đến khi bạn hạ đấu thủ của nó trong chiến dịch.</b> Sau đó nó vào các pool booster, drop và phần thưởng như bình thường.'],
-    fusao:['<b>Também sai por fusão.</b> Combinando as cartas certas você chega nela sem depender de sorte de booster.',
-           '<b>Also obtainable by fusion.</b> With the right combination you get it without relying on booster luck.',
-           '<b>También sale por fusión.</b> Con la combinación correcta la consigues sin depender de la suerte del booster.',
-           '<b>Cũng có thể hợp thể.</b> Kết hợp đúng thẻ, bạn có nó mà không cần may mắn từ booster.'],
-    outras:['Outras cartas de ','Other cards from ','Otras cartas de ','Thẻ khác từ '],
-    custom:['<b>Carta Custom — sai do Booster Sombrio.</b> Toda Custom é elegível ao bônus de 5% que o Booster Sombrio entrega ao ser aberto. É por aí que ela vem pronta.',
-            '<b>Custom card — comes from the Shadow Booster.</b> Every Custom is eligible for the 5% bonus the Shadow Booster grants when opened. That is how you get it ready-made.',
-            '<b>Carta Custom — sale del Booster Sombrío.</b> Toda Custom es elegible al bono del 5% que el Booster Sombrío entrega al abrirse. Así es como la consigues lista.',
-            '<b>Thẻ Custom — đến từ Booster Bóng Tối.</b> Mọi thẻ Custom đều đủ điều kiện cho phần thưởng 5% khi mở Booster Bóng Tối. Đó là cách bạn có sẵn thẻ này.'],
-    soFusao:['Fora isso, a única forma de ter esta carta é <b>fundindo</b> — ela não aparece em booster da loja nem cai de duelista.',
-             'Otherwise, the only way to have this card is by <b>fusing</b> — it is not in shop boosters and no duelist drops it.',
-             'Fuera de eso, la única forma de tener esta carta es <b>fusionando</b> — no aparece en boosters de la tienda ni la suelta ningún duelista.',
-             'Ngoài ra, cách duy nhất để có thẻ này là <b>hợp thể</b> — nó không có trong booster cửa hàng và không đấu thủ nào làm rơi.'],
-    fOrigem:[['Qualquer','Booster','Drop de duelista','Fusão','Exclusiva'],
-             ['Any','Booster','Duelist drop','Fusion','Exclusive'],
-             ['Cualquiera','Booster','Drop de duelista','Fusión','Exclusiva'],
-             ['Bất kỳ','Booster','Drop đấu thủ','Hợp thể','Độc quyền']],
-    cartas:['cartas','cards','cartas','thẻ'],
-    booster:['Booster: ','Booster: ','Booster: ','Booster: '],
-    duelista:['Duelista: ','Duelist: ','Duelista: ','Đấu thủ: ']
-  };
-  var ICO={
-    b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>',
-    n:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.1 3.4-6.4 7.5-6.4s7.5 2.3 7.5 6.4"/></svg>',
-    f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="12" r="5"/><circle cx="15.5" cy="12" r="5"/></svg>',
-    x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1"/></svg>'
-  };
-  function L(){ var l=document.documentElement.getAttribute('data-lang-ativo')||'pt';
-    return l==='en'?1:l==='es'?2:l==='vi'?3:0; }
-  function campo(obj,pt,en,es,vi){ var k=[pt,en,es,vi][L()]; return obj[k]||obj[en]||obj[pt]||''; }
-  function ingles(){ return L()===1; }
-
-  function carregar(){
-    if(carregando) return carregando;
-    carregando=Promise.all([
-      fetch('data/catalogo.json?t='+Date.now()).then(function(r){return r.json()}),
-      fetch('data/origens.json?t='+Date.now()).then(function(r){return r.json()}).catch(function(){return null})
-    ]).then(function(res){ cartas=res[0].cartas||[]; versaoCache=res[0].versao||''; ORIG=res[1]; })
-      .catch(function(e){ carregando=null; throw e; });
-    return carregando;
-  }
-
-  var overlay=document.getElementById('cat-modal-overlay');
-  /* O modal mora dentro do .page-content, que cria a propria camada (z-index 1)
-     e ficaria por baixo da barra do topo no celular. Vai para o <body>. */
-  ['cat-nav-ant','cat-nav-prox','cat-modal-overlay'].forEach(function(id){
-    var el=document.getElementById(id); if(el) document.body.appendChild(el); });
-  var modalImg=document.getElementById('cat-modal-img');
-  var modalRarityBadge=document.getElementById('cat-modal-rarity-badge');
-  var modalName=document.getElementById('cat-modal-name');
-  var modalRarity=document.getElementById('cat-modal-rarity');
-  var modalFacts=document.getElementById('cat-modal-facts');
-  var modalDesc=document.getElementById('cat-modal-desc');
-  var cartaAberta=null, lista=[];
-
-  function factHtml(labelPt,labelEn,value,iconSrc,iconAlt,extraSrc,extraAlt){
-    if(!value) return '';
-    var icone=iconSrc?'<img src="'+iconSrc+'" alt="'+(iconAlt||'')+'">':'';
-    if(extraSrc) icone+='<img src="'+extraSrc+'" alt="'+(extraAlt||'')+'" title="'+(extraAlt||'')+'" style="margin-left:-2px">';
-    return '<div><div class="cat-modal-fact-label">'+(ingles()?labelEn:labelPt)+'</div>'+
-      '<div class="cat-modal-fact-value">'+icone+'<span>'+value+'</span></div></div>';
-  }
-
-  /* "Onde conseguir": mesma regra do catalogo. Booster vira botao que abre
-     aquele pacote nesta pagina; duelista leva ao catalogo filtrado. */
-  function blocoOrigem(c){
-    if(!ORIG) return '';
-    var i=L(), o=ORIG.cartas[c.nome]||null;
-    var h='<div class="cat-origem"><div class="cat-origem-tit">'+T.onde[i]+'</div>';
-    if(!o) return h+'<p class="cat-sem-origem">'+T.sem[i]+'</p></div>';
-    var k=0;
-    if(o.x==='sombrio') h+='<div class="cat-aviso">'+ICO.x+'<div>'+T.sombrio[i]+'</div></div>';
-    else if(o.x&&o.x.indexOf('npc:')===0) h+='<div class="cat-aviso">'+ICO.x+'<div>'+T.travada[i]+'</div></div>';
-    if(o.b&&o.b.length){
-      h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.b+' '+T.boosters[i]+'</div><div class="cat-tags">';
-      o.b.forEach(function(bi){ var b=ORIG.boosters[bi]; if(!b) return;
-        h+='<button class="cat-tag booster'+(b.evento?' evento':'')+'" style="--atraso:'+(k++*0.04)+
-           's" onclick="flAbrirBoosterDaCarta(\''+b.id+'\')">'+b[['pt','en','es','vi'][i]]+
-           '<b>'+b.custo+' '+T.souls[i]+'</b><span class="seta">→</span></button>'; });
-      h+='</div></div>';
-    }
-    if(o.n&&o.n.length){
-      h+='<div class="cat-fonte"><div class="cat-fonte-rot">'+ICO.n+' '+T.duelistas[i]+'</div><div class="cat-tags">';
-      o.n.forEach(function(ni){ var p=ORIG.npcs[ni]; if(!p) return;
-        h+='<span class="cat-tag npc" style="--atraso:'+(k++*0.04)+'s">'+p.nome+'</span>'; });
-      h+='</div></div>';
-    }
-    if(o.cs) h+='<div class="cat-aviso" style="background:rgba(90,180,150,.06);border-color:rgba(90,180,150,.26);color:#9fd4bf">'+
-      ICO.x+'<div>'+T.custom[i]+'</div></div>';
-    if(o.f){
-      var soFusao=!o.b&&!o.n&&!o.cs;
-      h+='<div class="cat-aviso fusao" style="margin-top:11px;margin-bottom:0">'+ICO.f+'<div>'+
-         T.fusao[i]+(soFusao?(' '+T.soFusao[i]):'')+'</div></div>';
-    }
-    return h+'</div>';
-  }
-
-  window.flAbrirBoosterDaCarta=function(id){
-    closeCardModal();
-    var tile=document.querySelector('.booster-tile[data-id="'+id+'"]');
-    if(tile&&!tile.classList.contains('locked')&&window.flSelecionarBooster){ flSelecionarBooster(id); return; }
-    /* pacote fora da loja: o catalogo mostra as cartas dele mesmo assim */
-    if(tile) tile.scrollIntoView({behavior:'smooth',block:'center'});
-  };
-
-  window.setCardVersion=function(v){
-    if(!cartaAberta) return;
-    if(v==='full'&&!cartaAberta.full_art) v='normal';
-    modalImg.src=(v==='full'?'img/cartas_full_grande/':'img/cartas_grande/')+cartaAberta.slug+'.webp?v='+versaoCache;
-    var bn=document.getElementById('cat-ver-normal'), bf=document.getElementById('cat-ver-full');
-    if(bn) bn.classList.toggle('active',v==='normal');
-    if(bf) bf.classList.toggle('active',v==='full');
-  };
-
-  function mostrar(c){
-    cartaAberta=c;
-    modalImg.src='img/cartas_grande/'+c.slug+'.webp?v='+versaoCache;
-    modalImg.alt=c.nome;
-    var seletor=document.getElementById('cat-modal-versao');
-    if(seletor){
-      seletor.classList.toggle('on',!!c.full_art);
-      var bn=document.getElementById('cat-ver-normal'), bf=document.getElementById('cat-ver-full');
-      if(bn) bn.classList.add('active'); if(bf) bf.classList.remove('active');
-    }
-    var badge=c.raridade_arquivo||c.raridade;
-    if(badge){ modalRarityBadge.src='img/raridade/rarity_'+badge+'.webp?v=7'; modalRarityBadge.alt=c.raridade; modalRarityBadge.style.display=''; }
-    else modalRarityBadge.style.display='none';
-    modalName.textContent=ingles()?c.nome:(c.nome_pt||c.nome);
-    modalRarity.className='cat-modal-rarity r-'+c.raridade;
-    modalRarity.textContent=c.raridade;
-    var facts=[];
-    var attr=c.icone_atributo?'img/atributos/'+c.icone_atributo+'.webp':'';
-    var tipo=c.icone_tipo?'img/tipos/'+c.icone_tipo+'.webp':'';
-    var ehMonstro=c.card_type==='Monster';
-    var ehContinua=!ehMonstro&&String(c.tipo||'').toLowerCase().indexOf('continu')>=0;
-    var rotCont=['Contínua','Continuous','Continua','Liên tục'][L()];
-    facts.push(factHtml('Tipo','Card Type',
-      ehMonstro?(ingles()?'Monster':'Monstro'):c.card_type+(ehContinua?' · '+rotCont:''),
-      ehMonstro?'':attr,c.atributo,ehContinua?'img/tipos/continuous.webp':'',rotCont));
-    if(ehMonstro){
-      facts.push(factHtml('Raça','Race',c.tipo,tipo,c.tipo));
-      facts.push(factHtml('Atributo','Attribute',c.atributo,attr,c.atributo));
-      facts.push(factHtml('Nível','Level',c.nivel));
-      facts.push(factHtml('ATK / DEF','ATK / DEF',(c.atk||'0')+' / '+(c.def||'0')));
-    }
-    modalFacts.innerHTML=facts.join('');
-    var desc=campo(c,'desc_pt','desc_en','desc_es','desc_vi');
-    modalDesc.textContent=desc||(ingles()?'No effect text for this card.':'Sem texto de efeito para esta carta.');
-    var ant=document.getElementById('cat-origem-box'); if(ant) ant.remove();
-    var box=document.createElement('div'); box.id='cat-origem-box'; box.innerHTML=blocoOrigem(c);
-    modalDesc.parentNode.insertBefore(box,modalDesc.nextSibling);
-    var setas=lista.length>1?'grid':'none';
-    ['cat-nav-ant','cat-nav-prox'].forEach(function(id){ var b=document.getElementById(id); if(b) b.style.display=setas; });
-    overlay.classList.add('open');
-  }
-
-  window.openCardModal=function(slug,slugsDaLista){
-    if(slugsDaLista) lista=slugsDaLista;
-    carregar().then(function(){
-      var c=cartas.find(function(x){return x.slug===slug});
-      if(c) mostrar(c);
-    }).catch(function(){});
-  };
-
-  window.closeCardModal=function(){
-    ['cat-nav-ant','cat-nav-prox'].forEach(function(id){ var b=document.getElementById(id); if(b) b.style.display='none'; });
-    cartaAberta=null;
-    overlay.classList.remove('open');
-  };
-
-  window.catNavega=function(d){
-    if(!cartaAberta||lista.length<2) return;
-    var i=lista.indexOf(cartaAberta.slug); if(i<0) return;
-    openCardModal(lista[(i+d+lista.length)%lista.length]);
-  };
-
-  document.addEventListener('keydown',function(e){
-    if(!overlay.classList.contains('open')) return;
-    if(e.key==='Escape') closeCardModal();
-    if(e.key==='ArrowLeft') catNavega(-1);
-    if(e.key==='ArrowRight') catNavega(1);
-  });
-  /* trocou o idioma com a carta aberta: redesenha no idioma novo */
-  new MutationObserver(function(){ if(cartaAberta&&overlay.classList.contains('open')) mostrar(cartaAberta); })
-    .observe(document.documentElement,{attributes:true,attributeFilter:['data-lang-ativo']});
-})();
-</script>
-
 
 <script>
 /* Contador do Discord da barra superior. Vive em cada pagina porque a
@@ -2289,6 +734,8 @@ document.addEventListener('keydown', e => {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaTodos(); });
 })();
 </script>
+<script src="js/cartas-v3.js?v=20261224h"></script>
+<script src="js/boosters-v3.js?v=20261224h"></script>
 <script src="js/site-fx.js?v=20261105a" defer></script>
 </body>
 </html>

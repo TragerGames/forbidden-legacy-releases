@@ -51,19 +51,21 @@
   --border:     rgba(233,185,73,.13);
   --text-muted: #8b867d;
   --text-body:  #8b867d;
-  /* apelidos usados pelo layout do editor (arena/altar/cofre): mesmos
-     valores dos tokens acima, com os nomes do modelo aprovado */
-  --gold2:  #e8b840;  --gold3: #ffe49a;
-  --muted:  #8b867d;  --body:  #8b867d;  --text: #c9b183;
-  --r-n:#a3a7b3; --r-r:#6fa8ff; --r-sr:#ff9a3c; --r-ur:#d27bff;
-  --ok:#3ba55c; --erro:#c4483c;
-  --mola:cubic-bezier(.34,1.56,.64,1); --suave:cubic-bezier(.4,0,.2,1);
+  /* compat */
+  --ouro:#e9b949; --ouro-brt:#e8b840; --ouro-soft:#ffe4a0; --ouro-esc:#b8862a;
+  --painel:#0d0b0e; --painel2:#120e12; --texto:#bcb6aa; --texto-dim:#8b867d;
+  --linha:rgba(233,185,73,.1); --verde:#5fd081; --azul:#77b9ff; --roxo:#ba76e8; --cobre:#d87030;
 }
 html { scroll-behavior: smooth; }
-body { font-family: 'Inter', 'Segoe UI', sans-serif; background: var(--dark); color: var(--text-body); min-height:100vh; overflow-x:hidden; }
-a { text-decoration: none; color: inherit; }
+body { font-family:'Inter','Segoe UI',Arial,sans-serif; background:var(--dark); color:var(--text-body); min-height:100vh; overflow-x:hidden; }
+body::before {
+  content:""; position:fixed; inset:0; z-index:-2;
+  background: radial-gradient(ellipse at 50% 0,rgba(233,185,73,.12),transparent 48%),
+              linear-gradient(180deg,#050508 0,var(--dark) 58%,#010104 100%);
+}
+a { color:inherit; text-decoration:none; }
 
-/* ── NAV (identico ao catalogo) ── */
+/* ── NAV ── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 300;
   display: flex; align-items: center; justify-content: space-between;
@@ -80,7 +82,7 @@ nav.scrolled { background: rgba(9,8,10,.97); border-bottom-color: var(--border);
   font-size: 18px; letter-spacing: 3px; color: var(--gold);
   text-shadow: 0 0 16px rgba(233,185,73,.4);
 }
-.nav-links { display: flex; gap: 18px; align-items: center; }
+.nav-links { display: flex; gap: 22px; align-items: center; }
 .nav-links a { font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; transition: color .2s; }
 .nav-links a:hover { color: var(--gold); }
 .nav-links a.active { color: var(--gold-light); }
@@ -89,33 +91,6 @@ nav.scrolled { background: rgba(9,8,10,.97); border-bottom-color: var(--border);
   color: var(--dark); background: var(--gold); padding: 7px 20px; border-radius: 2px; transition: background .2s;
 }
 .nav-cta:hover { background: var(--gold-light); }
-
-/* ── HERO ── */
-.page-hero {
-  padding: 120px 20px 40px; text-align: center;
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(to bottom, rgba(9,8,10,0) 40%, var(--dark) 100%),
-              radial-gradient(ellipse at 50% 30%, rgba(233,185,73,.10) 0%, transparent 70%);
-  position: relative;
-}
-.page-hero::before {
-  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:1px; height:80px;
-  background:linear-gradient(180deg,transparent,rgba(233,185,73,.25),transparent);
-}
-.page-hero-label { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:16px; }
-.page-hero-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(32px,6vw,64px); color: var(--gold); letter-spacing:2px;
-  text-shadow: 0 0 40px rgba(233,185,73,.3); margin-bottom:8px;
-}
-.page-hero-sub { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:18px; }
-.page-hero-desc { max-width:640px; margin:0 auto; font-size:14px; line-height:1.7; color:var(--text-muted); }
-
-/* ── BOTAO DE DECK NO MOBILE ──────────────────────────────────────
-   Unico resto do layout antigo com dono no HTML: abaixo de 900px a
-   arena empilha, e o botao rola ate o Cofre em vez de abrir painel. */
-
 
 /* ── LANG ── */
 /* ── IDIOMAS ──────────────────────────────────────────────────────────
@@ -181,7 +156,6 @@ html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !im
   .lang-pick-btn .lang-nome { display: none; }   /* na nav estreita fica só a bandeira */
   .lang-menu { right: 0; }
 }
-
 .topbar-right { display:flex; gap:8px; align-items:center; }
 .lang-btn {
   background:transparent; border:1px solid var(--gold-dim); color:var(--text-muted);
@@ -189,6 +163,129 @@ html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !im
   transition:all .2s; font-family:'Inter',sans-serif;
 }
 .lang-btn.active { border-color:var(--gold); color:var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  max-width:1180px; margin:0 auto;
+  padding:110px 22px 42px;
+  display:grid; grid-template-columns:1fr 400px; gap:42px; align-items:center;
+}
+.eyebrow { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(42px,7vw,76px); line-height:.95;
+  color:var(--gold-light); letter-spacing:2px; margin-bottom:18px;
+}
+.hero-desc { font-size:16px; line-height:1.8; color:var(--text-body); max-width:700px; margin-bottom:20px; }
+.hero-note {
+  border:1px solid var(--border); background:rgba(13,11,14,.82);
+  padding:14px 16px; color:var(--text-muted); font-size:13px; line-height:1.6; max-width:720px;
+}
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+.hero-btn {
+  display:inline-flex; align-items:center; justify-content:center; min-height:40px;
+  padding:0 16px; border:1px solid var(--gold); color:var(--gold-light);
+  background:rgba(255,255,255,0.04); font-size:12px; text-transform:uppercase; letter-spacing:1.5px;
+  transition: background .2s, border-color .2s;
+}
+.hero-btn:hover { background:rgba(233,185,73,.14); }
+.hero-btn.secondary { border-color:var(--border); color:var(--text-body); background:rgba(13,11,14,.82); }
+.hero-btn.secondary:hover { border-color:rgba(255,255,255,0.14); }
+.hero-panel {
+  border:1px solid rgba(255,255,255,0.14); background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(3,3,6,.98));
+  padding:22px; box-shadow:0 28px 70px rgba(0,0,0,.42); position:relative; overflow:hidden;
+}
+.hero-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.35),transparent);
+}
+.hero-panel-title { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); margin-bottom:16px; }
+.hero-stat {
+  display:flex; align-items:baseline; justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.06); padding:13px 0;
+}
+.hero-stat strong { font-size:30px; color:var(--gold-light); font-weight:700; }
+.hero-stat span { color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; text-align:right; }
+
+/* ── PAGE CONTENT ── */
+.page { max-width:1180px; margin:0 auto; padding:26px 22px 82px; }
+.quick-nav { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 26px; }
+.quick-nav a {
+  min-height:36px; display:inline-flex; align-items:center; padding:0 13px;
+  border:1px solid var(--border); background:rgba(13,11,14,.88);
+  font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted);
+  transition: color .2s, border-color .2s;
+}
+.quick-nav a:hover { color:var(--gold-light); border-color:rgba(255,255,255,0.14); }
+.section-head { display:flex; justify-content:space-between; gap:22px; align-items:flex-end; margin:48px 0 18px; }
+.section-title {
+  font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold-light); line-height:1.1; letter-spacing:1px;
+}
+.section-copy { font-size:14px; line-height:1.7; color:var(--text-muted); max-width:760px; margin-top:8px; }
+.cat-count {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:var(--text-muted);
+  border:1px solid var(--border); padding:7px 10px; background:rgba(13,11,14,.75); white-space:nowrap;
+}
+
+/* ── INFO GRID ── */
+.info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:36px; }
+.info-card {
+  border:1px solid var(--border); background:rgba(13,11,14,.84);
+  padding:20px; position:relative; overflow:hidden;
+}
+.info-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.info-title { font-size:12px; text-transform:uppercase; letter-spacing:1.4px; color:var(--gold-light); font-weight:700; margin-bottom:8px; }
+.info-card p { font-size:13px; line-height:1.65; color:var(--text-muted); }
+
+/* ── ACHIEVEMENT GRID ── */
+.achievement-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.ach-card {
+  background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(9,8,11,.98));
+  border:1px solid rgba(255,255,255,0.1); padding:18px;
+  position:relative; overflow:hidden; min-height:238px;
+  transition: border-color .2s;
+}
+.ach-card:hover { border-color:rgba(255,255,255,0.175); }
+.ach-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--cat-color,var(--gold)),transparent);
+}
+.ach-top { display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; }
+.ach-icon {
+  width:44px; height:44px; display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,0.15); background:var(--dark);
+  color:var(--gold-light); font-size:22px; flex:0 0 auto;
+}
+.ach-title { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--gold-light); line-height:1.2; margin-bottom:4px; letter-spacing:.5px; }
+.ach-category { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--cat-color,var(--gold)); font-weight:700; }
+.ach-desc { font-size:13px; line-height:1.65; color:var(--text-body); margin-bottom:14px; }
+.ach-detail { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; }
+.detail-box { border:1px solid var(--border); background:rgba(5,4,7,.42); padding:10px; }
+.detail-label { font-size:10px; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-bottom:5px; }
+.detail-value { font-size:13px; line-height:1.45; color:var(--text-body); }
+.reward { color:#92e28f; font-weight:700; }
+.cat-duels { --cat-color:var(--cobre); }
+.cat-story { --cat-color:var(--roxo); }
+.cat-collection { --cat-color:var(--azul); }
+.cat-combat { --cat-color:var(--gold-light); }
+
+/* ── TICKETS ── */
+.tickets {
+  margin-top:36px; border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.025); padding:24px;
+  display:grid; grid-template-columns:220px 1fr; gap:22px; align-items:center;
+  position:relative; overflow:hidden;
+}
+.tickets::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.4),transparent);
+}
+.ticket-number { font-family:'Bebas Neue',sans-serif; font-size:48px; line-height:1; color:var(--gold-light); }
+.ticket-label { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); }
+.tickets p { font-size:14px; line-height:1.75; color:var(--text-body); }
 
 /* ── FOOTER ── */
 footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
@@ -201,10 +298,30 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
 .footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 .footer-bottom span { font-size:11px; color:#5f5b55; }
 
+@media(max-width:940px){
+  .hero { grid-template-columns:1fr; }
+  .hero-panel { max-width:520px; }
+  .achievement-grid { grid-template-columns:1fr; }
+  .info-grid { grid-template-columns:1fr; }
+  .tickets { grid-template-columns:1fr; }
+}
+@media(max-width:700px){
+  nav { padding:12px 20px; }
+  .nav-links { display:none; }
+  .hero { padding-top:80px; }
+  .hero h1 { font-size:40px; }
+  .section-head { align-items:flex-start; flex-direction:column; }
+  .ach-detail { grid-template-columns:1fr; }
+  footer { padding:32px 20px; }
+}
+
 /* ── STARS ── */
-.stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.stars {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
 .stars::before, .stars::after {
-  content: ''; position: absolute; inset: 0;
+  content: '';
+  position: absolute; inset: 0;
   background-image:
     radial-gradient(1px 1px at 12% 18%, rgba(233,185,73,.7) 0%, transparent 100%),
     radial-gradient(1px 1px at 28% 55%, rgba(233,185,73,.4) 0%, transparent 100%),
@@ -274,34 +391,12 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
 .mobile-nav-links a:hover, .mobile-nav-links a:active { color: var(--gold); background: rgba(200,144,32,0.06); }
 .mobile-nav-links a.nav-cta { color: var(--gold-light); background: rgba(200,144,32,0.05); }
 
-/* ── PAINEL MOBILE (drawer) ── */
-.deck-mobile-toggle {
-  display: none; position: fixed; bottom: 18px; right: 18px; z-index: 250;
-  background: var(--gold); color: var(--dark); border: none; border-radius: 30px;
-  padding: 12px 20px; font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 1px;
-  box-shadow: 0 4px 18px rgba(0,0,0,.5); cursor: pointer;
-}
-
 /* ── RESPONSIVE ── */
-@media(max-width:900px) {
-  .deck-mobile-toggle { display: block; }
-}
 @media(max-width:700px) {
   nav#nav { padding: 12px 20px; }
   .nav-links, nav#nav .nav-cta { display: none !important; }
   .mobile-nav-bar { display: flex; }
-  .page-hero { padding-top: 96px; }
-  .cat-toolbar { top: 0; }
-  .deck-grid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; }
-  footer { padding: 32px 20px; }
-
-  .cat-filter-row {
-    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; padding-bottom: 2px; margin-bottom: 8px;
-  }
-  .cat-filter-row::-webkit-scrollbar { display: none; }
-  .cat-filter-label { position: sticky; left: 0; background: var(--dark); padding-right: 6px; z-index: 1; }
-  .cat-count { margin-left: 10px; }
+  .page-hero, .hero { padding-top: 96px; }
 }
 /* -- Barra do topo: menus agrupados (2026-09-23) -----------------
    Antes eram 12 links soltos e a barra precisava de ~1500px: em tela de
@@ -339,11 +434,21 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 @media(max-width:1000px){
   .nav-links,nav#nav .nav-cta,.discord-nav-badge{display:none!important}
   .mobile-nav-bar{display:flex}
-  .page-hero { padding-top: 96px; }
+  .page-hero, .hero { padding-top: 96px; }
 }
 
 
 
+
+
+
+/* ── Fixed nav clearance ── */
+body > nav#nav ~ * .quick-nav,
+.quick-nav { position: relative !important; top: auto !important; }
+.page { padding-top: 0; }
+
+
+/* ── BILINGUAL SHOW/HIDE RULES ── */
 
 
 
@@ -354,17 +459,14 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
    no mobile — o desktop continua exatamente como estava. */
 @media (max-width:768px){
   html .nav-links a{font-size:11px}
-  html .page-hero-label{font-size:11px}
-  html .page-hero-sub{font-size:11px}
-  html .cat-filter-label{font-size:11px}
-  html .cat-chip{font-size:12px}
-  html .cat-count{font-size:12px}
-  html .deck-cat-row-stats{font-size:12px}
-  html .deck-cat-row-info{font-size:12px}
-  html .deck-btn{font-size:12px}
-  html .deck-group-chip{font-size:12px}
-  html .cat-modal-fact-label{font-size:11px}
   html .lang-btn{font-size:12px}
+  html .eyebrow{font-size:11px}
+  html .hero-panel-title{font-size:11px}
+  html .quick-nav a{font-size:12px}
+  html .cat-count{font-size:12px}
+  html .ach-category{font-size:11px}
+  html .detail-label{font-size:11px}
+  html .ticket-label{font-size:12px}
   html .footer-brand p{font-size:12px}
   html .footer-col h4{font-size:11px}
   html .footer-bottom span{font-size:12px}
@@ -389,304 +491,13 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
   background: linear-gradient(180deg, var(--gold, #e9b949), var(--gold-dim, #b8862a));
 }
 ::-webkit-scrollbar-corner { background: transparent; }
-
-
-/* ═══ EDITOR DE DECK — catalogo | altar | cofre ═════════════════════
-   Porte do modelo aprovado: as tres colunas do Editor de Deck do
-   jogo. O cofre e a coluna maior porque e ele que mostra as
-   miniaturas. */
-/* tres colunas como o editor: catalogo | altar | cofre. O COFRE e a
-   maior porque e ele que mostra as miniaturas. */
-.deck-env{max-width:1560px; margin:0 auto; padding:0 18px 50px}
-.arena{display:grid; grid-template-columns:352px 244px 1fr; gap:14px; align-items:start}
-@media(max-width:1240px){ .arena{grid-template-columns:330px 1fr} .altar-col{display:none} }
-@media(max-width:900px){ .arena{grid-template-columns:1fr} }
-/* item de grid nao encolhe abaixo do proprio min-content sem isto: era
-   a linha do catalogo esticando a coluna e, com ela, a pagina toda */
-.arena > *{min-width:0}
-/* redesenho sem animacao: a linha nasce opacity:0 e so chega a 1 no fim
-   do keyframe, entao desligar a animacao sem isto apagaria a lista */
-.row.sem-anim{animation:none; opacity:1}
-.lista, .row{min-width:0}
-.painel{background:var(--dark2); border:1px solid var(--border); border-radius:12px; padding:13px}
-
-/* ── BUSCA E FILTROS ── */
-.busca{display:flex; align-items:center; gap:9px; background:var(--dark3); border:1px solid var(--border);
-  border-radius:8px; padding:9px 12px; margin-bottom:9px; transition:border-color .25s, box-shadow .25s}
-.busca:focus-within{border-color:var(--gold); box-shadow:0 0 0 3px rgba(233,185,73,.1)}
-.busca input{flex:1; background:none; border:none; outline:none; color:var(--text);
-  font-size:13.5px; font-family:inherit; min-width:0}
-.busca input::placeholder{color:#3d3320}
-.busca svg{width:15px;height:15px;color:var(--gold-dim);flex-shrink:0}
-.chips{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px}
-.chip{border:1px solid var(--border); background:var(--dark3); color:var(--muted); font-size:10.5px;
-  padding:4px 10px; border-radius:20px; cursor:pointer; transition:all .18s; font-family:inherit;
-  white-space:nowrap}
-.chip:hover{border-color:rgba(255,255,255,0.175); color:var(--text)}
-.chip.on{background:rgba(233,185,73,.14); border-color:var(--gold); color:var(--gold3)}
-.chip.on[data-r="N"]{border-color:var(--r-n);color:var(--r-n)}
-.chip.on[data-r="R"]{border-color:var(--r-r);color:var(--r-r)}
-.chip.on[data-r="SR"]{border-color:var(--r-sr);color:var(--r-sr)}
-.chip.on[data-r="UR"]{border-color:var(--r-ur);color:var(--r-ur)}
-
-/* linha de ferramentas: modo de busca + filtro de banlist */
-.ferramentas{display:flex; gap:6px; margin-bottom:9px}
-.ferramentas select{flex:1; min-width:0; background:var(--dark3); border:1px solid var(--border);
-  border-radius:7px; color:var(--text); font-size:11px; padding:7px 9px; font-family:inherit;
-  cursor:pointer; outline:none; transition:border-color .22s}
-.ferramentas select:focus{border-color:var(--gold)}
-.ferramentas select.ativo{border-color:var(--gold); color:var(--gold3); background:rgba(255,255,255,0.04)}
-.busca-modo{display:flex; gap:0; border:1px solid var(--border); border-radius:7px; overflow:hidden;
-  flex-shrink:0}
-.busca-modo button{background:var(--dark3); border:none; color:var(--muted); font-size:10px;
-  padding:7px 10px; cursor:pointer; font-family:inherit; letter-spacing:.4px; transition:all .2s}
-.busca-modo button.on{background:rgba(233,185,73,.16); color:var(--gold3)}
-.busca-modo button:hover:not(.on){color:var(--text)}
-/* trecho do efeito que casou com a busca */
-.col-stat.efeito{color:var(--gold-dim); font-style:italic; text-align:left; font-size:9px}
-.row-nome mark{background:rgba(232,184,64,.26); color:var(--gold3); border-radius:2px; padding:0 1px}
-
-/* ── CATALOGO EM LISTA (como o editor do jogo) ── */
-.lista{display:flex; flex-direction:column; gap:3px; max-height:64vh; overflow-y:auto; padding-right:3px}
-.row{display:grid; grid-template-columns:1fr 24px 52px 22px 38px; align-items:center;
-  gap:6px; padding:0 9px; height:38px; flex-shrink:0;
-  text-align:left;   /* <button> centraliza por padrao e jogava o nome pro meio */
-  border-radius:7px; background:var(--dark3); border:1px solid var(--border); cursor:pointer;
-  transition:border-color .18s, background .18s, transform .18s;
-  opacity:0; animation:entra .3s var(--suave) forwards; animation-delay:var(--atraso,0s)}
-@keyframes entra{to{opacity:1}}
-.row:hover{border-color:rgba(233,185,73,.4); background:rgba(255,255,255,0.025); transform:translateX(2px)}
-.row:focus-visible{outline:2px solid var(--gold2); outline-offset:1px}
-.row.bloq{opacity:.4; cursor:not-allowed}
-.row.bloq:hover{transform:none; border-color:rgba(196,72,60,.4); background:rgba(196,72,60,.05)}
-.row-nome{font-size:12.5px; color:var(--text); overflow:hidden; text-overflow:ellipsis;
-  white-space:nowrap; line-height:1.3; min-width:0}
-.row[data-r="UR"] .row-nome{color:var(--r-ur)}
-.row[data-r="SR"] .row-nome{color:var(--r-sr)}
-.row[data-r="R"] .row-nome{color:var(--r-r)}
-/* cada coluna com largura propria: e isso que alinha as linhas entre si */
-.col-rar{font-size:8.5px; font-weight:700; text-align:center; border:1px solid currentColor;
-  border-radius:3px; padding:1px 0; letter-spacing:.3px}
-.col-stat{font-size:9.5px; color:var(--muted); text-align:right;
-  font-variant-numeric:tabular-nums; white-space:nowrap;
-  overflow:hidden; text-overflow:ellipsis}
-/* chip de banlist curto — o nome inteiro fica no tooltip. Antes ele tinha
-   113px e estourava a linha. */
-.col-ban{display:flex; justify-content:center}
-.col-ban i{font-style:normal; font-size:8.5px; font-weight:700; padding:1px 5px;
-  border-radius:3px; border:1px solid currentColor; line-height:1.5}
-.row-q{text-align:right; font-family:'Bebas Neue',sans-serif; font-size:15px;
-  color:var(--gold3); font-variant-numeric:tabular-nums; letter-spacing:.3px}
-.row-q small{font-size:10px; color:var(--muted)}
-.row-q.cheio{color:var(--erro)}
-.row-q.zero{color:var(--muted)}
-/* apertou: primeiro some ATK/DEF, depois a marca de banlist. Nome e
-   contador nunca saem — sao o que a linha existe para mostrar. */
-@media(max-width:1120px){
-  .row{grid-template-columns:1fr 24px 22px 38px}
-  .col-stat{display:none}
-}
-@media(max-width:760px){
-  .row{grid-template-columns:1fr 24px 38px}
-  .col-ban{display:none}
-}
-
-/* ── ALTAR DA CARTA (painel central do editor) ── */
-.altar-col{position:sticky; top:13px}
-.altar-tit{font-family:'Bebas Neue',sans-serif; font-size:12px; letter-spacing:2.4px;
-  color:var(--gold); text-align:center; margin-bottom:9px}
-.altar-arte{width:100%; max-width:170px; margin:0 auto 11px; display:block}
-.altar-arte img{width:100%; height:auto; aspect-ratio:110/160; object-fit:cover;
-  border-radius:6px; border:2px solid var(--gold-dim); display:block; background:#050408;
-  box-shadow:0 8px 26px rgba(0,0,0,.5)}
-.altar-nome{font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:.6px;
-  color:var(--gold3); text-align:center; line-height:1.1; margin-bottom:3px}
-.altar-sub{font-size:10.5px; color:var(--muted); text-align:center; margin-bottom:9px;
-  text-transform:lowercase}
-.altar-stats{display:flex; gap:6px; justify-content:center; margin-bottom:10px}
-.altar-stat{font-size:10.5px; padding:3px 9px; border-radius:4px; background:var(--dark3);
-  border:1px solid var(--border); color:var(--text); font-variant-numeric:tabular-nums}
-.altar-ef{font-size:11px; line-height:1.6; color:var(--muted); background:var(--dark3);
-  border:1px solid var(--border); border-radius:7px; padding:9px 11px; max-height:150px;
-  overflow-y:auto; white-space:pre-line}
-.altar-ban{margin-top:9px; font-size:10.5px; text-align:center; color:var(--gold2);
-  border:1px solid rgba(255,255,255,0.14); border-radius:6px; padding:6px 9px;
-  background:rgba(255,255,255,0.03)}
-.altar-vazio{text-align:center; padding:40px 12px; font-size:11.5px; color:var(--muted);
-  line-height:1.7}
-
-/* ── DECK ── */
-.deck{position:sticky; top:13px}
-.deck-topo{display:flex; align-items:center; gap:12px; margin-bottom:10px}
-.deck-cont{font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:1; color:var(--gold3);
-  font-variant-numeric:tabular-nums}
-.deck-cont small{font-size:15px; color:var(--muted)}
-.deck-barra{flex:1; height:5px; border-radius:3px; background:var(--dark3); overflow:hidden}
-.deck-fill{height:100%; width:0%; border-radius:3px;
-  transition:width .45s var(--suave), background .3s;
-  background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.deck-fill.cheio{background:linear-gradient(90deg,#2f8f52,var(--ok))}
-.comp{display:flex; height:5px; border-radius:3px; overflow:hidden; margin-bottom:5px; background:var(--dark3)}
-.comp span{transition:width .4s var(--suave)}
-/* M27 S3 T6 E6 — os mesmos contadores do cofre no jogo */
-.mste{display:flex; gap:5px; margin-bottom:10px; flex-wrap:wrap}
-.mste span{font-size:10px; font-weight:700; padding:2px 8px; border-radius:4px;
-  border:1px solid var(--border); background:var(--dark3);
-  font-variant-numeric:tabular-nums; letter-spacing:.4px}
-/* COFRE DO DECK — grade de 6 colunas com mini-cartas, como o
-   deck_grid do editor do jogo (columns=6, 80x116, separacao 18) */
-.cofre-tit{font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:1.5px;
-  color:var(--gold2); line-height:1}
-.cofre-sub{font-size:9.5px; letter-spacing:1.3px; text-transform:uppercase;
-  color:var(--muted); margin:2px 0 10px}
-.deck-lista{display:grid; grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); gap:11px;
-  max-height:56vh; overflow-y:auto; margin-bottom:11px; padding:2px 4px 2px 2px;
-  align-content:start}
-@media(max-width:560px){ .deck-lista{grid-template-columns:repeat(auto-fill,minmax(58px,1fr)); gap:8px} }
-.deck-lista .vazio-msg{grid-column:1/-1}
-.dl{position:relative; cursor:pointer; background:none; border:none; padding:0;
-  animation:pop .26s var(--mola)}
-@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
-.dl img{width:100%; height:auto; aspect-ratio:110/160; object-fit:cover; border-radius:4px;
-  display:block; border:1px solid var(--border); background:#050408;
-  transition:transform .22s var(--mola), border-color .22s}
-.dl:hover img,.dl:focus-visible img{transform:translateY(-3px); border-color:var(--gold)}
-.dl:focus-visible{outline:none}
-/* 1o clique arma a carta (mostra no altar); 2o clique na mesma remove */
-.dl.armada img{transform:translateY(-3px); border-color:var(--erro); box-shadow:0 0 0 2px rgba(196,72,60,.55)}
-.dl-q{position:absolute; right:2px; bottom:2px; z-index:2; min-width:16px; height:16px;
-  border-radius:8px; background:rgba(6,3,10,.9); border:1px solid var(--gold-dim);
-  color:var(--gold3); font-size:9.5px; font-weight:700; display:grid; place-items:center;
-  padding:0 4px; font-variant-numeric:tabular-nums}
-.dl-x{position:absolute; inset:0; display:grid; place-items:center; z-index:3;
-  opacity:0; color:#fff; font-size:15px; background:rgba(140,30,24,.55);
-  border-radius:4px; transition:opacity .2s}
-.dl.armada .dl-x{opacity:1}
-.dl-x small{display:block; font-size:8.5px; font-weight:700; letter-spacing:.4px; line-height:1.15;
-  text-transform:uppercase; margin-top:2px; text-shadow:0 1px 2px #000}
-.dl-x span{display:block; text-align:center}
-/* telas sem a coluna do altar: a carta do deck abre aqui */
-.dl-pop{position:fixed; inset:0; z-index:10000; display:none; align-items:center; justify-content:center;
-  background:rgba(4,2,8,.78); padding:16px}
-.dl-pop.on{display:flex}
-.dl-pop-caixa{width:100%; max-width:320px; max-height:calc(100vh - 32px); overflow-y:auto;
-  background:var(--dark2,#120d18); border:1px solid var(--gold-dim); border-radius:12px;
-  padding:16px 14px 14px; box-shadow:0 18px 50px rgba(0,0,0,.6)}
-.dl-pop-caixa .altar-arte{max-width:190px}
-.dl-pop-acoes{display:flex; gap:8px; margin-top:12px}
-.dl-pop-acoes .btn{flex:1; min-width:0}
-.btn.perigo{background:rgba(196,72,60,.16); border:1px solid var(--erro); color:#f1c9c4; box-shadow:none}
-.btn.perigo:hover:not(:disabled){background:rgba(196,72,60,.3); box-shadow:none}
-.deck-vazio{text-align:center; padding:24px 12px; color:var(--muted); font-size:12px; line-height:1.7}
-/* grupos de banlist em uso */
-.grupos{display:flex; flex-direction:column; gap:4px; margin-bottom:10px}
-.gp{display:flex; align-items:center; gap:8px; font-size:10.5px; padding:4px 8px;
-  border-radius:5px; background:var(--dark3); border:1px solid var(--border)}
-.gp-b{flex:1; height:4px; border-radius:2px; background:rgba(255,255,255,.06); overflow:hidden}
-.gp-f{height:100%; border-radius:2px; transition:width .4s var(--suave)}
-.gp-i{width:18px; height:18px; object-fit:contain; flex:none}
-.g-sig{font-style:normal; font-weight:700; letter-spacing:.5px; margin-right:5px; padding:0 4px;
-  border:1px solid currentColor; border-radius:3px; font-size:.92em}
-.gp-n{font-variant-numeric:tabular-nums; font-size:10px}
-.gp.cheio{border-color:rgba(196,72,60,.45)}
-
-/* fusoes do deck — mesma leitura da aba FUSOES da escolha de deck inicial */
-.fus{margin-bottom:12px}
-.fus-corpo{display:none; margin-top:8px}
-.fus.on .fus-corpo{display:block}
-.fus-info{font-size:10.5px; letter-spacing:.6px; color:var(--muted); margin:0 2px 6px}
-.fus-info b{color:var(--gold2)}
-.fus-linha{display:flex; align-items:center; gap:5px; width:100%; padding:6px 7px; margin-bottom:5px;
-  border-radius:7px; background:var(--dark3); border:1px solid var(--border); cursor:pointer;
-  color:inherit; font:inherit; text-align:left; transition:border-color .2s, background .2s}
-.fus-linha:hover,.fus-linha:focus-visible{border-color:var(--gold); background:rgba(255,255,255,0.035); outline:none}
-.fus-linha img{width:30px; height:auto; aspect-ratio:110/160; object-fit:cover; border-radius:3px;
-  border:1px solid var(--border); background:#050408; flex:0 0 auto}
-.fus-linha .fus-res{width:36px; border-color:var(--gold-dim)}
-.fus-op{color:var(--muted); font-size:11px; flex:0 0 auto}
-.fus-txt{min-width:0; flex:1; margin-left:3px}
-.fus-nome{font-size:11px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.fus-atk{font-size:10px; color:var(--gold2); font-variant-numeric:tabular-nums; letter-spacing:.5px}
-.fus-vazio{font-size:11px; color:var(--muted); padding:8px 4px; line-height:1.6}
-.dl.fus-mat img{border-color:var(--gold2); box-shadow:0 0 0 2px rgba(232,184,64,.55), 0 0 14px rgba(232,184,64,.45)}
-.btn{font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:1.6px; padding:11px 18px;
-  border-radius:8px; border:none; cursor:pointer; width:100%;
-  background:linear-gradient(100deg,var(--gold3),var(--gold)); color:#0a0a0d;
-  transition:transform .22s var(--mola), box-shadow .3s}
-.btn:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 10px 26px rgba(233,185,73,.3)}
-.btn:disabled{background:var(--dark3); color:#4a3f28; border:1px solid var(--border); cursor:not-allowed}
-.btn.fantasma{background:transparent; border:1px solid var(--gold-dim); color:var(--gold2); box-shadow:none}
-.btn.fantasma:hover{background:rgba(255,255,255,0.04); border-color:var(--gold); box-shadow:none}
-.btn-linha{display:flex; gap:7px; margin-top:7px}
-
-.seed-box{margin-top:11px; padding:12px; border-radius:9px; background:rgba(255,255,255,0.025);
-  border:1px solid rgba(255,255,255,0.1); max-height:0; overflow:hidden; opacity:0;
-  transition:max-height .45s var(--suave), opacity .3s, margin .45s, padding .45s}
-.seed-box.on{max-height:340px; opacity:1}
-.seed-rot{font-size:9.5px; letter-spacing:1.7px; text-transform:uppercase; color:var(--gold);
-  margin-bottom:7px; font-weight:600}
-.seed-campo{display:flex; gap:6px}
-.seed-campo input{flex:1; min-width:0; background:var(--dark3); border:1px solid var(--border);
-  border-radius:6px; padding:9px 10px; color:var(--gold3);
-  font-family:ui-monospace,Menlo,monospace; font-size:11px; outline:none}
-.seed-campo input:focus{border-color:var(--gold)}
-.seed-campo button{flex-shrink:0; padding:9px 13px; border-radius:6px; border:1px solid var(--gold-dim);
-  background:rgba(233,185,73,.1); color:var(--gold2); cursor:pointer; font-family:inherit;
-  font-size:11.5px; transition:all .2s}
-.seed-campo button:hover{background:rgba(233,185,73,.2); border-color:var(--gold)}
-.seed-nota{font-size:10.5px; color:var(--muted); line-height:1.6; margin-top:7px}
-.seed-nota b{color:var(--gold3)}
-.msg{font-size:11.5px; margin-top:8px; padding:8px 10px; border-radius:6px; line-height:1.55; display:none}
-.msg.on{display:block; animation:pop .3s var(--mola)}
-.msg.ok{background:rgba(59,165,92,.1); border:1px solid rgba(59,165,92,.3); color:#8fd6a8}
-.msg.err{background:rgba(196,72,60,.1); border:1px solid rgba(196,72,60,.3); color:#e0a49c}
-/* ── DECKS SALVOS (localStorage) ── */
-.salvos{margin-top:11px; border-top:1px solid var(--border); padding-top:11px}
-.salvos-tit{font-size:9.5px; letter-spacing:1.7px; text-transform:uppercase; color:var(--muted);
-  margin-bottom:8px; font-weight:600; display:flex; align-items:center; gap:7px}
-.salvos-tit span{margin-left:auto; font-size:9px; color:var(--gold-dim)}
-.slot{display:flex; align-items:center; gap:8px; padding:6px 9px; border-radius:6px;
-  background:var(--dark3); border:1px solid var(--border); margin-bottom:4px;
-  animation:pop .26s var(--mola)}
-.slot-nome{flex:1; min-width:0; font-size:11.5px; color:var(--text); overflow:hidden;
-  text-overflow:ellipsis; white-space:nowrap; cursor:pointer}
-.slot-nome:hover{color:var(--gold3)}
-.slot-n{font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; flex-shrink:0}
-.slot button{background:none; border:none; cursor:pointer; font-size:11px; padding:2px 4px;
-  color:var(--muted); transition:color .2s}
-.slot button:hover{color:var(--erro)}
-.salvos-vazio{font-size:11px; color:var(--muted); line-height:1.6; font-style:italic}
-.salvar-linha{display:flex; gap:6px; margin-top:7px}
-.salvar-linha input{flex:1; min-width:0; background:var(--dark3); border:1px solid var(--border);
-  border-radius:6px; padding:7px 10px; color:var(--text); font-size:11.5px;
-  font-family:inherit; outline:none}
-.salvar-linha input:focus{border-color:var(--gold)}
-.salvar-linha button{flex-shrink:0; padding:7px 13px; border-radius:6px;
-  border:1px solid var(--gold-dim); background:rgba(233,185,73,.1); color:var(--gold2);
-  cursor:pointer; font-family:inherit; font-size:11.5px; transition:all .2s}
-.salvar-linha button:hover{background:rgba(233,185,73,.2); border-color:var(--gold)}
-/* travado ate o jogo saber ler o codigo */
-.btn.travado{background:var(--dark3); color:#5a4e33; border:1px dashed var(--gold-dim);
-  cursor:not-allowed}
-.btn.travado:hover{transform:none; box-shadow:none}
-.aviso-breve{display:flex; gap:9px; align-items:flex-start; margin-top:8px; padding:9px 11px;
-  border-radius:7px; font-size:11px; line-height:1.55;
-  background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.15); color:var(--muted)}
-.aviso-breve b{color:var(--gold2)}
-.aviso-breve svg{width:14px; height:14px; flex-shrink:0; margin-top:1px; color:var(--gold)}
-
-
-/* o botao de Deck no mobile agora rola ate o cofre — a arena empilha em
-   uma coluna abaixo de 900px, entao nao ha painel para abrir/fechar */
-@media(max-width:900px){ .deck, .altar-col{position:static} }
-@media(prefers-reduced-motion:reduce){ .row{opacity:1} }
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261224bb">
 <link rel="stylesheet" href="css/site-v3.css?v=20261224c">
-<link rel="stylesheet" href="css/jogo.css?v=20261120s">
+<link rel="stylesheet" href="css/cartas-v3.css?v=20261224h">
 </head>
-<body class="fl2 jg pg-deck">
+<body class="fl2">
 
 <nav id="nav">
   <a class="nav-logo" href="/" aria-label="Forbidden Legacy — página inicial">
@@ -722,116 +533,23 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
   <a href="https://discord.gg/forbidden-legacy" target="_blank" class="mobile-discord-bar">💬 Discord</a>
 </div>
 
-<!-- HERO -->
-<div class="page-hero" data-arte="conheca-editor-deck">
-  <div class="stars"></div>
-  <div class="page-hero-label">☥ v4.2</div>
-  <h1 class="page-hero-title" data-lang="pt">Montar Deck</h1>
-  <h1 class="page-hero-title" data-lang="en">Deck Builder</h1><h1 class="page-hero-title" data-lang="es">Armar Mazo</h1><h1 class="page-hero-title" data-lang="vi">Tạo bộ bài</h1>
-  <div class="page-hero-sub" data-lang="pt">Com as mesmas regras do jogo</div>
-  <div class="page-hero-sub" data-lang="en">Same rules as the game</div><div class="page-hero-sub" data-lang="es">Con las mismas reglas del juego</div><div class="page-hero-sub" data-lang="vi">Cùng luật với trò chơi</div>
-  <p class="page-hero-desc" data-lang="pt">
-    Clique numa carta pra adicionar ao deck. Limite de cópias e grupos de banlist são aplicados igual ao jogo. Quando terminar, baixe uma imagem do deck pra postar no Discord. O deck fica salvo só neste navegador.
-  </p>
-  <p class="page-hero-desc" data-lang="en">
-    Click a card to add it to your deck. Copy limits and banlist groups are enforced just like in the game. When you're done, download an image of your deck to post on Discord. Your deck is saved only in this browser.
-  </p><p class="page-hero-desc" data-lang="es">Haz clic en una carta para añadirla al mazo. El límite de copias y los grupos de banlist se aplican igual que en el juego. Al terminar, descarga una imagen del mazo para publicarla en Discord. El mazo se guarda solo en este navegador.</p><p class="page-hero-desc" data-lang="vi">Nhấn vào một thẻ để thêm vào bộ bài. Giới hạn số bản và các nhóm banlist được áp dụng giống như trong trò chơi. Khi xong, tải ảnh bộ bài để đăng lên Discord. Bộ bài chỉ được lưu trong trình duyệt này.</p>
-</div>
-
-<button class="deck-mobile-toggle" id="deck-mobile-toggle" onclick="document.getElementById('deck-painel').scrollIntoView({behavior:'smooth'})">
-  <span data-lang="pt">Deck</span><span data-lang="en">Deck</span><span data-lang="es">Mazo</span><span data-lang="vi">Bộ bài</span> (<span id="deck-mobile-count">0/40</span>)
-</button>
-
-<div class="deck-env">
-<div class="arena">
-
-  <!-- ── CATALOGO ─────────────────────────────────────────────────── -->
-  <div class="painel">
-    <div class="pn-cab"><img class="jg-ico" src="img/ui/ed_livro.webp" alt="" aria-hidden="true"><div><div class="pn-tit"><span data-lang="pt">Catálogo de cartas</span><span data-lang="en">Card catalog</span><span data-lang="es">Catálogo de cartas</span><span data-lang="vi">Danh mục thẻ</span></div><div class="pn-sub"><span data-lang="pt">organize, filtre e envie cartas ao deck</span><span data-lang="en">sort, filter and send cards to the deck</span><span data-lang="es">ordena, filtra y envía cartas al mazo</span><span data-lang="vi">sắp xếp, lọc và thêm thẻ vào bộ bài</span></div></div></div>
-    <div class="busca">
-      <img class="jg-ico" src="img/ui/lupa.webp" alt="" aria-hidden="true">
-      <input id="q" type="text" autocomplete="off" placeholder="Buscar carta pelo nome…">
-    </div>
-    <div class="ferramentas">
-      <div class="busca-modo">
-        <button id="m-nome" class="on"><span data-lang="pt">Nome</span><span data-lang="en">Name</span><span data-lang="es">Nombre</span><span data-lang="vi">Tên</span></button>
-        <button id="m-efeito"><span data-lang="pt">Efeito</span><span data-lang="en">Effect</span><span data-lang="es">Efecto</span><span data-lang="vi">Hiệu ứng</span></button>
-      </div>
-      <select id="f-ban"></select>
-    </div>
-    <div class="ordem" id="ordem"></div>
-    <div class="chips" id="chips"></div>
-    <div class="racas" id="racas"></div>
-    <div class="lista" id="cat"></div>
-  </div>
-
-  <!-- ── ALTAR DA CARTA ───────────────────────────────────────────── -->
-  <div class="painel altar-col">
-    <div class="altar-tit"><span data-lang="pt">✦ Altar da Carta ✦</span><span data-lang="en">✦ Card Altar ✦</span><span data-lang="es">✦ Altar de la Carta ✦</span><span data-lang="vi">✦ Bệ thờ Thẻ ✦</span></div>
-    <div id="altar"></div>
-  </div>
-
-  <!-- ── COFRE DO DECK ────────────────────────────────────────────── -->
-  <div class="painel deck" id="deck-painel">
-    <div class="pn-cab"><img class="jg-ico" src="img/ui/ed_bau.webp" alt="" aria-hidden="true"><div><div class="cofre-tit"><span data-lang="pt">Cofre do Deck</span><span data-lang="en">Deck Vault</span><span data-lang="es">Cofre del Mazo</span><span data-lang="vi">Kho bộ bài</span></div><div class="cofre-sub"><span data-lang="pt">cartas montadas para duelo</span><span data-lang="en">cards ready for the duel</span><span data-lang="es">cartas listas para el duelo</span><span data-lang="vi">thẻ sẵn sàng cho trận đấu</span></div></div></div>
-    <div class="deck-topo">
-      <div class="deck-cont"><span id="n">0</span><small>/40</small></div>
-      <div class="deck-barra"><div class="deck-fill" id="fill"></div></div>
-    </div>
-    <div class="comp" id="comp"></div>
-    <div class="mste" id="mste"></div>
-    <div class="grupos" id="grupos"></div>
-
-    <div class="deck-lista" id="dlista"></div>
-    <div class="dl-pop" id="dl-pop" role="dialog" aria-modal="true" aria-labelledby="dl-pop-corpo">
-      <div class="dl-pop-caixa">
-        <div id="dl-pop-corpo"></div>
-        <div class="dl-pop-acoes">
-          <button class="btn fantasma" id="dl-pop-fechar" type="button"><span data-lang="pt">Fechar</span><span data-lang="en">Close</span><span data-lang="es">Cerrar</span><span data-lang="vi">Đóng</span></button>
-          <button class="btn perigo" id="dl-pop-remover" type="button">&#10005; <span data-lang="pt">Remover 1</span><span data-lang="en">Remove 1</span><span data-lang="es">Quitar 1</span><span data-lang="vi">Bỏ 1</span></button>
-        </div>
-      </div>
-    </div>
-    <div class="fus" id="fus">
-      <button class="btn fantasma" id="fus-btn" type="button"><span data-lang="pt">Ver fusões do deck</span><span data-lang="en">See deck fusions</span><span data-lang="es">Ver fusiones del mazo</span><span data-lang="vi">Xem dung hợp của bộ bài</span></button>
-      <div class="fus-corpo" id="fus-corpo"></div>
-    </div>
-
-
-    <button class="btn travado" id="gerar" disabled><img class="jg-ico" src="img/ui/chave.webp" alt="" aria-hidden="true"><span data-lang="pt">Gerar código do deck</span><span data-lang="en">Generate deck code</span><span data-lang="es">Generar código del mazo</span><span data-lang="vi">Tạo mã bộ bài</span></button>
-    <div class="aviso-breve">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.1"/></svg>
-      <div><div data-lang="pt">Gere o código e copie. No jogo, abra o <b>Editor de Deck</b> e clique em <b>CÓDIGO</b>, ao lado de BANLIST. Esse botão chega na <b>próxima atualização do jogo</b> — e o código que você gerar hoje continua valendo depois dela.</div><div data-lang="en">Generate the code and copy it. In the game, open the <b>Deck Editor</b> and click <b>DECK CODE</b>, next to BANLIST. That button arrives in the <b>next game update</b> — and the code you generate today keeps working after it.</div><div data-lang="es">Genera el código y cópialo. En el juego, abre el <b>Editor de Mazos</b> y pulsa <b>CÓDIGO</b>, junto a BANLIST. Ese botón llega en la <b>próxima actualización del juego</b> — y el código que generes hoy sigue valiendo después.</div><div data-lang="vi">Tạo mã và sao chép. Trong trò chơi, mở <b>Trình sửa bộ bài</b> và bấm <b>MÃ BỘ BÀI</b>, cạnh BANLIST. Nút đó sẽ có trong <b>bản cập nhật tới của trò chơi</b> — và mã bạn tạo hôm nay vẫn dùng được sau đó.</div></div>
-    </div>
-
-    <div class="btn-linha">
-      <button class="btn fantasma" id="importar"><img class="jg-ico" src="img/ui/pergaminho.webp" alt="" aria-hidden="true"><span data-lang="pt">Carregar código</span><span data-lang="en">Load code</span><span data-lang="es">Cargar código</span><span data-lang="vi">Tải mã</span></button>
-      <button class="btn fantasma" id="imagem"><img class="jg-ico" src="img/ui/download.webp" alt="" aria-hidden="true"><span data-lang="pt">Baixar imagem</span><span data-lang="en">Download image</span><span data-lang="es">Descargar imagen</span><span data-lang="vi">Tải ảnh</span></button>
-      <button class="btn fantasma" id="limpar"><img class="jg-ico" src="img/ui/lixeira.webp" alt="" aria-hidden="true"><span data-lang="pt">Limpar</span><span data-lang="en">Clear</span><span data-lang="es">Limpiar</span><span data-lang="vi">Xóa</span></button>
-    </div>
-
-    <div class="salvos">
-      <div class="salvos-tit"><img class="jg-ico" src="img/ui/escudo_salvo.webp" alt="" aria-hidden="true"><span data-lang="pt">Meus decks</span><span data-lang="en">My decks</span><span data-lang="es">Mis mazos</span><span data-lang="vi">Bộ bài của tôi</span> <span id="salvos-qtd"></span></div>
-      <div id="salvos-lista"></div>
-      <div class="salvar-linha">
-        <input id="salvar-nome" type="text" maxlength="40" placeholder="Nome do deck">
-        <button id="salvar"><span data-lang="pt">Salvar</span><span data-lang="en">Save</span><span data-lang="es">Guardar</span><span data-lang="vi">Lưu</span></button>
-      </div>
-      <div class="seed-nota"><div data-lang="pt">Ficam guardados <b>neste navegador</b>, só para você — não sobem para nenhum servidor e somem se você limpar os dados do site.</div><div data-lang="en">They stay in <b>this browser</b>, only for you — they never reach any server and disappear if you clear the site data.</div><div data-lang="es">Se guardan en <b>este navegador</b>, solo para ti — no llegan a ningún servidor y desaparecen si borras los datos del sitio.</div><div data-lang="vi">Chúng được lưu trong <b>trình duyệt này</b>, chỉ dành cho bạn — không gửi lên máy chủ nào và sẽ mất nếu bạn xóa dữ liệu trang.</div></div>
-    </div>
-
-    <div class="seed-box" id="seed-box">
-      <div class="seed-rot" id="seed-rot"></div>
-      <div class="seed-campo">
-        <input id="seed" type="text" spellcheck="false" placeholder="FL1-…">
-        <button id="acao"></button>
-      </div>
-      <div class="msg" id="msg"></div>
-      <p class="seed-nota"><div data-lang="pt">No jogo, abra o <b>Editor de Deck</b> e use o botão <b>CÓDIGO</b>. Lá o jogo entra com o que você <b>possui</b> — o site não tem como saber isso, e o jogo avisa o que faltou.</div><div data-lang="en">In the game, open the <b>Deck Editor</b> and use the <b>DECK CODE</b> button. There the game brings in what you <b>own</b> — the site cannot know that, and the game tells you what was missing.</div><div data-lang="es">En el juego, abre el <b>Editor de Mazos</b> y usa el botón <b>CÓDIGO</b>. Allí el juego entra con lo que <b>posees</b> — el sitio no puede saberlo, y el juego avisa qué faltó.</div><div data-lang="vi">Trong trò chơi, mở <b>Trình sửa bộ bài</b> và dùng nút <b>MÃ BỘ BÀI</b>. Ở đó trò chơi chỉ nạp những thẻ bạn <b>sở hữu</b> — trang web không thể biết điều đó, và trò chơi sẽ báo những gì còn thiếu.</div></p>
-    </div>
-  </div>
-</div>
-</div>
+<header class="ph ph-cv ph-md"><div class="ph-bg" aria-hidden="true"></div><div class="cv-leque" aria-hidden="true"><img src="img/cartas_grande/black_luster_soldier.webp" alt="" style="--i:-2" decoding="async"><img src="img/cartas_grande/mirror_force.webp" alt="" style="--i:-1" decoding="async"><img src="img/cartas_grande/blue-eyes_ultimate_dragon.webp" alt="" style="--i:0" decoding="async"><img src="img/cartas_grande/raigeki.webp" alt="" style="--i:1" decoding="async"><img src="img/cartas_grande/slifer_the_sky_dragon.webp" alt="" style="--i:2" decoding="async"></div><div class="ph-in"><h1 data-lang="pt">Monte seu Deck</h1><h1 data-lang="en">Deck Builder</h1><h1 data-lang="es">Arma tu Mazo</h1><h1 data-lang="vi">Tạo bộ bài</h1><p data-lang="pt">Monte aqui com a banlist do jogo e leve o deck pelo código.</p><p data-lang="en">Build it here with the game’s banlist and take the deck with a code.</p><p data-lang="es">Ármalo aquí con la banlist del juego y lleva el mazo con un código.</p><p data-lang="vi">Tạo ở đây theo banlist của trò chơi và mang bộ bài đi bằng mã.</p></div></header>
+<main>
+<div class="cv md" id="md">
+<div class="md-vis"><button type="button" data-vista-b="cartas" aria-pressed="true"><span data-lang="pt">Cartas</span><span data-lang="en">Cards</span><span data-lang="es">Cartas</span><span data-lang="vi">Lá bài</span></button><button type="button" data-vista-b="deck" aria-pressed="false">Deck <span data-qtd>0</span>/40</button></div>
+<section class="md-cx" id="md-cartas"><form class="cv-busca" role="search"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z"/></svg><input type="search" id="cv-q" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar"></form>
+<div class="md-lb"><label class="cv-ef"><input type="checkbox" id="cv-ef"><span data-lang="pt">Buscar também no efeito</span><span data-lang="en">Search the effect text too</span><span data-lang="es">Buscar también en el efecto</span><span data-lang="vi">Tìm cả trong hiệu ứng</span></label><button type="button" class="md-abre-f" id="md-abre-f" aria-expanded="false" aria-controls="cv-lado"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 144h226.75a48 48 0 0090.5 0H448a16 16 0 000-32h-66.75a48 48 0 00-90.5 0H64a16 16 0 000 32zM448 368h-66.75a48 48 0 00-90.5 0H64a16 16 0 000 32h226.75a48 48 0 0090.5 0H448a16 16 0 000-32zM448 240H221.25a48 48 0 00-90.5 0H64a16 16 0 000 32h66.75a48 48 0 0090.5 0H448a16 16 0 000-32z"/></svg><span data-lang="pt">Filtros</span><span data-lang="en">Filters</span><span data-lang="es">Filtros</span><span data-lang="vi">Bộ lọc</span></button></div>
+<div id="cv-lado" hidden><div id="cv-filtros"></div></div><div class="cv-tags" id="cv-tags"></div><div class="md-lb"><b id="cv-conta" aria-live="polite"></b></div>
+<ul class="md-lista" id="md-lista"></ul><button type="button" class="cv-mais" id="md-mais" hidden></button></section>
+<aside class="md-cx md-altar" id="md-altar"></aside>
+<section class="md-cx" id="md-painel"><div class="md-t"><b><span data-qtd>0</span><small>/40</small></b><div class="md-modo" role="group" aria-label="Banlist"><button type="button" data-modo="normal" aria-pressed="true"><span data-lang="pt">Banlist normal</span><span data-lang="en">Normal banlist</span><span data-lang="es">Banlist normal</span><span data-lang="vi">Banlist thường</span></button><button type="button" data-modo="pvp" aria-pressed="false">PvP</button></div></div>
+<div class="md-b"><i id="md-barra"></i></div><div class="md-tipos" id="md-tipos"></div><p class="md-passa" id="md-passa" role="status" hidden></p><div class="md-grupos" id="md-grupos"></div><ul class="md-deck" id="md-deck"></ul>
+<div class="md-ac"><button type="button" id="md-gera" class="bt bt-o" data-precisa><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M408 480H184a72 72 0 01-72-72V184a72 72 0 0172-72h224a72 72 0 0172 72v224a72 72 0 01-72 72z"/><path d="M160 80h235.88A72.12 72.12 0 00328 32H104a72 72 0 00-72 72v224a72.12 72.12 0 0048 67.88V160a80 80 0 0180-80z"/></svg><span data-lang="pt">Copiar código do deck</span><span data-lang="en">Copy deck code</span><span data-lang="es">Copiar código del mazo</span><span data-lang="vi">Sao chép mã bộ bài</span></button><button type="button" id="md-le"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M368 48h-11.41a8 8 0 01-7.44-5.08A42.18 42.18 0 00309.87 16H202.13a42.18 42.18 0 00-39.28 26.92 8 8 0 01-7.44 5.08H144a64 64 0 00-64 64v320a64 64 0 0064 64h224a64 64 0 0064-64V112a64 64 0 00-64-64zm-48.13 64H192.13a16 16 0 010-32h127.74a16 16 0 010 32z"/></svg><span data-lang="pt">Colar código</span><span data-lang="en">Paste code</span><span data-lang="es">Pegar código</span><span data-lang="vi">Dán mã</span></button><button type="button" id="md-img" data-precisa><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M416 64H96a64.07 64.07 0 00-64 64v256a64.07 64.07 0 0064 64h320a64.07 64.07 0 0064-64V128a64.07 64.07 0 00-64-64zm-80 64a48 48 0 11-48 48 48.05 48.05 0 0148-48zM96 416a32 32 0 01-32-32v-67.63l94.84-84.3a48.06 48.06 0 0165.8 1.9l64.95 64.81L172.37 416zm352-32a32 32 0 01-32 32H217.63l121.42-121.42a47.72 47.72 0 0161.64-.16L448 333.84z"/></svg><span data-lang="pt">Baixar imagem</span><span data-lang="en">Download image</span><span data-lang="es">Descargar imagen</span><span data-lang="vi">Tải ảnh</span></button><button type="button" id="md-limpa" data-precisa><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M296 64h-80a7.91 7.91 0 00-8 8v24h96V72a7.91 7.91 0 00-8-8z" fill="none"/><path d="M432 96h-96V72a40 40 0 00-40-40h-80a40 40 0 00-40 40v24H80a16 16 0 000 32h17l19 304.92c1.42 26.85 22 47.08 48 47.08h184c26.13 0 46.3-19.78 48-47l19-305h17a16 16 0 000-32zM192.57 416H192a16 16 0 01-16-15.43l-8-224a16 16 0 1132-1.14l8 224A16 16 0 01192.57 416zM272 400a16 16 0 01-32 0V176a16 16 0 0132 0zm32-304h-96V72a7.91 7.91 0 018-8h80a7.91 7.91 0 018 8zm32 304.57A16 16 0 01320 416h-.58A16 16 0 01304 399.43l8-224a16 16 0 1132 1.14z"/></svg><span data-lang="pt">Limpar</span><span data-lang="en">Clear</span><span data-lang="es">Vaciar</span><span data-lang="vi">Xóa hết</span></button></div>
+<div class="md-cod" id="md-codigo" hidden><input type="text" id="md-seed" spellcheck="false" autocomplete="off" placeholder="FL1-" aria-label="FL1"><button type="button" class="md-ok" id="md-carrega"><span data-lang="pt">Carregar</span><span data-lang="en">Load</span><span data-lang="es">Cargar</span><span data-lang="vi">Tải</span></button><button type="button" class="md-ok" id="md-rec" hidden><span data-lang="pt">Copiar</span><span data-lang="en">Copy</span><span data-lang="es">Copiar</span><span data-lang="vi">Sao chép</span></button></div>
+<details class="md-dob" id="md-fus"><summary><span data-lang="pt">Fusões do deck</span><span data-lang="en">Deck fusions</span><span data-lang="es">Fusiones del mazo</span><span data-lang="vi">Dung hợp của bộ bài</span></summary><div id="md-fus-c"></div></details>
+<details class="md-dob" open><summary><span data-lang="pt">Meus decks</span><span data-lang="en">My decks</span><span data-lang="es">Mis mazos</span><span data-lang="vi">Bộ bài của tôi</span><em id="md-sn"></em></summary><div><ul class="md-salvos" id="md-salvos"></ul><form class="md-cod" id="md-salvar"><input type="text" id="md-nome" maxlength="40" autocomplete="off"><button class="md-ok"><span data-lang="pt">Salvar</span><span data-lang="en">Save</span><span data-lang="es">Guardar</span><span data-lang="vi">Lưu</span></button></form><p class="nota" data-lang="pt">Ficam só neste navegador.</p><p class="nota" data-lang="en">They stay only in this browser.</p><p class="nota" data-lang="es">Quedan solo en este navegador.</p><p class="nota" data-lang="vi">Chỉ lưu trong trình duyệt này.</p></div></details></section>
+</div><div class="md-aviso" id="md-aviso" role="status"></div>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -873,909 +591,16 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 </footer>
 
 <script>
-/* == EDITOR DE DECK ===================================================
-   Porte do modelo aprovado. Catalogo em linhas, Altar da Carta ao lado e
-   Cofre em grade, com a banlist do jogo valendo aqui. */
-let CARTAS=[], IDS={}, POR_ID={}, BAN={limite_padrao:3,grupos:{},cartas:{}};
-let deck=[], filtro={rar:'',cat:'',raca:''}, busca='', modo='gerar', ordem='nome';
-let modoBusca='nome', filtroBan='', cartaNoAltar=null;
-/* so anima quando o CONJUNTO visivel muda; redesenho por clique no
-   deck reaproveita a lista parada */
-let animarLista=true;
-const MAX=40;
-
-/* -- idioma -------------------------------------------------------- */
-function LG(){ return document.documentElement.getAttribute('data-lang-ativo')||'pt'; }
-function IL(){ var l=LG(); return l==='en'?1:l==='es'?2:l==='vi'?3:0; }
-const T={
-  todasBan:['Todas as banlists','All banlists','Todas las banlists','Tất cả banlist'],
-  monstros:['monstros','monsters','monstruos','quái thú'],
-  suporteCat:['equip/suporte','equip/support','equip/soporte','trang bị/hỗ trợ'],
-  suporte:['suporte','support','soporte','hỗ trợ'],
-  cartas:['cartas','cards','cartas','thẻ'],
-  max:['máx','max','máx','tối đa'],
-  todas:['Todas','All','Todas','Tất cả'],
-  Monster:['Monstro','Monster','Monstruo','Quái thú'],
-  Spell:['Magia','Spell','Magia','Phép'],
-  Trap:['Armadilha','Trap','Trampa','Bẫy'],
-  Equip:['Equip','Equip','Equip','Trang bị'],
-  Field:['Campo','Field','Campo','Sân'],
-  phNome:['Buscar carta pelo nome…','Search card by name…','Buscar carta por nombre…','Tìm thẻ theo tên…'],
-  phEfeito:['Buscar no efeito… ex.: destrói, ATK, invocar','Search in effect… e.g. destroy, ATK, summon',
-            'Buscar en el efecto… ej.: destruye, ATK, invocar','Tìm trong hiệu ứng… vd: phá hủy, ATK, triệu hồi'],
-  phNomeDeck:['Nome do deck','Deck name','Nombre del mazo','Tên bộ bài'],
-  semCarta:['Nenhuma carta com esses filtros.','No cards match these filters.',
-            'Ninguna carta con esos filtros.','Không có thẻ nào khớp bộ lọc.'],
-  altarVazio:['Passe o mouse numa carta da lista ou do deck para vê-la aqui.',
-              'Hover a card in the list or in the deck to see it here.',
-              'Pasa el ratón por una carta de la lista o del mazo para verla aquí.',
-              'Di chuột lên một thẻ trong danh sách hoặc bộ bài để xem tại đây.'],
-  noDeck:['no deck','in deck','en el mazo','trong bộ bài'],
-  dlDica:['Clique para ver a carta · clique de novo para remover','Click to view the card · click again to remove',
-          'Haz clic para ver la carta · otra vez para quitarla','Bấm để xem thẻ · bấm lần nữa để bỏ'],
-  dlRemover:['clique p/ remover','click to remove','clic para quitar','bấm để bỏ'],
-  limite:['Limite','Limit','Límite','Giới hạn'],
-  deckVazio:['Clique nas cartas ao lado para montar seu deck.<br>São 40 cartas, com a banlist do jogo valendo aqui.',
-             'Click the cards beside to build your deck.<br>40 cards, with the game banlist applied here.',
-             'Haz clic en las cartas de al lado para armar tu mazo.<br>Son 40 cartas, con la banlist del juego aplicada aquí.',
-             'Nhấn vào các thẻ bên cạnh để tạo bộ bài.<br>40 thẻ, áp dụng banlist của trò chơi.'],
-  cheio40:['O deck já tem 40 cartas.','The deck already has 40 cards.',
-           'El mazo ya tiene 40 cartas.','Bộ bài đã có 40 thẻ.'],
-  limCopias:['Limite de <b>%l</b> cópia(s) atingido para <b>%n</b>.',
-             'Limit of <b>%l</b> copy(ies) reached for <b>%n</b>.',
-             'Límite de <b>%l</b> copia(s) alcanzado para <b>%n</b>.',
-             'Đã đạt giới hạn <b>%l</b> bản cho <b>%n</b>.'],
-  limCopiasConta:['Limite de <b>%l</b> cópia(s) atingido: <b>%n</b> divide o limite com <b>%o</b>.',
-             'Limit of <b>%l</b> copy(ies) reached: <b>%n</b> shares the limit with <b>%o</b>.',
-             'Límite de <b>%l</b> copia(s) alcanzado: <b>%n</b> comparte el límite con <b>%o</b>.',
-             'Đã đạt giới hạn <b>%l</b> bản: <b>%n</b> dùng chung giới hạn với <b>%o</b>.'],
-  limGrupo:['O grupo <b>%g</b> permite no máximo <b>%m</b> cartas de %c no deck.',
-            'Group <b>%g</b> allows at most <b>%m</b> %c cards in the deck.',
-            'El grupo <b>%g</b> permite como máximo <b>%m</b> cartas de %c en el mazo.',
-            'Nhóm <b>%g</b> chỉ cho phép tối đa <b>%m</b> thẻ %c trong bộ bài.'],
-  seuCodigo:['Seu código de deck','Your deck code','Tu código de mazo','Mã bộ bài của bạn'],
-  coleCodigo:['Cole um código de deck','Paste a deck code','Pega un código de mazo','Dán mã bộ bài'],
-  copiar:['Copiar','Copy','Copiar','Sao chép'],
-  carregarBtn:['Carregar','Load','Cargar','Tải'],
-  copiado:['Código copiado.','Code copied.','Código copiado.','Đã sao chép mã.'],
-  selecionado:['Selecionado — use Ctrl+C para copiar.','Selected — press Ctrl+C to copy.',
-               'Seleccionado — usa Ctrl+C para copiar.','Đã chọn — nhấn Ctrl+C để sao chép.'],
-  prefixo:['Código inválido: falta o prefixo FL1-.','Invalid code: missing the FL1- prefix.',
-           'Código inválido: falta el prefijo FL1-.','Mã không hợp lệ: thiếu tiền tố FL1-.'],
-  truncado:['Código incompleto ou truncado.','Incomplete or truncated code.',
-            'Código incompleto o truncado.','Mã không đầy đủ hoặc bị cắt.'],
-  versao:['Este código é de outra versão do formato.','This code is from another format version.',
-          'Este código es de otra versión del formato.','Mã này thuộc phiên bản định dạng khác.'],
-  corrompido:['Código corrompido — confira se copiou inteiro.','Corrupted code — check that you copied all of it.',
-              'Código corrupto — verifica que lo copiaste completo.','Mã bị hỏng — kiểm tra xem bạn đã sao chép đủ chưa.'],
-  semConhecida:['O código não trouxe nenhuma carta conhecida.','The code brought no known cards.',
-                'El código no trajo ninguna carta conocida.','Mã không mang lại thẻ nào đã biết.'],
-  carregadoOk:['Deck de <b>%n</b> cartas carregado.','Deck of <b>%n</b> cards loaded.',
-               'Mazo de <b>%n</b> cartas cargado.','Đã tải bộ bài <b>%n</b> thẻ.'],
-  carregadoPar:['Carregadas <b>%n</b> cartas. <b>%f</b> ficaram de fora pela banlist ou pelo teto de 40.',
-                'Loaded <b>%n</b> cards. <b>%f</b> were left out by the banlist or the 40 limit.',
-                'Cargadas <b>%n</b> cartas. <b>%f</b> quedaron fuera por la banlist o el límite de 40.',
-                'Đã tải <b>%n</b> thẻ. <b>%f</b> bị loại do banlist hoặc giới hạn 40.'],
-  semSalvos:['Nenhum deck salvo ainda.','No decks saved yet.','Ningún mazo guardado aún.','Chưa có bộ bài nào được lưu.'],
-  monteAntes:['Monte um deck antes de salvar.','Build a deck before saving.',
-              'Arma un mazo antes de guardar.','Hãy tạo bộ bài trước khi lưu.'],
-  deNome:['Dê um nome ao deck.','Give the deck a name.','Ponle un nombre al mazo.','Hãy đặt tên cho bộ bài.'],
-  dezDecks:['Você já tem 10 decks salvos — exclua um antes.','You already have 10 saved decks — delete one first.',
-            'Ya tienes 10 mazos guardados — elimina uno antes.','Bạn đã có 10 bộ bài — hãy xóa bớt một cái.'],
-  salvoOk:['Deck salvo neste navegador.','Deck saved in this browser.',
-           'Mazo guardado en este navegador.','Đã lưu bộ bài trong trình duyệt này.'],
-  atualizado:['Deck atualizado.','Deck updated.','Mazo actualizado.','Đã cập nhật bộ bài.'],
-  excluido:['Deck excluído.','Deck deleted.','Mazo eliminado.','Đã xóa bộ bài.'],
-  semGravar:['Não foi possível salvar neste navegador.','Could not save in this browser.',
-             'No se pudo guardar en este navegador.','Không thể lưu trong trình duyệt này.'],
-  semLer:['Não foi possível ler este deck salvo.','Could not read this saved deck.',
-          'No se pudo leer este mazo guardado.','Không đọc được bộ bài đã lưu này.'],
-  salvoCarregado:['%d carregado.','%d loaded.','%d cargado.','Đã tải %d.'],
-  salvoParcial:['%d carregado com %n cartas — %f ficaram de fora pela banlist.',
-                '%d loaded with %n cards — %f were left out by the banlist.',
-                '%d cargado con %n cartas — %f quedaron fuera por la banlist.',
-                'Đã tải %d với %n thẻ — %f bị loại do banlist.'],
-  monteImagem:['Monte um deck antes de gerar a imagem.','Build a deck before generating the image.',
-               'Arma un mazo antes de generar la imagen.','Hãy tạo bộ bài trước khi tạo ảnh.'],
-  gerando:['Gerando…','Generating…','Generando…','Đang tạo…'],
-  imagemOk:['Imagem do deck baixada.','Deck image downloaded.',
-            'Imagen del mazo descargada.','Đã tải ảnh bộ bài.'],
-  imagemErro:['Não foi possível gerar a imagem.','Could not generate the image.',
-              'No se pudo generar la imagen.','Không thể tạo ảnh.'],
-  semCartas:['Não foi possível carregar as cartas agora.','Could not load the cards right now.',
-             'No se pudieron cargar las cartas ahora.','Hiện không tải được các thẻ.'],
-  codigoGerado:['Código de <b>%n</b> cartas gerado.','Code for <b>%n</b> cards generated.',
-                'Código de <b>%n</b> cartas generado.','Đã tạo mã cho <b>%n</b> thẻ.'],
-  cartasResumo:['cartas','cards','cartas','thẻ'],
-  fusTotal:['Este deck tem <b>%n</b> fusões possíveis.','This deck has <b>%n</b> possible fusions.',
-            'Este mazo tiene <b>%n</b> fusiones posibles.','Bộ bài này có <b>%n</b> dung hợp khả thi.'],
-  fusTop:['As 5 mais fortes — toque para ver os materiais no deck.','The 5 strongest — tap to see the materials in the deck.',
-          'Las 5 más fuertes — toca para ver los materiales en el mazo.','5 dung hợp mạnh nhất — chạm để xem nguyên liệu trong bộ bài.'],
-  fusNenhuma:['Nenhuma fusão com os monstros deste deck ainda.','No fusions with this deck\'s monsters yet.',
-              'Aún no hay fusiones con los monstruos de este mazo.','Chưa có dung hợp nào với quái thú của bộ bài này.'],
-  fusVazio:['Adicione monstros ao deck para ver as fusões.','Add monsters to the deck to see its fusions.',
-            'Añade monstruos al mazo para ver las fusiones.','Thêm quái thú vào bộ bài để xem dung hợp.'],
-  fusCarregando:['Calculando fusões…','Calculating fusions…','Calculando fusiones…','Đang tính dung hợp…'],
-  fusErro:['Não foi possível carregar as fusões agora.','Could not load the fusions right now.',
-           'No se pudieron cargar las fusiones ahora.','Hiện không tải được dữ liệu dung hợp.'],
-  fusOcultar:['Ocultar fusões','Hide fusions','Ocultar fusiones','Ẩn dung hợp'],
-  efeitoRot:['EFEITO:','EFFECT:','EFECTO:','HIỆU ỨNG:'],
-  nome:['Nome','Name','Nombre','Tên'],
-  todosTipos:['Todos','All','Todos','Tất cả'],
-  nivel:['Nível','Level','Nivel','Cấp'],
-  copiasDeck:['Cópias no deck','Copies in the deck','Copias en el mazo','Số bản trong bộ bài']
-};
-function t(k){ return T[k][IL()]; }
-
-Promise.all([
-  fetch('data/catalogo.json').then(r=>r.json()),
-  fetch('data/deckbuilder.json').then(r=>r.json()),
-  fetch('data/card_ids.json').then(r=>r.json())
-]).then(([cat,ban,ids])=>{
-  CARTAS=Array.isArray(cat)?cat:(cat.cartas||Object.values(cat));
-  BAN=ban; IDS=ids.ids||{};
-  Object.keys(IDS).forEach(n=>POR_ID[IDS[n]]=n);
-  montarFiltroBanlist(); chips(); render(); sincDeck(); altarVazio();
-}).catch(()=>{
-  document.getElementById('cat').innerHTML='<div class="deck-vazio">'+t('semCartas')+'</div>';
-});
-
-/* == BANLIST - porte fiel de Scripts/deck_banlist_rules.gd ============
-   Duas regras distintas:
-     1. limite INDIVIDUAL: quantas copias da MESMA carta (padrao 3, ou o
-        `limite` proprio da carta);
-     2. max_in_deck do GRUPO: quantas cartas DAQUELE GRUPO cabem no deck
-        inteiro - NAO e limite por copia.
-   E a contagem do grupo e por CATEGORIA, seguindo _chave_contagem_grupo. */
-const CAT_SUPORTE=['spell','magic','trap','equip','support','backrow'];
-function catDaCarta(nome){
-  const c=CARTAS.find(x=>x.nome===nome);
-  return (c && c.card_type==='Monster') ? 'monster' : 'support';
-}
-function gruposDe(nome){
-  const r=BAN.cartas[nome];
-  if(!r||!r.grupos) return [];
-  return r.grupos.map(id=>{const g=BAN.grupos[id]; return g?Object.assign({id:id},g):null}).filter(Boolean);
-}
-function chaveGrupo(g,nome){
-  const s=String(g.scope||'effect').toLowerCase();
-  if(s==='monster') return g.id+'|monster';
-  if(CAT_SUPORTE.indexOf(s)>=0) return g.id+'|support';
-  return g.id+'|'+catDaCarta(nome);
-}
-/* Porte fiel de DeckBanlistRules.limite_do_grupo: o lado SUPORTE
-   (magia/trap/equip) usa max_in_deck_support quando o grupo declara um; sem o
-   campo, os dois lados usam max_in_deck. */
-function limiteDoGrupo(g,chave){
-  const padrao=(typeof g.max_in_deck==='number')?g.max_in_deck:3;
-  if(String(chave||'').split('|')[1]!=='support') return padrao;
-  const s=(typeof g.max_in_deck_support==='number')?g.max_in_deck_support:0;
-  return s>0 ? s : padrao;
-}
-/* Versao Toon (TOON_VERSION_OF): `conta_como` traz o nome da original; as duas
-   somam no MESMO limite de copia, igual ao jogo (Toon Slifer + Slifer = 1). */
-function chaveCopia(nome){
-  const r=BAN.cartas[nome];
-  return (r&&r.conta_como) ? r.conta_como : nome;
-}
-function copiasNoDeck(nome){
-  const k=chaveCopia(nome);
-  return deck.filter(x=>chaveCopia(x)===k).length;
-}
-function limiteIndividual(nome){
-  const r=BAN.cartas[nome];
-  const o=BAN.cartas[chaveCopia(nome)];
-  if(r&&typeof r.limite==='number') return r.limite;
-  if(o&&typeof o.limite==='number') return o.limite;
-  return BAN.limite_padrao||3;
-}
-function contagemGrupos(lista){
-  const c={};
-  lista.forEach(n=>gruposDe(n).forEach(g=>{ const k=chaveGrupo(g,n); c[k]=(c[k]||0)+1; }));
-  return c;
-}
-function validarAdicao(nome){
-  const lim=limiteIndividual(nome);
-  if(copiasNoDeck(nome)>=lim){
-    const orig=chaveCopia(nome);
-    return {ok:false, tipo:'carta', msg:(orig!==nome ? t('limCopiasConta').replace('%o',orig) : t('limCopias'))
-      .replace('%l',lim).replace('%n',nome)};
-  }
-  const cont=contagemGrupos(deck);
-  for(const g of gruposDe(nome)){
-    const k=chaveGrupo(g,nome), max=limiteDoGrupo(g,k);
-    if((cont[k]||0)>=max){
-      const catTxt = k.endsWith('|monster') ? t('monstros') : t('suporte');
-      return {ok:false, tipo:'grupo', grupo:g,
-        msg:t('limGrupo').replace('%g',nomeGrupo(g)).replace('%m',max).replace('%c',catTxt)};
-    }
-  }
-  return {ok:true};
-}
-
-function montarFiltroBanlist(){
-  const sel=document.getElementById('f-ban');
-  /* Conta por CHAVE DE CONTAGEM (<id>|monster / <id>|support), nao por
-     grupo: nos grupos de scope generico o teto vale separado para monstro
-     e para suporte, e uma linha so escondia dois tetos independentes. */
-  const cont={};
-  Object.keys(BAN.cartas).forEach(n=>{
-    gruposDe(n).forEach(g=>{ const k=chaveGrupo(g,n); cont[k]=(cont[k]||0)+1; });
-  });
-  const chaves=Object.keys(cont).sort((a,b)=>cont[b]-cont[a]);
-  sel.innerHTML='<option value="">'+t('todasBan')+'</option>'+chaves.map(k=>{
-    const p=k.split('|'), g=BAN.grupos[p[0]]; if(!g) return '';
-    /* so anota a categoria quando o grupo REALMENTE se divide */
-    const dividido=cont[p[0]+'|monster']&&cont[p[0]+'|support'];
-    const nome=nomeGrupo(g)+(dividido?' - '+(p[1]==='monster'?t('monstros'):t('suporteCat')):'');
-    return '<option value="'+k+'">'+nome+' · '+cont[k]+' '+t('cartas')+' · '+t('max')+' '+limiteDoGrupo(g,k)+'</option>';
-  }).join('');
-  sel.value=filtroBan;
-  sel.onchange=()=>{ filtroBan=sel.value; sel.classList.toggle('ativo',!!filtroBan); renderNovo(); };
-}
-
-/* Icones HD do jogo (img/ui, gerados pelos mesmos scripts do editor de deck).
-   Familia de cada grupo da banlist = EditorDeckArte.FAMILIA_DO_GRUPO. */
-const ICO_CAT={Monster:'ed_espadas',Spell:'ed_magia',Trap:'ed_armadilha',Equip:'ed_equip',Field:'ed_campo'};
-const FAM_GRUPO={divine_beast:'divino',wicked_god:'divino',triple_attack:'ataque',multi_attack:'ataque',
-  direct_attack:'ataque',piercing_pressure:'ataque',burn_direct:'burn',burn_recurring:'burn',burn_conditional:'burn',
-  burn_on_kill:'burn',board_wipe:'remocao',backrow:'remocao',remocao_alvo:'remocao',remocao_aleatoria:'remocao',
-  remocao_recorrente:'remocao',punicao_atacante:'remocao',bounce_shuffle:'remocao',mill_oponente:'remocao',
-  debuff_alvo:'remocao',imune_a_efeito:'protecao',imune_efeito_monstro:'protecao',imune_magia_armadilha:'protecao',
-  resiste_destruicao_efeito:'protecao',intocavel_absoluto:'protecao',indestrutivel_batalha:'protecao',
-  sem_dano_de_batalha:'protecao',protege_equipe:'protecao',spell_negation:'trava',trap_negation:'trava',monster_effect_negation:'trava',negacao_geral:'trava',attack_negation:'trava',
-  attacker_lock:'trava',explosive_equip:'forca',equip_enabler_monster:'forca',self_escala_arquetipo:'forca',
-  self_escala_mao:'forca',self_snowball_batalha:'forca',buff_equip_alto:'forca',buff_aura_alta_mon:'forca',
-  buff_equip_medio:'forca',buff_aura_media:'forca',acel_busca:'acel',acel_reposicao:'acel',acel_revival:'acel',
-  lp_recovery:'vida',exodia_piece:'especial',custom_monster:'especial',custom_support:'especial'};
-/* Sigla do grupo (CLR, 2X, NGG...), como o jogo identifica a banlist no editor. */
-function nomeGrupo(g){ return (g.short?g.short+' · ':'')+(g.label||g.id); }
-function sigHTML(g){ return g.short?'<em class="g-sig">'+g.short+'</em>':''; }
-function famGrupo(id){
-  if(FAM_GRUPO[id]) return FAM_GRUPO[id];
-  const p={burn:'burn',acel:'acel',buff:'forca',self:'forca',remocao:'remocao'};
-  for(const k in p) if(String(id).indexOf(k)===0) return p[k];
-  return 'especial';
-}
-const icoUI=(n,cls)=>'<img class="'+(cls||'jg-ico')+'" src="img/ui/'+n+'.webp" alt="" aria-hidden="true">';
-const seloRar=r=>'img/raridade/rarity_'+(r==='N'?'C':r)+'.webp?v=7';
-const RANK_RAR={UR:0,SR:1,R:2,N:3};
-
-function chips(){
-  const el=document.getElementById('chips'); el.innerHTML='';
-  const add=(campo,v,html,tit)=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.className='chip'+(filtro[campo]===v?' on':'')+(campo==='rar'&&v?' chip-rar':'');
-    if(campo==='rar'&&v) b.dataset.r=v;
-    b.innerHTML=html; if(tit) b.title=tit;
-    b.onclick=()=>{ filtro[campo]=filtro[campo]===v?'':v; chips(); renderNovo(); };
-    el.appendChild(b);
-  };
-  ['UR','SR','R','N'].forEach(r=>add('rar',r,'<img class="chip-selo" src="'+seloRar(r)+'" alt="'+r+'">',r));
-  ['Monster','Spell','Trap','Equip','Field'].forEach(v=>add('cat',v,icoUI(ICO_CAT[v])+'<span>'+t(v)+'</span>'));
-
-  /* ordem, como os botoes NOME / ATK / DEF do editor do jogo */
-  const O=document.getElementById('ordem'); O.innerHTML='';
-  [['nome',t('nome')],['atk','ATK'],['def','DEF'],['nivel',t('nivel')]].forEach(([k,rot])=>{
-    const b=document.createElement('button'); b.type='button';
-    b.className='ord'+(ordem===k?' on':''); b.textContent=rot;
-    b.onclick=()=>{ ordem=k; chips(); renderNovo(); };
-    O.appendChild(b);
-  });
-
-  /* fileira de racas com os icones do jogo */
-  const R=document.getElementById('racas'); R.innerHTML='';
-  const vistos={};
-  CARTAS.forEach(c=>{ if(c.card_type==='Monster'&&c.icone_tipo&&!vistos[c.icone_tipo]) vistos[c.icone_tipo]=c.tipo||c.icone_tipo; });
-  const todos=document.createElement('button'); todos.type='button';
-  todos.className='raca todos'+(filtro.raca===''?' on':''); todos.textContent=t('todosTipos');
-  todos.onclick=()=>{ filtro.raca=''; chips(); renderNovo(); };
-  R.appendChild(todos);
-  if(!R.dataset.roda){ R.dataset.roda='1';
-    /* roda do mouse anda para o lado na fileira de racas */
-    R.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&R.scrollWidth>R.clientWidth){ R.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false}); }
-  Object.keys(vistos).sort().forEach(k=>{
-    const b=document.createElement('button'); b.type='button';
-    b.className='raca'+(filtro.raca===k?' on':''); b.title=vistos[k];
-    b.innerHTML='<img src="img/tipos/'+k+'.webp" alt="'+vistos[k]+'" loading="lazy">';
-    b.onclick=()=>{ filtro.raca=filtro.raca===k?'':k; if(filtro.raca&&filtro.cat&&filtro.cat!=='Monster') filtro.cat=''; chips(); renderNovo(); };
-    R.appendChild(b);
-  });
-}
-
-function render(){
-  const el=document.getElementById('cat'), L=LG();
-  const rolagem=el.scrollTop;
-  const efeitoDe=c=>String(c['desc_'+L]||c.desc_pt||'').toLowerCase();
-  const lista=CARTAS.filter(c=>{
-    if(busca){
-      const casaNome=(c.nome_pt||c.nome||'').toLowerCase().includes(busca)
-                   ||(c.nome||'').toLowerCase().includes(busca);
-      const casaEfeito=efeitoDe(c).includes(busca);
-      /* no modo Efeito o nome ainda vale - quem digita "dragao" espera achar
-         a carta chamada dragao junto das que mencionam dragao no texto */
-      if(modoBusca==='efeito' ? !(casaEfeito||casaNome) : !casaNome) return false;
-    }
-    if(filtroBan){
-      /* filtroBan e a chave de contagem, a MESMA que a validacao usa */
-      if(!gruposDe(c.nome).some(g=>chaveGrupo(g,c.nome)===filtroBan)) return false;
-    }
-    if(filtro.rar && (c.raridade||'N').toUpperCase()!==filtro.rar) return false;
-    if(filtro.cat && c.card_type!==filtro.cat) return false;
-    if(filtro.raca && (c.card_type!=='Monster' || c.icone_tipo!==filtro.raca)) return false;
-    return true;
-  });
-  if(ordem!=='nome'){
-    const v=c=>c.card_type==='Monster'?Number(ordem==='nivel'?c.nivel:c[ordem])||0:-1;
-    lista.sort((a,b)=>v(b)-v(a)||String(a.nome_pt||a.nome).localeCompare(String(b.nome_pt||b.nome)));
-  }
-  lista.splice(120);
-  el.innerHTML='';
-  const CORES={N:'var(--r-n)',R:'var(--r-r)',SR:'var(--r-sr)',UR:'var(--r-ur)'};
-  lista.forEach((c,i)=>{
-    const q=copiasNoDeck(c.nome), lim=limiteIndividual(c.nome);
-    const v=validarAdicao(c.nome), bloq=!v.ok||deck.length>=MAX;
-    const r=(c.raridade||'N').toUpperCase(), gs=gruposDe(c.nome);
-    const b=document.createElement('button');
-    b.type='button'; b.className='row'+(bloq?' bloq':''); b.dataset.r=r;
-    if(animarLista) b.style.setProperty('--atraso',Math.min(i,18)*0.014+'s');
-    else b.classList.add('sem-anim');
-    const gTxt=gs.map(g=>nomeGrupo(g)+' ('+t('max')+' '+limiteDoGrupo(g,chaveGrupo(g,c.nome))+')').join(' · ');
-    b.title=(bloq&&!v.ok) ? v.msg.replace(/<\/?b>/g,'')
-                          : (c.nome_pt||c.nome)+(gTxt?' - '+gTxt:'');
-    const nomeTxt=c.nome_pt||c.nome;
-    const iN=busca?nomeTxt.toLowerCase().indexOf(busca):-1;
-    const nomeHTML=iN>=0
-      ? nomeTxt.slice(0,iN)+'<mark>'+nomeTxt.slice(iN,iN+busca.length)+'</mark>'+nomeTxt.slice(iN+busca.length)
-      : nomeTxt;
-    const selo=(lim===1||lim===2)?'<img class="row-lim" src="img/ui/selos/limite_'+lim+'.webp" alt="'+lim+'" title="'+t('limite')+' '+lim+'">':'<span class="row-lim"></span>';
-    const icoA=c.icone_atributo?'<img src="img/atributos/'+c.icone_atributo+'.webp" alt="" title="'+(c.atributo||'')+'" loading="lazy">':'<i></i>';
-    const icoT=c.icone_tipo?'<img src="img/tipos/'+c.icone_tipo+'.webp" alt="" title="'+(c.tipo||'')+'" loading="lazy">':'<i></i>';
-    b.innerHTML=selo+'<span class="row-nome">'+nomeHTML+'</span>'+
-      '<span class="col-ico">'+icoA+icoT+'</span>'+
-      (()=>{
-        const ef=String(c['desc_'+L]||c.desc_pt||'');
-        const p=busca?ef.toLowerCase().indexOf(busca):-1;
-        /* casou pelo efeito e nao pelo nome: mostra o trecho no lugar do ATK/DEF */
-        if(modoBusca==='efeito'&&p>=0&&!(c.nome_pt||c.nome||'').toLowerCase().includes(busca)){
-          const a=Math.max(0,p-12);
-          return '<span class="col-stat efeito" title="'+ef.replace(/"/g,'&quot;')+'">…'+
-                 ef.slice(a,p+busca.length+14)+'…</span>';
-        }
-        return c.card_type==='Monster'
-          ? '<span class="col-stat"><b class="s-atk">'+c.atk+'</b><b class="s-def">'+c.def+'</b></span>'
-          : '<span class="col-stat sup" title="'+(T[c.card_type]?t(c.card_type):c.card_type)+'">'+(ICO_CAT[c.card_type]?icoUI(ICO_CAT[c.card_type]):'')+'</span>';
-      })()+
-      '<span class="col-ban"'+(gs.length?' title="'+(gs[0].label||gs[0].id)+' ('+t('max')+' '+limiteDoGrupo(gs[0],chaveGrupo(gs[0],c.nome))+')"':'')+'>'+(gs.length
-        ? '<img src="img/ui/ed_ban_'+famGrupo(gs[0].id)+'.webp" alt=""><i style="color:'+(gs[0].cor||'var(--gold)')+'">'+(gs[0].short||limiteDoGrupo(gs[0],chaveGrupo(gs[0],c.nome)))+'</i>' : '')+'</span>'+
-      '<span class="row-q'+(q>=lim?' cheio':(q?'':' zero'))+'">'+icoUI('ed_deck','row-q-ico')+q+'<small>/'+lim+'</small></span>';
-    b.onclick=()=>adicionar(c);
-    b.onmouseenter=()=>mostrarAltar(c);
-    b.onfocus=()=>mostrarAltar(c);
-    el.appendChild(b);
-  });
-  if(!lista.length) el.innerHTML='<div class="deck-vazio">'+t('semCarta')+'</div>';
-  if(!animarLista) el.scrollTop=rolagem;
-  animarLista=false;
-}
-/* atalho para quem muda o conjunto visivel */
-function renderNovo(){ animarLista=true; render(); }
-
-function altarVazio(){
-  cartaNoAltar=null;
-  document.getElementById('altar').innerHTML='<div class="altar-vazio">'+t('altarVazio')+'</div>';
-}
-function mostrarAltar(c){
-  cartaNoAltar=c;
-  document.getElementById('altar').innerHTML=altarHTML(c);
-}
-function altarHTML(c){
-  const L=LG(), desc=(c['desc_'+L]||c.desc_pt||'').trim();
-  const gs=gruposDe(c.nome), lim=limiteIndividual(c.nome);
-  const noDeck=copiasNoDeck(c.nome), cont=contagemGrupos(deck);
-  const r=(c.raridade||'N').toUpperCase();
-  let descHTML=desc;
-  const pre=/^(EFEITO|EFFECT|EFECTO|HIỆU ỨNG)\s*:\s*/i.exec(desc);
-  descHTML='<b>'+(pre?pre[1].toUpperCase()+':':t('efeitoRot'))+'</b> '+(pre?desc.slice(pre[0].length):desc);
-  return '<div class="altar-arte" data-r="'+r+'"><img class="altar-img" src="img/cartas_grande/'+c.slug+'.webp" alt="">'+
-      '<img class="altar-rar" src="'+seloRar(r)+'" alt="'+r+'">'+
-    '</div>'+
-    '<div class="altar-nome" data-r="'+r+'">'+(c.nome_pt||c.nome)+'</div>'+
-    '<div class="altar-sub">'+
-      (c.icone_atributo?'<img src="img/atributos/'+c.icone_atributo+'.webp" alt="">':'')+
-      '<span>'+(c.tipo||c.card_type||'')+(c.card_type==='Monster'&&c.atributo?' · '+c.atributo:'')+'</span>'+
-      (c.icone_tipo?'<img src="img/tipos/'+c.icone_tipo+'.webp" alt="">':'')+
-    '</div>'+
-    (c.card_type==='Monster'
-      ? '<div class="altar-stats"><span class="altar-stat atk">ATK <b>'+c.atk+'</b></span>'+
-        '<span class="altar-stat def">DEF <b>'+c.def+'</b></span></div>' : '')+
-    (desc?'<div class="altar-ef">'+descHTML+'</div>':'')+
-    '<div class="altar-ban">'+
-      gs.map(g=>{ const k=chaveGrupo(g,c.nome), u=cont[k]||0, mx=limiteDoGrupo(g,k);
-        return '<div class="ab'+(u>=mx?' cheio':'')+'"><img src="img/ui/ed_ban_'+famGrupo(g.id)+'.webp" alt="">'+
-          '<span style="color:'+(g.cor||'var(--gold)')+'">'+sigHTML(g)+(g.label||g.id)+'</span><b>'+u+'/'+mx+'</b></div>'; }).join('')+
-      '<div class="ab'+(noDeck>=lim?' cheio':'')+'">'+icoUI('ed_deck','')+'<span>'+t('copiasDeck')+'</span><b>'+noDeck+'/'+lim+'</b></div>'+
-    '</div>';
-}
-
-function adicionar(c){
-  if(deck.length>=MAX) return aviso(t('cheio40'),'err');
-  const v=validarAdicao(c.nome);
-  if(!v.ok) return aviso(v.msg,'err');
-  deck.push(c.nome); sincDeck(); render();
-  if(cartaNoAltar&&cartaNoAltar.nome===c.nome) mostrarAltar(c);
-}
-function remover(nome){
-  const i=deck.lastIndexOf(nome);
-  if(i>=0){ deck.splice(i,1);
-    if(deck.indexOf(nome)<0) desarmar(true);
-    sincDeck(); render();
-    if(cartaNoAltar&&cartaNoAltar.nome===nome) mostrarAltar(cartaNoAltar);
-    if(DLV.pop&&DLV.armada===nome) abrirPopDeck(nome); }
-}
-/* == CARTA DO DECK: 1 clique ve, 2o clique remove ======================
-   Sugestao do Discord: antes o clique no Cofre ja removia e nao dava para
-   ler a carta. Agora o 1o clique (ou o mouse por cima) mostra no Altar e
-   arma a carta; o 2o clique na mesma carta tira uma copia. Sem a coluna do
-   Altar (tela estreita/celular) o 1o clique abre a carta numa janela com o
-   botao Remover. */
-const DLV={armada:'', pop:false};
-function altarVisivel(){ const a=document.querySelector('.altar-col'); return !!(a&&a.offsetParent); }
-function cartaDoDeck(nome){ return CARTAS.find(x=>x.nome===nome); }
-function cliqueDeck(nome){
-  if(DLV.armada===nome&&!DLV.pop) return remover(nome);
-  DLV.armada=nome; marcarArmada();
-  const c=cartaDoDeck(nome); if(!c) return;
-  mostrarAltar(c);
-  if(!altarVisivel()) abrirPopDeck(nome);
-}
-function marcarArmada(){
-  document.querySelectorAll('#dlista .dl').forEach(b=>b.classList.toggle('armada',b.dataset.n===DLV.armada));
-}
-function desarmar(semRender){
-  DLV.armada=''; fecharPopDeck(); if(!semRender) marcarArmada();
-}
-function abrirPopDeck(nome){
-  const c=cartaDoDeck(nome); if(!c) return;
-  document.getElementById('dl-pop-corpo').innerHTML=altarHTML(c);
-  const p=document.getElementById('dl-pop');
-  if(!DLV.pop){ DLV.pop=true; p.classList.add('on'); document.getElementById('dl-pop-fechar').focus(); }
-}
-function fecharPopDeck(){
-  if(!DLV.pop) return;
-  DLV.pop=false; document.getElementById('dl-pop').classList.remove('on');
-  const b=[...document.querySelectorAll('#dlista .dl')].find(x=>x.dataset.n===DLV.armada); if(b) b.focus();
-}
-function aviso(txt,tipo){
-  const m=document.getElementById('msg');
-  m.className='msg on '+(tipo||'ok'); m.innerHTML=txt;
-  document.getElementById('seed-box').classList.add('on');
-  clearTimeout(window._t); window._t=setTimeout(()=>m.classList.remove('on'),4200);
-}
-
-function sincDeck(){
-  document.getElementById('n').textContent=deck.length;
-  const f=document.getElementById('fill');
-  f.style.width=(deck.length/MAX*100)+'%';
-  f.classList.toggle('cheio',deck.length===MAX);
-  const mc=document.getElementById('deck-mobile-count');
-  if(mc) mc.textContent=deck.length+'/40';
-  /* o gerar so depende de haver carta no deck */
-  const bg=document.getElementById('gerar');
-  const vazio=deck.length===0;
-  bg.classList.toggle('travado',vazio);
-  bg.disabled=vazio;
-
-  const cats={Monster:0,Spell:0,Trap:0,Equip:0,Field:0};
-  deck.forEach(n=>{const c=CARTAS.find(x=>x.nome===n); if(c&&cats[c.card_type]!==undefined) cats[c.card_type]++});
-  const cores={Monster:'#e9b949',Spell:'#4a9fd8',Trap:'#b06cc0',Equip:'#6cba9a',Field:'#d88a4a'};
-  document.getElementById('comp').innerHTML=Object.keys(cats).map(k=>
-    cats[k]?'<span style="width:'+(cats[k]/Math.max(1,deck.length)*100)+'%;background:'+cores[k]+'"></span>':'').join('');
-  const sigla={Monster:'M',Spell:'S',Trap:'T',Equip:'E',Field:'C'};
-  document.getElementById('mste').innerHTML=Object.keys(cats)
-    .map(k=>'<span title="'+t(k)+'" class="'+(cats[k]?'':'zero')+'" style="border-color:'+cores[k]+'55">'+icoUI(ICO_CAT[k])+'<b>'+cats[k]+'</b></span>').join('');
-
-  /* grupos de banlist EM USO, com o quanto ja foi gasto de cada teto */
-  const cont=contagemGrupos(deck), G=document.getElementById('grupos');
-  G.innerHTML=Object.keys(cont).sort().map(k=>{
-    const p=k.split('|'), g=BAN.grupos[p[0]]; if(!g) return '';
-    const max=limiteDoGrupo(g,k), usado=cont[k];
-    const cor=g.cor||'var(--gold)';
-    const dividido=(cont[p[0]+'|monster']!==undefined)&&(cont[p[0]+'|support']!==undefined);
-    const rot=sigHTML(g)+(g.label||p[0])+(dividido?' - '+(p[1]==='monster'?t('monstros'):t('suporteCat')):'');
-    return '<div class="gp'+(usado>=max?' cheio':'')+'">'+
-      '<img class="gp-i" src="img/ui/ed_ban_'+famGrupo(p[0])+'.webp" alt="" aria-hidden="true">'+
-      '<span style="color:'+cor+';font-size:10px">'+rot+'</span>'+
-      '<span class="gp-b"><span class="gp-f" style="width:'+Math.min(100,usado/max*100)+'%;background:'+cor+'"></span></span>'+
-      '<span class="gp-n" style="color:'+(usado>=max?'var(--erro)':'var(--muted)')+'">'+usado+'/'+max+'</span></div>';
-  }).join('');
-
-  const c2={}; deck.forEach(n=>c2[n]=(c2[n]||0)+1);
-  const L=document.getElementById('dlista');
-  if(!deck.length){
-    L.innerHTML='<div class="deck-vazio vazio-msg">'+t('deckVazio')+'</div>';
-  } else {
-    const rk=n=>{ const c=CARTAS.find(x=>x.nome===n)||{}; return RANK_RAR[(c.raridade||'N').toUpperCase()]; };
-    L.innerHTML=Object.keys(c2).sort((a,b)=>(rk(a)-rk(b))||a.localeCompare(b)).map(n=>{
-      const c=CARTAS.find(x=>x.nome===n)||{};
-      const r=(c.raridade||'N').toUpperCase();
-      const tt=(c.nome_pt||n).replace(/"/g,'&quot;');
-      return '<button class="dl'+(DLV.armada===n?' armada':'')+'" data-r="'+r+'" data-n="'+n.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" type="button" title="'+tt+' x'+c2[n]+' - '+t('dlDica')+'">'+
-        '<img src="img/cartas/'+c.slug+'.webp" alt="'+tt+'" loading="lazy">'+
-        '<img class="dl-rar" src="'+seloRar(r)+'" alt="'+r+'">'+
-        (c2[n]>1?'<span class="dl-q">'+c2[n]+'</span>':'')+
-        '<span class="dl-x"><span>&#10005;<small>'+t('dlRemover')+'</small></span></span></button>';
-    }).join('');
-  }
-  if(FUS.aberto) mostrarFusoes();
-}
-
-/* == FUSOES DO DECK ===================================================
-   Porte de Scripts/deck_inicial_rules.gd::analisar_fusoes (a aba FUSOES da
-   escolha de deck inicial). Quem resolve cada PAR e' o MotorFusoes do jogo:
-   data/fusoes.json traz o resultado de todo par de monstros do catalogo,
-   gerado por Tools/exportar_site_deck.gd no repo do jogo. Aqui so' repete a
-   leitura: pares do deck, cadeias de 3 com a copia que sobrou, melhor receita
-   por resultado, ordenado por ATK. */
-const FUS={aberto:false, dados:null, carregando:null, idx:{}, mapa:null, destaque:[], tDestaque:0};
-const FUS_LINHAS=5;
-function carregarFusoes(){
-  if(FUS.dados) return Promise.resolve(FUS.dados);
-  if(!FUS.carregando){
-    FUS.carregando=fetch('data/fusoes.json').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{
-      /* linhas[a]: 4 caracteres por par, b e resultado em base 36 (b >= a) */
-      const m=d.monstros||[], L=d.linhas||[], mapa=new Map();
-      m.forEach((n,i)=>FUS.idx[n]=i);
-      L.forEach((txt,a)=>{ for(let k=0;k+3<txt.length;k+=4)
-        mapa.set(a*4096+parseInt(txt.substr(k,2),36), parseInt(txt.substr(k+2,2),36)); });
-      FUS.mapa=mapa; FUS.dados=d; return d;
-    }).catch(e=>{ FUS.carregando=null; throw e; });
-  }
-  return FUS.carregando;
-}
-/* Resultado do par ou '' — a tabela guarda cada par uma vez, menor indice primeiro. */
-function fundir(a,b){
-  const i=FUS.idx[a], j=FUS.idx[b];
-  if(i===undefined||j===undefined) return '';
-  const r=FUS.mapa.get(Math.min(i,j)*4096+Math.max(i,j));
-  return r===undefined ? '' : FUS.dados.monstros[r];
-}
-function atkDe(nome){
-  const c=CARTAS.find(x=>x.nome===nome); const v=parseInt(c&&c.atk,10);
-  return isNaN(v)?0:v;
-}
-function analisarFusoes(lista){
-  const copias={}; lista.forEach(n=>copias[n]=(copias[n]||0)+1);
-  const monstros=Object.keys(copias).filter(n=>FUS.idx[n]!==undefined).sort();
-  const pares=[];
-  for(let i=0;i<monstros.length;i++) for(let j=i;j<monstros.length;j++){
-    const a=monstros[i], b=monstros[j];
-    if(i===j&&copias[a]<2) continue;
-    const r=fundir(a,b);
-    if(!r||r===a||r===b) continue;
-    pares.push({materiais:[a,b], resultado:r, atk:atkDe(r)});
-  }
-  const melhor={};
-  pares.forEach(p=>{ if(!melhor[p.resultado]) melhor[p.resultado]=p; });
-  const vistos={}, cadeias=[];
-  pares.forEach(p=>{
-    if(vistos[p.resultado]) return; vistos[p.resultado]=1;
-    const resto=Object.assign({},copias); p.materiais.forEach(m=>resto[m]--);
-    monstros.forEach(d=>{
-      if(resto[d]<=0) return;
-      const r2=fundir(p.resultado,d);
-      if(!r2||r2===p.resultado||r2===d) return;
-      cadeias.push({materiais:p.materiais.concat([d]), resultado:r2, atk:atkDe(r2)});
-    });
-  });
-  cadeias.forEach(c=>{ if(!melhor[c.resultado]) melhor[c.resultado]=c; });
-  const linhas=Object.values(melhor).sort((x,y)=>
-    y.atk-x.atk || x.materiais.length-y.materiais.length || (x.resultado<y.resultado?-1:x.resultado>y.resultado?1:0));
-  return {linhas:linhas.slice(0,FUS_LINHAS), total:pares.length};
-}
-function slugDe(nome){ const c=CARTAS.find(x=>x.nome===nome); return c?c.slug:''; }
-function nomeExib(nome){ const c=CARTAS.find(x=>x.nome===nome); return (c&&c.nome_pt)||nome; }
-function mostrarFusoes(){
-  const box=document.getElementById('fus'), corpo=document.getElementById('fus-corpo');
-  box.classList.toggle('on',FUS.aberto);
-  document.querySelector('#fus-btn').innerHTML=FUS.aberto
-    ? '<span>'+t('fusOcultar')+'</span>'
-    : '<span data-lang="pt">Ver fusões do deck</span><span data-lang="en">See deck fusions</span><span data-lang="es">Ver fusiones del mazo</span><span data-lang="vi">Xem dung hợp của bộ bài</span>';
-  if(!FUS.aberto) return;
-  if(!FUS.dados){
-    corpo.innerHTML='<div class="fus-vazio">'+t('fusCarregando')+'</div>';
-    carregarFusoes().then(mostrarFusoes).catch(()=>{ corpo.innerHTML='<div class="fus-vazio">'+t('fusErro')+'</div>'; });
-    return;
-  }
-  if(!deck.some(n=>FUS.idx[n]!==undefined)){ corpo.innerHTML='<div class="fus-vazio">'+t('fusVazio')+'</div>'; return; }
-  const a=analisarFusoes(deck);
-  if(!a.linhas.length){ corpo.innerHTML='<div class="fus-vazio">'+t('fusNenhuma')+'</div>'; return; }
-  const esc=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-  corpo.innerHTML='<div class="fus-info">'+t('fusTotal').replace('%n',a.total)+'<br>'+t('fusTop')+'</div>'+
-    a.linhas.map(l=>{
-      const mats=l.materiais.map(m=>'<img src="img/cartas/'+slugDe(m)+'.webp" alt="'+esc(nomeExib(m))+'" title="'+esc(nomeExib(m))+'" loading="lazy">')
-        .join('<span class="fus-op">+</span>');
-      return '<button type="button" class="fus-linha" data-mat="'+esc(JSON.stringify(l.materiais))+'" title="'+
-        esc(l.materiais.map(nomeExib).join(' + ')+' = '+nomeExib(l.resultado))+'">'+mats+
-        '<span class="fus-op">=</span><img class="fus-res" src="img/cartas/'+slugDe(l.resultado)+'.webp" alt="" loading="lazy">'+
-        '<span class="fus-txt"><div class="fus-nome">'+esc(nomeExib(l.resultado))+'</div><div class="fus-atk">ATK '+l.atk+'</div></span></button>';
-    }).join('');
-  corpo.querySelectorAll('.fus-linha').forEach(b=>b.addEventListener('click',()=>destacarMateriais(JSON.parse(b.getAttribute('data-mat')))));
-  aplicarDestaque();
-}
-/* Acende os materiais no Cofre (a mesma ideia de _destacar_materiais do jogo). */
-function destacarMateriais(mats){
-  FUS.destaque=mats; aplicarDestaque();
-  const el=document.querySelector('#dlista .dl.fus-mat'); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'});
-  clearTimeout(FUS.tDestaque);
-  FUS.tDestaque=setTimeout(()=>{ FUS.destaque=[]; aplicarDestaque(); },3500);
-}
-function aplicarDestaque(){
-  document.querySelectorAll('#dlista .dl').forEach(b=>{
-    b.classList.toggle('fus-mat', FUS.destaque.indexOf(b.dataset.n)>=0);
-  });
-}
-document.getElementById('fus-btn').addEventListener('click',()=>{ FUS.aberto=!FUS.aberto; mostrarFusoes(); });
-
-/* == CODIGO DE DECK ===================================================
-   FL1-<base64url>: versao(1B) + entradas de 2B (12 bits de id + 4 de
-   quantidade) + checksum. Os ids vem de card_ids.json, APPEND-ONLY, o
-   que mantem um codigo valido depois de qualquer atualizacao. */
-const b64url=b=>btoa(String.fromCharCode.apply(null,b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-function deB64url(x){
-  x=x.replace(/-/g,'+').replace(/_/g,'/'); while(x.length%4) x+='=';
-  const b=atob(x), a=new Uint8Array(b.length);
-  for(let i=0;i<b.length;i++) a[i]=b.charCodeAt(i);
-  return a;
-}
-function gerarSeed(){
-  const c={}; deck.forEach(n=>c[n]=(c[n]||0)+1);
-  const bytes=[1]; let soma=1;
-  Object.keys(c).forEach(n=>{
-    const id=IDS[n]; if(!id) return;
-    const q=Math.min(15,c[n]), b1=(id>>4)&0xFF, b2=((id&0x0F)<<4)|q;
-    bytes.push(b1,b2); soma=(soma+b1+b2)&0xFF;
-  });
-  bytes.push(soma);
-  return 'FL1-'+b64url(bytes);
-}
-function lerSeed(x){
-  x=(x||'').trim();
-  if(x.indexOf('FL1-')!==0) throw new Error(t('prefixo'));
-  const a=deB64url(x.slice(4));
-  if(a.length<4||(a.length-2)%2) throw new Error(t('truncado'));
-  if(a[0]!==1) throw new Error(t('versao'));
-  let soma=a[0];
-  for(let i=1;i<a.length-1;i++) soma=(soma+a[i])&0xFF;
-  if(soma!==a[a.length-1]) throw new Error(t('corrompido'));
-  const out=[];
-  for(let i=1;i<a.length-1;i+=2){
-    const id=(a[i]<<4)|(a[i+1]>>4), q=a[i+1]&0x0F, nome=POR_ID[id];
-    if(nome) for(let k=0;k<q;k++) out.push(nome);
-  }
-  return out;
-}
-
-document.getElementById('gerar').onclick=()=>{
-  /* travado = deck vazio (sincDeck cuida do estado) */
-  if(document.getElementById('gerar').classList.contains('travado')) return;
-  modo='gerar';
-  document.getElementById('seed-rot').textContent=t('seuCodigo');
-  document.getElementById('seed').value=gerarSeed();
-  document.getElementById('acao').textContent=t('copiar');
-  document.getElementById('seed-box').classList.add('on');
-  aviso(t('codigoGerado').replace('%n',deck.length),'ok');
-};
-document.getElementById('importar').onclick=()=>{
-  modo='ler';
-  document.getElementById('seed-rot').textContent=t('coleCodigo');
-  document.getElementById('seed').value='';
-  document.getElementById('acao').textContent=t('carregarBtn');
-  document.getElementById('seed-box').classList.add('on');
-  document.getElementById('seed').focus();
-};
-document.getElementById('acao').onclick=async()=>{
-  const campo=document.getElementById('seed');
-  if(modo==='gerar'){
-    try{ await navigator.clipboard.writeText(campo.value); aviso(t('copiado'),'ok'); }
-    catch(e){ campo.select(); aviso(t('selecionado'),'ok'); }
-    return;
-  }
-  try{
-    const lista=lerSeed(campo.value);
-    if(!lista.length) throw new Error(t('semConhecida'));
-    deck=[]; let fora=0;
-    lista.forEach(n=>{
-      if(deck.length>=MAX||!validarAdicao(n).ok){ fora++; return; }
-      deck.push(n);
-    });
-    sincDeck(); render();
-    aviso(fora
-      ? t('carregadoPar').replace('%n',deck.length).replace('%f',fora)
-      : t('carregadoOk').replace('%n',deck.length), fora?'err':'ok');
-  }catch(e){ aviso(e.message,'err'); }
-};
-document.getElementById('limpar').onclick=()=>{ deck=[]; desarmar(true); sincDeck(); render(); };
-(function(){
-  const L=document.getElementById('dlista');
-  L.addEventListener('click',e=>{ e.noCofre=true; const b=e.target.closest('.dl'); if(b) cliqueDeck(b.dataset.n); });
-  const ver=e=>{ const b=e.target.closest('.dl'); if(b){ const c=cartaDoDeck(b.dataset.n); if(c) mostrarAltar(c); } };
-  L.addEventListener('mouseover',ver); L.addEventListener('focusin',ver);
-  /* clicou fora do Cofre: a carta desarma */
-  document.addEventListener('click',e=>{ if(DLV.armada&&!DLV.pop&&!e.noCofre) desarmar(); });
-  document.getElementById('dl-pop-fechar').onclick=()=>desarmar();
-  document.getElementById('dl-pop-remover').onclick=e=>{ e.stopPropagation(); if(DLV.armada) remover(DLV.armada); };
-  document.getElementById('dl-pop').addEventListener('click',e=>{ if(e.target.id==='dl-pop') desarmar(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&DLV.armada) desarmar(); });
-})();
-document.getElementById('q').addEventListener('input',e=>{ busca=e.target.value.trim().toLowerCase(); renderNovo(); });
-['nome','efeito'].forEach(m=>{
-  document.getElementById('m-'+m).onclick=()=>{
-    modoBusca=m;
-    document.getElementById('m-nome').classList.toggle('on',m==='nome');
-    document.getElementById('m-efeito').classList.toggle('on',m==='efeito');
-    document.getElementById('q').placeholder = m==='efeito'?t('phEfeito'):t('phNome');
-    renderNovo();
-  };
-});
-
-/* == DECKS SALVOS NO NAVEGADOR ========================================
-   Guarda o codigo compacto no lugar da lista de nomes. localStorage pode
-   falhar (janela anonima, dados bloqueados): toda leitura e escrita vai
-   em try/catch e a pagina segue funcionando sem os salvos. */
-const CHAVE='fl_decks_v1';
-function lerSalvos(){ try{ return JSON.parse(localStorage.getItem(CHAVE)||'[]'); }catch(e){ return []; } }
-function gravarSalvos(l){
-  try{ localStorage.setItem(CHAVE,JSON.stringify(l)); return true; }
-  catch(e){ aviso(t('semGravar'),'err'); return false; }
-}
-function renderSalvos(){
-  const l=lerSalvos(), el=document.getElementById('salvos-lista');
-  document.getElementById('salvos-qtd').textContent=l.length?l.length+'/10':'';
-  if(!l.length){ el.innerHTML='<div class="salvos-vazio">'+t('semSalvos')+'</div>'; return; }
-  el.innerHTML='';
-  l.forEach((d,i)=>{
-    const div=document.createElement('div'); div.className='slot';
-    const nome=document.createElement('span');
-    nome.className='slot-nome'; nome.textContent=d.nome; nome.title=d.nome;
-    nome.onclick=()=>carregarSalvo(i);
-    const n=document.createElement('span'); n.className='slot-n'; n.textContent=d.n;
-    const x=document.createElement('button'); x.innerHTML='&#10005;';
-    x.onclick=()=>excluirSalvo(i);
-    div.appendChild(nome); div.appendChild(n); div.appendChild(x);
-    el.appendChild(div);
-  });
-}
-function salvarAtual(){
-  const campo=document.getElementById('salvar-nome');
-  const nome=(campo.value||'').trim();
-  if(!deck.length) return aviso(t('monteAntes'),'err');
-  if(!nome) return aviso(t('deNome'),'err');
-  const l=lerSalvos();
-  let j=-1;
-  for(let k=0;k<l.length;k++) if(l[k].nome===nome) j=k;
-  if(l.length>=10 && j<0) return aviso(t('dezDecks'),'err');
-  const item={nome:nome, n:deck.length, codigo:gerarSeed(), em:Date.now()};
-  if(j>=0) l[j]=item; else l.push(item);
-  if(gravarSalvos(l)){ renderSalvos(); campo.value='';
-    aviso(j>=0 ? t('atualizado') : t('salvoOk'),'ok'); }
-}
-function carregarSalvo(i){
-  const d=lerSalvos()[i]; if(!d) return;
-  try{
-    const lista=lerSeed(d.codigo); let fora=0;
-    deck=[];
-    lista.forEach(n=>{
-      if(deck.length>=MAX||!validarAdicao(n).ok){ fora++; return; }
-      deck.push(n);
-    });
-    sincDeck(); render();
-    aviso(fora
-      ? t('salvoParcial').replace('%d',d.nome).replace('%n',deck.length).replace('%f',fora)
-      : t('salvoCarregado').replace('%d',d.nome), fora?'err':'ok');
-  }catch(e){ aviso(t('semLer'),'err'); }
-}
-function excluirSalvo(i){
-  const l=lerSalvos(); if(!l[i]) return;
-  l.splice(i,1);
-  if(gravarSalvos(l)){ renderSalvos(); aviso(t('excluido'),'ok'); }
-}
-document.getElementById('salvar').onclick=salvarAtual;
-document.getElementById('salvar-nome').addEventListener('keydown',e=>{ if(e.key==='Enter') salvarAtual(); });
-renderSalvos();
-
-/* == IMAGEM DO COFRE ==================================================
-   Desenha o deck num canvas e baixa como PNG. As cartas vem do mesmo
-   dominio, entao o canvas nao fica tainted e o toDataURL funciona.
-   Carta que falhar vira quadro vazio - nunca derruba a exportacao. */
-function carregarImg(src){
-  return new Promise(res=>{ const im=new Image();
-    im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; });
-}
-async function baixarImagem(){
-  if(!deck.length) return aviso(t('monteImagem'),'err');
-  const btn=document.getElementById('imagem'), htmlOrig=btn.innerHTML;
-  btn.textContent=t('gerando'); btn.disabled=true;
-  try{
-    const cont={}; deck.forEach(n=>{ cont[n]=(cont[n]||0)+1; });
-    const nomes=Object.keys(cont).sort();
-    const COLS=8, CW=110, CH=160, GAP=10, PAD=26, TOPO=92, RODAPE=54;
-    const linhas=Math.ceil(nomes.length/COLS);
-    const W=PAD*2+COLS*CW+(COLS-1)*GAP;
-    const H=TOPO+linhas*CH+(linhas-1)*GAP+RODAPE+PAD;
-    const cv=document.createElement('canvas');
-    cv.width=W; cv.height=H;
-    const g=cv.getContext('2d');
-
-    g.fillStyle='#09080a'; g.fillRect(0,0,W,H);
-    const grad=g.createRadialGradient(W/2,0,0,W/2,0,W*0.75);
-    grad.addColorStop(0,'rgba(233,185,73,.13)'); grad.addColorStop(1,'rgba(233,185,73,0)');
-    g.fillStyle=grad; g.fillRect(0,0,W,H*0.6);
-
-    const nomeDeck=(document.getElementById('salvar-nome').value||'').trim()||'Deck';
-    g.fillStyle='#e8b840'; g.font='600 34px Inter, system-ui, sans-serif';
-    g.fillText(nomeDeck, PAD, 52);
-    const cats={Monster:0,Spell:0,Trap:0,Equip:0,Field:0};
-    deck.forEach(n=>{ const c=CARTAS.find(x=>x.nome===n);
-      if(c&&cats[c.card_type]!==undefined) cats[c.card_type]++; });
-    g.fillStyle='#8b867d'; g.font='500 15px Inter, system-ui, sans-serif';
-    g.fillText(deck.length+'/40 '+t('cartasResumo')+'  ·  M '+cats.Monster+'  S '+cats.Spell+
-               '  T '+cats.Trap+'  E '+cats.Equip, PAD, 76);
-
-    const imgs=await Promise.all(nomes.map(n=>{
-      const c=CARTAS.find(x=>x.nome===n)||{};
-      return carregarImg('img/cartas/'+c.slug+'.webp');
-    }));
-    nomes.forEach((n,i)=>{
-      const x=PAD+(i%COLS)*(CW+GAP), y=TOPO+Math.floor(i/COLS)*(CH+GAP);
-      if(imgs[i]) g.drawImage(imgs[i],x,y,CW,CH);
-      else { g.fillStyle='#120e12'; g.fillRect(x,y,CW,CH); }
-      g.strokeStyle='rgba(233,185,73,.3)'; g.lineWidth=1;
-      g.strokeRect(x+.5,y+.5,CW-1,CH-1);
-      if(cont[n]>1){
-        const bw=26,bh=20, bx=x+CW-bw-4, by=y+CH-bh-4;
-        g.fillStyle='rgba(6,3,10,.9)'; g.fillRect(bx,by,bw,bh);
-        g.strokeStyle='#e9b949'; g.strokeRect(bx+.5,by+.5,bw-1,bh-1);
-        g.fillStyle='#ffe49a'; g.font='700 13px Inter, system-ui, sans-serif';
-        g.textAlign='center'; g.fillText('x'+cont[n], bx+bw/2, by+14); g.textAlign='left';
-      }
-    });
-
-    g.fillStyle='#4a3f28'; g.font='500 13px Inter, system-ui, sans-serif';
-    g.fillText('Forbidden Legacy · forbiddenlegacy.com.br', PAD, H-PAD+4);
-
-    const a=document.createElement('a');
-    a.href=cv.toDataURL('image/png');
-    a.download=nomeDeck.normalize('NFD').replace(/[̀-ͯ]/g,'')
-      .replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'_').toLowerCase()+'.png';
-    document.body.appendChild(a); a.click(); a.remove();
-    aviso(t('imagemOk'),'ok');
-  }catch(e){ aviso(t('imagemErro'),'err'); }
-  finally{ btn.innerHTML=htmlOrig; btn.disabled=false; }
-}
-document.getElementById('imagem').onclick=baixarImagem;
-window.remover=remover;
-
-/* trocar de idioma redesenha tudo que o JS escreveu - sem isso o
-   catalogo, o altar e o cofre ficariam presos no idioma do primeiro
-   carregamento */
-function reidiomar(){
-  document.getElementById('q').placeholder = modoBusca==='efeito'?t('phEfeito'):t('phNome');
-  document.getElementById('salvar-nome').placeholder = t('phNomeDeck');
-  if(CARTAS.length){ montarFiltroBanlist(); chips(); renderNovo(); sincDeck(); }
-  if(cartaNoAltar) mostrarAltar(cartaNoAltar); else altarVazio();
-  renderSalvos();
-}
-reidiomar();
-new MutationObserver(reidiomar).observe(document.documentElement,
-  {attributes:true, attributeFilter:['data-lang-ativo']});
-
 // Nav scroll
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
 
-// Idioma
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
 var FL_IDIOMAS = {
   pt: { nome: 'Português', locale: 'pt-BR', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009b3a"/><path d="M15 2.4 27.6 10.5 15 18.6 2.4 10.5Z" fill="#fedf00"/><circle cx="15" cy="10.5" r="4.5" fill="#002776"/></svg>' },
   en: { nome: 'English', locale: 'en', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/></svg>' },
@@ -1873,16 +698,6 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fech
   if (sup.length < 2) { var p = document.getElementById('lang-pick'); if (p) p.remove(); }
   setLang(lang, false);
 })();
-window.setLang = setLang;
-
-(function() {
-  const saved = localStorage.getItem('fl_lang');
-  if (saved) { setLang(saved, false); return; }
-  fetch('https://api.country.is/')
-    .then(r => r.json())
-    .then(d => { if (d.country && d.country !== 'BR') setLang('en', false); })
-    .catch(() => {});
-})();
 </script>
 
 <script>
@@ -1909,8 +724,6 @@ window.setLang = setLang;
     .catch(function () {});
 })();
 </script>
-
-
 <script>
 /* Menus da barra: quem tem mouse abre por hover (CSS). Aqui entra o toque e o
    teclado, com Esc e clique fora fechando. */
@@ -1934,6 +747,8 @@ window.setLang = setLang;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaTodos(); });
 })();
 </script>
+<script src="js/cartas-v3.js?v=20261224h"></script>
+<script src="js/montar-v3.js?v=20261224h"></script>
 <script src="js/site-fx.js?v=20261105a" defer></script>
 </body>
 </html>
