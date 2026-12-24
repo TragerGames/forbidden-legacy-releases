@@ -21,7 +21,7 @@
   /* cores: a = principal, b = segunda, c = brilho; varal: luzes | bandeiras | estrelas;
      queda: neve | confete | fagulha (sobe) | petala | folha */
   var TEMAS = {
-    natal:            { a: '#c8202b', b: '#1f7a3a', c: '#ffe8a8', varal: 'luzes',     queda: 'neve',    cores: ['#ff3b3b', '#ffd24a', '#36c26b', '#4aa8ff'] },
+    natal:            { a: '#c8202b', b: '#b8862b', c: '#ffe8a8', varal: 'festao',    queda: 'neve',    cores: ['#ffd47a', '#ff4b3e', '#fff1cc', '#ffb347'] },
     ano_novo:         { a: '#d4af37', b: '#c0c6d4', c: '#fff6d6', varal: 'estrelas',  queda: 'confete', cores: ['#f0c35a', '#ffffff', '#c0c6d4', '#ffe8a8'] },
     carnaval:         { a: '#8e2bd6', b: '#ffb020', c: '#fff0a8', varal: 'bandeiras', queda: 'confete', cores: ['#ff3d8b', '#ffd400', '#21c8ff', '#7cff5a', '#b44bff'] },
     pascoa:           { a: '#b98ad8', b: '#8fd3b0', c: '#fff4d6', varal: 'bandeiras', queda: 'petala',  cores: ['#f9b8d0', '#bfe3ff', '#fff1a8', '#c8f0c8', '#e0c8ff'] },
@@ -38,6 +38,27 @@
 
   function varalSvg(t) {
     var c = t.cores, s = '';
+    if (t.varal === 'festao') {
+      /* Festao de Natal: fio dourado fino com folhagem escura e luzes pequenas em tons quentes.
+         O brilho de cada luz fica numa camada propria (glow), que pisca devagar pelo CSS. */
+      var pos = [[18, 13], [54, 17], [90, 18], [126, 17], [162, 13]], g = '', ba = '';
+      s = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="30" viewBox="0 0 180 30">' +
+        '<path d="M0 5 Q45 21 90 13 T180 5" fill="none" stroke="#163322" stroke-width="3.2" stroke-linecap="round" opacity=".95"/>' +
+        '<path d="M0 5 Q45 21 90 13 T180 5" fill="none" stroke="#c9a14a" stroke-width="1" opacity=".9"/>';
+      pos.forEach(function (p, i) {
+        var cor = c[i % c.length];
+        s += '<rect x="' + (p[0] - 1.6) + '" y="' + (p[1] - 3) + '" width="3.2" height="3" rx=".6" fill="#8a6a28"/>' +
+          '<ellipse cx="' + p[0] + '" cy="' + (p[1] + 3.6) + '" rx="2.8" ry="4" fill="' + cor + '"/>' +
+          '<ellipse cx="' + (p[0] - .9) + '" cy="' + (p[1] + 2.4) + '" rx=".8" ry="1.5" fill="#fff" opacity=".7"/>';
+        var gl = '<circle cx="' + p[0] + '" cy="' + (p[1] + 3.6) + '" r="9" fill="url(#h' + (i % c.length) + ')"/>';
+        if (i % 2) g += gl; else ba += gl;
+      });
+      var defs = '<defs>' + c.map(function (cor, k) {
+        return '<radialGradient id="h' + k + '"><stop offset="0" stop-color="' + cor + '" stop-opacity=".75"/><stop offset="1" stop-color="' + cor + '" stop-opacity="0"/></radialGradient>';
+      }).join('') + '</defs>';
+      function camada(x) { return svgUri('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="30" viewBox="0 0 180 30">' + defs + x + '</svg>'); }
+      return { img: svgUri(s + '</svg>'), w: 180, h: 30, glowA: camada(ba), glowB: camada(g) };
+    }
     if (t.varal === 'luzes') {
       s = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="34" viewBox="0 0 160 34">' +
         '<path d="M0 6 Q40 20 80 6 T160 6" fill="none" stroke="#1d3a22" stroke-width="2"/>';
@@ -79,6 +100,12 @@
       'html[data-tema-promo="' + chave + '"]{--fl-tema-a:' + t.a + ';--fl-tema-b:' + t.b + ';--fl-tema-c:' + t.c + '}' +
       '.fl-tema-varal{position:fixed;left:0;right:0;top:0;height:' + (v ? v.h : 0) + 'px;z-index:299;pointer-events:none;' +
         (v ? 'background:' + v.img + ' repeat-x 0 0/' + v.w + 'px ' + v.h + 'px;' : '') + 'filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}' +
+      (v && v.glowA ? '.fl-tema-varal::before,.fl-tema-varal::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;' +
+        'background-repeat:repeat-x;background-size:' + v.w + 'px ' + v.h + 'px;animation:fl-tema-pisca 2.6s ease-in-out infinite alternate}' +
+        '.fl-tema-varal::before{background-image:' + v.glowA + '}' +
+        '.fl-tema-varal::after{background-image:' + v.glowB + ';animation-delay:-1.3s}' +
+        '@keyframes fl-tema-pisca{0%{opacity:.25}100%{opacity:1}}' +
+        '@media (prefers-reduced-motion:reduce){.fl-tema-varal::before,.fl-tema-varal::after{animation:none;opacity:.7}}' : '') +
       '.fl-tema-queda{position:fixed;inset:0;z-index:290;pointer-events:none}' +
       /* selos da promocao nas cores do tema (loja, aviso ao entrar e cartao do Founder) */
       'html[data-tema-promo="' + chave + '"] .lv-bf-selo,html[data-tema-promo="' + chave + '"] .fl-bfb-selo,html[data-tema-promo="' + chave + '"] .fl-bf-selo b{' +
@@ -112,12 +139,13 @@
     }
     tam();
     window.addEventListener('resize', tam);
-    var N = W < 700 ? 12 : 24, sobe = t.queda === 'fagulha';
+    var N = t.queda === 'neve' ? (W < 700 ? 16 : 34) : (W < 700 ? 12 : 24), sobe = t.queda === 'fagulha';
     function nova(p, inicio) {
       p.x = Math.random() * W;
       p.y = inicio ? Math.random() * H : (sobe ? H + 10 : -12);
-      p.r = t.queda === 'neve' ? 1.2 + Math.random() * 2.6 : t.queda === 'fagulha' ? 1 + Math.random() * 1.8 : 3 + Math.random() * 4;
-      p.vy = (sobe ? -1 : 1) * (t.queda === 'neve' ? 0.35 + Math.random() * 0.7 : 0.6 + Math.random() * 1.1);
+      p.ouro = Math.random() < 0.22;
+      p.r = t.queda === 'neve' ? 0.8 + Math.random() * 2.6 : t.queda === 'fagulha' ? 1 + Math.random() * 1.8 : 3 + Math.random() * 4;
+      p.vy = (sobe ? -1 : 1) * (t.queda === 'neve' ? 0.18 + (p.r - 0.8) * 0.2 + Math.random() * 0.15 : 0.6 + Math.random() * 1.1);
       p.vx = (Math.random() - 0.5) * 0.5;
       p.giro = Math.random() * Math.PI * 2; p.vg = (Math.random() - 0.5) * 0.08;
       p.cor = t.cores[Math.floor(Math.random() * t.cores.length)];
@@ -135,8 +163,14 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.giro);
       if (t.queda === 'neve') {
-        ctx.globalAlpha = 0.5; ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill();
+        /* floco com halo: o tamanho da' a profundidade (perto = maior, mais claro e mais rapido) */
+        var prof = (p.r - 0.8) / 2.6, cor = p.ouro ? '255,214,140' : '255,255,255';
+        var gr = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r * 2.4);
+        gr.addColorStop(0, 'rgba(' + cor + ',' + (0.35 + prof * 0.45).toFixed(2) + ')');
+        gr.addColorStop(0.45, 'rgba(' + cor + ',' + (0.12 + prof * 0.18).toFixed(2) + ')');
+        gr.addColorStop(1, 'rgba(' + cor + ',0)');
+        ctx.fillStyle = gr;
+        ctx.beginPath(); ctx.arc(0, 0, p.r * 2.4, 0, Math.PI * 2); ctx.fill();
       } else if (t.queda === 'fagulha') {
         ctx.globalAlpha = Math.max(0, 0.9 - p.vida / 260);
         ctx.fillStyle = p.vida % 20 < 10 ? '#ffd24a' : '#ff7a1a';
