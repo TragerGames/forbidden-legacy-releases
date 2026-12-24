@@ -94,4 +94,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url><loc>https://forbiddenlegacy.com.br/novidades.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://forbiddenlegacy.com.br/ajuda.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

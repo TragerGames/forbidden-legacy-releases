@@ -18,6 +18,7 @@
     { grupo: T('Jogo', 'Game', 'Juego', 'Trò chơi'), itens: [
       { href: 'conheca.html', nome: T('Conheça o jogo', 'Discover the game', 'Conoce el juego', 'Khám phá trò chơi'), dica: T('do primeiro duelo ao fim da história', 'from the first duel to the ending', 'del primer duelo al final', 'từ trận đầu đến hồi kết') },
       { href: 'features.html', nome: T('Mecânicas', 'Features', 'Mecánicas', 'Cơ chế'), dica: T('duelo, fusões, campo', 'duels, fusions, field', 'duelo, fusiones, campo', 'đấu bài, hợp thể, sân') },
+      { href: 'novidades.html', nome: T('Novidades', 'Updates', 'Novedades', 'Tin mới'), dica: T('o que chegou em cada atualização', 'what came in each update', 'lo que llegó en cada actualización', 'nội dung mỗi bản cập nhật') },
       { href: 'mods.html', nome: T('Mods FM', 'FM Mods', 'Mods FM', 'Mods FM'), dica: T('mods de Forbidden Memories', 'Forbidden Memories mods', 'mods de Forbidden Memories', 'mod Forbidden Memories') }
     ] },
     { grupo: T('Modos de jogo', 'Game modes', 'Modos de juego', 'Chế độ chơi'), itens: [
@@ -35,10 +36,11 @@
     { grupo: T('Ferramentas', 'Tools', 'Herramientas', 'Công cụ'), itens: [
       { href: 'montar_deck.html', nome: T('Montar Deck', 'Deck Builder', 'Armar Mazo', 'Tạo bộ bài'), dica: T('monte o seu deck', 'build your deck', 'arma tu mazo', 'tạo bộ bài của bạn') },
       { href: 'ativar_dispositivo.html', nome: T('Ativar outro dispositivo', 'Activate another device', 'Activar otro dispositivo', 'Kích hoạt thiết bị khác'), dica: T('use no PC e no celular', 'use it on PC and phone', 'úsalo en PC y móvil', 'dùng trên PC và điện thoại') },
+      { href: 'ajuda.html', nome: T('Ajuda', 'Help', 'Ayuda', 'Trợ giúp'), dica: T('instalar, ativar e outro aparelho', 'install, activate, other device', 'instalar, activar y otro dispositivo', 'cài đặt, kích hoạt, thiết bị khác') },
       { href: 'guia.html', nome: T('Guia do jogo', 'Game guide', 'Guía del juego', 'Hướng dẫn trò chơi'), dica: T('confira antes de perguntar', 'check before asking', 'revisa antes de preguntar', 'xem trước khi hỏi') },
       { href: 'suporte.html', nome: T('Fale com o suporte', 'Contact support', 'Contactar soporte', 'Liên hệ hỗ trợ'), dica: T('dúvida, bug ou sugestão', 'question, bug or idea', 'duda, bug o sugerencia', 'câu hỏi, lỗi hoặc góp ý') }
     ] },
-    { solo: true, href: 'loja.html?v=p04', nome: T('Loja', 'Store', 'Tienda', 'Cửa hàng') }
+    { solo: true, ouro: true, href: 'loja.html?v=p04', nome: T('Loja', 'Store', 'Tienda', 'Cửa hàng') }
   ];
   var CTA = { href: 'index.html#comprar', nome: T('☥ Founder', '☥ Founder', '☥ Founder', '☥ Founder') };
 
@@ -62,7 +64,7 @@
   var pc = '';
   MENU.forEach(function (m) {
     if (m.solo) {
-      pc += '<a class="nav-solo' + (ativo(m.href) ? ' ativo' : '') + '" href="' + link(m.href) + '">' + spans(m.nome) + '</a>';
+      pc += '<a class="nav-solo' + (m.ouro ? ' nav-ouro' : '') + (ativo(m.href) ? ' ativo' : '') + '" href="' + link(m.href) + '">' + spans(m.nome) + '</a>';
       return;
     }
     var temAtivo = m.itens.some(function (i) { return ativo(i.href); });
@@ -75,6 +77,13 @@
     });
     pc += '</div></div>';
   });
+  /* Loja sempre em destaque, em dourado (2026-12-24, pagina inicial nova) */
+  if (!document.getElementById('nav-ouro-css')) {
+    var st = document.createElement('style'); st.id = 'nav-ouro-css';
+    st.textContent = '#nav a.nav-solo.nav-ouro,.fx-gaveta a.fx-gaveta-solo.nav-ouro{color:#f0c04a !important;font-weight:700}' +
+      '#nav a.nav-solo.nav-ouro:hover,.fx-gaveta a.fx-gaveta-solo.nav-ouro:hover{color:#ffd98a !important}';
+    document.head.appendChild(st);
+  }
   var nav = document.getElementById('nav');
   var alvoPc = nav && nav.querySelector('.nav-links');
   if (alvoPc) alvoPc.innerHTML = pc;
@@ -107,7 +116,7 @@
     '<div class="fx-gaveta-lista">';
   MENU.forEach(function (m) {
     if (m.solo) {
-      g += '<a class="fx-gaveta-solo' + (ativo(m.href) ? ' ativo' : '') + '" href="' + link(m.href) + '">' + spans(m.nome) + '</a>';
+      g += '<a class="fx-gaveta-solo' + (m.ouro ? ' nav-ouro' : '') + (ativo(m.href) ? ' ativo' : '') + '" href="' + link(m.href) + '">' + spans(m.nome) + '</a>';
       return;
     }
     g += '<div class="fx-gaveta-grupo"><div class="fx-gaveta-rotulo">' + spans(m.grupo) + '</div>';

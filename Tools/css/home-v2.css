@@ -1,0 +1,186 @@
+/* PAGINA INICIAL v2 (2026-12-24, Trager: abertura dos tres Deuses). So' o topo
+   (capa, logo, baixar e Founder), a vitrine da Loja do Solomon e os atalhos.
+   Planos, compra, download, novidades e rodape continuam em home.css. */
+.hv-i { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.hv { position: relative; overflow: hidden; display: flex; align-items: flex-end; min-height: min(100svh, 940px); background: var(--fl-fundo); }
+.hv picture, .hv-capa { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hv-capa { object-fit: cover; object-position: 50% 0; }
+.hv::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, var(--fl-fundo) 6%, rgba(9, 8, 11, .88) 30%, rgba(9, 8, 11, .4) 50%, rgba(9, 8, 11, 0) 68%),
+              linear-gradient(180deg, rgba(9, 8, 11, .75) 0, rgba(9, 8, 11, 0) 17%); }
+.hv-w { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 120px 32px 40px; display: grid; justify-items: center; text-align: center; }
+.hv-lz { position: relative; display: grid; place-items: center; }
+.hv-lz::before { content: ""; position: absolute; inset: -26% -30%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(9, 8, 11, .9) 0, rgba(9, 8, 11, .66) 45%, rgba(9, 8, 11, 0)), radial-gradient(closest-side, rgba(255, 179, 68, .6), rgba(255, 179, 68, 0)); }
+.hv-logo { width: clamp(340px, 29vw, 560px); height: auto; filter: drop-shadow(0 0 26px rgba(255, 154, 46, .55)) drop-shadow(0 10px 22px rgba(0, 0, 0, .8)); }
+.hv-h1 { font-family: var(--fl-tit); font-weight: 600; font-size: clamp(24px, 1.9vw, 34px); line-height: 1.12; letter-spacing: -.02em; color: var(--fl-txt); margin: 10px 0 24px; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+.hv-cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; text-align: left; }
+.hv-go { display: flex; align-items: center; gap: 15px; min-width: 280px; min-height: 76px; padding: 0 28px 0 22px; border-radius: 18px;
+  background: linear-gradient(180deg, #ffe3a1 0%, var(--fl-ouro) 55%, #d39f33 100%); color: #1c1204 !important; text-decoration: none; box-shadow: 0 12px 32px rgba(233, 185, 73, .25); }
+.hv-go[hidden] { display: none; }
+.hv-go:hover { filter: brightness(1.07); }
+.hv-go .hv-i { width: 31px; height: 31px; }
+.hv-go b { display: block; font: 600 19px/1.25 var(--fl-tit); }
+.hv-go small { display: block; font-size: 15px; font-weight: 600; }
+.hv-go.hv-f { background: rgba(9, 8, 11, .8); color: var(--fl-txt) !important; box-shadow: inset 0 0 0 2px var(--fl-ouro); }
+.hv-go.hv-f .hv-i { color: var(--fl-ouro); }
+.hv .hv-pr .fl-oferta-preco { font: inherit; color: inherit; white-space: nowrap; }
+.hv .hv-pr .fl-bf-de { font-size: .9em; }
+.hv-int { display: none; }
+body.fl-regiao-int .hv-br { display: none; }
+body.fl-regiao-int .hv-int { display: inline; }
+.hv-ou { display: flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 18px; color: #e8dfce; }
+.hv-ou-t { margin-right: 4px; }
+.hv-ou a { display: flex; gap: 8px; align-items: center; padding: 9px 12px; border-radius: 10px; font-weight: 600; color: #e8dfce; text-decoration: none; }
+.hv-ou a[hidden] { display: none; }
+.hv-ou a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+.hv-sec { padding: 72px 0 0; }
+.hv-lj { border-radius: 26px; border: 1px solid var(--fl-linha2); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: 34px; align-items: center; padding: 34px 34px 34px 40px;
+  background: radial-gradient(80% 140% at 12% 100%, #7a4a14, #3a2210 42%, #17100a 78%); }
+.hv-lj h2 { font-family: var(--fl-tit); font-weight: 600; font-size: clamp(26px, 2.7vw, 38px); line-height: 1.15; color: var(--fl-txt); letter-spacing: -.02em; }
+.hv-lj p { color: #e2d5bd; margin: 10px 0 22px; font-size: 17px; line-height: 1.5; }
+.hv-ljbt { display: inline-flex; align-items: center; gap: 9px; }
+.hv-vt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.hv-vt a { display: block; text-align: center; font-weight: 600; color: var(--fl-txt); text-decoration: none; }
+.hv-vt img { width: 100%; height: auto; aspect-ratio: 360 / 533; object-fit: cover; border-radius: 14px; margin-bottom: 10px; transition: transform .2s; box-shadow: 0 12px 30px rgba(0, 0, 0, .55); }
+.hv-vt a:hover img { transform: translateY(-5px); }
+.hv-cm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.hv-cm a { display: flex; gap: 14px; align-items: center; border: 1px solid var(--fl-linha2); border-radius: 18px; background: var(--fl-cartao); padding: 18px; color: var(--fl-txt); text-decoration: none; }
+.hv-cm a:hover { border-color: rgba(233, 185, 73, .5); }
+.hv-cm b, .hv-cm small { display: block; }
+.hv-cm b { font-weight: 700; }
+.hv-cm small { color: var(--fl-txt2); font-size: 14.5px; line-height: 1.35; }
+.hv-q { width: 40px; height: 40px; border-radius: 11px; background: rgba(233, 185, 73, .12); color: var(--fl-ouro); display: grid; place-items: center; flex: none; }
+.hv + script + section.fl-sec { padding-top: 72px; }
+
+@media (max-width: 1100px) {
+  .hv-lj { grid-template-columns: 1fr; padding: 26px; }
+  .hv-cm { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .hv { min-height: auto; }
+  .hv picture { position: relative; display: block; height: auto; }
+  .hv-capa { position: relative; height: auto; aspect-ratio: 860 / 1160; }
+  .hv { display: block; }
+  .hv::after { display: none; }
+  .hv picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--fl-fundo) 4%, rgba(9, 8, 11, .8) 22%, rgba(9, 8, 11, 0) 45%), linear-gradient(180deg, rgba(9, 8, 11, .85), rgba(9, 8, 11, 0) 15%); }
+  .hv-w { position: relative; margin-top: -50vw; padding: 0 16px 14px; }
+  .hv-logo { width: min(76vw, 330px); }
+  .hv-h1 { font-size: 22px; margin: 8px 0 16px; }
+  .hv-cta { display: grid; gap: 10px; width: 100%; }
+  .hv-go { min-width: 0; min-height: 66px; padding: 0 18px; border-radius: 16px; }
+  .hv-go b { font-size: 17px; }
+  .hv-go .hv-i { width: 27px; height: 27px; }
+  .hv-ou { margin-top: 10px; width: 100%; justify-content: space-around; gap: 0; }
+  .hv-ou-t { display: none; }
+  .hv-ou a { font-size: 14px; padding: 9px 6px; gap: 6px; }
+  .hv-sec { padding-top: 46px; }
+  .hv-lj { margin-inline: -16px; border-radius: 0; border-inline: 0; padding: 28px 16px; gap: 0; }
+  .hv-lj .hv-tx { display: contents; }
+  .hv-lj h2 { order: 0; } .hv-lj p { order: 1; margin: 8px 0 18px; } .hv-vt { order: 2; grid-template-columns: 1fr 1fr; } .hv-ljbt { order: 3; margin-top: 20px; width: 100%; justify-content: center; }
+  .hv-cm { gap: 10px; }
+  .hv-cm a { display: block; padding: 15px; }
+  .hv-cm .hv-q { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .hv-vt img { transition: none; } }
+
+/* ── compra do Founder na janela lateral (mesmo formulario de antes) ── */
+.hv-kf { position: fixed; inset: 0; z-index: 899; background: rgba(0, 0, 0, .6); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.hv-kf.on { opacity: 1; visibility: visible; }
+.hv-k { position: fixed; top: 0; right: 0; bottom: 0; z-index: 900; width: min(600px, 100vw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--fl-fundo, #0b0a0d); border-left: 1px solid rgba(233, 185, 73, .3); box-shadow: -20px 0 60px rgba(0, 0, 0, .6);
+  transform: translateX(102%); visibility: hidden; transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility .3s; outline: none; }
+.hv-k.on { transform: none; visibility: visible; }
+html.hv-trava, html.hv-trava body { overflow: hidden; }
+.hv-kh { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px;
+  background: rgba(11, 10, 13, .96); border-bottom: 1px solid var(--fl-linha2, #2a2630); }
+.hv-kh b { font-family: var(--fl-tit, 'Sora'), sans-serif; font-size: 17px; color: var(--fl-ouro, #e9b949); }
+.hv-kx { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--fl-linha2, #2a2630); background: transparent; color: var(--fl-txt, #f2efe8);
+  display: grid; place-items: center; cursor: pointer; }
+.hv-kx .hv-i { width: 20px; height: 20px; }
+.hv-k .fl-sec.fl-compra { padding: 18px 0 32px !important; margin: 0; }
+.hv-k .fl-compra-grid { display: block !important; padding: 0 18px !important; max-width: none !important; }
+.hv-k .fl-compra-grid > * + * { margin-top: 22px; }
+.hv-k .fl-compra-info .fl-tag { display: none; }
+.hv-k .fl-h2 { font-size: 24px !important; }
+
+/* ── Discord em uma linha ── */
+.hv-dc { padding: 8px 0 56px; }
+.hv-dcl { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 20px; border-radius: 18px; text-decoration: none;
+  border: 1px solid rgba(88, 101, 242, .45); background: linear-gradient(90deg, rgba(88, 101, 242, .16), rgba(88, 101, 242, .04)); color: var(--fl-txt, #f2efe8); }
+.hv-dcl img { width: 40px; height: 40px; border-radius: 10px; }
+.hv-dcl b { font-weight: 700; font-size: 17px; }
+.hv-dcn { color: var(--fl-txt2, #b9b3a8); font-size: 14.5px; display: inline-flex; align-items: center; gap: 6px; }
+.hv-dcb { margin-left: auto; padding: 10px 20px; border-radius: 12px; background: #5865f2; color: #fff; font-weight: 700; }
+.hv-dcl:hover .hv-dcb { filter: brightness(1.1); }
+
+/* ── barra da oferta: botao da loja ── */
+.offer-bar-loja { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 3px; border: 1px solid rgba(233, 185, 73, .55);
+  color: var(--gold-light, #ffd98a); font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1.2px; text-decoration: none; white-space: nowrap; }
+.offer-bar-loja .hv-i { width: 17px; height: 17px; }
+.offer-bar-loja:hover { background: rgba(233, 185, 73, .12); }
+
+/* ── atalho da loja quando a barra da oferta nao esta na tela ── */
+.hv-fl, .hv-tb { display: none; }
+@media (min-width: 861px) {
+  html.hv-atalho .hv-fl { position: fixed; right: 22px; bottom: 22px; z-index: 850; display: flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px;
+    border-radius: 999px; background: rgba(18, 15, 12, .94); border: 1px solid rgba(233, 185, 73, .55); box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    color: var(--fl-txt, #f2efe8); text-decoration: none; font-weight: 700; }
+  .hv-fl img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+  .hv-fl span { display: flex; flex-direction: column; line-height: 1.2; color: var(--fl-ouro, #e9b949); font-size: 16px; }
+  .hv-fl small { color: var(--fl-txt2, #b9b3a8); font-weight: 500; font-size: 12.5px; }
+  html.hv-atalho .hv-fl:hover { border-color: var(--fl-ouro, #e9b949); }
+  /* aviso de cookies: cartao pequeno no canto, sem cobrir o topo da pagina */
+  #cookie-banner { left: auto !important; right: 16px !important; bottom: 16px !important; max-width: 330px; border: 1px solid #c8940a !important;
+    border-radius: 12px; padding: 12px 14px !important; gap: 10px !important; font-size: 12px !important; line-height: 1.45; flex-wrap: wrap !important; }
+}
+@media (max-width: 860px) {
+  html.hv-atalho .hv-tb { position: fixed; left: 0; right: 0; bottom: 0; top: auto; height: auto; width: auto; margin: 0; z-index: 850; display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); background: rgba(10, 9, 12, .96); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, .12); }
+  .hv-tb a, .hv-tb button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: center;
+    background: none; border: 0; color: var(--fl-txt2, #b9b3a8); font: 600 11.5px/1.1 var(--fl-corpo, 'Manrope'), sans-serif; text-decoration: none; cursor: pointer; }
+  .hv-tb .hv-i { width: 22px; height: 22px; }
+  .hv-tb .hv-tbf { color: var(--fl-ouro, #e9b949); }
+  html.hv-atalho body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .offer-bar-loja { padding: 9px 12px; font-size: 15px; }
+}
+
+/* ── paginas novas: novidades.html e ajuda.html ── */
+.hv-pg, .hv-pg2 { padding-top: 120px !important; }
+.hv-ph { padding: 128px 0 8px; }
+.hv-ph h1 { font-family: var(--fl-tit, 'Sora'), sans-serif; font-size: clamp(34px, 5vw, 52px); margin: 0 0 8px; }
+.hv-ph p { color: var(--fl-txt2, #b9b3a8); font-size: 17px; max-width: 640px; }
+.hv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hv-chips a { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--fl-linha2, #2a2630); color: var(--fl-txt, #f2efe8); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+.hv-chips a:hover { border-color: rgba(233, 185, 73, .55); }
+.hv-ph + .hv-pg2 { padding-top: 32px !important; }
+.hv-aj { padding: 40px 0; border-top: 1px solid var(--fl-linha2, #2a2630); }
+.hv-aj h2 { font-family: var(--fl-tit, 'Sora'), sans-serif; font-size: 28px; margin: 0 0 16px; }
+.hv-aj p { color: var(--fl-txt2, #b9b3a8); font-size: 16px; line-height: 1.55; }
+.hv-ajb { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.hv-ajb .hv-i { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; }
+[id] { scroll-margin-top: 90px; }
+
+/* inicial curta: menos vao entre os blocos */
+#planos { padding-bottom: 0 !important; }
+#planos + .hv-sec { padding-top: 40px; }
+.hv-sec + .hv-sec { padding-top: 28px; }
+.hv-dc { padding: 20px 0 48px; }
+@media (max-width: 860px) { #planos + .hv-sec { padding-top: 28px; } .hv-sec + .hv-sec { padding-top: 20px; } }
+
+/* com a compra aberta: o pop-up da promocao nao cobre a janela e o aviso de cookies vai para o outro lado */
+html.hv-trava .fl-bfb { display: none !important; }
+@media (min-width: 861px) { html.hv-trava #cookie-banner { right: auto !important; left: 16px !important; } }
+/* celular: vitrines da loja numa fileira so' e Discord em uma linha (pagina mais curta) */
+@media (max-width: 860px) {
+  .hv-vt { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .hv-vt a { font-size: 12.5px; line-height: 1.25; }
+  .hv-vt img { border-radius: 10px; margin-bottom: 6px; }
+  .hv-dcl { flex-wrap: nowrap; gap: 12px; padding: 12px 14px; }
+  .hv-dcl img { width: 34px; height: 34px; }
+  .hv-dcl b { font-size: 15px; line-height: 1.25; }
+  .hv-dcn { display: none; }
+  .hv-dcb { padding: 9px 14px; }
+}
