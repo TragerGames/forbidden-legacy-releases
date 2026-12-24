@@ -185,3 +185,6 @@ body.fl2 .ach-card::before { left: 18px; right: 18px; opacity: .8; }
 body.fl2 .ach-icon { border-radius: 12px !important; border: 1px solid var(--fl-linha2) !important; background: #0c0b0e !important; }
 body.fl2 .ach-title { font-size: 19px !important; color: var(--fl-txt) !important; }
 body.fl2 .tickets, body.fl2 .info-card, body.fl2 .hero-panel { border-radius: 18px !important; }
+
+/* Botao "Founder" do menu em vermelho em todas as paginas (pagina inicial v3, 2026-12-24, Trager) */
+body.fl2 .nav-cta { border-radius: 0 !important; color: #fff !important; background: linear-gradient(180deg, #df3c41, #a81420) !important; clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
