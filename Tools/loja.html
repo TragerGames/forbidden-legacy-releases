@@ -315,6 +315,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 #loja .tabs button:hover{color:var(--ink)}
 #loja .tabs [aria-pressed=true]{background:var(--soft);color:var(--ink)}
 #loja .tabs [aria-pressed=true] .i{color:var(--ac)}
+#loja .tabs .tc{display:none}
 #loja .tabs .nv{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--dk);background:var(--ac);border-radius:6px;padding:1px 5px;line-height:1.3}
 #loja .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:700;background:var(--ac);color:var(--dk);text-align:center;text-decoration:none;line-height:1.2}
 #loja .bt:hover{filter:brightness(1.07)}
@@ -327,7 +328,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 
 /* vitrine */
 #loja main.w{padding-block:30px 10px;display:block}
-#loja .sh{margin-bottom:20px}#loja .sh h2{font-size:26px}#loja .sh p{color:var(--mut);margin-top:4px}
+#loja .sh{margin:28px 0 20px}#loja .sh h2{font-size:26px}#loja .sh p{color:var(--mut);margin-top:4px}
 #loja .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 #loja .g.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 #loja .vz0{color:var(--mut);padding:30px 0}
@@ -355,6 +356,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 #loja .mo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);margin-bottom:16px;background:linear-gradient(110deg,#231a10,#181411 60%);border:1px solid #5c461f;border-radius:20px;overflow:hidden;position:relative}
 #loja .mo .l{padding:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;justify-content:center}
 #loja .mo h2{font-size:30px}
+#loja .mo .of{position:static;margin-bottom:-6px}
 #loja .mo .r{position:relative;min-height:320px;background:radial-gradient(circle at 50% 45%,#6b431699,transparent 66%)}
 #loja .mo .ft{margin:0;gap:18px;width:100%;justify-content:flex-start}
 
@@ -495,7 +497,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
   #loja main.w{padding-top:22px}
   #loja .g,#loja .g.t3{grid-template-columns:minmax(0,1fr);gap:12px}
   #loja .c{display:grid;grid-template-columns:104px minmax(0,1fr)}
-  #loja .c .ar{height:100%;min-height:146px}
+  #loja .c .ar{height:auto;min-height:146px;align-self:stretch}#loja .c .ar img{position:absolute;inset:0}
   #loja .c .bd{padding:13px 14px;gap:8px}
   #loja .c>.bxm{grid-column:1/-1}
   #loja .c>.bxm>.bx{border-radius:0;padding:12px 14px}
@@ -506,7 +508,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
   #loja .mo .r{min-height:210px;order:-1}
   #loja .mo .l{padding:18px 16px 20px}
   #loja .mo h2{font-size:24px}#loja .mo .bt{width:100%}
-  #loja .sh h2{font-size:23px}
+  #loja .sh{margin-top:20px}#loja .sh h2{font-size:23px}
   #ld{width:100vw;height:100dvh;border-radius:0}
   #ld[open]{display:flex;flex-direction:column}
   #ld .vi{height:30dvh;flex:none}
@@ -519,6 +521,15 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
   #lk{width:100vw;border:0}
   #loja .vt{padding:0 5%}
   #loja .vt .fr{max-width:150px}#loja .vt .ve{max-width:100px}#loja .vt .lp{max-width:108px}
+}
+@media(max-width:600px){
+  #loja .bar .w{padding-inline:8px;gap:6px}
+  #loja .tabs{gap:2px;overflow:visible}
+  #loja .tabs button{flex:1 1 auto;justify-content:center;min-width:0;height:44px;padding:0 7px;font-size:14px;gap:0}
+  #loja .tabs .tl{display:none}#loja .tabs .tc{display:inline}
+  #loja .tabs .nv{position:absolute;top:7px;right:2px;width:7px;height:7px;padding:0;border-radius:50%;font-size:0;line-height:0;overflow:hidden}
+  #loja .ct{min-height:44px;min-width:44px;padding:0 9px;gap:5px}
+  #loja .ct i{min-width:20px;padding:0 5px}
 }
 @media(max-width:420px){#loja .lv{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#loja *,#lj-toast{animation:none!important;transition:none!important}}
@@ -557,7 +568,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
   </div>
 </nav>
 <script src="js/site-nav.js?v=20261205a"></script>
-<script src="js/site-oferta.js?v=20261220a"></script>
+<script src="js/site-oferta.js?v=20261224a"></script>
 
 <!-- MOBILE NAV BAR -->
 <div class="mobile-nav-bar" id="mobile-nav-bar">
@@ -1071,9 +1082,21 @@ function resumo(p){
     else if(temArte(p)) partes.push(t4('arte alternativa','alternate art','arte alternativo','ảnh thay thế'));
     return listaE(partes.concat(lv))+'.';
   }
-  var t=listaE(lv);
-  if(pc.length) t+=t4(' e a ',' and the ',' y el ',' và ')+listaE(pc.map(lvPecaNome));
+  var t=listaE(lv.concat(pc.map(function(x){ return t4('a ','the ','el ','')+lvPecaNome(x); })));
   return t?t.charAt(0).toUpperCase()+t.slice(1)+'.':'';
+}
+/* Frase curta do cartao dos Deuses: pecas, a carta e as UR (a lista completa fica na ficha). */
+function resumoCartao(p){
+  if(categoria(p)!=='deus'||(p.slots||[]).length) return resumo(p);
+  var pc=pecasFixas(p), cont={}, ordem=[];
+  pc.forEach(function(x){ if(!cont[x.tipo]){ cont[x.tipo]=0; ordem.push(x.tipo); } cont[x.tipo]++; });
+  var PLU={moldura:['molduras','frames','marcos','khung'],verso:['versos','sleeves','reversos','mặt sau'],painel_lp:['painéis de LP','LP panels','paneles de LP','bảng LP'],avatar:['avatares','avatars','avatares','avatar']};
+  var SG={moldura:['moldura','frame','marco','khung'],verso:['verso','sleeve','reverso','mặt sau'],painel_lp:['painel de LP','LP panel','panel de LP','bảng LP'],avatar:['avatar','avatar','avatar','avatar']};
+  var pecas=ordem.map(function(tp){ var i=lvIdx(); return cont[tp]>1?cont[tp]+' '+(PLU[tp]?PLU[tp][i]:tp):(SG[tp]?SG[tp][i]:rotuloTipo(tp)); });
+  var partes=[]; if(pecas.length) partes.push(listaE(pecas));
+  if(cartaDoDeus(p)) partes.push(t4('a carta ','the card ','la carta ','lá bài ')+cartaDoDeus(p)+t4(' com arte alternativa',' with alternate art',' con arte alternativo',' với ảnh thay thế'));
+  var ur=leva(p).find(function(x){return x[0]==='diamond';}); if(ur) partes.push(ur[1]);
+  var s=listaE(partes); return s?s.charAt(0).toUpperCase()+s.slice(1)+'.':resumo(p);
 }
 /* Bonus de destaque do pacote: [titulo, peca] (moldura/avatar fixa, a escolhida
    ou a comum a todas as opcoes); ['muda', tipo] se cada opcao tem um. */
@@ -1421,7 +1444,7 @@ function pararPix(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } 
 /* ── VITRINE ── */
 var TAB='cosm', EST=0, CUR=null;
 var TABS=[['cosm',['Cosméticos','Cosmetics','Cosméticos','Trang trí'],'color-palette','cosmeticos'],['deus',['Deuses','Gods','Dioses','Thần'],'sunny','deuses'],
-  ['mil',['Souls e Milênio','Souls & Millennium','Souls y Milenio','Souls & Ngàn năm'],'triangle','milenio'],['tick',['Tickets','Tickets','Tickets','Vé'],'ticket','tickets-kits']];
+  ['mil',['Souls e Milênio','Souls & Millennium','Souls y Milenio','Souls & Ngàn năm'],'triangle','milenio',['Souls','Souls','Souls','Souls']],['tick',['Tickets','Tickets','Tickets','Vé'],'ticket','tickets-kits']];
 var SUB={cosm:[['Cosméticos','Cosmetics','Cosméticos','Vật phẩm trang trí'],['O bônus vale enquanto a peça estiver equipada. Verso e painel de LP mudam só o visual.','The bonus counts while the piece is equipped. Sleeves and LP panels only change the look.','El bono vale mientras la pieza esté equipada. El reverso y el panel de LP solo cambian lo visual.','Thưởng có hiệu lực khi trang bị vật phẩm. Mặt sau thẻ và bảng LP chỉ đổi giao diện.']],
   deus:[['Pacotes dos Deuses','God Packs','Paquetes de los Dioses','Gói Thần'],['Obelisk, Slifer e Ra: peças exclusivas do Deus, a carta com arte alternativa, cartas UR, Souls e tickets. Um de cada por compra.','Obelisk, Slifer and Ra: exclusive God pieces, the card with alternate art, UR cards, Souls and tickets. One of each per purchase.','Obelisk, Slifer y Ra: piezas exclusivas del Dios, la carta con arte alternativo, cartas UR, Souls y tickets. Uno de cada por compra.','Obelisk, Slifer và Ra: vật phẩm độc quyền của Thần, lá bài với ảnh thay thế, thẻ UR, Souls và vé. Mỗi loại một gói mỗi lần mua.']],
   mil:[['Souls e Itens do Milênio','Souls & Millennium Items','Souls y Objetos del Milenio','Souls & Bảo vật Ngàn năm'],['Toda compra leva +50% de Souls de bônus. A partir do Anel, cartas UR garantidas.','Every purchase comes with +50% bonus Souls. From the Ring up, guaranteed UR cards.','Toda compra lleva +50% de Souls de bono. Desde el Anillo, cartas UR garantizadas.','Mọi giao dịch đều có thêm 50% Souls. Từ gói Nhẫn trở lên, chắc chắn có thẻ UR.']],
@@ -1450,7 +1473,7 @@ function card(p){
   var novo=p.cosm&&ljNovidadesAtivas()&&!/^cosm_avp_/.test(p.id), fm=fimTexto(p);
   var noc=qtdNoCar(p.id);
   return '<article class="c"><div class="ar">'+capaImg(p)+(pct?'<span class="of">-'+pct+'%</span>':'')+(novo?'<span class="nvc">'+esc(t4('NOVO','NEW','NUEVO','MỚI'))+'</span>':'')+'</div>'+
-    '<div class="bd"><h3>'+esc(nomePack(p))+'</h3><p class="in">'+esc(resumo(p))+'</p>'+(p.texto?'<p class="in">'+esc(p.texto)+'</p>':'')+(fm?'<p class="fm">'+esc(fm)+'</p>':'')+
+    '<div class="bd"><h3>'+esc(nomePack(p))+'</h3><p class="in">'+esc(resumoCartao(p))+'</p>'+(p.texto?'<p class="in">'+esc(p.texto)+'</p>':'')+(fm?'<p class="fm">'+esc(fm)+'</p>':'')+
     (cx?'<div class="bxd">'+cx+'</div>':'')+
     '<div class="ft">'+precoHTML(p)+'<button type="button" class="bt'+((p.slots&&p.slots.length)||pecasFixas(p).length||/^cosm_avp_/.test(p.id)?'':' s')+'" data-ab="'+esc(p.id)+'">'+esc(rotuloBotao(p))+(noc?' <span aria-hidden="true">✓</span>':'')+'</button></div></div>'+
     (cx?'<div class="bxm">'+cx+'</div>':'')+'</article>';
@@ -1493,7 +1516,7 @@ function tela(){
   var novos=ljNovidadesAtivas();
   tb.innerHTML=TABS.map(function(x){
     var vis=x[0]==='mil'||tabTemItens(x[0])||!COSM_OK;
-    return '<button type="button" data-tb="'+x[0]+'" aria-pressed="'+(TAB===x[0])+'"'+(vis?'':' hidden')+'>'+I(x[2])+esc(L4(x[1]))+(novos&&x[0]!=='mil'&&vis&&COSM_OK?'<span class="nv">'+esc(t4('NOVO','NEW','NUEVO','MỚI'))+'</span>':'')+'</button>';
+    return '<button type="button" data-tb="'+x[0]+'" aria-pressed="'+(TAB===x[0])+'"'+(vis?'':' hidden')+'>'+I(x[2])+(x[4]?'<span class="tl">'+esc(L4(x[1]))+'</span><span class="tc">'+esc(L4(x[4]))+'</span>':esc(L4(x[1])))+(novos&&x[0]!=='mil'&&vis&&COSM_OK?'<span class="nv">'+esc(t4('NOVO','NEW','NUEVO','MỚI'))+'</span>':'')+'</button>';
   }).join('');
   var n=0; linhas().forEach(function(l){ n+=l.q; });
   var ab=document.getElementById('lj-cart');
@@ -1508,7 +1531,7 @@ function tela(){
     var mo=destaqueMonte();
     if(mo){
       var bmo=bonusDestaque(mo,false), pct=bfPct(mo);
-      html+='<div class="mo">'+(pct?'<span class="of">-'+pct+'%</span>':'')+'<div class="l"><h2>'+esc(nomePack(mo))+'</h2><p class="mut">'+esc(resumo(mo))+'</p>'+bonusCaixa(bmo,false)+'<div class="ft">'+precoHTML(mo)+'<button type="button" class="bt" data-ab="'+esc(mo.id)+'">'+esc(rotuloBotao(mo))+(qtdNoCar(mo.id)?' ✓':'')+'</button></div></div><div class="r">'+exemploMonte(mo)+'</div></div>';
+      html+='<div class="mo"><div class="l">'+(pct?'<span class="of">-'+pct+'%</span>':'')+'<h2>'+esc(nomePack(mo))+'</h2><p class="mut">'+esc(resumo(mo))+'</p>'+bonusCaixa(bmo,false)+'<div class="ft">'+precoHTML(mo)+'<button type="button" class="bt" data-ab="'+esc(mo.id)+'">'+esc(rotuloBotao(mo))+(qtdNoCar(mo.id)?' ✓':'')+'</button></div></div><div class="r">'+exemploMonte(mo)+'</div></div>';
       its=its.filter(function(p){return p!==mo;});
     }
     html+='<div class="g">'+its.map(card).join('')+(avatarAVenda()?cardAvatar():'')+'</div>';
@@ -1703,8 +1726,8 @@ var HASH_TAB={'#cosmeticos':'cosm','#deuses':'deus','#milenio':'mil','#tickets-k
 var HASH_CAR=['#cart-box','#form-box','#summary-box','#carrinho'];
 function irPara(tab, focar){
   TAB=tab; tela();
-  var bar=document.querySelector('#loja .bar'), y=bar.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--lj-topo'))||68);
-  if(scrollY>y) scrollTo(0,y);
+  var bar=document.querySelector('#loja .hero')||document.querySelector('#loja .bar'), y=bar.getBoundingClientRect()[bar.classList.contains('hero')?'bottom':'top']+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--lj-topo'))||68);
+  if(scrollY>y) scrollTo({top:y,behavior:'instant'});
   var x=TABS.find(function(z){return z[0]===tab;}); if(x){ try{ history.replaceState(null,'',location.pathname+location.search+'#'+x[3]); }catch(e){} }
   var a=document.querySelector('#lj-tabs [aria-pressed=true]'), l=document.getElementById('lj-tabs'); if(a&&l) l.scrollLeft=a.offsetLeft-l.offsetLeft-60;
   if(focar){ var h=document.getElementById('lj-sec-t'); if(h) h.focus({preventScroll:true}); }
