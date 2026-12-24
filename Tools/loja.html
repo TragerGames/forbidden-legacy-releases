@@ -330,12 +330,13 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 #loja main.w{padding-block:30px 10px;display:block}
 #loja .sh{margin:28px 0 20px}#loja .sh h2{font-size:26px}#loja .sh p{color:var(--mut);margin-top:4px}
 #loja .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-#loja .g.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#loja .g.t3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:930px;margin-inline:auto}
+#loja .g.t5{grid-template-columns:repeat(5,minmax(0,1fr))}
 #loja .vz0{color:var(--mut);padding:30px 0}
 #loja .c{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative;text-align:left}
 #loja .c:hover{border-color:#7a5e2a}
-#loja .c .ar{height:210px;overflow:hidden;background:#000;position:relative}
-#loja .c .ar img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+#loja .c .ar{height:auto;aspect-ratio:1000/1480;overflow:hidden;background:#000;position:relative}
+#loja .c .ar img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 #loja .c .ar.sem{background:radial-gradient(circle at 50% 40%,#6b4316,#1c130b 70%)}
 #loja .c .bd{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
 #loja .c h3{font-size:18px}
@@ -377,7 +378,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 #ld{width:min(1080px,94vw);height:min(760px,92vh);border-radius:22px;margin:auto;overflow:hidden}
 #ld[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
 #ld .vi{position:relative;background:radial-gradient(circle at 50% 42%,#6b4316,#1c130b 70%);overflow:hidden}
-#ld .vi>.cp{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#ld .vi>.cp{width:100%;height:100%;object-fit:contain;object-position:50% 50%;padding:18px}
 #ld .dr{display:flex;flex-direction:column;overflow:hidden}
 #ld .rl{overflow-y:auto;padding:26px 26px 20px;flex:1;display:flex;flex-direction:column;gap:20px;scrollbar-width:thin}
 #ld .pe{border-top:1px solid var(--line);padding:14px 26px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -413,7 +414,7 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 #lk .to{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #lk .dois{display:grid;grid-template-columns:auto 1fr;gap:10px}
 #loja .it{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:14px}
-#loja .it>img,#loja .it>.sem{width:58px;height:76px;object-fit:cover;object-position:50% 25%;border-radius:9px;background:var(--soft)}
+#loja .it>img,#loja .it>.sem{width:58px;height:86px;object-fit:cover;object-position:50% 50%;border-radius:9px;background:var(--soft)}
 #loja .it small,#loja .it b{display:block}
 #loja .it small{color:var(--mut);font-size:14px;line-height:1.4}
 #loja .it .rm{color:var(--mut);font-size:14px;text-decoration:underline;padding:6px 0;min-height:32px}
@@ -482,7 +483,8 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
 #lj-toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);opacity:0;pointer-events:none;width:max-content;max-width:92vw;background:#3a3026;color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;transition:opacity .2s,transform .2s;z-index:400;box-shadow:0 10px 30px #0008;text-align:center}
 #lj-toast.vis{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:1150px){#loja .g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1150px){#loja .g,#loja .g.t5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:861px) and (max-width:1100px){#loja .tabs button{padding:0 11px;gap:7px}#loja .tabs .i{display:none}}
 @media(max-width:860px){
   #loja .w{padding-inline:16px}
   #loja .hero .w{min-height:0;padding-top:18px;gap:6px}
@@ -495,9 +497,10 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
   #loja .tabs .i{display:none}
   #loja .ct{padding:0 13px}#loja .ct span{display:none}
   #loja main.w{padding-top:22px}
-  #loja .g,#loja .g.t3{grid-template-columns:minmax(0,1fr);gap:12px}
-  #loja .c{display:grid;grid-template-columns:104px minmax(0,1fr)}
-  #loja .c .ar{height:auto;min-height:146px;align-self:stretch}#loja .c .ar img{position:absolute;inset:0}
+  #loja .g,#loja .g.t3,#loja .g.t5{grid-template-columns:minmax(0,1fr);gap:12px}
+  #loja .c{display:grid;grid-template-columns:128px minmax(0,1fr);align-content:start}
+  #loja .c .ar{min-height:0;height:auto;aspect-ratio:1000/1480;align-self:start;margin:12px 0 12px 12px;border-radius:11px}#loja .c .ar img{position:absolute;inset:0;object-position:50% 50%}
+  #loja .c .ft .pr{flex:999 1 auto}#loja .c .ft .bt{flex:1 1 auto}
   #loja .c .bd{padding:13px 14px;gap:8px}
   #loja .c>.bxm{grid-column:1/-1}
   #loja .c>.bxm>.bx{border-radius:0;padding:12px 14px}
@@ -854,6 +857,24 @@ function lvIdx(){ var l=langAtual(); return l==='en'?1:l==='es'?2:l==='vi'?3:0; 
 function lvLocale(){ return {pt:'pt-BR',en:'en-US',es:'es-ES',vi:'vi-VN'}[langAtual()]||'pt-BR'; }
 function lvNum(v){ return Number(v).toLocaleString(langAtual()==='en'?'en-US':'pt-BR'); }
 function nomePack(p){ return p.nome[lvIdx()]; }
+/* Nomes dos pacotes do painel nos 4 idiomas (Trager, 2026-12-24: "Kit Desafio
+   continua o mesmo nome em ingles"). O painel so' guarda o nome em portugues:
+   a traducao so' entra enquanto o nome do painel for o desta lista; renomeado
+   no painel, vale o nome novo (igual nos 4 idiomas) ate' entrar aqui. */
+var NOMES_PACOTES={
+  cosm_pacote_slifer:['Pacote do Slifer','Slifer Pack','Paquete de Slifer','Gói Slifer'],
+  cosm_pacote_ra:['Pacote do Rá','Ra Pack','Paquete de Ra','Gói Ra'],
+  cosm_pacote_obelisk:['Pacote do Obelisk','Obelisk Pack','Paquete de Obelisk','Gói Obelisk'],
+  cosm_moldura_avulsa:['Moldura avulsa','Single Frame','Marco suelto','Khung lẻ'],
+  cosm_moldura_verso:['Moldura + verso','Frame + Sleeve','Marco + Reverso','Khung + Mặt sau'],
+  cosm_monte_seu_pacote:['Monte seu pacote','Build Your Pack','Arma tu paquete','Tự chọn gói'],
+  cosm_verso_painel_souls:['Verso + Painel de LP + Souls','Sleeve + LP Panel + Souls','Reverso + Panel de LP + Souls','Mặt sau + Bảng LP + Souls'],
+  cosm_kit_boost:['Kit Boost','Boost Kit','Kit de Boost','Bộ Boost'],
+  cosm_kit_desafio:['Kit Desafio','Challenge Kit','Kit de Desafío','Bộ Thử Thách'],
+  cosm_kit_sombrio:['Kit Sombrio','Shadow Kit','Kit Sombrío','Bộ Bóng Tối'],
+  cosm_kit_evento:['Kit Evento','Event Kit','Kit de Evento','Bộ Sự Kiện'],
+  cosm_bau_cacador:['Baú do Caçador','Hunter\'s Chest','Cofre del Cazador','Rương Thợ Săn']
+};
 function lvEscB(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 var esc=lvEscB;
 /* Peca de cosmetico (loja_cosmeticos.php): nome e efeito no idioma da pagina,
@@ -1442,12 +1463,12 @@ async function checkPix(){
 function pararPix(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } }
 
 /* ── VITRINE ── */
-var TAB='cosm', EST=0, CUR=null;
-var TABS=[['cosm',['Cosméticos','Cosmetics','Cosméticos','Trang trí'],'color-palette','cosmeticos'],['deus',['Deuses','Gods','Dioses','Thần'],'sunny','deuses'],
-  ['mil',['Souls e Milênio','Souls & Millennium','Souls y Milenio','Souls & Ngàn năm'],'triangle','milenio',['Souls','Souls','Souls','Souls']],['tick',['Tickets','Tickets','Tickets','Vé'],'ticket','tickets-kits']];
+var TAB='mil', EST=0, CUR=null;
+var TABS=[['mil',['Pacotes de Souls','Souls Packs','Paquetes de Souls','Gói Souls'],'triangle','milenio',['Souls','Souls','Souls','Souls']],['deus',['Deuses','Gods','Dioses','Thần'],'sunny','deuses'],
+  ['cosm',['Cosméticos','Cosmetics','Cosméticos','Trang trí'],'color-palette','cosmeticos'],['tick',['Tickets','Tickets','Tickets','Vé'],'ticket','tickets-kits']];
 var SUB={cosm:[['Cosméticos','Cosmetics','Cosméticos','Vật phẩm trang trí'],['O bônus vale enquanto a peça estiver equipada. Verso e painel de LP mudam só o visual.','The bonus counts while the piece is equipped. Sleeves and LP panels only change the look.','El bono vale mientras la pieza esté equipada. El reverso y el panel de LP solo cambian lo visual.','Thưởng có hiệu lực khi trang bị vật phẩm. Mặt sau thẻ và bảng LP chỉ đổi giao diện.']],
   deus:[['Pacotes dos Deuses','God Packs','Paquetes de los Dioses','Gói Thần'],['Obelisk, Slifer e Ra: peças exclusivas do Deus, a carta com arte alternativa, cartas UR, Souls e tickets. Um de cada por compra.','Obelisk, Slifer and Ra: exclusive God pieces, the card with alternate art, UR cards, Souls and tickets. One of each per purchase.','Obelisk, Slifer y Ra: piezas exclusivas del Dios, la carta con arte alternativo, cartas UR, Souls y tickets. Uno de cada por compra.','Obelisk, Slifer và Ra: vật phẩm độc quyền của Thần, lá bài với ảnh thay thế, thẻ UR, Souls và vé. Mỗi loại một gói mỗi lần mua.']],
-  mil:[['Souls e Itens do Milênio','Souls & Millennium Items','Souls y Objetos del Milenio','Souls & Bảo vật Ngàn năm'],['Toda compra leva +50% de Souls de bônus. A partir do Anel, cartas UR garantidas.','Every purchase comes with +50% bonus Souls. From the Ring up, guaranteed UR cards.','Toda compra lleva +50% de Souls de bono. Desde el Anillo, cartas UR garantizadas.','Mọi giao dịch đều có thêm 50% Souls. Từ gói Nhẫn trở lên, chắc chắn có thẻ UR.']],
+  mil:[['Pacotes de Souls','Souls Packs','Paquetes de Souls','Gói Souls'],['Toda compra leva +50% de Souls de bônus. A partir do Anel, cartas UR garantidas.','Every purchase comes with +50% bonus Souls. From the Ring up, guaranteed UR cards.','Toda compra lleva +50% de Souls de bono. Desde el Anillo, cartas UR garantizadas.','Mọi giao dịch đều có thêm 50% Souls. Từ gói Nhẫn trở lên, chắc chắn có thẻ UR.']],
   tick:[['Kits de tickets','Ticket kits','Kits de tickets','Bộ vé'],['Tickets de Boost, de Desafio e Sombrio. Eles caem na sua conta quando você resgata o código.','Boost, Challenge and Shadow Tickets. They land in your account when you redeem the code.','Tickets de Boost, de Desafío y Sombríos. Llegan a tu cuenta cuando canjeas el código.','Vé Boost, Thử Thách và Bóng Tối. Vé vào tài khoản khi bạn đổi mã.']]};
 function L4(a){ return a[lvIdx()]; }
 function itensDe(cat){ return todos().filter(function(p){ return categoria(p)===cat; }); }
@@ -1456,8 +1477,8 @@ function tabTemItens(cat){ return itensDe(cat).length>0 || (cat==='cosm'&&avatar
 function capaSrc(p){ return /^cosm_avp_/.test(p.id)?'img/loja/pack_avatar_personalizado':'img/loja/pack_'+encodeURIComponent(p.id); }
 function capaImg(p,tam){
   var b=capaSrc(p);
-  return tam==='180'?'<img class="cvp" src="'+b+'-180.webp" srcset="'+b+'-180.webp 1x, '+b+'-360.webp 2x" alt="" loading="lazy" decoding="async" width="58" height="76">'
-    :'<img class="cvp" src="'+b+'-360.webp" srcset="'+b+'-180.webp 180w, '+b+'-360.webp 360w, '+b+'.webp 1000w" sizes="(max-width:860px) 104px, 320px" alt="" loading="lazy" decoding="async" width="1000" height="1480">';
+  return tam==='180'?'<img class="cvp" src="'+b+'-180.webp" srcset="'+b+'-180.webp 1x, '+b+'-360.webp 2x" alt="" loading="lazy" decoding="async" width="58" height="86">'
+    :'<img class="cvp" src="'+b+'-360.webp" srcset="'+b+'-180.webp 180w, '+b+'-360.webp 360w, '+b+'.webp 1000w" sizes="(max-width:860px) 128px, (max-width:1150px) 31vw, 300px" alt="" loading="lazy" decoding="async" width="1000" height="1480">';
 }
 function fimTexto(p){
   if(!p.fim) return '';
@@ -1481,7 +1502,7 @@ function card(p){
 function cardAvatar(){
   var c=AV_CFG, br=regionIsBR(), pseudo={id:'cosm_avp_0',cosm:true,brlNum:avNum(c.brl),usdNum:avNum(c.usd)};
   var cx=bonusCaixa({tipo:'avatar',pc:{bonus_textos:c.bonus||{}}},false), pct=bfPct(pseudo);
-  return '<article class="c"><div class="ar"><img class="cvp" src="img/loja/pack_avatar_personalizado-360.webp" srcset="img/loja/pack_avatar_personalizado-180.webp 180w, img/loja/pack_avatar_personalizado-360.webp 360w, img/loja/pack_avatar_personalizado.webp 1000w" sizes="(max-width:860px) 104px, 320px" alt="" loading="lazy" decoding="async" width="1000" height="1480">'+(pct?'<span class="of">-'+pct+'%</span>':'')+'</div>'+
+  return '<article class="c"><div class="ar"><img class="cvp" src="img/loja/pack_avatar_personalizado-360.webp" srcset="img/loja/pack_avatar_personalizado-180.webp 180w, img/loja/pack_avatar_personalizado-360.webp 360w, img/loja/pack_avatar_personalizado.webp 1000w" sizes="(max-width:860px) 128px, (max-width:1150px) 31vw, 300px" alt="" loading="lazy" decoding="async" width="1000" height="1480">'+(pct?'<span class="of">-'+pct+'%</span>':'')+'</div>'+
     '<div class="bd"><h3>'+esc(t4('Avatar personalizado','Custom avatar','Avatar personalizado','Avatar tùy chỉnh'))+'</h3><p class="in">'+esc(t4('Você manda a sua imagem. A equipe aprova e só então você paga.','You send your image. The team approves it and only then you pay.','Envías tu imagen. El equipo la aprueba y solo entonces pagas.','Bạn gửi ảnh của mình. Đội ngũ duyệt rồi bạn mới thanh toán.'))+'</p>'+
     (cx?'<div class="bxd">'+cx+'</div>':'')+'<div class="ft">'+precoHTML(pseudo,1,br)+'<button type="button" class="bt" data-av="1">'+esc(t4('Enviar imagem','Send image','Enviar imagen','Gửi ảnh'))+'</button></div></div>'+(cx?'<div class="bxm">'+cx+'</div>':'')+'</article>';
 }
@@ -1535,7 +1556,7 @@ function tela(){
       its=its.filter(function(p){return p!==mo;});
     }
     html+='<div class="g">'+its.map(card).join('')+(avatarAVenda()?cardAvatar():'')+'</div>';
-  } else html+='<div class="g'+(TAB==='deus'?' t3':'')+'">'+its.map(card).join('')+'</div>';
+  } else html+='<div class="g'+(TAB==='deus'?' t3':TAB==='tick'?' t5':'')+'">'+its.map(card).join('')+'</div>';
   m.innerHTML=html;
   var larga=innerWidth>860;
   m.querySelectorAll('.bxd').forEach(function(e){ e.hidden=!larga; });
@@ -1819,11 +1840,11 @@ window.addEventListener('load', ljMedir);
   window.flCosmPacks=function(){ return COSM; };
   fetch('/pagar/loja_cosmeticos.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     COSM=((d&&d.pacotes)||[]).map(function(p){
-      var n=String(p.nome==null?'':p.nome);
+      var n=String(p.nome==null?'':p.nome), tr=NOMES_PACOTES[p.id];
       return {id:p.id, cosm:true, souls:p.souls|0, stars:p.stars|0, tickets:Math.max(0,p.tickets_boost|0), ur:Math.max(0,p.ur|0), max:1,
         tkS:Math.max(0,p.tickets_sombrio|0), tkD:Math.max(0,p.tickets_desafio|0), artes:Math.max(0,Number(p.artes)||0),
         brlNum:parseFloat(p.brl)||0, usdNum:parseFloat(p.usd)||0,
-        nome:[n,n,n,n], texto:String(p.texto==null?'':p.texto), fim:p.fim|0, pecas:p.pecas||[], secao:p.secao==='tickets'?'tickets':(p.secao==='deuses'?'deuses':'cosmeticos'),
+        nome:(tr&&tr[0]===n)?tr.slice():[n,n,n,n], texto:String(p.texto==null?'':p.texto), fim:p.fim|0, pecas:p.pecas||[], secao:p.secao==='tickets'?'tickets':(p.secao==='deuses'?'deuses':'cosmeticos'),
         slots:(p.slots||[]).filter(function(s){return s&&Array.isArray(s.opcoes);}), escolhas:(p.slots||[]).filter(function(s){return s&&Array.isArray(s.opcoes);}).map(function(){return '';})};
     });
     /* Extras dos pacotes do Milenio (tickets e moldura): so' o que o servidor
