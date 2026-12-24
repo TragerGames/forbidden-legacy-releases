@@ -207,3 +207,6 @@ html.hv-trava .fl-bfb { display: none !important; }
 @media (max-width: 860px) { #novidades.hv-pg { padding-left: 6px !important; padding-right: 6px !important; } }
 @media (max-width: 860px) { #novidades .news-body ul { padding-left: 0 !important; margin-left: 0 !important; } #novidades .news-body li { margin-left: 0 !important; } }
 @media (max-width: 860px) { #novidades .fl-wrap { padding-inline: 0 !important; } #novidades .news-body { padding-left: 0 !important; padding-right: 0 !important; } #novidades .news-body li { padding-left: 14px !important; } }
+/* logo maior, fazendo parte da arte dos tres Deuses (Trager, 2026-12-24) */
+.hv-logo { width: clamp(440px, 38vw, 720px); margin-bottom: -6px; }
+@media (max-width: 860px) { .hv-logo { width: min(74vw, 330px); } .hv-w { margin-top: -46vw; } }
