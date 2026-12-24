@@ -1,0 +1,35 @@
+/* Conquistas (2026-12-24): icones do jogo em medalhao, filtros por categoria e recompensa a vista. */
+.ph-cq { --ph: url(../img/hero/cidade-kaibacorp.webp); } .ph-cq .ph-bg { background-position: 60% 46%; filter: saturate(.85) brightness(.62); }
+.ph-cq .ph-in { max-width: 1304px; padding-top: 164px; padding-bottom: 96px; } .ph-cq p { max-width: 27em; }
+[data-cat="duelos"] { --c: #f28c40; } [data-cat="torneio"] { --c: #b780ff; } [data-cat="historia"] { --c: #f285c7; } [data-cat="colecao"] { --c: #73b8ff; } [data-cat="combate"] { --c: #f0e6a0; } [data-cat="torre"] { --c: #a06cf5; }
+.cq-gi { display: block; width: 46px; height: 46px; object-fit: contain; flex: none; }
+/* medalhao octogonal, como na tela do jogo */
+.cq-oct, .cq-med span { --o: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); display: grid; place-items: center; flex: none; clip-path: var(--o); background: linear-gradient(160deg, #ffe7ae, var(--c) 45%, #6d4a14); }
+.cq-oct i, .cq-med i { display: grid; place-items: center; width: calc(100% - 6px); height: calc(100% - 6px); clip-path: var(--o); background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 42%, #17111c), #140f17 78%); }
+.cq-med { position: absolute; z-index: 1; right: max(32px, calc(50% - 640px)); bottom: 62px; width: 610px; height: 300px; } .cq-med span { position: absolute; width: 128px; height: 128px; } .cq-med .cq-gi { width: 62%; height: 62%; }
+.cq-med .m1 { left: 218px; top: 50px; width: 176px; height: 176px; } .cq-med .m2 { left: 74px; top: 8px; } .cq-med .m3 { left: 410px; top: 8px; } .cq-med .m4 { left: 0; top: 146px; width: 112px; height: 112px; } .cq-med .m5 { left: 116px; top: 176px; width: 108px; height: 108px; } .cq-med .m6 { left: 388px; top: 170px; width: 112px; height: 112px; } .cq-med .m7 { left: 506px; top: 118px; width: 104px; height: 104px; }
+
+body.fl2 main:has(> .cq) { padding-top: 0 !important; margin-top: 0 !important; }
+.cq { max-width: 1304px; margin: 0 auto; padding: 0 32px 90px; box-sizing: border-box; color: #d6cdbf; font: 500 16px/1.55 var(--fl-corpo); } .cq :is(h2, h3, p, ol) { margin: 0; padding: 0; } .cq ol { list-style: none; }
+.cq-passos { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: -34px !important; scroll-margin-top: 110px; } .cq-passos li { display: flex; gap: 17px; padding: 22px; border-radius: 18px; background: #19141c; } .cq-passos .cq-gi { width: 54px; height: 54px; } .cq-passos h2 { margin-bottom: 6px; font: 700 20px/1.25 var(--fl-tit); letter-spacing: -.02em; color: #fff; text-transform: none; } .cq-passos .ou { background: linear-gradient(130deg, #6b4c12, #221a0f 70%); } .cq-passos .ou p { color: #ecdcb8; }
+
+.cq-filtros { position: sticky; top: 78px; z-index: 20; display: flex; flex-wrap: wrap; gap: 7px; margin: 34px -32px 18px; padding: 12px 32px; background: rgba(9, 8, 11, .95); scroll-margin-top: 78px; }
+.cq-filtros button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 13px 0 10px; border: 0; border-radius: 13px; background: #1b161e; color: #e3dacb; font: 600 15.5px/1.2 var(--fl-corpo); white-space: nowrap; cursor: pointer; } .cq-filtros .cq-gi { width: 24px; height: 24px; } .cq-filtros em { font-style: normal; font-weight: 500; color: #a89d8b; }
+.cq-filtros button:hover { background: #2b2230; } .cq-filtros [aria-pressed="true"] { background: var(--fl-ouro); color: #1c1405; } .cq-filtros [aria-pressed="true"]:hover { background: var(--fl-ouro2); } .cq-filtros [aria-pressed="true"] em { color: #5a430f; } .cq-filtros button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.cq-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cq-c { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 16px 17px; padding: 20px; border-radius: 19px; background: #151117; }
+.cq-oct { width: 88px; height: 88px; } .cq-oct .cq-gi { width: 54px; height: 54px; }
+.cq-t { min-width: 0; align-self: center; } .cq-t small { display: block; font: 600 14.5px/1.25 var(--fl-corpo); color: var(--c); } .cq-t h3 { margin: 3px 0 5px; font: 700 19px/1.25 var(--fl-tit); letter-spacing: -.02em; color: #fff; text-transform: none; } .cq-t p { line-height: 1.45; }
+.cq-r { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 15px; box-sizing: border-box; border-radius: 13px; background: rgba(255, 255, 255, .055); } .cq-r .cq-gi { width: 28px; height: 28px; } .cq-r b { font: 700 18px/1.2 var(--fl-tit); letter-spacing: -.02em; color: var(--fl-ouro2); } .cq-r span { margin-left: auto; font-size: 15px; color: #b9ae9c; white-space: nowrap; }
+.cq-fim { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px; border-radius: 19px; background: linear-gradient(180deg, rgba(60, 10, 14, .82), rgba(20, 8, 10, .93)), url(../img/hero/cidade-kaibacorp.webp) 60% 50% / cover; } .cq-fim h3 { margin-bottom: 7px; font: 700 22px/1.2 var(--fl-tit); letter-spacing: -.03em; color: #fff; text-transform: none; } .cq-fim p { color: #f0dcd4; } .cq-fim-b .bt { width: 100%; box-sizing: border-box; }
+
+@media (max-width: 1360px) and (min-width: 901px) { .cq-med { right: 8px; transform: scale(.8); transform-origin: 100% 100%; } }
+@media (max-width: 1180px) and (min-width: 901px) { .cq-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cq-fim { grid-column: 1 / -1; } .cq-passos li { flex-direction: column; gap: 12px; } .cq-med { transform: scale(.66); } }
+@media (max-width: 900px) {
+  .ph-cq { --ph: url(../img/hero/cidade-kaibacorp-mob.webp); } .ph-cq .ph-in { padding-top: 262px; padding-bottom: 28px; } .ph-cq .ph-bg { height: 340px; }
+  .cq-med { left: 50%; right: auto; top: 78px; bottom: auto; transform: translateX(-50%) scale(.58); transform-origin: 50% 0; }
+  .cq { padding: 0 16px 60px; } .cq-passos { grid-template-columns: minmax(0, 1fr); gap: 9px; margin-top: 0 !important; } .cq-passos li { gap: 14px; padding: 16px; } .cq-passos .cq-gi { width: 46px; height: 46px; } .cq-passos h2 { font-size: 18.5px; }
+  .cq-filtros { top: 62px; flex-wrap: nowrap; margin: 22px -16px 14px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; scroll-margin-top: 62px; } .cq-filtros::-webkit-scrollbar { display: none; } .cq-filtros button { flex: none; }
+  .cq-grade { grid-template-columns: minmax(0, 1fr); gap: 10px; } .cq-c { grid-template-columns: 76px minmax(0, 1fr); gap: 13px 14px; padding: 15px; border-radius: 17px; } .cq-oct { width: 76px; height: 76px; } .cq-oct .cq-gi { width: 47px; height: 47px; } .cq-t h3 { font-size: 18px; } .cq-t p { font-size: 15.5px; }
+}

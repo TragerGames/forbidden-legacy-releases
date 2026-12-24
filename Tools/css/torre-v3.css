@@ -1,0 +1,90 @@
+/* Torre Infinita (2026-12-24): entra depois de championship-v3 (assuntos .ch) e ranking-v3 (tabela .rk). */
+.ph-tw { --ph: url(../img/hero/torre-chefe.webp); }
+.ph-tw .ph-bg { background-position: 100% 50%; }
+.ph-tw::after { background: linear-gradient(90deg, rgba(9, 8, 11, .97) 0, rgba(9, 8, 11, .9) 34%, rgba(9, 8, 11, 0) 52%), linear-gradient(0deg, var(--fl-fundo) 0, rgba(9, 8, 11, 0) 34%); }
+.ph-tw .ph-in { max-width: 1304px; padding-top: 168px; padding-bottom: 104px; } .ph-tw p { max-width: 22em; }
+.ch.tw { --rk-ouro: #ffd98a; --rk-prata: #d5dbe6; --rk-bronze: #e0a06a; --rk-texto: #fff; --rk-sub: #b9ae9c; --rk-card: #151117; }
+.tw-gi { flex: none; display: block; width: 46px; height: 46px; object-fit: contain; }
+.tw h2, .tw h3 { text-transform: none; }
+
+/* semanal, mensal e evento */
+body.fl2 .tw .rk-modos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 18px; } body.fl2 .tw .rk-modos.com-evento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tw .rk-modo[hidden], .tw-evento[hidden] { display: none !important; } .tw .rk-modo-selo { display: none !important; }
+body.fl2 .tw .rk-modo { min-height: 82px; padding: 14px 17px; }
+.tw-evento { margin-bottom: 18px; padding: 24px 26px; border-radius: 20px; background: radial-gradient(80% 140% at 0 0, #5b2a80, #221330 60%, #17101c); color: #e9ddf2; } .tw-evento-selo { font: 700 15px/1.2 var(--fl-corpo); color: #e2bcff; } .tw-evento-nome { margin: 7px 0 6px; font: 700 29px/1.15 var(--fl-tit); letter-spacing: -.03em; color: #fff; } .tw-evento-desc { white-space: pre-line; } .tw-evento-fatos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; } .tw-evento-fatos span { padding: 8px 13px; border-radius: 10px; background: rgba(0, 0, 0, .3); font-size: 15px; line-height: 1.35; } .tw-evento-fatos b { color: #fff; }
+.tw .rk-painel { display: block; } .tw .rk-painel > h2 { margin: 34px 0 15px; font-size: 27px; }
+body.fl2 .tw .rk-estado { justify-content: space-between; gap: 6px 20px; }
+
+/* relogio e pote */
+.tw-topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; }
+.tw-bloco { padding: 22px 24px; border-radius: 18px; background: #151117; min-width: 0; } .tw-relogio { background: linear-gradient(150deg, #3b2a0d, #17120c 72%); }
+.tw-rot { font: 700 17px/1.3 var(--fl-tit); letter-spacing: -.01em; color: #efe7d9; }
+.tw-contagem, .tw-pote-total { margin: 9px 0 7px; font: 700 42px/1.1 var(--fl-tit); letter-spacing: -.04em; color: var(--fl-ouro2); font-variant-numeric: tabular-nums; }
+.tw-pote-total { display: flex; align-items: center; gap: 11px; color: #fff; } .tw-pote-total .tw-gi { width: 42px; height: 42px; } .tw-pote-total small { font: 600 18px/1 var(--fl-corpo); letter-spacing: 0; color: #cfc5b4; }
+.tw-nota, .tw-sem-pote { font: 500 15px/1.5 var(--fl-corpo); color: #cfc5b4; } .tw-sem-pote { margin-top: 9px; font-size: 16px; } .tw-nota a { color: var(--fl-ouro2); font-weight: 700; }
+.tw-divisao { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 13px; } .tw-divisao > div { display: grid; gap: 2px; padding: 11px 13px; border-radius: 12px; background: rgba(255, 255, 255, .06); } .tw-divisao b { font: 600 14.5px/1.25 var(--fl-corpo); color: #cfc5b4; } .tw-divisao span { font: 700 20px/1.2 var(--fl-tit); letter-spacing: -.02em; color: #fff; } .tw-divisao .d1 { background: rgba(233, 185, 73, .17); } .tw-divisao .d1 :is(b, span) { color: var(--fl-ouro2); } .tw-divisao i { display: none; }
+
+/* premios */
+.tw-premios { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.tw-premio { display: flex; align-items: center; gap: 18px; padding: 16px; border-radius: 18px; background: #151117; min-width: 0; } .tw-premio.topo { background: linear-gradient(140deg, #6b4c12, #221a0f 68%); }
+.tw-premio-arte { flex: none; display: grid; place-items: center; width: 104px; height: 142px; } .tw-premio-arte img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 5px; } .tw-premio-arte .tw-gi { width: 84px; height: 84px; } .tw-premio-arte .cosm { width: 104px; height: 104px; object-fit: contain; border-radius: 0; } .tw-premio-arte .outro { width: 58px; height: 58px; color: var(--fl-ouro); }
+.tw-faixa { font: 700 25px/1.15 var(--fl-tit); letter-spacing: -.03em; color: #fff; } .topo .tw-faixa { color: var(--fl-ouro2); } .tw-premio-tipo { margin-top: 7px; font: 500 15px/1.3 var(--fl-corpo); color: #c9bda8; } .tw-premio-nome { margin-top: 3px; font: 700 17px/1.32 var(--fl-corpo); color: #fff; overflow-wrap: anywhere; } .tw-premio-nome a { color: inherit; text-decoration: none; } .tw-premio-nome a:hover { color: var(--fl-ouro2); } .tw-premio-txt { min-width: 0; } .tw-soma { margin-top: 12px !important; }
+
+/* podio em fila e tabela com a altura de cada um */
+body.fl2 .tw .rk-podio { grid-template-columns: 1fr 1.22fr 1fr; align-items: end; margin: 0 0 20px; } body.fl2 .tw .rk-podio[hidden] { display: none !important; }
+body.fl2 .tw .rk-degrau.p1 { grid-column: auto; order: 2; } body.fl2 .tw .rk-degrau.p2 { order: 1; } body.fl2 .tw .rk-degrau.p3 { order: 3; }
+.tw-equipe { display: inline-block; margin-left: 9px; padding: 3px 9px; border-radius: 7px; background: rgba(165, 90, 220, .25); font: 700 13px/1.25 var(--fl-corpo); color: #dcb8f7; vertical-align: 1px; } .rk-degrau-tag .tw-equipe { margin: 4px 0 0; }
+body.fl2 .tw .tw-tabela :is(.rk-cab, .rk-lin) { grid-template-columns: 50px minmax(0, 1fr) minmax(90px, 210px) 72px 128px; }
+.tw-altura { height: 8px; border-radius: 5px; } .rk-lin .tw-altura { background: rgba(255, 255, 255, .07); overflow: hidden; } .tw-altura i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #8d6420, var(--fl-ouro)); }
+.tw-quando { text-align: right; font: 500 15px/1.3 var(--fl-corpo); color: #b9ae9c; }
+.tw-expandir { display: flex; justify-content: center; margin-top: 14px; } .tw-expandir[hidden] { display: none; }
+.tw-expandir button, .tw-regras-acoes button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 13px; background: #211a24; color: var(--fl-ouro2); font: 700 16px/1.2 var(--fl-corpo); cursor: pointer; } :is(.tw-expandir, .tw-regras-acoes) button:hover { background: #30263a; }
+body.fl2 .tw .rk-regra { margin-top: 18px; } .tw .rk-regra b { color: #fff; }
+
+/* como funciona */
+.tw-passos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .tw-passos li { padding: 20px; border-radius: 18px; background: #151117; } .tw-passos h3 { margin: 14px 0 7px; } .tw-passos .tw-gi { width: 52px; height: 52px; }
+.tw-subida { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 34px; margin-top: 46px; } .tw-subida figure { border-radius: 20px; overflow: hidden; } .tw-subida figure img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; } .tw-subida .ch-cab { margin-bottom: 14px; }
+.tw-andares { display: grid; gap: 7px; } .tw-andares li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 16px; align-items: center; padding: 11px 16px 11px 11px; border-radius: 14px; background: #151117; } .tw-andares b { display: grid; place-items: center; height: 54px; border-radius: 10px; background: #2c242f; font: 700 23px/1 var(--fl-tit); letter-spacing: -.03em; color: #fff; } .tw-andares h3 { font-size: 17.5px; } .tw-andares p { margin-top: 2px; font-size: 15px; line-height: 1.45; }
+.tw-andares .bo { background: linear-gradient(90deg, #331a55, #17111c 75%); } .tw-andares .bo b { background: #6a35ad; } .tw-andares .es b { background: #a3322a; } .tw-andares .ou b { background: var(--fl-ouro); color: #1c1405; }
+.tw .ch-c { display: flex; gap: 16px; } .tw .ch-c h3 { margin: 2px 0 6px; }
+
+/* poderes, afixos e bencaos */
+.tw-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .tw-lista.q { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tw-lista .rk-vazio { grid-column: 1 / -1; }
+.tw-it { display: flex; gap: 15px; padding: 18px; border-radius: 16px; background: #151117; min-width: 0; } .tw-it > div { min-width: 0; } .tw-it h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 18px; } .tw-it h3 span { padding: 3px 9px; border-radius: 7px; background: rgba(150, 90, 230, .26); font: 700 14px/1.25 var(--fl-corpo); letter-spacing: 0; color: #d9bdff; } .tw-it p { margin-top: 6px; font-size: 15.5px; line-height: 1.5; }
+#tw-l-poderes .tw-it { background: linear-gradient(120deg, #331a55, #17111c 80%); } #tw-l-bencaos .tw-it { background: linear-gradient(180deg, #33260f, #17120d 80%); }
+.tw-fxs { border-radius: 18px; overflow: hidden; background: #151117; } .tw-fx { display: grid; grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; align-items: center; padding: 14px 22px; } .tw-fx + .tw-fx { border-top: 1px solid rgba(255, 255, 255, .06); } .tw-fx.cab { background: rgba(255, 255, 255, .05); font-weight: 600; color: #b9ae9c; } .tw-fx-a { font: 700 19px/1.2 var(--fl-tit); letter-spacing: -.02em; color: #fff; } .tw-fx > div { display: flex; flex-wrap: wrap; gap: 3px 20px; } .tw-fx > div b { color: #fff; font-weight: 700; } .tw-fx .bo b { color: #d3aeff; }
+
+/* conta do premio */
+.tw-calc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 34px; align-items: center; padding: 30px 32px; border-radius: 22px; background: radial-gradient(90% 150% at 0 0, #55400f, #1d160d 62%, #151117); }
+.tw-calc label { font: 700 18px/1.3 var(--fl-tit); color: #efe7d9; } .tw-calc-n { display: flex; align-items: center; gap: 18px; margin: 10px 0 16px; } .tw-calc-n output { min-width: 2.2em; text-align: center; font: 700 72px/1 var(--fl-tit); letter-spacing: -.05em; color: var(--fl-ouro2); font-variant-numeric: tabular-nums; } .tw-calc-n button { width: 52px; height: 52px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .1); color: #fff; font: 600 27px/1 var(--fl-tit); cursor: pointer; } .tw-calc-n button:hover { background: rgba(255, 255, 255, .19); }
+.tw-calc input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 0; background: none; cursor: pointer; } .tw-calc input::-webkit-slider-runnable-track { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--fl-ouro) var(--p, 40%), rgba(255, 255, 255, .15) var(--p, 40%)); } .tw-calc input::-moz-range-track { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--fl-ouro) var(--p, 40%), rgba(255, 255, 255, .15) var(--p, 40%)); } .tw-calc input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border: 0; border-radius: 50%; background: #fff3cf; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); } .tw-calc input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #fff3cf; } .tw-calc input:focus-visible { outline: 2px solid var(--fl-ouro2); outline-offset: 2px; border-radius: 8px; }
+.tw-calc-f { margin-top: 8px; font-weight: 600; color: #e4dccd; } .tw-calc-g { display: grid; gap: 9px; } .tw-calc-g li { display: grid; grid-template-columns: 50px auto 1fr; align-items: center; gap: 14px; padding: 12px 17px; border-radius: 15px; background: rgba(0, 0, 0, .33); } .tw-calc-g b { font: 700 32px/1.1 var(--fl-tit); letter-spacing: -.04em; color: #fff; font-variant-numeric: tabular-nums; } .tw-calc-g span { font-weight: 600; color: #cfc5b4; } .tw-calc-g .sem { opacity: .5; }
+
+/* regulamento */
+.tw-regras-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 24px; margin-bottom: 18px; } .tw-regras-cab .ch-cab { margin: 0; } .tw-regras-acoes { flex: none; }
+.tw-regra { margin-bottom: 8px; border-radius: 15px; background: #151117; overflow: hidden; } .tw-regra summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; padding: 8px 20px; box-sizing: border-box; list-style: none; cursor: pointer; font: 700 17.5px/1.3 var(--fl-tit); letter-spacing: -.015em; color: #fff; } .tw-regra summary::-webkit-details-marker { display: none; } .tw-regra summary::after { content: "+"; font: 600 26px/1 var(--fl-tit); color: var(--fl-ouro); } .tw-regra[open] summary::after { content: "–"; } .tw-regra summary:hover { background: #1f1823; } .tw-regra summary:focus-visible { outline: 2px solid var(--fl-ouro2); outline-offset: -2px; }
+.tw-regra-corpo { padding: 2px 20px 18px; max-width: 52em; } .tw-regra-corpo p { margin: 0 0 9px; } .tw-regra-corpo b { color: #fff; } .tw-regra-corpo ol { list-style: decimal; margin: 0 0 9px 22px; } .tw-guia-link { margin-top: 16px !important; font-size: 16px; }
+.tw-fim { background: linear-gradient(90deg, rgba(9, 8, 11, .94), rgba(9, 8, 11, .5)), url(../img/hero/torre-infinita.webp) 50% 78% / cover; }
+
+@media (max-width: 1180px) and (min-width: 901px) { .tw-passos, .tw-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tw-subida { gap: 22px; } body.fl2 .tw .tw-tabela :is(.rk-cab, .rk-lin) { grid-template-columns: 44px minmax(0, 1fr) 90px 64px 116px; } .tw-calc { gap: 22px; padding: 24px; } .tw-contagem, .tw-pote-total { font-size: 34px; } body.fl2 .tw .rk-modos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .ph-tw { --ph: url(../img/hero/torre-chefe-mob.webp); } .ph-tw .ph-bg { bottom: auto; height: 340px; background-position: 50% 0; top: 62px; background-size: cover; }
+  .ph-tw::after { background: linear-gradient(0deg, var(--fl-fundo) calc(100% - 392px), rgba(9, 8, 11, .25) calc(100% - 270px), rgba(9, 8, 11, 0) 100%); } .ph-tw .ph-in { padding-top: 322px; padding-bottom: 26px; }
+  body.fl2 .tw .rk-modos, body.fl2 .tw .rk-modos.com-evento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; } body.fl2 .tw .rk-modos.com-evento .rk-modo:last-child { grid-column: 1 / -1; } body.fl2 .tw .rk-modo { flex-direction: row; align-items: center; min-height: 72px; padding: 12px; } body.fl2 .tw .rk-modo-ico { width: 38px; height: 38px; } body.fl2 .tw .rk-modo-desc { font-size: 13.5px; line-height: 1.3; }
+  body.fl2 .tw .rk-estado { flex-wrap: wrap; } .tw .rk-painel > h2 { margin: 28px 0 12px; font-size: 25px; }
+  .tw-topo, .tw-premios, .tw-passos, .tw-subida, .tw-lista, .tw-lista.q, .tw-calc { grid-template-columns: minmax(0, 1fr); } .tw-topo, .tw-premios, .tw-passos, .tw-lista { gap: 9px; }
+  .tw-bloco { padding: 18px 17px; } .tw-contagem, .tw-pote-total { font-size: 37px; } .tw-divisao > div { padding: 10px; } .tw-divisao span { font-size: 17.5px; } .tw-divisao b { font-size: 14px; }
+  .tw-premio { gap: 15px; padding: 12px 14px; border-radius: 16px; } .tw-premio-arte { width: 78px; height: 106px; } .tw-premio-arte .tw-gi { width: 66px; height: 66px; } .tw-premio-arte .cosm { width: 78px; height: 78px; } .tw-faixa { font-size: 22px; } .tw-premio-nome { font-size: 16.5px; }
+  body.fl2 .tw .rk-podio { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+  body.fl2 .tw .tw-tabela :is(.rk-cab, .rk-lin) { grid-template-columns: 32px minmax(0, 1fr) 62px; } .tw-altura, .tw-col-quando { display: none !important; } .tw-tabela .rk-jog-nome { white-space: normal; overflow-wrap: anywhere; } .rk-jog .tw-equipe { margin-left: 7px; }
+  .tw-expandir button { width: 100%; }
+  .tw-passos li { display: flex; gap: 14px; padding: 16px; } .tw-passos h3 { margin: 1px 0 5px; font-size: 18.5px; } .tw-passos .tw-gi { width: 46px; height: 46px; }
+  .tw-subida { gap: 22px; margin-top: 34px; } .tw-subida figure { height: 290px; } .tw-andares li { grid-template-columns: 66px minmax(0, 1fr); gap: 13px; padding: 9px 13px 9px 9px; align-items: start; } .tw-andares b { height: 50px; font-size: 20px; }
+  .tw-it { padding: 16px; } .tw-gi { width: 42px; height: 42px; }
+  .tw-fx { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 5px 14px; padding: 13px 15px; } .tw-fx-a, .tw-fx.cab > :first-child { grid-column: 1 / -1; } .tw-fx.cab > :first-child { display: none; } .tw-fx > div { display: grid; gap: 1px; align-self: start; font-size: 15px; line-height: 1.45; } .tw-fx-a { font-size: 18px; }
+  .tw-calc { gap: 20px; padding: 22px 16px 16px; } .tw-calc-n { justify-content: space-between; } .tw-calc-n output { font-size: 64px; } .tw-calc-n button { width: 58px; height: 58px; } .tw-calc-g { gap: 7px; } .tw-calc-g li { padding: 10px 14px; } .tw-calc-g b { font-size: 28px; }
+  .tw-regras-cab { display: grid; } .tw-regras-acoes button { width: 100%; } .tw-regra summary { padding: 9px 16px; font-size: 16.5px; } .tw-regra-corpo { padding: 2px 16px 14px; }
+}
+.tw .rk-modo > span:not(.rk-modo-ico) { min-width: 0; flex: 1 1 0; }
+body.fl2 .tw .rk-jog { min-width: 0; } .tw .rk-jog-txt { min-width: 0; flex: 1 1 0; } .tw .rk-jog-nome { white-space: normal; overflow-wrap: anywhere; overflow: visible; } .tw .rk-lin { padding-block: 8px; box-sizing: border-box; }
+@media (max-width: 900px) { body.fl2 .tw .tw-tabela :is(.rk-cab, .rk-lin) { grid-template-columns: 38px minmax(0, 1fr) 62px; } }

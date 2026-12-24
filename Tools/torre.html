@@ -1084,95 +1084,10 @@ footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261224bb">
 <link rel="stylesheet" href="css/site-v3.css?v=20261224c">
-<style>
-/* ══ TORRE INFINITA (2026-12-05) — por cima do visual do ranking (rk-) ══ */
-body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(180deg, rgba(9, 8, 11, .55) 0%, rgba(9, 8, 11, .8) 60%, var(--fl-fundo) 100%), url(img/hero/torre-infinita.webp) center 35% / cover no-repeat, var(--fl-fundo) !important; }
-@media (max-width: 760px) {
-  body.fl2 .page-hero[data-arte="torre-infinita"] { background-image: linear-gradient(180deg, rgba(9, 8, 11, .55) 0%, rgba(9, 8, 11, .8) 60%, var(--fl-fundo) 100%), url(img/hero/torre-infinita-mob.webp) !important; }
-}
-.tw-modos{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tw-modos.com-evento{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rk-modo[hidden]{display:none!important}
-.tw-h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;letter-spacing:1.4px;color:var(--rk-texto);margin:30px 0 14px}
-.tw-nota{font-size:12px;color:var(--rk-sub);line-height:1.6}
-.tw-nota a{color:var(--gold-light)}
-.tw-nota a:hover{text-decoration:underline}
+<link rel="stylesheet" href="css/championship-v3.css?v=20261224d">
+<link rel="stylesheet" href="css/ranking-v3.css?v=20261224d">
+<link rel="stylesheet" href="css/torre-v3.css?v=20261224e">
 
-.tw-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
-.tw-bloco{border:1px solid var(--rk-linha);border-radius:16px;background:var(--rk-card);padding:18px 20px;min-width:0}
-.tw-rot{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rk-sub)}
-.tw-contagem{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:1px;line-height:1.05;color:var(--gold-light);
-  margin:6px 0 4px;font-variant-numeric:tabular-nums}
-.tw-pote-total{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:1px;line-height:1.05;color:var(--rk-texto);margin:6px 0 10px;font-variant-numeric:tabular-nums}
-.tw-pote-total small{font-size:18px;color:var(--gold-light);margin-left:6px;letter-spacing:1.5px}
-.tw-divisao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tw-divisao div{border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.025);border:1px solid var(--rk-linha);min-width:0}
-.tw-divisao b{display:block;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1.5px;font-weight:400}
-.tw-divisao span{display:block;color:var(--rk-texto);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tw-divisao i{font-style:normal;font-size:11px;color:var(--rk-sub)}
-.tw-divisao .d1 b{color:var(--rk-ouro)}.tw-divisao .d2 b{color:var(--rk-prata)}.tw-divisao .d3 b{color:var(--rk-bronze)}
-.tw-sem-pote{color:var(--rk-sub);font-size:13px;line-height:1.7;margin-top:8px}
-
-.tw-premios{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.tw-premio{display:flex;gap:14px;align-items:center;border:1px solid var(--rk-linha);border-radius:16px;background:var(--rk-card);padding:14px;min-width:0}
-.tw-premio.topo{border-color:rgba(232,184,64,.45);box-shadow:0 24px 50px -34px rgba(232,184,64,.55)}
-.tw-premio-arte{flex:0 0 auto;width:78px;aspect-ratio:59/86;border-radius:6px;overflow:hidden;background:#1d1720;display:grid;place-items:center;
-  box-shadow:0 10px 24px -12px rgba(0,0,0,.8)}
-.tw-premio-arte img{width:100%;height:100%;object-fit:cover;display:block}
-.tw-premio-arte svg{width:34px;height:34px;color:var(--gold-light)}
-.tw-premio-txt{min-width:0}
-.tw-faixa{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;line-height:1;color:var(--rk-texto)}
-.tw-premio.topo .tw-faixa{color:var(--rk-ouro)}
-.tw-premio-tipo{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rk-sub);margin-top:6px}
-.tw-premio-nome{color:var(--rk-texto);font-weight:600;font-size:13.5px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
-.tw-premio-nome a:hover{color:var(--gold-light)}
-
-.tw-tabela .rk-cab,.tw-tabela .rk-lin{grid-template-columns:52px minmax(0,1fr) 92px 120px}
-.tw-equipe{display:inline-block;margin-left:6px;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;
-  color:#b98ad6;border:1px solid rgba(185,138,214,.45);border-radius:99px;padding:1px 7px;vertical-align:2px}
-.tw-quando{color:var(--rk-sub);font-size:12px;text-align:right}
-
-.tw-evento{position:relative;border:1px solid rgba(185,138,214,.45);border-radius:18px;padding:20px 22px;margin:-8px 0 22px;
-  background:radial-gradient(circle at 0 0,rgba(155,89,182,.18),transparent 60%),var(--rk-card)}
-.tw-evento[hidden]{display:none}
-.tw-evento-selo{display:inline-block;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:#d6b4ec;
-  border:1px solid rgba(185,138,214,.5);border-radius:99px;padding:3px 10px}
-.tw-evento-nome{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1.2px;line-height:1.05;color:var(--rk-texto);margin:10px 0 6px}
-.tw-evento-desc{font-size:13.5px;line-height:1.7;color:var(--text-body);white-space:pre-line}
-.tw-evento-fatos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px;color:var(--rk-sub)}
-.tw-evento-fatos b{color:var(--rk-texto);font-weight:600}
-
-.tw-regras{margin-top:40px}
-.tw-regra{border:1px solid var(--rk-linha);border-radius:14px;background:var(--rk-card);margin-bottom:10px;overflow:hidden}
-.tw-regra summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  color:var(--rk-texto);font-weight:600;font-size:14.5px}
-.tw-regra summary::-webkit-details-marker{display:none}
-.tw-regra summary::after{content:"+";font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;color:var(--gold-light);flex:0 0 auto}
-.tw-regra[open] summary::after{content:"–"}
-.tw-regra summary:focus-visible{outline:2px solid var(--gold-light);outline-offset:-2px}
-.tw-regra-corpo{padding:0 18px 16px;font-size:13.5px;line-height:1.75;color:var(--text-body)}
-.tw-regra-corpo p{margin:0 0 8px}
-.tw-regra-corpo ol{margin:0 0 8px 20px}
-.tw-regra-corpo b{color:var(--rk-texto)}
-.tw-guia-link{margin-top:14px}
-.tw-expandir{display:flex;justify-content:center;margin-top:14px}
-.tw-expandir button,.tw-regras-acoes button{cursor:pointer;border:1px solid var(--rk-linha);background:var(--rk-card);color:var(--gold-light);
-  font:600 13px/1 inherit;font-family:inherit;padding:11px 20px;border-radius:999px;letter-spacing:.02em}
-.tw-expandir button:hover,.tw-regras-acoes button:hover{border-color:var(--gold-light)}
-.tw-expandir button:focus-visible,.tw-regras-acoes button:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
-.tw-regras-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.tw-regras-acoes{margin-bottom:14px}
-.tw-regras-intro{font-size:13.5px;line-height:1.7;color:var(--rk-sub);margin:0 0 16px}
-
-@media (max-width:760px){
-  .tw-topo{grid-template-columns:1fr}
-  .tw-modos,.tw-modos.com-evento{grid-template-columns:1fr}
-  .tw-tabela .rk-cab,.tw-tabela .rk-lin{grid-template-columns:40px minmax(0,1fr) 64px}
-  .tw-col-quando{display:none}
-  .tw-contagem,.tw-pote-total{font-size:36px}
-  .tw-premios{grid-template-columns:1fr}
-}
-</style>
 </head>
 <body class="fl2">
 
@@ -1212,36 +1127,28 @@ body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(18
 </div>
 
 <!-- HERO -->
-<section class="page-hero" data-arte="torre-infinita">
-  <div class="rk-hero-vivo"><span class="rk-pulso" id="rk-pulso-hero"></span><span data-lang="pt">Ao vivo</span><span data-lang="en">Live</span><span data-lang="es">En vivo</span><span data-lang="vi">Trực tiếp</span></div>
-  <h1 class="page-hero-title" data-lang="pt">Torre Infinita</h1><h1 class="page-hero-title" data-lang="en">Infinite Tower</h1><h1 class="page-hero-title" data-lang="es">Torre Infinita</h1><h1 class="page-hero-title" data-lang="vi">Tháp Vô Tận</h1>
-  <div class="page-hero-sub" data-lang="pt">Ranking semanal e mensal · prêmios · pote do mês · regras</div><div class="page-hero-sub" data-lang="en">Weekly and monthly ranking · prizes · monthly pot · rules</div><div class="page-hero-sub" data-lang="es">Ranking semanal y mensual · premios · bote del mes · reglas</div><div class="page-hero-sub" data-lang="vi">Xếp hạng tuần và tháng · phần thưởng · quỹ tháng · luật chơi</div>
-  <p class="page-hero-desc" data-lang="pt">Um duelo por andar, cada vitória sobe um andar e a corrida acaba na primeira derrota. O andar mais alto que você alcançar vale no Altar dos Prêmios. Esta página mostra o ranking como está agora e se atualiza sozinha.</p><p class="page-hero-desc" data-lang="en">One duel per floor: every win takes you up a floor and the run ends at the first loss. The highest floor you reach counts at the Prize Altar. This page shows the ranking as it stands right now and updates on its own.</p><p class="page-hero-desc" data-lang="es">Un duelo por piso: cada victoria sube un piso y la carrera termina en la primera derrota. El piso más alto que alcances cuenta en el Altar de Premios. Esta página muestra el ranking tal como está ahora y se actualiza sola.</p><p class="page-hero-desc" data-lang="vi">Mỗi tầng một trận đấu: mỗi chiến thắng lên một tầng và lượt leo kết thúc ở thất bại đầu tiên. Tầng cao nhất bạn đạt được sẽ tính ở Bàn thờ Phần thưởng. Trang này hiển thị bảng xếp hạng hiện tại và tự cập nhật.</p>
-</section>
+<header class="ph ph-tw"><div class="ph-bg" aria-hidden="true"></div><div class="ph-in"><div class="rk-hero-vivo"><span class="rk-pulso" id="rk-pulso-hero"></span><span data-lang="pt">Ao vivo</span><span data-lang="en">Live</span><span data-lang="es">En vivo</span><span data-lang="vi">Trực tiếp</span></div><h1 data-lang="pt">Torre Infinita</h1><h1 data-lang="en">Infinite Tower</h1><h1 data-lang="es">Torre Infinita</h1><h1 data-lang="vi">Tháp Vô Tận</h1><p data-lang="pt">Um duelo por andar, um chefe a cada dez. A corrida só acaba na primeira derrota, e quem sobe mais alto leva os prêmios.</p><p data-lang="en">One duel per floor, a boss every ten. The run only ends at your first loss, and whoever climbs highest takes the prizes.</p><p data-lang="es">Un duelo por piso, un jefe cada diez. La carrera solo termina en la primera derrota, y quien sube más alto se lleva los premios.</p><p data-lang="vi">Mỗi tầng một trận, cứ mười tầng có một trùm. Lượt leo chỉ kết thúc khi bạn thua trận đầu tiên, và ai leo cao nhất sẽ nhận phần thưởng.</p><div class="ph-bts"><a class="bt bt-o" href="index.html#download"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M376 160H272v153.37l52.69-52.68a16 16 0 0122.62 22.62l-80 80a16 16 0 01-22.62 0l-80-80a16 16 0 0122.62-22.62L240 313.37V160H136a56.06 56.06 0 00-56 56v208a56.06 56.06 0 0056 56h240a56.06 56.06 0 0056-56V216a56.06 56.06 0 00-56-56zM272 48a16 16 0 00-32 0v112h32z"/></svg><span data-lang="pt">Baixar grátis</span><span data-lang="en">Download free</span><span data-lang="es">Descargar gratis</span><span data-lang="vi">Tải miễn phí</span></a><a class="bt bt-v" href="index.html#comprar"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M218.1 167.17c0 13 0 25.6 4.1 37.4-43.1 50.6-156.9 184.3-167.5 194.5a20.17 20.17 0 00-6.7 15c0 8.5 5.2 16.7 9.6 21.3 6.6 6.9 34.8 33 40 28 15.4-15 18.5-19 24.8-25.2 9.5-9.3-1-28.3 2.3-36s6.8-9.2 12.5-10.4 15.8 2.9 23.7 3c8.3.1 12.8-3.4 19-9.2 5-4.6 8.6-8.9 8.7-15.6.2-9-12.8-20.9-3.1-30.4s23.7 6.2 34 5 22.8-15.5 24.1-21.6-11.7-21.8-9.7-30.7c.7-3 6.8-10 11.4-11s25 6.9 29.6 5.9c5.6-1.2 12.1-7.1 17.4-10.4 15.5 6.7 29.6 9.4 47.7 9.4 68.5 0 124-53.4 124-119.2S408.5 48 340 48s-121.9 53.37-121.9 119.17zM400 144a32 32 0 11-32-32 32 32 0 0132 32z"/></svg><span data-lang="pt">Comprar o Founder</span><span data-lang="en">Buy Founder</span><span data-lang="es">Comprar el Founder</span><span data-lang="vi">Mua Founder</span></a></div></div></header>
 
 <main>
-<div class="rk-wrap">
-
-  <!-- Evento da Torre (aparece so' com evento no ar ou agendado) -->
-  <div class="tw-evento" id="tw-evento" hidden></div>
-
-  <div class="rk-modos tw-modos" role="tablist" aria-label="Torre" id="tw-modos">
+<div class="ch tw"><nav class="ch-nav" role="tablist" aria-label="Torre Infinita"><button type="button" role="tab" id="aba-ranking" data-aba="ranking" aria-controls="tw-ranking" aria-selected="true"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M320 32H192a32 32 0 00-32 32v412a4 4 0 004 4h184a4 4 0 004-4V64a32 32 0 00-32-32zM464 192h-72a8 8 0 00-8 8v272a8 8 0 008 8h80a24 24 0 0024-24V224a32 32 0 00-32-32zM48 128a32 32 0 00-32 32v296a24 24 0 0024 24h80a8 8 0 008-8V136a8 8 0 00-8-8z"/></svg><span data-lang="pt">Ranking e prêmios</span><span data-lang="en">Ranking and prizes</span><span data-lang="es">Ranking y premios</span><span data-lang="vi">Xếp hạng và phần thưởng</span></button><button type="button" role="tab" id="aba-como" data-aba="como" aria-controls="tw-como" aria-selected="false"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M48.17 113.34A32 32 0 0032 141.24V438a32 32 0 0047 28.37c.43-.23.85-.47 1.26-.74l84.14-55.05a8 8 0 003.63-6.72V46.45a8 8 0 00-12.51-6.63zM212.36 39.31A8 8 0 00200 46v357.56a8 8 0 003.63 6.72l96 62.42A8 8 0 00312 466V108.67a8 8 0 00-3.64-6.73zM464.53 46.47a31.64 31.64 0 00-31.5-.88 12.07 12.07 0 00-1.25.74l-84.15 55a8 8 0 00-3.63 6.72v357.46a8 8 0 0012.52 6.63l107.07-73.46a32 32 0 0016.41-28v-296a32.76 32.76 0 00-15.47-28.21z"/></svg><span data-lang="pt">Como funciona</span><span data-lang="en">How it works</span><span data-lang="es">Cómo funciona</span><span data-lang="vi">Cách hoạt động</span></button><button type="button" role="tab" id="aba-poderes" data-aba="poderes" aria-controls="tw-poderes" aria-selected="false"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M194.82 496a18.36 18.36 0 01-18.1-21.53v-.11L204.83 320H96a16 16 0 01-12.44-26.06L302.73 23a18.45 18.45 0 0132.8 13.71c0 .3-.08.59-.13.89L307.19 192H416a16 16 0 0112.44 26.06L209.24 489a18.45 18.45 0 01-14.42 7z"/></svg><span data-lang="pt">Poderes e afixos</span><span data-lang="en">Powers and affixes</span><span data-lang="es">Poderes y afijos</span><span data-lang="vi">Sức mạnh và hiệu ứng</span></button><button type="button" role="tab" id="aba-bencaos" data-aba="bencaos" aria-controls="tw-bencaos" aria-selected="false"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M208 512a24.84 24.84 0 01-23.34-16l-39.84-103.6a16.06 16.06 0 00-9.19-9.19L32 343.34a25 25 0 010-46.68l103.6-39.84a16.06 16.06 0 009.19-9.19L184.66 144a25 25 0 0146.68 0l39.84 103.6a16.06 16.06 0 009.19 9.19l103 39.63a25.49 25.49 0 0116.63 24.1 24.82 24.82 0 01-16 22.82l-103.6 39.84a16.06 16.06 0 00-9.19 9.19L231.34 496A24.84 24.84 0 01208 512zm66.85-254.84zM88 176a14.67 14.67 0 01-13.69-9.4l-16.86-43.84a7.28 7.28 0 00-4.21-4.21L9.4 101.69a14.67 14.67 0 010-27.38l43.84-16.86a7.31 7.31 0 004.21-4.21L74.16 9.79A15 15 0 0186.23.11a14.67 14.67 0 0115.46 9.29l16.86 43.84a7.31 7.31 0 004.21 4.21l43.84 16.86a14.67 14.67 0 010 27.38l-43.84 16.86a7.28 7.28 0 00-4.21 4.21l-16.86 43.84A14.67 14.67 0 0188 176zM400 256a16 16 0 01-14.93-10.26l-22.84-59.37a8 8 0 00-4.6-4.6l-59.37-22.84a16 16 0 010-29.86l59.37-22.84a8 8 0 004.6-4.6l22.67-58.95a16.45 16.45 0 0113.17-10.57 16 16 0 0116.86 10.15l22.84 59.37a8 8 0 004.6 4.6l59.37 22.84a16 16 0 010 29.86l-59.37 22.84a8 8 0 00-4.6 4.6l-22.84 59.37A16 16 0 01400 256z"/></svg><span data-lang="pt">Bênçãos</span><span data-lang="en">Blessings</span><span data-lang="es">Bendiciones</span><span data-lang="vi">Phước lành</span></button><button type="button" role="tab" id="aba-premio" data-aba="premio" aria-controls="tw-premio" aria-selected="false"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M416 80a48.05 48.05 0 00-48-48H144a48.05 48.05 0 00-48 48v352a48.05 48.05 0 0048 48h224a48.05 48.05 0 0048-48zM168 432a24 24 0 1124-24 24 24 0 01-24 24zm0-80a24 24 0 1124-24 24 24 0 01-24 24zm0-80a24 24 0 1124-24 24 24 0 01-24 24zm88 160a24 24 0 1124-24 24 24 0 01-24 24zm0-80a24 24 0 1124-24 24 24 0 01-24 24zm0-80a24 24 0 1124-24 24 24 0 01-24 24zm112 136a24 24 0 01-48 0v-80a24 24 0 0148 0zm-24-136a24 24 0 1124-24 24 24 0 01-24 24zm19.31-100.69A16 16 0 01352 176H160a16 16 0 01-16-16V96a16 16 0 0116-16h192a16 16 0 0116 16v64a16 16 0 01-4.69 11.31z"/></svg><span data-lang="pt">Prêmio da corrida</span><span data-lang="en">Run reward</span><span data-lang="es">Premio de la carrera</span><span data-lang="vi">Thưởng lượt leo</span></button><button type="button" role="tab" id="aba-regras" data-aba="regras" aria-controls="tw-regras" aria-selected="false"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M202.24 74C166.11 56.75 115.61 48.3 48 48a31.36 31.36 0 00-17.92 5.33A32 32 0 0016 79.9V366c0 19.34 13.76 33.93 32 33.93 71.07 0 142.36 6.64 185.06 47a4.11 4.11 0 006.94-3V106.82a15.89 15.89 0 00-5.46-12A143 143 0 00202.24 74zM481.92 53.3A31.33 31.33 0 00464 48c-67.61.3-118.11 8.71-154.24 26a143.31 143.31 0 00-32.31 20.78 15.93 15.93 0 00-5.45 12v337.13a3.93 3.93 0 006.68 2.81c25.67-25.5 70.72-46.82 185.36-46.81a32 32 0 0032-32v-288a32 32 0 00-14.12-26.61z"/></svg><span data-lang="pt">Regulamento</span><span data-lang="en">Full rules</span><span data-lang="es">Reglamento</span><span data-lang="vi">Luật chơi</span></button></nav><div class="ch-corpo">
+<section class="ch-p" id="tw-ranking" role="tabpanel" aria-labelledby="aba-ranking" data-painel="ranking">
+<div class="tw-evento" id="tw-evento" hidden></div><div class="rk-modos tw-modos" role="tablist" aria-label="Torre" id="tw-modos">
     <button class="rk-modo" type="button" role="tab" id="tw-modo-semanal" aria-controls="tw-painel" aria-selected="true" data-modo="semanal">
-      <span class="rk-modo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M7 13h4v4H7z"/></svg></span>
+      <span class="rk-modo-ico"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M480 128a64 64 0 00-64-64h-16V48.45c0-8.61-6.62-16-15.23-16.43A16 16 0 00368 48v16H144V48.45c0-8.61-6.62-16-15.23-16.43A16 16 0 00112 48v16H96a64 64 0 00-64 64v12a4 4 0 004 4h440a4 4 0 004-4zM32 416a64 64 0 0064 64h320a64 64 0 0064-64V179a3 3 0 00-3-3H35a3 3 0 00-3 3zm344-208a24 24 0 11-24 24 24 24 0 0124-24zm0 80a24 24 0 11-24 24 24 24 0 0124-24zm-80-80a24 24 0 11-24 24 24 24 0 0124-24zm0 80a24 24 0 11-24 24 24 24 0 0124-24zm0 80a24 24 0 11-24 24 24 24 0 0124-24zm-80-80a24 24 0 11-24 24 24 24 0 0124-24zm0 80a24 24 0 11-24 24 24 24 0 0124-24zm-80-80a24 24 0 11-24 24 24 24 0 0124-24zm0 80a24 24 0 11-24 24 24 24 0 0124-24z"/></svg></span>
       <span>
         <span class="rk-modo-nome"><span data-lang="pt">Semanal</span><span data-lang="en">Weekly</span><span data-lang="es">Semanal</span><span data-lang="vi">Tuần</span></span>
         <span class="rk-modo-desc" data-lang="pt">Fecha toda segunda, 00:00 de Brasília</span><span class="rk-modo-desc" data-lang="en">Closes every Monday, 00:00 Brasília time</span><span class="rk-modo-desc" data-lang="es">Cierra cada lunes, 00:00 de Brasilia</span><span class="rk-modo-desc" data-lang="vi">Chốt mỗi thứ Hai, 00:00 giờ Brasília</span>
       </span>
     </button>
     <button class="rk-modo" type="button" role="tab" id="tw-modo-mensal" aria-controls="tw-painel" aria-selected="false" data-modo="mensal">
-      <span class="rk-modo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+      <span class="rk-modo-ico"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M464 80h-60.1a4 4 0 01-4-4V63.92a32 32 0 00-32-31.92l-223.79.26a32 32 0 00-31.94 31.93V76a4 4 0 01-4 4H48a16 16 0 00-16 16v16c0 54.53 30 112.45 76.52 125.35a7.82 7.82 0 015.55 5.9c5.77 26.89 23.52 52.5 51.41 73.61 20.91 15.83 45.85 27.5 68.27 32.48a8 8 0 016.25 7.8V444a4 4 0 01-4 4h-59.55c-8.61 0-16 6.62-16.43 15.23A16 16 0 00176 480h159.55c8.61 0 16-6.62 16.43-15.23A16 16 0 00336 448h-60a4 4 0 01-4-4v-86.86a8 8 0 016.25-7.8c22.42-5 47.36-16.65 68.27-32.48 27.89-21.11 45.64-46.72 51.41-73.61a7.82 7.82 0 015.55-5.9C450 224.45 480 166.53 480 112V96a16 16 0 00-16-16zM112 198.22a4 4 0 01-6 3.45c-10.26-6.11-17.75-15.37-22.14-21.89-11.91-17.69-19-40.67-19.79-63.63a4 4 0 014-4.15h40a4 4 0 014 4c-.02 27.45-.07 58.87-.07 82.22zm316.13-18.44c-4.39 6.52-11.87 15.78-22.13 21.89a4 4 0 01-6-3.46c0-26.51 0-56.63-.05-82.21a4 4 0 014-4h40a4 4 0 014 4.15c-.79 22.96-7.9 45.94-19.81 63.63z"/></svg></span>
       <span>
         <span class="rk-modo-nome"><span data-lang="pt">Mensal</span><span data-lang="en">Monthly</span><span data-lang="es">Mensual</span><span data-lang="vi">Tháng</span></span>
         <span class="rk-modo-desc" data-lang="pt">Fecha no dia 1 · vale o pote do mês</span><span class="rk-modo-desc" data-lang="en">Closes on the 1st · the monthly pot is at stake</span><span class="rk-modo-desc" data-lang="es">Cierra el día 1 · se juega el bote del mes</span><span class="rk-modo-desc" data-lang="vi">Chốt vào ngày 1 · tranh quỹ tháng</span>
       </span>
     </button>
     <button class="rk-modo" type="button" role="tab" id="tw-modo-evento" aria-controls="tw-painel" aria-selected="false" data-modo="evento" hidden>
-      <span class="rk-modo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+      <span class="rk-modo-ico"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M394 480a16 16 0 01-9.39-3L256 383.76 127.39 477a16 16 0 01-24.55-18.08L153 310.35 23 221.2a16 16 0 019-29.2h160.38l48.4-148.95a16 16 0 0130.44 0l48.4 149H480a16 16 0 019.05 29.2L359 310.35l50.13 148.53A16 16 0 01394 480z"/></svg></span>
       <span>
         <span class="rk-modo-nome"><span data-lang="pt">Evento</span><span data-lang="en">Event</span><span data-lang="es">Evento</span><span data-lang="vi">Sự kiện</span></span>
         <span class="rk-modo-desc" id="tw-modo-evento-desc"></span>
@@ -1265,10 +1172,10 @@ body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(18
       <div class="tw-bloco tw-pote" id="tw-pote-box"></div>
     </div>
 
-    <h2 class="tw-h2"><span data-lang="pt">Prêmios</span><span data-lang="en">Prizes</span><span data-lang="es">Premios</span><span data-lang="vi">Phần thưởng</span></h2>
-    <div class="tw-premios" id="tw-premios"></div>
+    <h2><span data-lang="pt">Prêmios</span><span data-lang="en">Prizes</span><span data-lang="es">Premios</span><span data-lang="vi">Phần thưởng</span></h2>
+    <div class="tw-premios" id="tw-premios"></div><p class="tw-nota tw-soma"><span data-lang="pt">Quem fica numa faixa de cima leva também os prêmios das faixas de baixo.</span><span data-lang="en">A higher tier also takes the prizes of the tiers below it.</span><span data-lang="es">Quien queda en una franja de arriba se lleva también los premios de las de abajo.</span><span data-lang="vi">Bậc cao hơn cũng nhận phần thưởng của các bậc bên dưới.</span></p>
 
-    <h2 class="tw-h2"><span data-lang="pt">Ranking agora</span><span data-lang="en">Ranking right now</span><span data-lang="es">Ranking ahora</span><span data-lang="vi">Bảng xếp hạng hiện tại</span></h2>
+    <h2><span data-lang="pt">Ranking agora</span><span data-lang="en">Ranking right now</span><span data-lang="es">Ranking ahora</span><span data-lang="vi">Bảng xếp hạng hiện tại</span></h2>
     <div class="rk-podio" id="tw-podio" hidden></div>
     <div class="rk-ferramentas">
       <label class="rk-busca">
@@ -1288,19 +1195,24 @@ body.fl2 .page-hero[data-arte="torre-infinita"] { background: linear-gradient(18
       <span data-lang="vi">Tính <b>tầng cao nhất</b> trong kỳ; nếu hòa, <b>ai đến trước</b> xếp trên. Để được xếp hạng, tài khoản phải <b>liên kết Lưu trữ Đám mây</b> và có mạng khi bắt đầu lượt leo. Trang hiển thị Top 100.</span>
     </div>
   </section>
-
-  <!-- Regras: vem do mesmo guia.json do Guia do jogo (fonte unica) -->
-  <section class="tw-regras" id="tw-regras">
-    <div class="tw-regras-cab">
-      <h2 class="tw-h2"><span data-lang="pt">Regulamento completo</span><span data-lang="en">Full rules</span><span data-lang="es">Reglamento completo</span><span data-lang="vi">Toàn bộ luật chơi</span></h2>
-      <div class="tw-regras-acoes"><button type="button" id="tw-regras-tudo"></button></div>
-    </div>
-    <p class="tw-regras-intro"><span data-lang="pt">Todas as regras da Torre Infinita, do acesso ao pagamento dos prêmios. Toque num tópico para abrir.</span><span data-lang="en">Every Infinite Tower rule, from access to prize payout. Tap a topic to open it.</span><span data-lang="es">Todas las reglas de la Torre Infinita, del acceso al pago de los premios. Toca un tema para abrirlo.</span><span data-lang="vi">Toàn bộ luật của Tháp Vô Tận, từ điều kiện tham gia đến việc trao thưởng. Chạm vào một mục để mở.</span></p>
-    <div id="tw-regras-corpo"><div class="rk-vazio" id="tw-regras-carga">…</div></div>
+</section>
+<section class="ch-p" id="tw-como" role="tabpanel" aria-labelledby="aba-como" data-painel="como" hidden>
+<div class="ch-cab"><h2 data-lang="pt">Uma corrida, andar por andar</h2><h2 data-lang="en">One run, floor by floor</h2><h2 data-lang="es">Una carrera, piso por piso</h2><h2 data-lang="vi">Một lượt leo, từng tầng một</h2></div><ol class="tw-passos"><li><img class="tw-gi " src="img/icones_jogo/torre.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Entre na corrida</h3><h3 data-lang="en">Start a run</h3><h3 data-lang="es">Entra en la carrera</h3><h3 data-lang="vi">Bắt đầu lượt leo</h3><p data-lang="pt">A entrada custa <strong>500 Souls</strong> ou <strong>1 Ticket da Torre</strong>. São 3 corridas por dia.</p><p data-lang="en">Entry costs <strong>500 Souls</strong> or <strong>1 Tower Ticket</strong>. You get 3 runs per day.</p><p data-lang="es">La entrada cuesta <strong>500 Souls</strong> o <strong>1 Ticket de la Torre</strong>. Hay 3 carreras por día.</p><p data-lang="vi">Phí vào là <strong>500 Souls</strong> hoặc <strong>1 Vé Tháp</strong>. Mỗi ngày có 3 lượt leo.</p></div></li><li><img class="tw-gi " src="img/icones_jogo/espadas.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Vença para subir</h3><h3 data-lang="en">Win to climb</h3><h3 data-lang="es">Gana para subir</h3><h3 data-lang="vi">Thắng để leo lên</h3><p data-lang="pt">Cada vitória sobe um andar e paga o drop daquele duelista. O seu deck joga completo, sem punições.</p><p data-lang="en">Each win climbs a floor and pays that duelist’s drop. Your deck plays complete, with no penalties.</p><p data-lang="es">Cada victoria sube un piso y paga el drop de ese duelista. Tu mazo juega completo, sin castigos.</p><p data-lang="vi">Mỗi trận thắng lên một tầng và nhận bài rơi của đấu sĩ đó. Bộ bài của bạn chơi đầy đủ, không hình phạt.</p></div></li><li><img class="tw-gi " src="img/icones_jogo/chefe.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Enfrente os chefes</h3><h3 data-lang="en">Face the bosses</h3><h3 data-lang="es">Enfréntate a los jefes</h3><h3 data-lang="vi">Đối đầu các trùm</h3><p data-lang="pt">A cada 10 andares vem um chefe: dos Torneios, do top 10 do PvP ou da equipe do jogo.</p><p data-lang="en">Every 10 floors brings a boss: from the Tournaments, the PvP top 10 or the game team.</p><p data-lang="es">Cada 10 pisos viene un jefe: de los Torneos, del top 10 del PvP o del equipo del juego.</p><p data-lang="vi">Cứ 10 tầng có một trùm: từ các Giải đấu, top 10 PvP hoặc đội ngũ game.</p></div></li><li><img class="tw-gi " src="img/icones_jogo/trofeu_lendario.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Perdeu, recebeu</h3><h3 data-lang="en">Lose and collect</h3><h3 data-lang="es">Pierdes y cobras</h3><h3 data-lang="vi">Thua là nhận thưởng</h3><p data-lang="pt">A corrida acaba na primeira derrota. Do andar 30 em diante ela paga Souls e Stars.</p><p data-lang="en">The run ends at the first loss. From floor 30 on, it pays Souls and Stars.</p><p data-lang="es">La carrera termina en la primera derrota. Desde el piso 30 paga Souls y Stars.</p><p data-lang="vi">Lượt leo kết thúc ở trận thua đầu tiên. Từ tầng 30 trở lên sẽ trả Souls và Stars.</p></div></li></ol><div class="tw-subida"><figure><img src="img/torre/mapa.webp" alt="" width="900" height="1098" loading="lazy" decoding="async"></figure><div><div class="ch-cab"><h3 data-lang="pt">O que muda conforme você sobe</h3><h3 data-lang="en">What changes as you climb</h3><h3 data-lang="es">Qué cambia a medida que subes</h3><h3 data-lang="vi">Điều gì thay đổi khi bạn leo cao</h3></div><ol class="tw-andares"><li class="bo"><b>101+</b><div><h3 data-lang="pt">Só chefes</h3><h3 data-lang="en">Bosses only</h3><h3 data-lang="es">Solo jefes</h3><h3 data-lang="vi">Chỉ còn trùm</h3><p data-lang="pt">Até os andares comuns passam a trazer só chefes.</p><p data-lang="en">Even the regular floors bring only bosses.</p><p data-lang="es">Hasta los pisos comunes traen solo jefes.</p><p data-lang="vi">Cả các tầng thường cũng chỉ còn trùm.</p></div></li><li class="bo"><b>60</b><div><h3 data-lang="pt">Dois poderes no chefe</h3><h3 data-lang="en">Two boss powers</h3><h3 data-lang="es">Dos poderes en el jefe</h3><h3 data-lang="vi">Trùm có hai sức mạnh</h3><p data-lang="pt">Oponentes com +2.000 LP. Parar daqui em diante também dá 1 Ticket Gold.</p><p data-lang="en">Opponents with +2,000 LP. Stopping from here on also gives 1 Gold Ticket.</p><p data-lang="es">Rivales con +2.000 LP. Parar desde aquí también da 1 Ticket Gold.</p><p data-lang="vi">Đối thủ được +2.000 LP. Dừng từ đây trở lên còn được 1 Vé Vàng.</p></div></li><li class="es"><b>50</b><div><h3 data-lang="pt">Mais LP para eles</h3><h3 data-lang="en">More LP for them</h3><h3 data-lang="es">Más LP para ellos</h3><h3 data-lang="vi">Đối thủ thêm LP</h3><p data-lang="pt">Os oponentes começam com +1.000 LP. É também um andar especial.</p><p data-lang="en">Opponents start with +1,000 LP. It is also a special floor.</p><p data-lang="es">Los rivales empiezan con +1.000 LP. También es un piso especial.</p><p data-lang="vi">Đối thủ bắt đầu với +1.000 LP. Đây cũng là tầng đặc biệt.</p></div></li><li class="ou"><b>30</b><div><h3 data-lang="pt">Primeira bênção</h3><h3 data-lang="en">First blessing</h3><h3 data-lang="es">Primera bendición</h3><h3 data-lang="vi">Phước lành đầu tiên</h3><p data-lang="pt">Vença o chefe, escolha uma bênção e a corrida começa a pagar prêmio.</p><p data-lang="en">Beat the boss, pick a blessing and the run starts paying a reward.</p><p data-lang="es">Vence al jefe, elige una bendición y la carrera empieza a pagar premio.</p><p data-lang="vi">Hạ trùm, chọn một phước lành và lượt leo bắt đầu có thưởng.</p></div></li><li class="es"><b>25</b><div><h3 data-lang="pt">Andar especial</h3><h3 data-lang="en">Special floor</h3><h3 data-lang="es">Piso especial</h3><h3 data-lang="vi">Tầng đặc biệt</h3><p data-lang="pt">Relâmpago (4.000 LP para os dois) ou chefe duplo. Volta a cada 25 andares.</p><p data-lang="en">Lightning (4,000 LP for both) or double boss. It comes back every 25 floors.</p><p data-lang="es">Relámpago (4.000 LP para los dos) o jefe doble. Vuelve cada 25 pisos.</p><p data-lang="vi">Tia chớp (cả hai có 4.000 LP) hoặc trùm đôi. Lặp lại mỗi 25 tầng.</p></div></li><li class="bo"><b>10</b><div><h3 data-lang="pt">Primeiro chefe</h3><h3 data-lang="en">First boss</h3><h3 data-lang="es">Primer jefe</h3><h3 data-lang="vi">Trùm đầu tiên</h3><p data-lang="pt">Sempre com um poder. Depois dele, um chefe a cada 10 andares.</p><p data-lang="en">Always with a power. After it, a boss every 10 floors.</p><p data-lang="es">Siempre con un poder. Después, un jefe cada 10 pisos.</p><p data-lang="vi">Luôn có một sức mạnh. Sau đó cứ 10 tầng lại có một trùm.</p></div></li><li class=""><b>1</b><div><h3 data-lang="pt">A porta da Torre</h3><h3 data-lang="en">The Tower gate</h3><h3 data-lang="es">La puerta de la Torre</h3><h3 data-lang="vi">Cổng Tháp</h3><p data-lang="pt">Duelistas da campanha e chefes do jogo, sorteados.</p><p data-lang="en">Campaign duelists and game bosses, drawn at random.</p><p data-lang="es">Duelistas de la campaña y jefes del juego, sorteados.</p><p data-lang="vi">Đấu sĩ chiến dịch và trùm của game, bốc thăm ngẫu nhiên.</p></div></li></ol></div></div><div class="ch-cab"><h3 data-lang="pt">O que você precisa</h3><h3 data-lang="en">What you need</h3><h3 data-lang="es">Qué necesitas</h3><h3 data-lang="vi">Bạn cần gì</h3></div><div class="ch-g3"><div class="ch-c"><img class="tw-gi " src="img/icones_jogo/coroa.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Acesso</h3><h3 data-lang="en">Access</h3><h3 data-lang="es">Acceso</h3><h3 data-lang="vi">Quyền vào</h3><p data-lang="pt">Ser Founder ou ter concluído a Season 1 e a Season 2 da campanha.</p><p data-lang="en">Be a Founder or have finished Season 1 and Season 2 of the campaign.</p><p data-lang="es">Ser Founder o haber terminado la Season 1 y la Season 2 de la campaña.</p><p data-lang="vi">Là Founder hoặc đã hoàn thành Season 1 và Season 2 của chiến dịch.</p></div></div><div class="ch-c"><img class="tw-gi " src="img/icones_jogo/carta_especial.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Deck de 40 cartas</h3><h3 data-lang="en">A 40-card deck</h3><h3 data-lang="es">Mazo de 40 cartas</h3><h3 data-lang="vi">Bộ bài 40 lá</h3><p data-lang="pt">Vale a mesma banlist do Duelo Livre. O deck fica travado até a corrida acabar.</p><p data-lang="en">The Free Duel banlist applies. The deck stays locked until the run ends.</p><p data-lang="es">Vale la misma banlist del Duelo Libre. El mazo queda fijo hasta que termine la carrera.</p><p data-lang="vi">Áp dụng banlist của Đấu Tự Do. Bộ bài bị khóa đến khi lượt leo kết thúc.</p></div></div><div class="ch-c"><img class="tw-gi " src="img/icones_jogo/trofeu.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Para entrar no ranking</h3><h3 data-lang="en">To enter the ranking</h3><h3 data-lang="es">Para entrar en el ranking</h3><h3 data-lang="vi">Để vào bảng xếp hạng</h3><p data-lang="pt">Conta vinculada ao Save na Nuvem e internet na hora de começar a corrida.</p><p data-lang="en">An account linked to Cloud Save and internet when the run starts.</p><p data-lang="es">Cuenta vinculada al Guardado en la Nube e internet al empezar la carrera.</p><p data-lang="vi">Tài khoản liên kết Lưu trữ Đám mây và có mạng khi bắt đầu lượt leo.</p></div></div></div>
+</section>
+<section class="ch-p" id="tw-poderes" role="tabpanel" aria-labelledby="aba-poderes" data-painel="poderes" hidden>
+<div class="ch-cab"><h2 data-lang="pt">Poderes</h2><h2 data-lang="en">Powers</h2><h2 data-lang="es">Poderes</h2><h2 data-lang="vi">Sức mạnh</h2><p data-lang="pt">O chefe sempre entra com um poder. Do andar 6 em diante, um duelista comum também pode vir com um, e cada poder vencido paga +50 Souls na hora.</p><p data-lang="en">The boss always comes with a power. From floor 6 on, a regular duelist may bring one too, and each power you beat pays +50 Souls right away.</p><p data-lang="es">El jefe siempre llega con un poder. Desde el piso 6, un duelista común también puede traer uno, y cada poder vencido paga +50 Souls al momento.</p><p data-lang="vi">Trùm luôn có một sức mạnh. Từ tầng 6, đấu sĩ thường cũng có thể có, và mỗi sức mạnh bị đánh bại trả ngay +50 Souls.</p></div><div class="tw-lista q" id="tw-l-poderes"><div class="rk-vazio">…</div></div><div class="ch-cab"><h3 data-lang="pt">Afixos</h3><h3 data-lang="en">Affixes</h3><h3 data-lang="es">Afijos</h3><h3 data-lang="vi">Hiệu ứng tầng</h3><p data-lang="pt">Todo oponente traz pelo menos um afixo, feito para o grupo de monstros que o deck dele mais usa. O número mostra de que andar em diante ele aparece.</p><p data-lang="en">Every opponent brings at least one affix, made for the monster group its deck uses the most. The number shows the floor it starts to appear.</p><p data-lang="es">Todo rival trae al menos un afijo, hecho para el grupo de monstruos que más usa su mazo. El número muestra desde qué piso aparece.</p><p data-lang="vi">Mọi đối thủ đều có ít nhất một hiệu ứng, dành cho nhóm quái thú mà bộ bài của họ dùng nhiều nhất. Con số cho biết từ tầng nào nó xuất hiện.</p></div><div class="tw-lista" id="tw-l-afixos"><div class="rk-vazio">…</div></div><div class="ch-cab"><h3 data-lang="pt">Quantos vêm em cada faixa</h3><h3 data-lang="en">How many per floor range</h3><h3 data-lang="es">Cuántos vienen en cada franja</h3><h3 data-lang="vi">Mỗi khoảng tầng có bao nhiêu</h3></div><div class="tw-fxs"><div class="tw-fx cab"><span><span data-lang="pt">Andar</span><span data-lang="en">Floor</span><span data-lang="es">Piso</span><span data-lang="vi">Tầng</span></span><span><span data-lang="pt">Chefe</span><span data-lang="en">Boss</span><span data-lang="es">Jefe</span><span data-lang="vi">Trùm</span></span><span><span data-lang="pt">Duelista comum</span><span data-lang="en">Regular duelist</span><span data-lang="es">Duelista común</span><span data-lang="vi">Đấu sĩ thường</span></span></div><div class="tw-fx"><b class="tw-fx-a">1–59</b><div class="bo"><span><b>1</b> <span data-lang="pt">poder</span><span data-lang="en">power</span><span data-lang="es">poder</span><span data-lang="vi">sức mạnh</span></span><span><b>1</b> <span data-lang="pt">afixo</span><span data-lang="en">affix</span><span data-lang="es">afijo</span><span data-lang="vi">hiệu ứng</span></span></div><div><span><span data-lang="pt"><b>10% a 35%</b> de vir com poder</span><span data-lang="en"><b>10% to 35%</b> to bring a power</span><span data-lang="es"><b>10% a 35%</b> de traer un poder</span><span data-lang="vi"><b>10% đến 35%</b> có sức mạnh</span></span><span><b>1</b> <span data-lang="pt">afixo</span><span data-lang="en">affix</span><span data-lang="es">afijo</span><span data-lang="vi">hiệu ứng</span></span></div></div><div class="tw-fx"><b class="tw-fx-a">60–200</b><div class="bo"><span><b>2</b> <span data-lang="pt">poderes</span><span data-lang="en">powers</span><span data-lang="es">poderes</span><span data-lang="vi">sức mạnh</span></span><span><b>2</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div><div><span><span data-lang="pt"><b>40% a 50%</b> de vir com poder</span><span data-lang="en"><b>40% to 50%</b> to bring a power</span><span data-lang="es"><b>40% a 50%</b> de traer un poder</span><span data-lang="vi"><b>40% đến 50%</b> có sức mạnh</span></span><span><b>1</b> <span data-lang="pt">afixo</span><span data-lang="en">affix</span><span data-lang="es">afijo</span><span data-lang="vi">hiệu ứng</span></span></div></div><div class="tw-fx"><b class="tw-fx-a">201–400</b><div class="bo"><span><b>3</b> <span data-lang="pt">poderes</span><span data-lang="en">powers</span><span data-lang="es">poderes</span><span data-lang="vi">sức mạnh</span></span><span><b>3</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div><div><span><span data-lang="pt"><b>60% a 75%</b> de vir com poder</span><span data-lang="en"><b>60% to 75%</b> to bring a power</span><span data-lang="es"><b>60% a 75%</b> de traer un poder</span><span data-lang="vi"><b>60% đến 75%</b> có sức mạnh</span></span><span><b>2</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div></div><div class="tw-fx"><b class="tw-fx-a">401–500</b><div class="bo"><span><b>4</b> <span data-lang="pt">poderes</span><span data-lang="en">powers</span><span data-lang="es">poderes</span><span data-lang="vi">sức mạnh</span></span><span><b>3</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div><div><span><b>1</b> <span data-lang="pt">poder</span><span data-lang="en">power</span><span data-lang="es">poder</span><span data-lang="vi">sức mạnh</span></span><span><b>2</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div></div><div class="tw-fx"><b class="tw-fx-a">501–600</b><div class="bo"><span><b>4</b> <span data-lang="pt">poderes</span><span data-lang="en">powers</span><span data-lang="es">poderes</span><span data-lang="vi">sức mạnh</span></span><span><b>3</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div><div><span><b>2</b> <span data-lang="pt">poderes</span><span data-lang="en">powers</span><span data-lang="es">poderes</span><span data-lang="vi">sức mạnh</span></span><span><b>3</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div></div><div class="tw-fx"><b class="tw-fx-a">601+</b><div class="bo"><span><b>4</b> <span data-lang="pt">poderes</span><span data-lang="en">powers</span><span data-lang="es">poderes</span><span data-lang="vi">sức mạnh</span></span><span><b>4</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div><div><span><b>2</b> <span data-lang="pt">poderes</span><span data-lang="en">powers</span><span data-lang="es">poderes</span><span data-lang="vi">sức mạnh</span></span><span><b>3</b> <span data-lang="pt">afixos</span><span data-lang="en">affixes</span><span data-lang="es">afijos</span><span data-lang="vi">hiệu ứng</span></span></div></div></div><div class="ch-nota"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="64"/><path d="M490.84 238.6c-26.46-40.92-60.79-75.68-99.27-100.53C349 110.55 302 96 255.66 96c-42.52 0-84.33 12.15-124.27 36.11-40.73 24.43-77.63 60.12-109.68 106.07a31.92 31.92 0 00-.64 35.54c26.41 41.33 60.4 76.14 98.28 100.65C162 402 207.9 416 255.66 416c46.71 0 93.81-14.43 136.2-41.72 38.46-24.77 72.72-59.66 99.08-100.92a32.2 32.2 0 00-.1-34.76zM256 352a96 96 0 1196-96 96.11 96.11 0 01-96 96z"/></svg><div><p data-lang="pt">Nada é surpresa: poderes e afixos aparecem no mapa e em VER CHEFE antes do duelo.</p><p data-lang="en">No surprises: powers and affixes show on the map and in SEE BOSS before the duel.</p><p data-lang="es">Sin sorpresas: poderes y afijos aparecen en el mapa y en VER JEFE antes del duelo.</p><p data-lang="vi">Không có bất ngờ: sức mạnh và hiệu ứng hiện trên bản đồ và trong XEM TRÙM trước trận.</p></div></div>
+</section>
+<section class="ch-p" id="tw-bencaos" role="tabpanel" aria-labelledby="aba-bencaos" data-painel="bencaos" hidden>
+<div class="ch-cab"><h2 data-lang="pt">Uma escolha que muda a corrida</h2><h2 data-lang="en">A choice that changes the run</h2><h2 data-lang="es">Una elección que cambia la carrera</h2><h2 data-lang="vi">Lựa chọn thay đổi cả lượt leo</h2><p data-lang="pt">Vença o chefe do andar 30, 60 ou 90 e escolha 1 entre 3 bênçãos sorteadas. Elas valem até o fim da corrida e não se repetem.</p><p data-lang="en">Beat the boss on floor 30, 60 or 90 and pick 1 of 3 random blessings. They last until the run ends and never repeat.</p><p data-lang="es">Vence al jefe del piso 30, 60 o 90 y elige 1 de 3 bendiciones sorteadas. Duran hasta el final de la carrera y no se repiten.</p><p data-lang="vi">Hạ trùm ở tầng 30, 60 hoặc 90 và chọn 1 trong 3 phước lành ngẫu nhiên. Chúng có hiệu lực đến hết lượt leo và không lặp lại.</p></div><div class="tw-lista" id="tw-l-bencaos"><div class="rk-vazio">…</div></div>
+</section>
+<section class="ch-p" id="tw-premio" role="tabpanel" aria-labelledby="aba-premio" data-painel="premio" hidden>
+<div class="ch-cab"><h2 data-lang="pt">Quanto paga a sua corrida</h2><h2 data-lang="en">How much your run pays</h2><h2 data-lang="es">Cuánto paga tu carrera</h2><h2 data-lang="vi">Lượt leo của bạn trả bao nhiêu</h2><p data-lang="pt">Arraste até o último andar vencido e veja o prêmio final. Os drops de cada vitória são seus de qualquer jeito.</p><p data-lang="en">Drag to the last floor you beat and see the final reward. The drops from each win are yours either way.</p><p data-lang="es">Arrastra hasta el último piso vencido y mira el premio final. Los drops de cada victoria son tuyos de todos modos.</p><p data-lang="vi">Kéo đến tầng cuối bạn đã thắng để xem phần thưởng. Bài rơi từ mỗi trận thắng vẫn luôn là của bạn.</p></div><div class="tw-calc"><div class="tw-calc-a"><label for="tw-calc-r"><span data-lang="pt">Último andar vencido</span><span data-lang="en">Last floor beaten</span><span data-lang="es">Último piso vencido</span><span data-lang="vi">Tầng cuối đã thắng</span></label><div class="tw-calc-n"><button type="button" id="tw-calc-m" aria-label="-10">−</button><output id="tw-calc-o" for="tw-calc-r">60</output><button type="button" id="tw-calc-p" aria-label="+10">+</button></div><input type="range" id="tw-calc-r" min="1" max="150" value="60"><div class="tw-calc-f" id="tw-calc-f"></div></div><ul class="tw-calc-g"><li><img class="tw-gi " src="img/icones_jogo/souls.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><b id="tw-calc-s">500</b><span>Souls</span></li><li><img class="tw-gi " src="img/icones_jogo/stars.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><b id="tw-calc-t">1.550</b><span>Stars</span></li><li id="tw-calc-k"><img class="tw-gi " src="img/icones_jogo/ticket_gold.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><b>1</b><span>Ticket Gold</span></li></ul></div><div class="ch-cab"><h3 data-lang="pt">O que cada vitória paga</h3><h3 data-lang="en">What each win pays</h3><h3 data-lang="es">Qué paga cada victoria</h3><h3 data-lang="vi">Mỗi trận thắng trả gì</h3></div><div class="ch-g3 tw-vit"><div class="ch-c"><img class="tw-gi " src="img/icones_jogo/carta_especial.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">Drop do duelista</h3><h3 data-lang="en">Duelist drop</h3><h3 data-lang="es">Drop del duelista</h3><h3 data-lang="vi">Bài rơi của đấu sĩ</h3><p data-lang="pt">O mesmo drop do Free Duel, no tier que você já tem com ele. Duelistas de evento e do Torneio Sombrio soltam as cartas deles mesmo fora do evento.</p><p data-lang="en">The same Free Duel drop, at the tier you already have with them. Event and Shadow Tournament duelists drop their cards even outside the event.</p><p data-lang="es">El mismo drop del Duelo Libre, en el tier que ya tienes con él. Los duelistas de evento y del Torneo Sombrío sueltan sus cartas incluso fuera del evento.</p><p data-lang="vi">Giống bài rơi ở Đấu Tự Do, theo bậc bạn đã có với họ. Đấu sĩ sự kiện và Giải Bóng Tối vẫn rơi bài của họ ngoài sự kiện.</p></div></div><div class="ch-c"><img class="tw-gi " src="img/icones_jogo/souls.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">+50 Souls por poder</h3><h3 data-lang="en">+50 Souls per power</h3><h3 data-lang="es">+50 Souls por poder</h3><h3 data-lang="vi">+50 Souls mỗi sức mạnh</h3><p data-lang="pt">Cada poder que o oponente tinha paga na hora, já no resultado do duelo.</p><p data-lang="en">Each power the opponent had pays right away, on the duel result.</p><p data-lang="es">Cada poder que tenía el rival paga al momento, en el resultado del duelo.</p><p data-lang="vi">Mỗi sức mạnh của đối thủ được trả ngay ở kết quả trận đấu.</p></div></div><div class="ch-c"><img class="tw-gi " src="img/icones_jogo/stars.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><div><h3 data-lang="pt">200 Stars no MVP</h3><h3 data-lang="en">200 Stars from an MVP</h3><h3 data-lang="es">200 Stars del MVP</h3><h3 data-lang="vi">200 Stars từ MVP</h3><p data-lang="pt">Chefe com deck de jogador não solta carta: paga 200 Stars.</p><p data-lang="en">A boss with a player deck drops no card: it pays 200 Stars.</p><p data-lang="es">El jefe con mazo de jugador no suelta carta: paga 200 Stars.</p><p data-lang="vi">Trùm dùng bộ bài người chơi không rơi bài: trả 200 Stars.</p></div></div></div>
+</section>
+<section class="ch-p" id="tw-regras" role="tabpanel" aria-labelledby="aba-regras" data-painel="regras" hidden>
+<div class="tw-regras" id="tw-regras-sec"><div class="tw-regras-cab"><div class="ch-cab"><h2 data-lang="pt">Regulamento completo</h2><h2 data-lang="en">Full rules</h2><h2 data-lang="es">Reglamento completo</h2><h2 data-lang="vi">Luật chơi đầy đủ</h2><p data-lang="pt">O mesmo texto do Guia do jogo, do acesso ao pagamento dos prêmios.</p><p data-lang="en">The same text as the Game guide, from access to prize payout.</p><p data-lang="es">El mismo texto de la Guía del juego, del acceso al pago de los premios.</p><p data-lang="vi">Cùng nội dung với Hướng dẫn trò chơi, từ điều kiện vào đến trả thưởng.</p></div><div class="tw-regras-acoes"><button type="button" id="tw-regras-tudo"></button></div></div><div id="tw-regras-corpo"><div class="rk-vazio" id="tw-regras-carga">…</div></div>
     <p class="tw-nota tw-guia-link"><a href="guia.html#torre" data-lang="pt">Ver o Guia do jogo completo →</a><a href="guia.html#torre" data-lang="en">See the full Game guide →</a><a href="guia.html#torre" data-lang="es">Ver la Guía del juego completa →</a><a href="guia.html#torre" data-lang="vi">Xem toàn bộ Hướng dẫn trò chơi →</a></p>
-  </section>
-
-</div>
+  </div>
+</section><section class="ch-fim tw-fim"><div><h2 data-lang="pt">Até que andar você chega?</h2><h2 data-lang="en">How high can you climb?</h2><h2 data-lang="es">¿Hasta qué piso llegas?</h2><h2 data-lang="vi">Bạn leo được đến tầng nào?</h2><p data-lang="pt">A versão Founder libera a Torre desde o começo. Na loja tem Souls para as entradas e boosters para deixar o deck mais forte.</p><p data-lang="en">The Founder version unlocks the Tower from the start. The store has Souls for the entries and boosters to make your deck stronger.</p><p data-lang="es">La versión Founder libera la Torre desde el principio. En la tienda hay Souls para las entradas y boosters para reforzar tu mazo.</p><p data-lang="vi">Phiên bản Founder mở Tháp ngay từ đầu. Cửa hàng có Souls cho lượt vào và booster để bộ bài mạnh hơn.</p></div><div class="ch-fim-b"><a class="bt bt-v" href="index.html#comprar"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M218.1 167.17c0 13 0 25.6 4.1 37.4-43.1 50.6-156.9 184.3-167.5 194.5a20.17 20.17 0 00-6.7 15c0 8.5 5.2 16.7 9.6 21.3 6.6 6.9 34.8 33 40 28 15.4-15 18.5-19 24.8-25.2 9.5-9.3-1-28.3 2.3-36s6.8-9.2 12.5-10.4 15.8 2.9 23.7 3c8.3.1 12.8-3.4 19-9.2 5-4.6 8.6-8.9 8.7-15.6.2-9-12.8-20.9-3.1-30.4s23.7 6.2 34 5 22.8-15.5 24.1-21.6-11.7-21.8-9.7-30.7c.7-3 6.8-10 11.4-11s25 6.9 29.6 5.9c5.6-1.2 12.1-7.1 17.4-10.4 15.5 6.7 29.6 9.4 47.7 9.4 68.5 0 124-53.4 124-119.2S408.5 48 340 48s-121.9 53.37-121.9 119.17zM400 144a32 32 0 11-32-32 32 32 0 0132 32z"/></svg><span data-lang="pt">Comprar o Founder</span><span data-lang="en">Buy Founder</span><span data-lang="es">Comprar el Founder</span><span data-lang="vi">Mua Founder</span></a><a class="bt bt-n" href="loja.html?v=p04"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M480 448h-12a4 4 0 01-4-4V273.51a4 4 0 00-5.24-3.86 104.92 104.92 0 01-28.32 4.78c-1.18 0-2.3.05-3.4.05a108.22 108.22 0 01-52.85-13.64 8.23 8.23 0 00-8 0 108.18 108.18 0 01-52.84 13.64 106.11 106.11 0 01-52.46-13.79 8.21 8.21 0 00-8.09 0 108.14 108.14 0 01-53.16 13.8 106.19 106.19 0 01-52.77-14 8.25 8.25 0 00-8.16 0 106.19 106.19 0 01-52.77 14c-1.09 0-2.19 0-3.37-.05h-.06a104.91 104.91 0 01-29.28-5.09 4 4 0 00-5.23 3.8V444a4 4 0 01-4 4H32.5c-8.64 0-16.1 6.64-16.48 15.28A16 16 0 0032 480h447.5c8.64 0 16.1-6.64 16.48-15.28A16 16 0 00480 448zm-256-68a4 4 0 01-4 4h-88a4 4 0 01-4-4v-64a12 12 0 0112-12h72a12 12 0 0112 12zm156 68h-72a4 4 0 01-4-4V316a12 12 0 0112-12h56a12 12 0 0112 12v128a4 4 0 01-4 4zM492.57 170.28l-42.92-98.49C438.41 47.62 412.74 32 384.25 32H127.7c-28.49 0-54.16 15.62-65.4 39.79l-42.92 98.49c-9 19.41 2.89 39.34 2.9 39.35l.28.45c.49.78 1.36 2 1.89 2.78.05.06.09.13.14.2l5 6.05a7.45 7.45 0 00.6.65l5 4.83.42.36a69.65 69.65 0 009.39 6.78v.05a74 74 0 0036 10.67h2.47a76.08 76.08 0 0051.89-20.31l.33-.31a7.94 7.94 0 0110.89 0l.33.31a77.3 77.3 0 00104.46 0 8 8 0 0110.87 0 77.31 77.31 0 00104.21.23 7.88 7.88 0 0110.71 0 76.81 76.81 0 0052.31 20.08h2.49a71.35 71.35 0 0035-10.7c.95-.57 1.86-1.17 2.78-1.77A71.33 71.33 0 00488 212.17l1.74-2.63q.26-.4.48-.84c1.66-3.38 10.56-20.76 2.35-38.42z"/></svg><span data-lang="pt">Abrir a loja</span><span data-lang="en">Open the store</span><span data-lang="es">Abrir la tienda</span><span data-lang="vi">Mở cửa hàng</span></a></div></section></div></div>
 </main>
 <footer>
   <div class="footer-top">
@@ -1544,6 +1456,8 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     tMoldura:    { pt: 'Moldura', en: 'Frame', es: 'Marco', vi: 'Khung' },
     tAvatar:     { pt: 'Avatar', en: 'Avatar', es: 'Avatar', vi: 'Ảnh đại diện' },
     tTitulo:     { pt: 'Título', en: 'Title', es: 'Título', vi: 'Danh hiệu' },
+    tArte:       { pt: 'Arte alternativa', en: 'Alternative art', es: 'Arte alternativo', vi: 'Nghệ thuật thay thế' },
+    tVerso:      { pt: 'Verso de carta', en: 'Card sleeve', es: 'Reverso de carta', vi: 'Mặt sau thẻ' },
     tSouls:      { pt: 'Souls', en: 'Souls', es: 'Souls', vi: 'Souls' },
     tStars:      { pt: 'Stars', en: 'Stars', es: 'Stars', vi: 'Stars' },
     tOutro:      { pt: 'Prêmio', en: 'Prize', es: 'Premio', vi: 'Phần thưởng' },
@@ -1655,6 +1569,10 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     return '<span class="rk-av" aria-hidden="true" data-ini="' + esc((String(l.nome || '?').trim().charAt(0) || '?').toUpperCase())
       + '" data-cor="' + corDe(l.nome) + '"><img src="' + src + '" alt="" loading="lazy" width="128" height="128" onerror="twSemAvatar(this)"></span>';
   }
+  window.twSemArte = function (img) {
+    if (/\.png$/.test(img.src)) { img.src = img.src.replace(/\.png$/, '.webp'); return; }
+    img.outerHTML = ICONES.outro;
+  };
   window.twSemAvatar = function (img) {
     if (img.src.indexOf(COSMETICOS) === 0 && /\.png$/.test(img.src)) { img.src = img.src.replace(/\.png$/, '.webp'); return; }
     var box = img.parentNode;
@@ -1692,7 +1610,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     var ev = e.evento || e.proximo;
     bt.hidden = !e.evento;
     modos.classList.toggle('com-evento', !!e.evento);
-    if (!e.evento && st.modo === 'evento') trocarModo('semanal');
+    if (!e.evento && st.modo === 'evento') trocarModo('semanal', true);
     if (!ev) { box.hidden = true; box.innerHTML = ''; return; }
     var agora = Date.now() / 1000;
     var noAr = !!e.evento;
@@ -1740,20 +1658,22 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
       return '<div class="d' + (i + 1) + '"><b>' + ordinal(i + 1) + ' · ' + p + '%</b><span>' + num(Math.floor(pote * p / 100)) + '</span><i>Souls</i></div>';
     }).join('');
     box.innerHTML = '<div class="tw-rot">' + esc(tr(st.modo === 'evento' ? 'poteEv' : 'pote')) + '</div>'
-      + '<div class="tw-pote-total">' + (d ? num(pote) : '—') + '<small>SOULS</small></div>'
+      + '<div class="tw-pote-total">' + ICONES.souls + (d ? num(pote) : '—') + '<small>Souls</small></div>'
       + '<div class="tw-divisao">' + partes + '</div>'
       + '<p class="tw-nota" style="margin-top:10px">' + esc(tr('poteRegra', { max: num(st.modo === 'evento' ? 30000 : 100000), a: div[0], b: div[1], c: div[2] })) + '</p>';
   }
 
   /* ── premios ── */
   var ICONES = {
-    souls: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10Z"/></svg>',
-    stars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
-    outro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8Zm0 0c2-4 6-4 6-1.5S15 8 12 8Z"/></svg>'
+    souls: '<img class="tw-gi" src="img/icones_jogo/souls.webp" alt="" width="96" height="96">',
+    stars: '<img class="tw-gi" src="img/icones_jogo/stars.webp" alt="" width="96" height="96">',
+    outro: '<svg class="outro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8Zm0 0c2-4 6-4 6-1.5S15 8 12 8Z"/></svg>'
   };
   function rotuloTipo(tipo) {
     var t = String(tipo || '').toLowerCase();
     if (t === 'carta') return tr('tCarta');
+    if (t === 'arte') return tr('tArte');
+    if (t.indexOf('verso') >= 0) return tr('tVerso');
     if (t.indexOf('moldura') >= 0 || t.indexOf('frame') >= 0) return tr('tMoldura');
     if (t.indexOf('avatar') >= 0) return tr('tAvatar');
     if (t.indexOf('titulo') >= 0 || t.indexOf('title') >= 0) return tr('tTitulo');
@@ -1772,19 +1692,22 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
       var de = p.de || 1, ate = p.ate || de;
       var faixa = de === ate ? ordinal(de) : tr('faixaN', { a: ordinal(de), b: ordinal(ate) });
       var tipo = String(p.tipo || '').toLowerCase();
-      var arte, nome;
+      var arte, nome, rot = '';
       if (p.carta) {
         var sl = slugCarta(p.carta);
         arte = '<img src="img/cartas_grande/' + sl + '.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'img/cartas/' + sl + '.webp\'">';
         nome = '<a href="catalogo.html#' + sl + '">' + esc(p.carta) + '</a>';
       } else {
+        var remoto = /^(moldura|avatar|verso):(remoto_[a-z0-9_]{2,40})$/.exec(String(p.item || ''));
         arte = tipo.indexOf('soul') >= 0 ? ICONES.souls : tipo.indexOf('star') >= 0 ? ICONES.stars : ICONES.outro;
+        if (remoto) arte = '<img class="cosm" src="' + COSMETICOS + remoto[2] + '.png" alt="" loading="lazy" onerror="twSemArte(this)">';
         var n = txt(p.nome) || p.item || '';
         nome = esc((p.quantidade ? num(p.quantidade) + ' ' : '') + n);
+        if (p.quantidade && /soul|star/.test(tipo)) { nome = esc(num(p.quantidade) + ' ' + rotuloTipo(tipo)); rot = n; }
       }
       return '<div class="tw-premio' + (de === 1 ? ' topo' : '') + '"><div class="tw-premio-arte">' + arte + '</div>'
         + '<div class="tw-premio-txt"><div class="tw-faixa">' + esc(faixa) + '</div>'
-        + '<div class="tw-premio-tipo">' + esc(rotuloTipo(tipo)) + '</div>'
+        + '<div class="tw-premio-tipo">' + esc(rot || rotuloTipo(tipo)) + '</div>'
         + '<div class="tw-premio-nome">' + nome + '</div></div></div>';
     }).join('');
   }
@@ -1824,7 +1747,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     var cont = document.getElementById('tw-quantos');
     var exp = document.getElementById('tw-expandir-box'), bt = document.getElementById('tw-expandir');
     exp.hidden = true;
-    var cab = '<div class="rk-cab"><span>' + tr('posicao') + '</span><span>' + tr('jogadorCol') + '</span><span class="rk-num">' + tr('andarCol')
+    var cab = '<div class="rk-cab"><span>' + tr('posicao') + '</span><span>' + tr('jogadorCol') + '</span><span class="tw-altura"></span><span class="rk-num">' + tr('andarCol')
       + '</span><span class="rk-num tw-col-quando">' + tr('quandoCol') + '</span></div>';
     if (!d) {
       desenharPodio(null); cont.textContent = '';
@@ -1843,12 +1766,13 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     if (corta && !st.todos) lista = lista.slice(0, TOP_INICIAL);
     exp.hidden = !corta;
     if (corta) { bt.textContent = st.todos ? tr('verDez') : tr('verTodos', { n: num(todas.length) }); bt.setAttribute('aria-expanded', st.todos ? 'true' : 'false'); }
-    var agora = Date.now();
+    var agora = Date.now(), maior = Math.max(1, todas[0].andar);
     box.innerHTML = cab + lista.map(function (l) {
       var m = l.pos <= 3 ? ' m' + l.pos : '';
       return '<div class="rk-lin"><span class="rk-pos' + m + '">' + l.pos + '</span>'
         + '<span class="rk-jog">' + avatarHtml(l) + '<span class="rk-jog-txt"><span class="rk-jog-nome" title="' + esc(l.nome) + '">' + esc(l.nome)
         + (l.equipe ? '<span class="tw-equipe" title="' + esc(tr('equipeDica')) + '">' + esc(tr('equipe')) + '</span>' : '') + '</span></span></span>'
+        + '<span class="tw-altura" aria-hidden="true"><i style="width:' + Math.max(3, Math.round(l.andar / maior * 100)) + '%"></i></span>'
         + '<span class="rk-num rk-valor">' + num(l.andar) + '</span>'
         + '<span class="tw-quando tw-col-quando">' + (l.quando ? esc(tr('ha', { t: tempoRel(agora - l.quando * 1000) })) : '') + '</span></div>';
     }).join('');
@@ -1906,16 +1830,17 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     st.timer = setInterval(atualizar, INTERVALO);
   }
 
-  function trocarModo(modo) {
+  function trocarModo(modo, quieto) {
     st.modo = modo;
     st.todos = false;
     document.querySelectorAll('#tw-modos .rk-modo').forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-modo') === modo ? 'true' : 'false');
     });
-    try { history.replaceState(null, '', '#' + modo); } catch (e) {}
+    if (!quieto) { try { history.replaceState(null, '', '#' + modo); } catch (e) {} }
     desenharTudo();
     if (!st.dados[modo] || Date.now() - st.quando[modo] > 30000) carregarModo(modo).then(desenharTudo);
   }
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h === 'semanal' || h === 'mensal' || (h === 'evento' && evAtual())) trocarModo(h, true); });
   document.querySelectorAll('#tw-modos .rk-modo').forEach(function (b) {
     b.addEventListener('click', function () { trocarModo(b.getAttribute('data-modo')); });
   });
@@ -1930,7 +1855,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   /* relogio por segundo (so' texto, sem rede) */
   setInterval(function () { if (!document.hidden) { desenharRelogio(); desenharEstado(); if (st.eventos && (st.eventos.evento || st.eventos.proximo)) desenharEvento(); } }, 1000);
   /* troca de idioma: o setLang da pagina nao avisa, entao olho o atributo */
-  new MutationObserver(function () { desenharTudo(); desenharRegras(); })
+  new MutationObserver(function () { desenharTudo(); desenharRegras(); desenharListas(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang-ativo'] });
 
 
@@ -2097,6 +2022,31 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     box.querySelectorAll('details.tw-regra').forEach(function (d) { d.addEventListener('toggle', desenharBotaoRegras); });
     desenharBotaoRegras();
   }
+  /* Poderes, afixos e bencaos: cartoes montados com o mesmo texto do Guia. A
+     ordem das secoes e das linhas e' igual nos 4 idiomas; o icone vai por ordem. */
+  var LISTAS = [
+    { box: 'tw-l-poderes', secao: 5, ic: ['ankh', 'espadas', 'stamina', 'carta_especial'] },
+    { box: 'tw-l-afixos', secao: 6, ic: ['espadas', 'caveira', 'escudo_salvo', 'espadas', 'carta_especial', 'pergaminho', 'escudo_aberto', 'gema_ouro', 'olho', 'balanca', 'ankh', 'stamina', 'gema_rubi', 'cadeado'] },
+    { box: 'tw-l-bencaos', secao: 9, ic: ['coroa_lendaria', 'souls', 'ankh', 'gema_rubi', 'espadas', 'escudo_salvo', 'cadeado', 'bandeira_riscada', 'stars'] }
+  ];
+  function maiuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function desenharListas() {
+    var l = idioma(), secoes = [];
+    if (!guiaTorre) {
+      if (guiaFalhou) LISTAS.forEach(function (x) { document.getElementById(x.box).innerHTML = '<div class="rk-vazio">' + esc(tr('regrasFalha')) + '</div>'; });
+      return;
+    }
+    String(guiaTorre.corpo[l] || guiaTorre.corpo.en || guiaTorre.corpo.pt || '').split('\n').forEach(function (lin) {
+      if (/^#\s+/.test(lin)) secoes.push([]); else if (secoes.length && lin.trim()) secoes[secoes.length - 1].push(lin);
+    });
+    LISTAS.forEach(function (x) {
+      var itens = (secoes[x.secao] || []).map(function (lin) { return /^([^:.!?]{2,40}):\s(.+)$/.exec(lin); }).filter(Boolean).slice(0, x.ic.length);
+      document.getElementById(x.box).innerHTML = itens.map(function (m, i) {
+        var n = /^(.*?)\s*\((?:\D*\s)?(\d+)\+\)$/.exec(m[1]);
+        return '<div class="tw-it"><img class="tw-gi" src="img/icones_jogo/' + x.ic[i] + '.webp" alt="" width="96" height="96" loading="lazy"><div><h3>' + esc(n ? n[1] : m[1]) + (n ? '<span>' + n[2] + '+</span>' : '') + '</h3><p>' + esc(maiuscula(m[2])) + '</p></div></div>';
+      }).join('');
+    });
+  }
   function desenharBotaoRegras() {
     var bt = document.getElementById('tw-regras-tudo');
     var ds = document.querySelectorAll('#tw-regras-corpo details.tw-regra');
@@ -2119,9 +2069,9 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         (Array.isArray(o) ? o : Object.keys(o).map(function (k) { return o[k]; })).forEach(achar);
       })(g);
       if (!guiaTorre) guiaFalhou = true;
-      desenharRegras();
+      desenharRegras(); desenharListas();
     })
-    .catch(function () { guiaFalhou = true; desenharRegras(); });
+    .catch(function () { guiaFalhou = true; desenharRegras(); desenharListas(); });
 
   /* aba pedida no endereco (torre.html#mensal) */
   var pedido = location.hash.slice(1);
@@ -2133,7 +2083,64 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   carregarEventos().then(function () {
     if (pedido === 'evento' && evAtual()) st.modo = 'evento';
     return carregarModo(st.modo);
-  }).then(function () { trocarModo(st.modo); agendar(); });
+  }).then(function () { trocarModo(st.modo, true); agendar(); });
+})();
+</script>
+<script>
+/* Torre Infinita (2026-12-24): assuntos da pagina, link direto (torre.html#bencaos,
+   #mensal) e a conta do premio da corrida (mesma regra de torre_infinita_regras.gd). */
+(function () {
+  var abas = [].slice.call(document.querySelectorAll('.ch-nav button')), nav = document.querySelector('.ch-nav');
+  var RANK = { semanal: 1, mensal: 1, evento: 1 };
+  function mostrar(id, focar) {
+    abas.forEach(function (b) {
+      var sim = b.dataset.aba === id;
+      b.setAttribute('aria-selected', sim ? 'true' : 'false'); b.tabIndex = sim ? 0 : -1;
+      if (sim) { if (focar) b.focus({ preventScroll: true }); nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2; }
+    });
+    document.querySelectorAll('.ch-p').forEach(function (p) { p.hidden = p.dataset.painel !== id; });
+  }
+  function aoTopo() {
+    var c = document.querySelector('.ch'), y = c.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 900 ? 90 : 62);
+    if (window.scrollY > y) window.scrollTo(0, y);
+  }
+  function doEndereco() {
+    var h = location.hash.slice(1); if (RANK[h]) h = 'ranking'; if (h === 'tw-regras') h = 'regras';
+    if (!abas.some(function (b) { return b.dataset.aba === h; })) return false;
+    mostrar(h); return true;
+  }
+  abas.forEach(function (b, i) {
+    b.addEventListener('click', function () { mostrar(b.dataset.aba); aoTopo(); try { history.replaceState(null, '', '#' + b.dataset.aba); } catch (e) {} });
+    b.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); mostrar(abas[(i + d + abas.length) % abas.length].dataset.aba, true);
+    });
+  });
+  window.addEventListener('hashchange', function () { if (doEndereco()) aoTopo(); });
+  if (!doEndereco()) mostrar('ranking');
+
+  var r = document.getElementById('tw-calc-r'), FAIXAS = [[30, 1], [40, 1.5], [50, 2], [60, 2.5], [70, 3]];
+  var TX = {
+    antes: { pt: 'Até o andar 29 ficam só os drops', en: 'Up to floor 29 you keep only the drops', es: 'Hasta el piso 29 quedan solo los drops', vi: 'Đến tầng 29 bạn chỉ giữ bài rơi' },
+    faixa: { pt: 'Faixa do {a}: prêmio ×{m}', en: 'Floor {a} band: reward ×{m}', es: 'Franja del {a}: premio ×{m}', vi: 'Khoảng tầng {a}: thưởng ×{m}' }
+  };
+  function conta() {
+    var l = document.documentElement.getAttribute('data-lang-ativo') || 'pt', loc = { pt: 'pt-BR', en: 'en-US', es: 'es-ES', vi: 'vi-VN' }[l] || 'pt-BR';
+    var n = +r.value, f = null; FAIXAS.forEach(function (x) { if (n >= x[0]) f = x; });
+    var q = n - 29, so = f ? Math.min(500, Math.round(10 * q * f[1])) : 0, st = f ? Math.round(20 * q * f[1]) : 0;
+    document.getElementById('tw-calc-o').textContent = n;
+    document.getElementById('tw-calc-s').textContent = so.toLocaleString(loc);
+    document.getElementById('tw-calc-t').textContent = l === 'es' ? String(st).replace(/\B(?=(\d{3})+$)/g, '.') : st.toLocaleString(loc);
+    document.getElementById('tw-calc-k').classList.toggle('sem', n < 60); document.querySelector('#tw-calc-k b').textContent = n < 60 ? 0 : 1;
+    document.getElementById('tw-calc-f').textContent = f ? (TX.faixa[l] || TX.faixa.en).replace('{a}', f[0] + (f[0] === 70 ? '+' : '')).replace('{m}', String(f[1]).replace('.', l === 'en' ? '.' : ',')) : (TX.antes[l] || TX.antes.en);
+    r.style.setProperty('--p', (n - 1) / 149 * 100 + '%');
+  }
+  function passo(d) { r.value = +r.value + d; conta(); }
+  r.addEventListener('input', conta);
+  document.getElementById('tw-calc-m').addEventListener('click', function () { passo(-10); });
+  document.getElementById('tw-calc-p').addEventListener('click', function () { passo(10); });
+  new MutationObserver(conta).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang-ativo'] });
+  conta();
 })();
 </script>
 <script src="js/site-fx.js?v=20261105a" defer></script>
