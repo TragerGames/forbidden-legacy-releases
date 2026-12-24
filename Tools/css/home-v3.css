@@ -171,3 +171,45 @@ body.fl2 .hv-k .input-group input, body.fl2 .hv-k .input-group select { min-heig
 /* 360 px em EN/ES/VI: item do formulario nao alarga a janela da compra */
 .hv-k .buy-box > * { min-width: 0; }
 @media (max-width: 860px) { .hv-k .buy-box { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Torre em destaque no quadro do Founder (2026-12-24) ── */
+.fd-t { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fd-t li { aspect-ratio: 16 / 11.5; }
+.fd-t .fd-torre { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+.fd-t .fd-torre img { object-position: 50% 50%; }
+.fd-t .fd-torre > span { inset: 0; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, rgba(8, 6, 9, .9), rgba(8, 6, 9, .62) 26%, transparent 42%); }
+.fd-t .fd-torre b { font-size: 29px; line-height: 1.12; letter-spacing: -.025em; max-width: 31%; }
+.fd-t .fd-torre small { font-size: 16.5px; line-height: 1.4; max-width: 31%; margin-top: 7px; }
+.fd-t li:not(.fd-torre) > span { padding: 40px 15px 12px; }
+.fd-t li:not(.fd-torre) b { font-size: 18px; }
+
+/* ── destaques: boosters, leilao e cacadas ── */
+.hv-viv h2 { font: 700 clamp(26px, 2.6vw, 38px)/1.12 var(--fl-tit); letter-spacing: -.03em; color: var(--fl-txt); margin: 0 0 24px; }
+.hv-viv .fl-wrap { max-width: 1304px; }
+.hv-tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.hv-tr a { position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 10 / 7; background: #0b090c; text-decoration: none; }
+.hv-tr img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.hv-tr a:hover img { transform: scale(1.05); }
+.hv-tr a:focus-visible { outline: 3px solid var(--fl-ouro2); outline-offset: 3px; }
+.hv-tr a > span { position: absolute; inset: auto 0 0; padding: 72px 24px 20px; background: linear-gradient(0deg, rgba(8, 6, 9, .97) 12%, rgba(8, 6, 9, .74) 55%, transparent); }
+.hv-tr b { display: block; font: 700 23px/1.2 var(--fl-tit); letter-spacing: -.02em; color: #fff; }
+.hv-tr small { display: block; margin-top: 5px; font: 500 16px/1.42 var(--fl-corpo); color: #ddd2bf; }
+#planos + .hv-sec { padding-top: 64px; }
+#acontece + .hv-sec { padding-top: 56px; }
+@media (max-width: 374px) { .offer-bar { gap: 6px; padding-left: 11px; } .offer-bar .offer-bar-btn, .offer-bar .offer-bar-loja { padding: 0 9px; font-size: 14.5px; } .offer-bar-price { font-size: 18px; } }
+@media (max-width: 860px) {
+  .fd-t { grid-template-columns: 1fr 1fr; }
+  .fd-t li, .fd-t .fd-torre { aspect-ratio: auto; height: 148px; }
+  .fd-t .fd-torre { height: auto; aspect-ratio: 780 / 959; }
+  .fd-t .fd-torre img { object-position: 50% 0; }
+  .fd-t .fd-torre > span { padding: 16px; justify-content: flex-end; background: linear-gradient(0deg, rgba(8, 6, 9, .98) 14%, rgba(8, 6, 9, .9) 22%, transparent 34%); }
+  .fd-t .fd-torre b { font-size: 24px; max-width: none; } .fd-t .fd-torre small { font-size: 15px; max-width: none; }
+  .fd-t li:nth-child(4) { grid-column: 1 / -1; height: 120px; } .fd-t li:nth-child(4) img { object-position: 50% 22%; }
+  .fd-t li:not(.fd-torre) > span { padding: 34px 12px 10px; } .fd-t li:not(.fd-torre) b { font-size: 16px; }
+  .hv-viv h2 { margin-bottom: 16px; }
+  .hv-tr { grid-template-columns: 1fr; gap: 12px; }
+  .hv-tr a { aspect-ratio: auto; height: 210px; border-radius: 17px; }
+  .hv-tr a > span { padding: 56px 16px 14px; }
+  .hv-tr b { font-size: 20px; } .hv-tr small { font-size: 15px; }
+  #planos + .hv-sec { padding-top: 40px; } #acontece + .hv-sec { padding-top: 32px; }
+}

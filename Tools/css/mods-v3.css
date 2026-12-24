@@ -1,0 +1,37 @@
+/* Mods FM (2026-12-24): cartoes com capa e botao de baixar a vista. */
+.ph-md { --ph: url(../img/hero/torre-infinita.webp); }
+.ph-md .ph-in { padding-top: 160px; padding-bottom: 46px; }
+body.fl2 .wrap { max-width: 1240px; padding: 26px 32px 90px; box-sizing: border-box; }
+.md-barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.md-filtros { display: flex; gap: 5px; padding: 5px; border-radius: 15px; background: #151117; }
+.md-filtros button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 11px; background: none; color: #d6cdbf; font: 600 16px/1.2 var(--fl-corpo); cursor: pointer; }
+.md-filtros button:hover { color: #fff; } .md-filtros button[aria-pressed="true"] { background: var(--fl-ouro); color: #1c1204; }
+.md-busca { display: flex; align-items: center; gap: 11px; flex: 0 1 340px; height: 54px; box-sizing: border-box; padding: 0 17px; border-radius: 15px; background: #151117; color: var(--fl-ouro); }
+.md-busca:focus-within { box-shadow: 0 0 0 2px var(--fl-ouro); }
+.md-busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: #fff; font: 500 16.5px/1 var(--fl-corpo); } .md-busca input::placeholder { color: #a89e8e; }
+body.fl2 .mod-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border: 0; background: none; }
+.md-c { display: flex; flex-direction: column; border-radius: 21px; overflow: hidden; background: #151117; }
+.md-capa { position: relative; overflow: hidden; height: 172px; box-sizing: border-box; padding: 20px 150px 20px 22px; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(120% 150% at 88% 40%, hsl(var(--h) 62% 40%), hsl(var(--h) 60% 17%) 62%, hsl(var(--h) 45% 11%)); }
+/* disco preto do PS1 */
+.md-capa i { position: absolute; right: -46px; top: 50%; width: 206px; height: 206px; margin-top: -103px; border-radius: 50%; background: radial-gradient(circle, transparent 0 13px, #b9b4c0 13.5px 17px, #2d2932 17.5px 34px, transparent 34.5px), conic-gradient(from 25deg, #17141b, #17141b 8%, hsl(var(--h) 70% 62%) 14%, #17141b 21%, #17141b 54%, #7d768a 62%, #17141b 70%, #17141b); box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 16px 34px rgba(0, 0, 0, .5); -webkit-mask: radial-gradient(circle, transparent 0 12.5px, #000 13px); mask: radial-gradient(circle, transparent 0 12.5px, #000 13px); transition: transform .8s; }
+.md-c:hover .md-capa i { transform: rotate(70deg); }
+.md-capa small { position: relative; font: 600 14.5px/1.3 var(--fl-corpo); color: rgba(255, 255, 255, .84); } .md-capa h2 { position: relative; margin: 4px 0 0; font: 700 25px/1.12 var(--fl-tit); letter-spacing: -.03em; color: #fff; text-transform: none; }
+.md-corpo { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 20px 22px 22px; } .md-corpo > p { margin: 0; flex: 1; font: 500 16px/1.55 var(--fl-corpo); color: #d6cdbf; }
+.md-bts { display: flex; gap: 10px; } .md-bts .bt { flex: 1 1 0; min-width: 0; min-height: 58px; padding: 0 12px; gap: 10px; font-size: 16px; } .md-bts .bt small { display: block; font: 600 14px/1.25 var(--fl-corpo); }
+.md-docs { display: grid; gap: 2px; margin-top: -8px; } .md-docs a { display: flex; align-items: center; gap: 10px; min-height: 40px; font: 600 15.5px/1.3 var(--fl-corpo); color: var(--fl-ouro2); text-decoration: none; } .md-docs a:hover { text-decoration: underline; text-underline-offset: 4px; } .md-docs .nv-i { width: 19px; height: 19px; }
+.md-nada { grid-column: 1 / -1; padding: 46px 0; text-align: center; font: 500 17px/1.5 var(--fl-corpo); color: #cfc6b7; }
+.md-cred .note { max-width: 62em; margin: 28px 0 0; padding: 0; border: 0; background: none; font: 500 15.5px/1.6 var(--fl-corpo); color: #b9af9f; } .md-cred strong { color: #e8dfd0; } .md-cred a { color: var(--fl-ouro2); }
+body.fl2 .funnel { margin: 44px 0 0; max-width: none; padding: 36px 40px; border: 0; border-radius: 22px; background: linear-gradient(90deg, rgba(20, 12, 18, .95) 20%, rgba(20, 12, 18, .5)), url(../img/hero/cidade-kaibacorp.webp) 70% 34% / cover; } body.fl2 .funnel::before { display: none; }
+.funnel-text { flex: 1 1 420px; } .funnel-text h3 { font: 700 28px/1.15 var(--fl-tit) !important; letter-spacing: -.03em; color: #fff !important; } .funnel-text p { font: 500 16.5px/1.55 var(--fl-corpo) !important; color: #e2d9ca !important; }
+.md-fb { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 1080px) { body.fl2 .mod-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .ph-md .ph-in { padding-top: 168px; padding-bottom: 14px; } body.fl2 .wrap { padding: 16px 16px 60px; }
+  .md-barra { gap: 10px; margin-bottom: 16px; } .md-filtros { width: 100%; box-sizing: border-box; } .md-filtros button { flex: 1 1 auto; padding: 0 8px; font-size: 14.5px; } .md-busca { flex: 1 1 100%; height: 50px; }
+  body.fl2 .mod-list { grid-template-columns: minmax(0, 1fr); gap: 14px; } .md-capa { height: 142px; padding-left: 18px; } .md-capa h2 { font-size: 23px; } .md-corpo { padding: 16px 18px 18px; gap: 15px; }
+  body.fl2 .funnel { padding: 26px 20px 22px; text-align: left; gap: 18px; margin-top: 30px; align-items: stretch; } .funnel-text { flex: none; } .funnel-text h3 { font-size: 23px !important; } .funnel-text p { font-size: 16px !important; } .md-fb { display: grid; gap: 10px; }
+}
+body.fl2 .md-busca input { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+body.fl2 .md-cred .note { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+@media (max-width: 760px) { .md-capa { padding-right: 128px; } .md-capa h2 { font-size: 21px; } }
+@media (max-width: 400px) { .md-bts .bt:not(:only-child) .nv-i { display: none; } .md-bts .bt { padding: 0 8px; } }

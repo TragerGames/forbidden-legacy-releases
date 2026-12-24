@@ -1,0 +1,113 @@
+/* BASE NOVA DO SITE (2026-12-24, Trager): barra do menu, botoes e topo das
+   paginas, iguais em todas. Entra por ultimo, depois do estilo de cada pagina. */
+
+/* ── botao: placa de cantos cortados. Dourado baixa, vermelho compra o Founder, escuro leva a loja e ao resto ── */
+.bt { --k: 13px; --b1: #fff3cf; --b2: #a86f16; --fi: #6b430b; --c1: #ffe7ae; --c2: #ecbd4f; --c3: #cb952a; --tx: #1c1204;
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 0; cursor: pointer;
+  font: 700 17px/1.2 var(--fl-tit); letter-spacing: -.01em; color: var(--tx) !important; text-decoration: none; text-transform: none; white-space: nowrap;
+  clip-path: polygon(var(--k) 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%, 0 var(--k)); background: linear-gradient(180deg, var(--b1), var(--b2)); transition: transform .16s, filter .16s; }
+.bt[hidden] { display: none; }
+.bt::before, .bt::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(var(--k) 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%, 0 var(--k)); }
+.bt::before { inset: 2px; background: var(--fi); }
+.bt::after { inset: 3px; background: linear-gradient(180deg, var(--c1), var(--c2) 52%, var(--c3)); }
+.bt:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.bt:focus-visible { outline: none; --b1: #fff; --b2: #fff; --fi: #fff; }
+.bt-v { --b1: #ffdf9a; --b2: #b9822a; --fi: #3d050a; --c1: #df3c41; --c2: #b01722; --c3: #7f0d17; --tx: #fff; }
+.bt-n { --b1: #f0c768; --b2: #8a611d; --fi: #17110a; --c1: #2b2219; --c2: #1c1611; --c3: #14100c; --tx: #ffe9bd; }
+.nv-i { width: 22px; height: 22px; fill: currentColor; flex: none; }
+
+/* ── barra do menu ── */
+body.fl2 nav#nav, body.fl2 nav#nav.scrolled { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 20px; height: 76px; padding: 0 30px; box-sizing: border-box; z-index: 300;
+  background: linear-gradient(180deg, #17111a, #0d0a10) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0 !important; box-shadow: inset 0 -1px 0 rgba(233, 185, 73, .5), 0 10px 26px rgba(0, 0, 0, .5); }
+body.fl2 .nav-logo { gap: 13px; justify-self: start; }
+body.fl2 .nav-logo img { width: 48px; height: 48px; border-radius: 11px; }
+body.fl2 .nav-logo-fallback { font-size: 19px !important; line-height: 1.1; white-space: nowrap; text-shadow: none !important; }
+body.fl2 .nav-links { gap: 4px !important; flex-wrap: nowrap; }
+body.fl2 .nav-links > a, body.fl2 .nav-grupo-bt { height: 44px; padding: 0 14px !important; display: flex; align-items: center; gap: 9px; border-radius: 11px; font: 600 16px/1 var(--fl-corpo) !important; color: #e9e3d8 !important; white-space: nowrap; }
+body.fl2 .nav-grupo-bt:hover, body.fl2 .nav-grupo.aberto .nav-grupo-bt, body.fl2 .nav-grupo:hover .nav-grupo-bt { background: rgba(255, 255, 255, .08); color: #fff !important; }
+body.fl2 .nav-grupo.tem-ativo .nav-grupo-bt { color: var(--fl-ouro2) !important; box-shadow: inset 0 -2px 0 var(--fl-ouro); border-radius: 11px 11px 4px 4px; }
+body.fl2 .nav-caret { width: 7px; height: 7px; border-width: 0 2px 2px 0; border-color: currentColor; opacity: .7; margin-top: -4px; }
+body.fl2 .nav-links > a.nav-ouro { margin-left: 8px; color: var(--fl-ouro2) !important; box-shadow: inset 0 0 0 1px rgba(233, 185, 73, .5); font-weight: 700 !important; }
+body.fl2 .nav-links > a.nav-ouro:hover, body.fl2 .nav-links > a.nav-ouro.ativo { background: rgba(233, 185, 73, .16); }
+body.fl2 .nav-links > a .nv-i { width: 20px; height: 20px; }
+/* submenu */
+body.fl2 .nav-drop { min-width: 330px; padding: 10px !important; top: calc(100% + 16px); left: -6px; border-radius: 18px !important; background: #15111a !important; border: 1px solid rgba(233, 185, 73, .35) !important; gap: 2px; }
+body.fl2 .nav-drop::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px; }
+body.fl2 .nav-drop a { display: grid !important; grid-template-columns: 42px 1fr; column-gap: 14px; row-gap: 1px; align-items: center; padding: 9px 12px !important; border-radius: 12px !important; }
+body.fl2 .nav-drop a .nv-i { grid-row: 1 / 3; box-sizing: border-box; width: 42px; height: 42px; padding: 10px; border-radius: 11px; color: var(--fl-ouro); background: rgba(233, 185, 73, .12); }
+body.fl2 .nav-drop a b { font: 700 16px/1.25 var(--fl-corpo); color: #fff; align-self: end; }
+body.fl2 .nav-drop a small { font: 500 14px/1.3 var(--fl-corpo) !important; color: #bdb4a6 !important; opacity: 1; align-self: start; white-space: normal; }
+body.fl2 .nav-drop a.ativo .nv-i { background: var(--fl-ouro); color: #1c1204; }
+/* direita */
+body.fl2 .nv-dir { justify-self: end; gap: 10px !important; }
+body.fl2 .discord-nav-badge { height: 44px; box-sizing: border-box; padding: 0 14px !important; gap: 7px; font: 600 15px/1 var(--fl-corpo) !important; color: #cfd4ff !important; background: rgba(88, 101, 242, .16) !important; border: 0 !important; border-radius: 11px !important; white-space: nowrap; }
+body.fl2 .discord-nav-badge > svg:not(.nv-i), body.fl2 .discord-nav-badge > span[style], body.fl2 .discord-nav-badge > .dc-dot.offline, body.fl2 .discord-nav-badge > .dc-dot.offline ~ * { display: none !important; }
+body.fl2 .discord-nav-badge .nv-i { width: 21px; height: 21px; color: #8d98ff; }
+body.fl2 .lang-pick-btn { height: 44px; box-sizing: border-box; padding: 0 12px !important; border: 0 !important; border-radius: 11px !important; background: rgba(255, 255, 255, .07) !important; color: #e9e3d8 !important; }
+body.fl2 .lang-pick-btn:hover { background: rgba(255, 255, 255, .13) !important; }
+body.fl2 .lang-pick-btn .lang-nome { display: none; }
+body.fl2 .lang-pick-btn svg { width: 27px; height: 19px; border-radius: 4px; }
+body.fl2 .lang-opt { font-size: 15px; min-height: 44px; }
+body.fl2 #nav .nav-cta { display: inline-flex; align-items: center; gap: 9px; height: 46px; box-sizing: border-box; padding: 0 20px !important; font: 700 16px/1 var(--fl-tit) !important; border: 0 !important; border-radius: 0 !important; color: #fff !important; background: linear-gradient(180deg, #df3c41, #a81420) !important; clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px); }
+body.fl2 #nav .nav-cta .nv-i { width: 19px; height: 19px; }
+body.fl2 #nav .nav-cta:hover { filter: brightness(1.12); }
+body.fl2 .nv-loja { display: none; }
+body.fl2 #nav :focus-visible { outline: 2px solid var(--fl-ouro2); outline-offset: 2px; }
+@media (max-width: 1420px) { body.fl2 .discord-nav-badge { display: none !important; } }
+@media (max-width: 1180px) { body.fl2 .nav-links > a, body.fl2 .nav-grupo-bt { padding: 0 10px !important; font-size: 15px !important; } body.fl2 nav#nav { padding: 0 18px; gap: 12px; } }
+@media (max-width: 1000px) {
+  body.fl2 nav#nav, body.fl2 nav#nav.scrolled { grid-template-columns: minmax(0, 1fr) auto; height: 64px; padding: 0 10px 0 14px; gap: 8px; }
+  body.fl2 .nav-links, body.fl2 #nav .nav-cta { display: none !important; }
+  body.fl2 .nav-logo { gap: 10px; min-width: 0; }
+  body.fl2 .nav-logo img { width: 40px; height: 40px; }
+  body.fl2 .nav-logo-fallback { font-size: 16.5px !important; overflow: hidden; text-overflow: ellipsis; }
+  body.fl2 .nv-dir { gap: 6px !important; }
+  body.fl2 .nv-loja { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; color: var(--fl-ouro2); background: rgba(233, 185, 73, .16); }
+  body.fl2 .nv-loja span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.fl2 .lang-pick-btn { width: 44px; padding: 0 !important; justify-content: center; }
+  body.fl2 .fx-burger { width: 44px; height: 44px; margin: 0; border: 0 !important; border-radius: 11px; background: rgba(255, 255, 255, .07); box-shadow: none; }
+  body.fl2 .fx-burger span { background: #f4f1ea; }
+}
+@media (max-width: 370px) { body.fl2 .nav-logo-fallback { font-size: 14.5px !important; } }
+/* lista do celular */
+body.fl2 .fx-gaveta { z-index: 99990; }
+body.fl2 .fx-gaveta-painel { width: min(400px, 92vw); background: #120e16; border-left: 1px solid rgba(233, 185, 73, .35); }
+body.fl2 .fx-gaveta-painel::before { display: none; }
+body.fl2 .fx-gaveta-topo { gap: 12px; padding: 12px 12px 12px 18px; border-bottom: 0; }
+body.fl2 .fx-gaveta-topo img { border-radius: 9px; }
+body.fl2 .fx-gaveta-tit { font: 700 18px/1.2 var(--fl-tit); letter-spacing: -.01em; color: #fff; }
+body.fl2 .fx-gaveta-x { width: 44px; height: 44px; border: 0; border-radius: 11px; background: rgba(255, 255, 255, .08); color: #fff; font-size: 24px; }
+.nv-atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 18px 14px; }
+.nv-atalhos a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; font: 700 16.5px/1 var(--fl-tit); text-decoration: none; clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px); }
+.nv-a1 { color: #fff; background: linear-gradient(180deg, #df3c41, #a81420); }
+.nv-a2 { color: #1c1204; background: linear-gradient(180deg, #ffe7ae, #e2b045); }
+body.fl2 .fx-gaveta-lista { padding: 0 10px 24px; }
+body.fl2 .fx-gaveta-rotulo { padding: 12px 10px 6px; font: 700 15px/1.2 var(--fl-tit); letter-spacing: 0; text-transform: none; color: var(--fl-ouro2); }
+body.fl2 .fx-gaveta-grupo a { display: grid; grid-template-columns: 40px 1fr; column-gap: 13px; align-items: center; min-height: 54px; padding: 6px 10px; border: 0; border-radius: 13px; }
+body.fl2 .fx-gaveta-grupo a .nv-i { grid-row: 1 / 3; box-sizing: border-box; width: 40px; height: 40px; padding: 9px; border-radius: 11px; color: var(--fl-ouro); background: rgba(233, 185, 73, .12); }
+body.fl2 .fx-gaveta-grupo a b { align-self: end; font: 700 16.5px/1.25 var(--fl-corpo); letter-spacing: 0; color: #fff; }
+body.fl2 .fx-gaveta-grupo a small { align-self: start; font: 500 14px/1.3 var(--fl-corpo); color: #b9b0a2; opacity: 1; }
+body.fl2 .fx-gaveta-grupo a.ativo { background: rgba(233, 185, 73, .14); border: 0; }
+
+/* ── topo das paginas ── */
+.ph { position: relative; overflow: hidden; margin: 0; padding: 0; background: var(--fl-fundo); }
+.ph-bg { position: absolute; inset: 0; background: var(--ph) 70% 38% / cover no-repeat; }
+.ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 8, 11, .94) 0, rgba(9, 8, 11, .74) 38%, rgba(9, 8, 11, .12) 72%), linear-gradient(0deg, var(--fl-fundo) 0, rgba(9, 8, 11, 0) 42%); }
+.ph-in { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 176px 32px 64px; box-sizing: border-box; }
+.ph h1 { font: 700 clamp(40px, 5vw, 72px)/1.03 var(--fl-tit); letter-spacing: -.04em; color: #fff; margin: 0 0 16px; max-width: 13em; text-wrap: balance; text-transform: none; text-shadow: none; }
+.ph p { font: 500 19px/1.55 var(--fl-corpo); color: #e4dccd; max-width: 34em; margin: 0; }
+.ph-bts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+@media (max-width: 860px) {
+  .ph-bg { bottom: auto; height: 330px; background-position: 60% 30%; }
+  .ph::after { background: linear-gradient(0deg, var(--fl-fundo) calc(100% - 330px), rgba(9, 8, 11, .55) calc(100% - 180px), rgba(9, 8, 11, .15) 100%); }
+  .ph-in { padding: 198px 16px 34px; }
+  .ph h1 { margin-bottom: 12px; }
+  .ph p { font-size: 17px; line-height: 1.5; }
+  .ph-bts { display: grid; gap: 10px; margin-top: 22px; }
+}
+@media (min-width: 1001px) and (max-width: 1180px) { body.fl2 .nav-logo-fallback { display: none !important; } }
+/* loja: o titulo desce um pouco por causa da barra mais alta */
+body.fl2 section.hero > .w > .tx { padding-top: 40px !important; }
+/* fundo geral: a cidade da Season 3 no lugar do castelo (Trager, 2026-12-24) */
+body.fl2 .page-hero[data-arte="hero-reino-duelistas"] { background: linear-gradient(180deg, rgba(9, 8, 11, .45) 0%, rgba(9, 8, 11, .7) 60%, var(--fl-fundo) 100%), url(../img/hero/cidade-kaibacorp.webp) center 30% / cover no-repeat, var(--fl-fundo) !important; }
+@media (max-width: 860px) { body.fl2 .page-hero[data-arte="hero-reino-duelistas"] { background-image: linear-gradient(180deg, rgba(9, 8, 11, .45) 0%, rgba(9, 8, 11, .7) 60%, var(--fl-fundo) 100%), url(../img/hero/cidade-kaibacorp-mob.webp) !important; } }

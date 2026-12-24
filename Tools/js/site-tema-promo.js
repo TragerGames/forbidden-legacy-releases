@@ -121,9 +121,17 @@
     [g, a, d].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e); });
     function pos() {
       var b = menu ? menu.offsetHeight : 0;
-      g.style.top = (b - 14) + 'px'; a.style.top = d.style.top = (b - 22) + 'px';
+      g.style.top = (b - 9) + 'px'; a.style.top = d.style.top = (b - 16) + 'px';
     }
     pos(); window.addEventListener('resize', pos);
+    /* Ao rolar, a guirlanda e os galhos (que ficam na pagina, logo abaixo da barra) somem aos poucos:
+       antes subiam para baixo da barra e ficavam so' as pontas aparecendo (Trager, 2026-12-24).
+       Voltam ao subir para o topo. */
+    function rolar() {
+      var o = Math.max(0, 1 - (window.scrollY || 0) / 70);
+      [g, a, d].forEach(function (e) { e.style.opacity = o; e.style.visibility = o > 0 ? '' : 'hidden'; });
+    }
+    rolar(); window.addEventListener('scroll', rolar, { passive: true });
     if (menu && window.ResizeObserver) new ResizeObserver(function () { if (window.scrollY < 10) pos(); }).observe(menu);
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
     /* neve: atras do texto quando a pagina tem a capa nova; senao, no primeiro ecra */

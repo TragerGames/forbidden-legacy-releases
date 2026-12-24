@@ -422,6 +422,8 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261224bb">
+<link rel="stylesheet" href="css/site-v3.css?v=20261224c">
+<link rel="stylesheet" href="css/mods-v3.css?v=20261224c">
 </head>
 <body class="fl2">
 <nav id="nav">
@@ -450,8 +452,8 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
     <a href="index.html#comprar" class="nav-cta">☥ Founder</a>
   </div>
 </nav>
-<script src="js/site-nav.js?v=20261224a"></script>
-<script src="js/site-oferta.js?v=20261224ccc"></script>
+<script src="js/site-nav.js?v=20261224c"></script>
+<script src="js/site-oferta.js?v=20261224c"></script>
 
 <!-- MOBILE NAV BAR -->
 <div class="mobile-nav-bar" id="mobile-nav-bar">
@@ -459,28 +461,21 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 </div>
 
 <main>
-  <section class="hero">
-  <div class="stars"></div>
-    <p class="eyebrow" data-lang="pt">Comunidade</p>
-    <p class="eyebrow" data-lang="en">Community</p><p class="eyebrow" data-lang="es">Comunidad</p><p class="eyebrow" data-lang="vi">Cộng đồng</p>
-    <h1 data-lang="pt">Mods de Forbidden Memories</h1>
-    <h1 data-lang="en">Forbidden Memories Mods</h1><h1 data-lang="es">Mods de Forbidden Memories</h1><h1 data-lang="vi">Mods của Forbidden Memories</h1>
-    <p class="lead" data-lang="pt">Uma coletânea de mods e traduções do clássico Yu-Gi-Oh! Forbidden Memories (PS1), reunida pela Trager Games. Reviva o original do seu jeito — e conheça o Forbidden Legacy, a evolução moderna feita por fã.</p>
-    <p class="lead" data-lang="en">A curated collection of mods and translations for the classic Yu-Gi-Oh! Forbidden Memories (PS1), gathered by Trager Games. Relive the original your way — and discover Forbidden Legacy, the modern fan-made evolution.</p><p class="lead" data-lang="es">Una colección de mods y traducciones del clásico Yu-Gi-Oh! Forbidden Memories (PS1), reunida por Trager Games. Revive el original a tu manera — y conoce Forbidden Legacy, la evolución moderna hecha por fans.</p><p class="lead" data-lang="vi">Tuyển tập mod và bản dịch của tựa game kinh điển Yu-Gi-Oh! Forbidden Memories (PS1), do Trager Games tập hợp. Sống lại bản gốc theo cách của bạn — và khám phá Forbidden Legacy, bản tiến hóa hiện đại do người hâm mộ làm.</p>
-    <div class="note" data-lang="pt"><strong>Créditos & uso:</strong> todos os mods pertencem aos seus respectivos autores. Aplique os patches na sua própria cópia legal do jogo. Caso seja autor de um mod e queira removê-lo ou ajustar os créditos, fale com a gente pelo <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div>
-    <div class="note" data-lang="en"><strong>Credits & usage:</strong> all mods belong to their respective authors. Apply the patches to your own legal copy of the game. If you are a mod author and want it removed or your credit adjusted, reach us on <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div><div class="note" data-lang="es"><strong>Créditos y uso:</strong> todos los mods pertenecen a sus respectivos autores. Aplica los parches en tu propia copia legal del juego. Si eres autor de un mod y quieres retirarlo o ajustar los créditos, háblanos por <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div><div class="note" data-lang="vi"><strong>Ghi công và sử dụng:</strong> mọi mod thuộc về tác giả tương ứng. Hãy áp dụng bản vá lên bản sao hợp pháp của chính bạn. Nếu bạn là tác giả một mod và muốn gỡ bỏ hoặc chỉnh phần ghi công, hãy liên hệ với chúng tôi qua <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div>
-  </section>
+<header class="ph ph-md"><div class="ph-bg" aria-hidden="true"></div><div class="ph-in"><h1 data-lang="pt">Mods de Forbidden Memories</h1><h1 data-lang="en">Forbidden Memories mods</h1><h1 data-lang="es">Mods de Forbidden Memories</h1><h1 data-lang="vi">Mod của Forbidden Memories</h1><p data-lang="pt">Mods e traduções do clássico do PS1, reunidos em um só lugar.</p><p data-lang="en">Mods and translations for the PS1 classic, all in one place.</p><p data-lang="es">Mods y traducciones del clásico de PS1, reunidos en un solo lugar.</p><p data-lang="vi">Mod và bản dịch của tựa game PS1 kinh điển, tập hợp tại một nơi.</p></div></header>
 
   <section class="wrap">
-    <div class="toolbar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Buscar mod..." oninput="renderMods()">
+    <div class="md-barra">
+      <div class="md-filtros" role="group" aria-label="Jogo">
+        <button type="button" data-md="" aria-pressed="true"><span data-lang="pt">Todos</span><span data-lang="en">All</span><span data-lang="es">Todos</span><span data-lang="vi">Tất cả</span></button>
+        <button type="button" data-md="FM" aria-pressed="false">Forbidden Memories</button>
+        <button type="button" data-md="FM II" aria-pressed="false">Forbidden Memories II</button>
       </div>
-      <div class="mod-count" id="mod-count"></div>
+      <label class="md-busca"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z"/></svg><input type="search" id="search-input" aria-label="Buscar mod" oninput="renderMods()"></label>
     </div>
 
     <div class="mod-list" id="mod-list"></div>
+
+    <div class="md-cred"><div class="note" data-lang="pt"><strong>Créditos & uso:</strong> todos os mods pertencem aos seus respectivos autores. Aplique os patches na sua própria cópia legal do jogo. Caso seja autor de um mod e queira removê-lo ou ajustar os créditos, fale com a gente pelo <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div><div class="note" data-lang="en"><strong>Credits & usage:</strong> all mods belong to their respective authors. Apply the patches to your own legal copy of the game. If you are a mod author and want it removed or your credit adjusted, reach us on <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div><div class="note" data-lang="es"><strong>Créditos y uso:</strong> todos los mods pertenecen a sus respectivos autores. Aplica los parches en tu propia copia legal del juego. Si eres autor de un mod y quieres retirarlo o ajustar los créditos, háblanos por <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div><div class="note" data-lang="vi"><strong>Ghi công và sử dụng:</strong> mọi mod thuộc về tác giả tương ứng. Hãy áp dụng bản vá lên bản sao hợp pháp của chính bạn. Nếu bạn là tác giả một mod và muốn gỡ bỏ hoặc chỉnh phần ghi công, hãy liên hệ với chúng tôi qua <a href="https://discord.gg/forbidden-legacy" target="_blank">Discord</a>.</div></div>
 
     <div class="funnel">
       <div class="funnel-text">
@@ -489,8 +484,7 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
         <p data-lang="pt">O Forbidden Legacy é a continuação espiritual: campanha completa, mais de 1.800 cartas, fusões, efeitos modernos e muito mais. Versão gratuita disponível para PC, Android, Linux e iPhone/iPad (pelo navegador).</p>
         <p data-lang="en">Forbidden Legacy is the spiritual successor: full campaign, 1,800+ cards, fusions, modern effects and much more. Free version available for PC, Android, Linux and iPhone/iPad (in the browser).</p><p data-lang="es">Forbidden Legacy es la continuación espiritual: campaña completa, más de 1.800 cartas, fusiones, efectos modernos y mucho más. Versión gratuita disponible para PC, Android, Linux y iPhone/iPad (en el navegador).</p><p data-lang="vi">Forbidden Legacy là phần tiếp nối tinh thần: cốt truyện đầy đủ, hơn 1.800 thẻ bài, hợp thể, hiệu ứng hiện đại và nhiều hơn nữa. Bản miễn phí có cho PC, Android, Linux và iPhone/iPad (qua trình duyệt).</p>
       </div>
-      <a class="funnel-btn" href="/#download" data-lang="pt">▶ Jogar Forbidden Legacy</a>
-      <a class="funnel-btn" href="/#download" data-lang="en">▶ Play Forbidden Legacy</a><a class="funnel-btn" href="/#download" data-lang="es">▶ Jugar Forbidden Legacy</a><a class="funnel-btn" href="/#download" data-lang="vi">▶ Chơi Forbidden Legacy</a>
+      <div class="md-fb"><a class="bt bt-o" href="index.html#download"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M376 160H272v153.37l52.69-52.68a16 16 0 0122.62 22.62l-80 80a16 16 0 01-22.62 0l-80-80a16 16 0 0122.62-22.62L240 313.37V160H136a56.06 56.06 0 00-56 56v208a56.06 56.06 0 0056 56h240a56.06 56.06 0 0056-56V216a56.06 56.06 0 00-56-56zM272 48a16 16 0 00-32 0v112h32z"/></svg><span data-lang="pt">Baixar grátis</span><span data-lang="en">Download free</span><span data-lang="es">Descargar gratis</span><span data-lang="vi">Tải miễn phí</span></a><a class="bt bt-n" href="loja.html?v=p04"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M480 448h-12a4 4 0 01-4-4V273.51a4 4 0 00-5.24-3.86 104.92 104.92 0 01-28.32 4.78c-1.18 0-2.3.05-3.4.05a108.22 108.22 0 01-52.85-13.64 8.23 8.23 0 00-8 0 108.18 108.18 0 01-52.84 13.64 106.11 106.11 0 01-52.46-13.79 8.21 8.21 0 00-8.09 0 108.14 108.14 0 01-53.16 13.8 106.19 106.19 0 01-52.77-14 8.25 8.25 0 00-8.16 0 106.19 106.19 0 01-52.77 14c-1.09 0-2.19 0-3.37-.05h-.06a104.91 104.91 0 01-29.28-5.09 4 4 0 00-5.23 3.8V444a4 4 0 01-4 4H32.5c-8.64 0-16.1 6.64-16.48 15.28A16 16 0 0032 480h447.5c8.64 0 16.1-6.64 16.48-15.28A16 16 0 00480 448zm-256-68a4 4 0 01-4 4h-88a4 4 0 01-4-4v-64a12 12 0 0112-12h72a12 12 0 0112 12zm156 68h-72a4 4 0 01-4-4V316a12 12 0 0112-12h56a12 12 0 0112 12v128a4 4 0 01-4 4zM492.57 170.28l-42.92-98.49C438.41 47.62 412.74 32 384.25 32H127.7c-28.49 0-54.16 15.62-65.4 39.79l-42.92 98.49c-9 19.41 2.89 39.34 2.9 39.35l.28.45c.49.78 1.36 2 1.89 2.78.05.06.09.13.14.2l5 6.05a7.45 7.45 0 00.6.65l5 4.83.42.36a69.65 69.65 0 009.39 6.78v.05a74 74 0 0036 10.67h2.47a76.08 76.08 0 0051.89-20.31l.33-.31a7.94 7.94 0 0110.89 0l.33.31a77.3 77.3 0 00104.46 0 8 8 0 0110.87 0 77.31 77.31 0 00104.21.23 7.88 7.88 0 0110.71 0 76.81 76.81 0 0052.31 20.08h2.49a71.35 71.35 0 0035-10.7c.95-.57 1.86-1.17 2.78-1.77A71.33 71.33 0 00488 212.17l1.74-2.63q.26-.4.48-.84c1.66-3.38 10.56-20.76 2.35-38.42z"/></svg><span data-lang="pt">Abrir a loja</span><span data-lang="en">Open the store</span><span data-lang="es">Abrir la tienda</span><span data-lang="vi">Mở cửa hàng</span></a></div>
     </div>
   </section>
 </main>
@@ -543,6 +537,8 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 //               URL dos arquivos: releases/download/{slug}/x1.ppf
 //    descPt   : descrição em PT
 //    descEn   : descrição em EN
+//    descEs / descVi : (opcional) ES e VI; sem elas aparece o inglês
+//    hidden   : true = fora da página
 //    video    : URL do YouTube ('' para ocultar)
 //
 //    versions : versões de drop disponíveis para download
@@ -569,6 +565,8 @@ const MODS = [
     name: 'FM II — Digimon Season 1',
     descPt: 'Substitui as cartas de FM II por monstros e personagens da 1ª temporada de Digimon. Duele com seus Digimon favoritos no universo de Forbidden Memories.',
     descEn: 'Replaces FM II cards with monsters and characters from Digimon Season 1. Duel with your favorite Digimon in the Forbidden Memories universe.',
+    descEs: 'Reemplaza las cartas de FM II por monstruos y personajes de la primera temporada de Digimon.',
+    descVi: 'Thay thẻ của FM II bằng quái thú và nhân vật từ Digimon phần 1.',
     video: '',
     versions: [
       { rate: '×5', label: 'Drop alto', url: 'https://github.com/TragerGames/forbidden-legacy-releases/releases/download/Mod-Digimon-Season1/Yu-Gi-Oh.FM.II.Mod.Digimon.Season.1.x5.-.Ver.1.3.bin' },
@@ -588,6 +586,8 @@ const MODS = [
     name: 'FM II — Ultimate Final',
     descPt: 'Versão definitiva de FM II com dezenas de cartas novas, gráficos melhorados e drops revisados para uma experiência mais rica.',
     descEn: 'Definitive FM II version with dozens of new cards, improved graphics and revised drops for a richer experience.',
+    descEs: 'Versión definitiva de FM II con decenas de cartas nuevas, gráficos mejorados y drops revisados.',
+    descVi: 'Bản hoàn chỉnh của FM II với hàng chục thẻ mới, đồ họa đẹp hơn và drop được chỉnh lại.',
     video: '',
     versions: [
       { rate: '×15', label: 'Drop máximo', url: 'https://github.com/TragerGames/forbidden-legacy-releases/releases/download/Mod-Ultimate-Final/Yu-Gi-Oh.-.FM.II.Mod.Ultimate.Final.x15.iso' },
@@ -600,6 +600,8 @@ const MODS = [
     name: 'FM II — VN 2024',
     descPt: 'Mod visual novel de FM II lançado em 2024, com nova história, diálogos expandidos e drops ajustados por NPC.',
     descEn: 'FM II visual novel mod released in 2024, with a new story, expanded dialogues and NPC-adjusted drops.',
+    descEs: 'Mod tipo novela visual de FM II, con nueva historia, diálogos ampliados y drops ajustados por rival.',
+    descVi: 'Mod dạng visual novel của FM II với cốt truyện mới, lời thoại mở rộng và drop chỉnh theo từng đối thủ.',
     video: '',
     versions: [
       { rate: '×15', label: 'Drop máximo', url: 'https://github.com/TragerGames/forbidden-legacy-releases/releases/download/Mod-VN-2024/Yu-Gi-Oh.-.FM.II.Mod.VN.2024.2.0.x15.iso' },
@@ -612,6 +614,8 @@ const MODS = [
     name: 'FM II — VN 2025',
     descPt: 'A versão mais recente do mod VN para FM II — história atualizada, novas cartas e a experiência visual novel mais completa até agora.',
     descEn: 'The latest VN mod for FM II — updated story, new cards and the most complete visual novel experience yet.',
+    descEs: 'La versión más reciente del mod VN: historia actualizada, cartas nuevas y la experiencia más completa.',
+    descVi: 'Bản mới nhất của mod VN: cốt truyện cập nhật, thẻ mới và trải nghiệm đầy đủ nhất.',
     video: '',
     versions: [
       { rate: '×5',  label: 'Drop alto',   url: 'https://github.com/TragerGames/forbidden-legacy-releases/releases/download/Mod-VN-2025/Yu-Gi-Oh.-.FM.II.Mod.VN.2025.Final.Version.x05.iso' },
@@ -628,6 +632,8 @@ const MODS = [
     name: 'FM — Mod 13',
     descPt: 'Mod com deck e drops personalizados. Disponível em duas variantes: com efeitos de cartas ativados (×10) ou sem efeitos para a experiência clássica (×15).',
     descEn: 'Mod with custom deck and drops. Available in two variants: with active card effects (×10) or without effects for the classic experience (×15).',
+    descEs: 'Mazo y drops personalizados. Dos variantes: con efectos de cartas (×10) o sin efectos (×15).',
+    descVi: 'Bộ bài và drop tùy chỉnh. Hai bản: có hiệu ứng thẻ (×10) hoặc không hiệu ứng (×15).',
     video: '',
     versions: [
       { rate: '×10', label: 'Com efeitos',  url: 'https://github.com/TragerGames/forbidden-legacy-releases/releases/download/Mod-13/Yu-Gi-Oh.-.FM.Mod.13.Effects.II.4.1.x10.iso' },
@@ -664,101 +670,52 @@ const MODS = [
 ];
 
 // ── Render ─────────────────────────────────────────────────────
-let openRow = null;
-function isEn(){ return document.body.classList.contains('en'); }
+const MD_T = {
+  busca:   { pt: 'Buscar mod', en: 'Search mods', es: 'Buscar mod', vi: 'Tìm mod' },
+  nada:    { pt: 'Nenhum mod encontrado.', en: 'No mods found.', es: 'No se encontraron mods.', vi: 'Không tìm thấy mod.' },
+  baixar:  { pt: 'Baixar', en: 'Download', es: 'Descargar', vi: 'Tải xuống' },
+  video:   { pt: 'Ver vídeo', en: 'Watch video', es: 'Ver video', vi: 'Xem video' },
+  'Drop alto':   { en: 'High drop', es: 'Drop alto', vi: 'Drop cao' },
+  'Drop máximo': { en: 'Maximum drop', es: 'Drop máximo', vi: 'Drop tối đa' },
+  'Drop padrão': { en: 'Standard drop', es: 'Drop estándar', vi: 'Drop thường' },
+  'Com efeitos': { en: 'With effects', es: 'Con efectos', vi: 'Có hiệu ứng' },
+  'Sem efeitos': { en: 'No effects', es: 'Sin efectos', vi: 'Không hiệu ứng' },
+  'Guia de Fusões Básicas': { en: 'Basic fusions guide', es: 'Guía de fusiones básicas', vi: 'Hướng dẫn hợp thể cơ bản' },
+  'Guia Inicial': { en: 'Starter guide', es: 'Guía inicial', vi: 'Hướng dẫn ban đầu' },
+  'Droplist / Recompensas / Rituais / Decks': { en: 'Droplist, rewards, rituals and decks', es: 'Droplist, recompensas, rituales y mazos', vi: 'Droplist, phần thưởng, nghi lễ và bộ bài' }
+};
+const MD_IC = { baixar: "<svg class=\"nv-i\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><path d=\"M376 160H272v153.37l52.69-52.68a16 16 0 0122.62 22.62l-80 80a16 16 0 01-22.62 0l-80-80a16 16 0 0122.62-22.62L240 313.37V160H136a56.06 56.06 0 00-56 56v208a56.06 56.06 0 0056 56h240a56.06 56.06 0 0056-56V216a56.06 56.06 0 00-56-56zM272 48a16 16 0 00-32 0v112h32z\"/></svg>", doc: "<svg class=\"nv-i\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><path d=\"M428 224H288a48 48 0 01-48-48V36a4 4 0 00-4-4h-92a64 64 0 00-64 64v320a64 64 0 0064 64h224a64 64 0 0064-64V228a4 4 0 00-4-4zm-92 160H176a16 16 0 010-32h160a16 16 0 010 32zm0-80H176a16 16 0 010-32h160a16 16 0 010 32z\"/><path d=\"M419.22 188.59L275.41 44.78a2 2 0 00-3.41 1.41V176a16 16 0 0016 16h129.81a2 2 0 001.41-3.41z\"/></svg>", video: "<svg class=\"nv-i\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><path d=\"M133 440a35.37 35.37 0 01-17.5-4.67c-12-6.8-19.46-20-19.46-34.33V111c0-14.37 7.46-27.53 19.46-34.33a35.13 35.13 0 0135.77.45l247.85 148.36a36 36 0 010 61l-247.89 148.4A35.5 35.5 0 01133 440z\"/></svg>" };
+let mdJogo = '';
+function mdL() { return document.documentElement.getAttribute('data-lang-ativo') || 'pt'; }
+function mdT(k) { const e = MD_T[k]; return e ? (e[mdL()] || e.pt || k) : k; }
 
 function renderMods(){
-  const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
-  const list = document.getElementById('mod-list');
-  list.innerHTML = '';
-
-  const filtered = MODS.filter(m =>
-    !m.hidden && (
-      !q ||
-      m.name.toLowerCase().includes(q) ||
-      (m.descPt||'').toLowerCase().includes(q) ||
-      (m.descEn||'').toLowerCase().includes(q)
-    )
-  );
-
-  const countEl = document.getElementById('mod-count');
-  const total = MODS.length;
-  countEl.textContent = filtered.length === total
-    ? `${total} mods`
-    : (isEn() ? `${filtered.length} of ${total}` : `${filtered.length} de ${total}`);
-
-  if(!filtered.length){
-    list.innerHTML = `<div class="empty-msg">${isEn() ? 'No mods found.' : 'Nenhum mod encontrado.'}</div>`;
-    return;
-  }
-
-  filtered.forEach(m => {
-    const globalIdx = MODS.indexOf(m);
-    const panelId   = 'panel-' + globalIdx;
-    const hdrId     = 'hdr-' + globalIdx;
-
-    const verRows = (m.versions||[]).map(v =>
-      `<a class="ver-btn" href="${v.url}" target="_blank">
-        <span>
-          <span class="ver-rate">${v.rate}</span>
-          <span class="ver-label">${v.label||''}</span>
-        </span>
-        <span style="font-size:11px">⬇</span>
-      </a>`
-    ).join('');
-
-    const docsHtml = (m.docs||[]).length
-      ? `<div class="ver-section-title" style="margin-top:12px">${isEn()?'Help files:':'Arquivos de ajuda:'}</div>
-         <div class="docs-grid">${(m.docs||[]).map(d =>
-           `<a class="doc-btn" href="${d.url}" target="_blank">📄 ${d.name}</a>`
-         ).join('')}</div>`
-      : '';
-
-    const videoHtml = m.video
-      ? `<a class="mod-video-link" href="${m.video}" target="_blank">▶ ${isEn()?'Watch video':'Ver vídeo'}</a>`
-      : '';
-
-    const desc = isEn() ? (m.descEn||m.descPt) : (m.descPt||m.descEn);
-    const verTitle = isEn() ? 'Choose a version to download:' : 'Escolha uma versão para baixar:';
-
-    const row = document.createElement('div');
-    row.className = 'mod-row';
-    row.innerHTML = `
-      <div class="mod-row-hdr" id="${hdrId}" onclick="toggleRow(${globalIdx})" role="button" tabindex="0">
-        <span class="mod-arrow">▶</span>
-        <span class="mod-name">${m.name}</span>
-      </div>
-      <div class="mod-panel" id="${panelId}">
-        <p class="mod-desc-full">${desc}</p>
-        <div class="ver-section-title">${verTitle}</div>
-        <div class="ver-grid">${verRows}</div>
-        ${docsHtml}
-        ${videoHtml}
-      </div>`;
-
-    if(openRow === globalIdx){
-      row.querySelector('.mod-row-hdr').classList.add('open');
-      row.querySelector('.mod-panel').classList.add('open');
-    }
-
-    list.appendChild(row);
+  const busca = document.getElementById('search-input'), list = document.getElementById('mod-list');
+  const q = (busca.value || '').toLowerCase().trim(), l = mdL();
+  busca.placeholder = mdT('busca');
+  const mods = MODS.filter(m => !m.hidden).filter(m => {
+    const jogo = m.name.split(' — ')[0];
+    return (!mdJogo || jogo === mdJogo) && (!q || [m.name, m.descPt, m.descEn, m.descEs, m.descVi].join(' ').toLowerCase().includes(q));
   });
+  if (!mods.length) { list.innerHTML = '<p class="md-nada">' + mdT('nada') + '</p>'; return; }
+  list.innerHTML = mods.map(m => {
+    const p = m.name.split(' — '), nome = p.slice(1).join(' — ') || m.name;
+    const cor = [...nome].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+    const desc = { pt: m.descPt, en: m.descEn, es: m.descEs, vi: m.descVi }[l] || m.descEn || m.descPt;
+    return '<article class="md-c" style="--h:' + cor + '"><div class="md-capa"><i aria-hidden="true"></i><small>' + (p[0] === 'FM II' ? 'Forbidden Memories II' : 'Forbidden Memories') + '</small><h2>' + nome + '</h2></div>' +
+      '<div class="md-corpo"><p>' + desc + '</p><div class="md-bts">' +
+      (m.versions || []).map(v => '<a class="bt bt-o" href="' + v.url + '" target="_blank" rel="noopener">' + MD_IC.baixar + '<span>' + mdT('baixar') + ' ' + v.rate + '<small>' + mdT(v.label || '') + '</small></span></a>').join('') + '</div>' +
+      ((m.docs || []).length || m.video ? '<div class="md-docs">' + (m.docs || []).map(d => '<a href="' + d.url + '" target="_blank" rel="noopener">' + MD_IC.doc + '<span>' + mdT(d.name) + '</span></a>').join('') +
+        (m.video ? '<a href="' + m.video + '" target="_blank" rel="noopener">' + MD_IC.video + '<span>' + mdT('video') + '</span></a>' : '') + '</div>' : '') + '</div></article>';
+  }).join('');
 }
-
-function toggleRow(idx){
-  const hdr   = document.getElementById('hdr-' + idx);
-  const panel = document.getElementById('panel-' + idx);
-  if(!hdr || !panel) return;
-  const isOpen = hdr.classList.contains('open');
-  document.querySelectorAll('.mod-row-hdr.open').forEach(h => h.classList.remove('open'));
-  document.querySelectorAll('.mod-panel.open').forEach(p => p.classList.remove('open'));
-  openRow = null;
-  if(!isOpen){
-    hdr.classList.add('open');
-    panel.classList.add('open');
-    openRow = idx;
-  }
-}
+/* setLang() chama flRedesenhar em cada troca de idioma e na abertura da pagina */
+window.flRedesenhar = renderMods;
+document.querySelectorAll('[data-md]').forEach(b => b.addEventListener('click', () => {
+  mdJogo = b.dataset.md;
+  document.querySelectorAll('[data-md]').forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+  renderMods();
+}));
 
 // ── Língua ─────────────────────────────────────────────────────
 var FL_IDIOMAS = {
@@ -857,10 +814,6 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fech
   /* Um idioma só: o seletor não tem função nenhuma */
   if (sup.length < 2) { var p = document.getElementById('lang-pick'); if (p) p.remove(); }
   setLang(lang, false);
-})();
-(function(){
-  const saved = localStorage.getItem('fl_lang');
-  setLang(saved === 'en' ? 'en' : 'pt', false);
 })();
 </script>
 <script>
