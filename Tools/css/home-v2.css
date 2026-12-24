@@ -184,3 +184,26 @@ html.hv-trava .fl-bfb { display: none !important; }
   .hv-dcn { display: none; }
   .hv-dcb { padding: 9px 14px; }
 }
+/* celular: aviso de cookies mais baixo (mesmo texto), botao ao lado; some com a compra aberta */
+@media (max-width: 860px) {
+  #cookie-banner { padding: 8px 10px !important; gap: 10px !important; font-size: 12px !important; line-height: 1.38; flex-wrap: nowrap !important; align-items: center !important; }
+  #cookie-banner > span { flex: 1 1 auto; min-width: 0; }
+  #cookie-banner > div { flex: none; }
+  #cookie-banner button { padding: 8px 12px !important; font-size: 12px !important; }
+  html.hv-trava #cookie-banner { display: none !important; }
+  /* topo mais baixo para os dois botoes caberem acima do aviso */
+  .hv-capa { aspect-ratio: 860 / 960; object-fit: cover; object-position: center 20%; }
+  .hv-w { margin-top: -40vw; padding-bottom: 10px; }
+  .hv-logo { width: min(64vw, 280px); }
+  .hv-h1 { font-size: 20px; margin: 6px 0 12px; }
+  .hv-cta { gap: 8px; }
+  .hv-go { min-height: 56px; }
+  /* novidades: cartao mais largo */
+  #novidades .fl-wrap { padding-inline: 10px !important; }
+  #novidades .news-grid { padding: 0 !important; margin-inline: 0 !important; }
+  #novidades .news-card { padding: 18px 14px !important; margin-inline: 0 !important; }
+  #novidades .news-body ul { padding-left: 18px !important; }
+}
+@media (max-width: 860px) { #novidades.hv-pg { padding-left: 6px !important; padding-right: 6px !important; } }
+@media (max-width: 860px) { #novidades .news-body ul { padding-left: 0 !important; margin-left: 0 !important; } #novidades .news-body li { margin-left: 0 !important; } }
+@media (max-width: 860px) { #novidades .fl-wrap { padding-inline: 0 !important; } #novidades .news-body { padding-left: 0 !important; padding-right: 0 !important; } #novidades .news-body li { padding-left: 14px !important; } }
