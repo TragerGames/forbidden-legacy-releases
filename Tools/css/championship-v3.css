@@ -1,0 +1,120 @@
+/* Championship (2026-12-24): salao do Torneio do jogo no topo, assuntos na lateral no PC e em faixa no celular. */
+.ph-ch { --ph: url(../img/hero/salao-torneio.webp); }
+.ph-ch .ph-bg { background-size: 128% auto; background-position: 0 13%; }
+.ph-ch .ph-in { padding-top: 186px; padding-bottom: 96px; }
+.ph-ch h1 { max-width: 9.5em; }
+.ph-ch p { max-width: 29em; }
+.ph-nar { position: absolute; z-index: 1; right: max(2vw, calc(50% - 700px)); bottom: 0; height: calc(100% - 96px); width: auto; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+.ph-ch::after { z-index: 1; background: linear-gradient(90deg, rgba(9, 8, 11, .95) 0, rgba(9, 8, 11, .78) 34%, rgba(9, 8, 11, .06) 66%), linear-gradient(0deg, var(--fl-fundo) 0, rgba(9, 8, 11, 0) 30%); }
+
+.ch { max-width: 1304px; margin: 0 auto; padding: 34px 32px 90px; box-sizing: border-box; display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: 48px; color: #d6cdbf; font: 500 16px/1.6 var(--fl-corpo); }
+.ch :is(h2, h3, h4, p, ul, ol, figure) { margin: 0; padding: 0; } .ch :is(ul, ol) { list-style: none; }
+.ch strong { color: #fff; font-weight: 700; } .ch .nv-i { flex: none; }
+.ch h2 { font: 700 clamp(27px, 2.7vw, 38px)/1.12 var(--fl-tit); letter-spacing: -.035em; color: #fff; text-wrap: balance; }
+.ch h3 { font: 700 20px/1.25 var(--fl-tit); letter-spacing: -.02em; color: #fff; }
+.ch-nav { align-self: start; position: sticky; top: 104px; z-index: 2; display: flex; flex-direction: column; align-items: stretch !important; justify-content: flex-start !important; gap: 3px; margin: 0; padding: 0; background: none; border: 0; }
+body.fl2 main:has(> .ch) { padding-top: 0 !important; margin-top: 0 !important; }
+.ch-nav button { display: flex; align-items: center; gap: 13px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font: 600 16px/1.25 var(--fl-corpo); color: #d6cdbf; text-align: left; cursor: pointer; }
+.ch-nav .nv-i { width: 20px; height: 20px; color: var(--fl-ouro); }
+.ch-nav button:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.ch-nav button[aria-selected="true"] { background: rgba(233, 185, 73, .16); color: var(--fl-ouro2); }
+.ch-nav [data-aba="sombrio"] .nv-i { color: #c58af0; } .ch-nav [data-aba="sombrio"][aria-selected="true"] { background: rgba(165, 90, 220, .2); color: #dcb8f7; }
+.ch :is(button, a):focus-visible { outline: 2px solid var(--fl-ouro2); outline-offset: 2px; }
+.ch-corpo { min-width: 0; }
+.ch-p[hidden], .ch-fase[hidden] { display: none; }
+.ch-cab { margin: 0 0 20px; } .ch-cab p { margin-top: 10px; font-size: 17px; max-width: 44em; }
+.ch-p > * + .ch-cab { margin-top: 46px; } .ch-cab h3 { font-size: 24px; }
+.ch-ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: rgba(233, 185, 73, .13); color: var(--fl-ouro); } .ch-ic .nv-i { width: 23px; height: 23px; }
+.ch-g3, .ch-g2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .ch-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch-c, .ch-custo, .ch-chance { padding: 22px; border-radius: 18px; background: #151117; }
+.ch-c h3 { margin: 15px 0 7px; } .ch-c p + p { margin-top: 7px; }
+
+/* caminho dos dez duelos */
+.ch-trilha { padding: 30px 26px 24px; border-radius: 20px; background: #151117; }
+.ch-trilha ol { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.ch-trilha ol::before { content: ""; position: absolute; left: 5%; right: 5%; bottom: 23px; height: 4px; background: linear-gradient(90deg, #5c4a22, var(--fl-ouro) 65%, #d8433a); }
+.ch-trilha ol li { position: relative; display: grid; justify-items: center; gap: 8px; }
+.ch-trilha ol i { height: 22px; color: var(--fl-ouro); } .ch-trilha ol i .nv-i { width: 22px; height: 22px; }
+.ch-trilha ol b { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: #2a222d; color: #efe7d9; font: 700 20px/1 var(--fl-tit); }
+.ch-trilha .ck b { background: var(--fl-ouro); color: #1c1405; } .ch-trilha .le b { background: #f0dba6; color: #1c1405; } .ch-trilha .bo b { background: #c0312a; color: #fff; } .ch-trilha .bo i, .ch-trilha ul .bo .nv-i { color: #ff7d70; }
+.ch-trilha ul { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 26px; } .ch-trilha ul li { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #e8e0d2; } .ch-trilha ul .nv-i { width: 20px; height: 20px; color: var(--fl-ouro); }
+
+/* duelistas por faixa */
+.ch-fases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; }
+.ch-fases button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 14px 18px; border: 0; border-radius: 15px; background: #151117; color: #b9ae9c; font: 600 15px/1.25 var(--fl-corpo); text-align: left; cursor: pointer; }
+.ch-fases b { font: 700 25px/1.1 var(--fl-tit); letter-spacing: -.03em; color: #efe7d9; }
+.ch-fases button:hover { background: #211a24; } .ch-fases [aria-pressed="true"] { background: var(--fl-ouro); color: #35270a; } .ch-fases [aria-pressed="true"] b { color: #1c1405; }
+.ch-fases .bo[aria-pressed="true"] { background: #c0312a; color: #ffe1dc; } .ch-fases .bo[aria-pressed="true"] b { color: #fff; }
+.ch-fase-t { margin-bottom: 16px; } .ch-fase-t p { margin-top: 5px; }
+.ch-rostos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.ch-rostos figure { border-radius: 15px; overflow: hidden; background: linear-gradient(180deg, #3a2c1a, #1a1410 78%); } .ch-rostos.bo figure { background: linear-gradient(180deg, #55201d, #1d1112 78%); }
+.ch-rostos img { display: block; width: 100%; height: 132px; object-fit: contain; object-position: 50% 100%; padding-top: 10px; box-sizing: border-box; }
+.ch-rostos figcaption { display: grid; place-items: center; min-height: 48px; padding: 5px 8px; box-sizing: border-box; background: #151117; font: 600 15px/1.2 var(--fl-corpo); color: #efe7d9; text-align: center; }
+.ch-nota { display: flex; gap: 13px; margin-top: 20px; padding: 17px 20px; border-radius: 15px; background: rgba(255, 255, 255, .045); font-size: 15.5px; } .ch-nota .nv-i { width: 22px; height: 22px; margin-top: 1px; color: var(--fl-ouro); }
+
+/* punicoes, chances e custo */
+.ch-sub { margin: 26px 0 13px !important; color: var(--fl-ouro2) !important; } .ch-sub.da { color: #ff9c8f !important; }
+.ch-pun { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .ch-pun.da { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ch-pun.q .ch-c { display: flex; gap: 16px; align-items: flex-start; } .ch-pun.q h3 { margin-top: 0; }
+.ch-pun.da .ch-c, .ch-custo.da { background: linear-gradient(180deg, #321414, #1a1012 70%); } .ch-pun.da .ch-ic, .ch-custo.da .ch-ic { background: rgba(255, 110, 95, .16); color: #ff8b7d; }
+.ch-chance h3 { margin: 15px 0 4px; } .ch-num { display: flex; align-items: center; gap: 14px; } .ch-num b { font: 700 46px/1.1 var(--fl-tit); letter-spacing: -.045em; color: #a99872; } .ch-num .nv-i { width: 24px; height: 24px; color: #a99872; } .ch-num b:last-child { color: var(--fl-ouro2); }
+.ch-barra { position: relative; height: 11px; margin: 12px 0 15px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; } .ch-barra i { position: absolute; top: 0; bottom: 0; background: var(--fl-ouro); } .ch-barra .v { background: repeating-linear-gradient(115deg, var(--fl-ouro2) 0 6px, #a27a26 6px 11px); }
+.ch-chance.ro { background: linear-gradient(180deg, #2c1639, #17101c 75%); } .ch-chance.ro .ch-ic { background: rgba(190, 120, 240, .18); color: #cf9af5; } .ch-chance.ro .ch-num b:last-child { color: #dcb8f7; } .ch-chance.ro .ch-barra i { background: #a662dc; } .ch-chance.ro .ch-barra .v { background: repeating-linear-gradient(115deg, #d3a3f5 0 6px, #7c43a8 6px 11px); }
+.ch-custo h3 { margin: 15px 0 8px; } .ch-val { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-bottom: 10px; } .ch-val b { font: 700 40px/1.05 var(--fl-tit); letter-spacing: -.045em; color: var(--fl-ouro2); } .ch-val em { font: 700 24px/1 var(--fl-tit); color: #a99872; } .ch-val span { font: 600 15.5px/1.3 var(--fl-corpo); color: #cfc5b4; } .ch-custo.da .ch-val b { color: #ff9c8f; }
+.ch-hard { margin-top: 28px; padding: 28px; border-radius: 20px; background: radial-gradient(90% 130% at 0 0, #6d1f17, #2a0f10 58%, #1b0c0e); }
+.ch-hard-t { display: flex; gap: 18px; } .ch-hard-t h3 { font-size: 25px; margin-bottom: 6px; } .ch-hard-t .ch-ic { background: rgba(255, 255, 255, .13); color: #ffb18a; } .ch-hard p { color: #f0d9d2; }
+.ch-hard-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; } .ch-hard-l > div { padding: 20px 22px; border-radius: 15px; background: rgba(0, 0, 0, .3); } .ch-hard-l h4 { font: 600 16px/1.3 var(--fl-corpo); color: #ffc8ba; margin-bottom: 7px; } .ch-hard-l .ch-val b { color: #fff; } .ch-hard-l .ga .ch-val b { color: var(--fl-ouro2); }
+
+/* premios */
+.ch-premio { display: grid; grid-template-columns: 210px repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; } .ch-premio.so { grid-template-columns: 260px minmax(0, 1fr); margin-top: 40px; }
+.ch-capa { align-self: center; text-align: center; font-size: 15px; } .ch-capa img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .6)); } .ch-capa p { margin-top: 12px; }
+.ch-pac { padding: 24px; border-radius: 18px; background: #151117; } .ch-pac.le { background: linear-gradient(180deg, #493410, #1c150c 62%); } .ch-pac.ro { background: linear-gradient(180deg, #331a43, #17101c 70%); padding: 28px; }
+.ch-pac-t { margin-bottom: 18px; } .ch-pac-t h3 { font-size: 22px; } .ch-pac-t span { font-weight: 600; color: #c9bda8; } .ch-pac h4 { font: 700 18px/1.3 var(--fl-tit); color: var(--fl-ouro2); margin-bottom: 14px; }
+.ch-moedas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 20px !important; } .ch-moedas li { display: grid; grid-template-columns: 24px 1fr; column-gap: 10px; align-items: center; padding: 12px 13px; border-radius: 12px; background: rgba(255, 255, 255, .06); } .ch-moedas .nv-i { grid-row: 1 / 3; width: 23px; height: 23px; color: var(--fl-ouro); } .ch-moedas b { font: 700 21px/1.15 var(--fl-tit); letter-spacing: -.02em; color: #fff; } .ch-moedas span { font-size: 14.5px; line-height: 1.25; color: #c9bda8; }
+.ch-pac.ro .ch-moedas { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ch-pac.ro .nv-i { color: #cf9af5; }
+.ch-l { display: grid; gap: 12px; } .ch-l li { display: flex; gap: 11px; line-height: 1.5; } .ch-l .nv-i { width: 19px; height: 19px; margin-top: 3px; color: var(--fl-ouro); }
+.ch-deuses { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 34px; align-items: center; margin: 34px 0 16px; padding: 30px 34px; border-radius: 22px; background: linear-gradient(90deg, rgba(9, 8, 11, .9), rgba(9, 8, 11, .5) 60%, rgba(9, 8, 11, .7)), url(../img/hero/capa-deuses.webp) 50% 30% / cover; } .ch-deuses p { margin-top: 12px; color: #e8e0d2; }
+.ch-deuses-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .ch-deuses-b img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .7)); } .ch-deuses-b figcaption { margin-top: 10px; text-align: center; font: 700 17px/1.2 var(--fl-tit); color: #fff; }
+
+/* duelistas com deck */
+.ch-duels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .ch-duels.tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ch-duel { position: relative; display: block; padding: 0; border: 0; border-radius: 17px; overflow: hidden; background: #22122c; cursor: pointer; text-align: left; } .ch-duel img { display: block; width: 100%; height: auto; transition: transform .35s; } .ch-duel:hover img { transform: scale(1.04); }
+.ch-duel-t { position: absolute; inset: auto 0 0; display: grid; gap: 9px; padding: 74px 15px 15px; background: linear-gradient(0deg, rgba(10, 6, 13, .97) 30%, transparent); } .ch-duel b { font: 700 18px/1.2 var(--fl-tit); letter-spacing: -.02em; color: #fff; }
+.ch-ver { display: flex; align-items: center; gap: 8px; font: 700 15px/1.2 var(--fl-corpo); color: var(--fl-ouro2); } .ch-ver .nv-i { width: 18px; height: 18px; } .ch-duel:hover .ch-ver { text-decoration: underline; text-underline-offset: 4px; }
+.ch-som { border-radius: 22px; overflow: hidden; background: linear-gradient(90deg, rgba(14, 7, 20, .93), rgba(14, 7, 20, .55) 62%, rgba(14, 7, 20, .15)), url(../img/hero/salao-sombrio.webp) 50% 30% / cover; } .ch-som-in { max-width: 620px; padding: 38px 36px; } .ch-som p { margin-top: 12px; color: #e9ddf2; font-size: 17px; }
+.ch-aviso { display: flex; gap: 14px; margin-top: 20px; padding: 15px 17px; border-radius: 14px; background: rgba(150, 25, 30, .5); } .ch-aviso .nv-i { width: 25px; height: 25px; color: #ffb1a6; } .ch-aviso p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.ch-ordem { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 14px; margin-top: 30px; } .ch-et { grid-column: 1 / -1; } .ch-et.n1 { grid-column: span 1; } .ch-et.n2 { grid-column: span 2; } .ch-et:is(.n1, .n2) .ch-duel img { height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 14%; } .ch-et.n2 .ch-duels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ch-et.n1 .ch-duels { grid-template-columns: minmax(0, 1fr); }
+.ch-et-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 11px; margin-bottom: 12px; } .ch-et-t h3 { font-size: 22px; } .ch-et-t span { font-weight: 600; color: #c9a3e4; }
+.ch-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 34px; margin-top: 54px; padding: 32px 34px; border-radius: 22px; background: linear-gradient(90deg, rgba(9, 8, 11, .93), rgba(9, 8, 11, .6)), url(../img/hero/salao-torneio.webp) 50% 34% / cover; } .ch-fim > div:first-child { flex: 1 1 380px; } .ch-fim p { margin-top: 9px; color: #e8e0d2; max-width: 36em; } .ch-fim-b { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* janela do deck */
+.deck-caixa, .carta-info-cx { border: 0 !important; border-radius: 20px !important; background: #17111c !important; } .deck-topo { border-color: rgba(255, 255, 255, .08) !important; } .deck-titulo { font: 700 22px/1.2 var(--fl-tit) !important; letter-spacing: -.02em !important; color: #fff !important; } .deck-contagem { font: 600 15px/1.4 var(--fl-corpo) !important; letter-spacing: 0 !important; text-transform: none !important; color: #cf9af5 !important; } .deck-fechar { width: 46px; height: 46px; font-size: 30px !important; border-radius: 12px; }
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .ch { grid-template-columns: 218px minmax(0, 1fr); column-gap: 28px; padding-inline: 24px; }
+  .ch-g3, .ch-pun.da { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ch-premio { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ch-premio:not(.so) .ch-capa { grid-column: 1 / -1; max-width: 210px; justify-self: center; } .ch-premio.so { grid-template-columns: 200px minmax(0, 1fr); } .ch-deuses { grid-template-columns: minmax(0, 1fr); } .ch-pac.ro .ch-moedas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ph-ch { --ph: url(../img/hero/salao-torneio-mob.webp); } .ph-ch .ph-bg { height: 360px; background-size: cover; background-position: 50% 0; }
+  .ph-ch .ph-in { padding-top: 262px; padding-bottom: 26px; } .ph-ch h1 { font-size: 38px; }
+  .ph-nar { right: -34px; top: 92px; bottom: auto; height: 292px; -webkit-mask: linear-gradient(#000 60%, transparent 88%); mask: linear-gradient(#000 60%, transparent 88%); }
+  .ph-ch::after { z-index: 1; background: linear-gradient(0deg, var(--fl-fundo) calc(100% - 330px), rgba(9, 8, 11, .35) calc(100% - 215px), rgba(9, 8, 11, .05) 100%); }
+  .ch { display: block; padding: 0 16px 60px; }
+  .ch-nav { position: sticky; top: 63px; z-index: 20; flex-direction: row; gap: 8px; margin: 0 -16px 26px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; background: rgba(9, 8, 11, .96); } .ch-nav::-webkit-scrollbar { display: none; }
+  .ch-nav button { flex: none; min-height: 46px; padding: 0 15px 0 12px; gap: 9px; background: #1b161e; white-space: nowrap; } .ch-nav button[aria-selected="true"] { background: var(--fl-ouro); color: #1c1405; } .ch-nav button[aria-selected="true"] .nv-i { color: #1c1405; }
+  .ch-nav [data-aba="sombrio"][aria-selected="true"] { background: #7e3fb0; color: #fff; } .ch-nav [data-aba="sombrio"][aria-selected="true"] .nv-i { color: #fff; }
+  .ch-cab p { font-size: 16.5px; } .ch-p > * + .ch-cab { margin-top: 36px; } .ch-cab h3 { font-size: 22px; }
+  .ch-g3, .ch-g2, .ch-pun, .ch-pun.da, .ch-hard-l, .ch-premio, .ch-premio.so, .ch-deuses { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ch-c { display: flex; gap: 14px; padding: 17px 16px; } .ch-c h3 { margin: 1px 0 5px; font-size: 18.5px; } .ch-custo, .ch-chance { padding: 19px 17px; }
+  .ch-trilha { padding: 20px 14px; } .ch-trilha ol { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 14px; } .ch-trilha ol::before { display: none; } .ch-trilha ul { display: grid; gap: 12px; margin-top: 20px; }
+  .ch-fases { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; } .ch-fases button { align-items: center; padding: 12px 3px; font-size: 13.5px; text-align: center; border-radius: 13px; } .ch-fases b { font-size: 21px; }
+  .ch-rostos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .ch-rostos img { height: 104px; } .ch-rostos figcaption { font-size: 14px; min-height: 46px; padding: 4px; }
+  .ch-nota { padding: 15px; } .ch-hard { padding: 22px 16px 16px; } .ch-hard-t { gap: 13px; } .ch-hard-l > div { padding: 17px 16px; }
+  .ch-capa { max-width: 170px; justify-self: center; margin: 0 auto 8px; } .ch-premio.so .ch-capa { max-width: 190px; } .ch-pac, .ch-pac.ro { padding: 21px 17px; } .ch-pac.ro .ch-moedas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ch-pac.ro .ch-moedas li:last-child { grid-column: 1 / -1; }
+  .ch-deuses { gap: 22px; padding: 24px 17px; background: linear-gradient(180deg, rgba(9, 8, 11, .88), rgba(9, 8, 11, .6)), url(../img/hero/capa-deuses-mob.webp) 50% 20% / cover; } .ch-deuses-b { gap: 9px; } .ch-deuses-b figcaption { font-size: 15.5px; }
+  .ch-duels, .ch-duels.tr, .ch-et.n2 .ch-duels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ch-duels.tr .ch-duel:first-child, .ch-et.n1 .ch-duel { grid-column: 1 / -1; } .ch-duels.tr .ch-duel:first-child img, .ch-et.n1 .ch-duel img { height: 330px; object-fit: cover; object-position: 50% 12%; }
+  .ch-duel b { font-size: 16.5px; } .ch-duel-t { padding: 60px 12px 13px; } .ch-et.n2 .ch-duel img { aspect-ratio: 2 / 3 !important; } .ch-et.n1 .ch-duel img { aspect-ratio: auto !important; } .ch-ordem { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; } .ch-et, .ch-et.n1, .ch-et.n2 { grid-column: auto; }
+  .ch-som { margin: 0 -16px; border-radius: 0; background: linear-gradient(180deg, rgba(14, 7, 20, .35), rgba(14, 7, 20, .92) 45%), url(../img/hero/salao-sombrio-mob.webp) 50% 0 / 100% auto no-repeat #0e0714; } .ch-som-in { padding: 170px 16px 22px; } .ch-som p { font-size: 16.5px; } .ch-aviso p { font-size: 15.5px; }
+  .ch-fim { padding: 25px 18px 18px; margin-top: 38px; } .ch-fim > div { flex: 1 1 100% !important; } .ch-fim-b { display: grid; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .ch-duel img { transition: none; } }
