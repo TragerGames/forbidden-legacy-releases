@@ -1,0 +1,31 @@
+{
+ "gerado_por": "Tools/sincronizar_site.py (repo do jogo)",
+ "jogo_commit": "0cccfc2e",
+ "arquivos": {
+  "card_ids.json": {
+   "fontes": "4972927d2dde7215b57f",
+   "sha256": "ba0c257218a800b3823381b83ce44b1842a30ab2fb32f5c575719ef5b4783af2"
+  },
+  "catalogo.json": {
+   "fontes": "acd8b44331c892ba2b4a",
+   "sha256": "408e2710a3c36436e9358f1afc5f9c9ae1092e2fd3e0adeb63207287da218966"
+  },
+  "boosters.json": {
+   "fontes": "499d70591cd12276d783",
+   "sha256": "fb9d170bdc792e9b5e69e3f5a16ebe274182a36dbc15600c7649712e03664084"
+  },
+  "origens.json": {
+   "fontes": "51266ba2be43903ccddb",
+   "sha256": "b107dcadaee0b3501df5c8562c927bce45a0899e05db5663eb0ba27b98affe95"
+  },
+  "deckbuilder.json": {
+   "fontes": "563c839e677b50a530d6",
+   "sha256": "567b9e6dde0f92b82b24400ee4a40d5fd7d41ab2713c19052807c163437b68cb"
+  },
+  "fusoes.json": {
+   "fontes": "b65d07050c490a1d8d76",
+   "sha256": "fca2e0d9f5a0f219a6f52c892a54913acd2207a4c3c9c9bd7ddf1dfe49d5e80d"
+  },
+  "pvp_formato": "13938e12a463fbd8c87a"
+ }
+}
