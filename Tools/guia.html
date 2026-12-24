@@ -22,24 +22,7 @@
 </script>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1730849377953646');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1730849377953646&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forbidden Legacy - Guia do jogo</title>
 <meta name="description" content="Guia do Forbidden Legacy: Founder, Save na Nuvem, códigos de Souls e promo, torneios, boosters, eventos e mais. O mesmo guia do botão ? do jogo.">
 <meta property="og:type" content="website">
@@ -59,20 +42,59 @@ src="https://www.facebook.com/tr?id=1730849377953646&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ═══════ RESET & TOKENS ═══════ */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --gold:#e9b949;--gold2:#e8b840;--gold3:#ffe49a;--gold-dim:#b8862a;
-  --dark:#09080a;--dark2:#0d0b0e;--dark3:#120e12;
-  --border:rgba(233,185,73,.13);
-  --muted:#8b867d;--body:#8b867d;
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold:       #e9b949;
+  --gold-light: #e8b840;
+  --gold-dim:   #b8862a;
+  --dark:       #09080a;
+  --dark2:      #0d0b0e;
+  --dark3:      #120e12;
+  --border:     rgba(233,185,73,.13);
+  --text-muted: #8b867d;
+  --text-body:  #8b867d;
+  /* compat */
+  --ouro:#e9b949; --ouro-brt:#e8b840; --ouro-soft:#ffe4a0; --ouro-esc:#b8862a;
+  --painel:#0d0b0e; --painel2:#120e12; --texto:#bcb6aa; --texto-dim:#8b867d;
+  --linha:rgba(233,185,73,.1); --verde:#5fd081; --azul:#77b9ff; --roxo:#ba76e8; --cobre:#d87030;
 }
-html{scroll-behavior:smooth}
-body{background:var(--dark);color:var(--body);font-family:'Inter',sans-serif;overflow-x:hidden;min-height:100vh}
-a{text-decoration:none;color:inherit}
+html { scroll-behavior: smooth; }
+body { font-family:'Inter','Segoe UI',Arial,sans-serif; background:var(--dark); color:var(--text-body); min-height:100vh; overflow-x:hidden; }
+body::before {
+  content:""; position:fixed; inset:0; z-index:-2;
+  background: radial-gradient(ellipse at 50% 0,rgba(233,185,73,.12),transparent 48%),
+              linear-gradient(180deg,#050508 0,var(--dark) 58%,#010104 100%);
+}
+a { color:inherit; text-decoration:none; }
 
-/* BILINGUAL */
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 40px;
+  background: rgba(9,8,10,0);
+  border-bottom: 1px solid transparent;
+  transition: background .35s, border-color .35s;
+}
+nav.scrolled { background: rgba(9,8,10,.97); border-bottom-color: var(--border); }
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-logo-fallback {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 3px; color: var(--gold);
+  text-shadow: 0 0 16px rgba(233,185,73,.4);
+}
+.nav-links { display: flex; gap: 22px; align-items: center; }
+.nav-links a { font-size: 10px; letter-spacing: 1.5px; color: var(--text-muted); text-transform: uppercase; transition: color .2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a.active { color: var(--gold-light); }
+.nav-cta {
+  font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: 2px;
+  color: var(--dark); background: var(--gold); padding: 7px 20px; border-radius: 2px; transition: background .2s;
+}
+.nav-cta:hover { background: var(--gold-light); }
 
+/* ── LANG ── */
 /* ── IDIOMAS ──────────────────────────────────────────────────────────
    Uma regra por idioma, e todas apenas ESCONDEM. O elemento do idioma
    ativo nunca recebe regra de display, então conserva o display natural
@@ -90,29 +112,6 @@ html[data-lang-ativo="pt"] [data-lang]:not([data-lang="pt"]) { display: none !im
 html[data-lang-ativo="en"] [data-lang]:not([data-lang="en"]) { display: none !important; }
 html[data-lang-ativo="es"] [data-lang]:not([data-lang="es"]) { display: none !important; }
 html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !important; }
-
-
-/* Seletor de idioma do e-mail: mesma moldura dos campos de texto do
-   formulario, senao ele aparece com o estilo cru do sistema. */
-.field select, .input-group select {
-  width: 100%;
-  background: rgba(0,0,0,.35);
-  border: 1px solid var(--border, rgba(255,255,255,0.065));
-  border-radius: 4px;
-  color: var(--gold-light, #e8b840);
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  padding: 11px 12px;
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23c8973a'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 10px 6px;
-  padding-right: 32px;
-}
-.field select:focus, .input-group select:focus { outline: none; border-color: var(--gold, #e9b949); }
-.field select option, .input-group select option { background: #121014; color: #f4f1ea; }
 
 /* ── SELETOR DE IDIOMA ────────────────────────────────────────────── */
 .lang-pick { position: relative; display: inline-block; }
@@ -159,44 +158,247 @@ html[data-lang-ativo="vi"] [data-lang]:not([data-lang="vi"]) { display: none !im
   .lang-pick-btn .lang-nome { display: none; }   /* na nav estreita fica só a bandeira */
   .lang-menu { right: 0; }
 }
-
-/* ═══════ NAV ═══════ */
-nav#nav{
-  position:fixed;top:0;left:0;right:0;z-index:300;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 40px;
-  background:rgba(7,8,15,0);border-bottom:1px solid transparent;
-  transition:background .35s,border-color .35s;font-family:'Inter',sans-serif;
+.topbar-right { display:flex; gap:8px; align-items:center; }
+.lang-btn {
+  background:transparent; border:1px solid var(--gold-dim); color:var(--text-muted);
+  padding:4px 10px; border-radius:3px; cursor:pointer; font-size:11px; letter-spacing:1px;
+  transition:all .2s; font-family:'Inter',sans-serif;
 }
-nav#nav.scrolled{background:rgba(7,8,15,.97);border-bottom-color:var(--border)}
-.nav-logo{display:flex;align-items:center;gap:10px}
-.nav-logo img{height:36px;width:auto}
-.nav-logo-fallback{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--gold);text-shadow:0 0 16px rgba(233,185,73,.4)}
-.nav-links{display:flex;gap:22px;align-items:center}
-.nav-links a{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;transition:color .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--gold)}
-.nav-links .sep{color:rgba(233,185,73,.15)}
-.nav-cta{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:2px;color:var(--dark)!important;background:var(--gold);padding:7px 20px;border-radius:2px;transition:background .2s}
-.nav-cta:hover{background:var(--gold2)!important}
-.lang-btn{background:transparent;border:1px solid rgba(255,255,255,0.125)!important;color:var(--muted)!important;padding:4px 10px;border-radius:3px;cursor:pointer;font-size:11px;letter-spacing:1px;transition:all .2s;font-family:'Inter',sans-serif}
-.lang-btn.active{border-color:var(--gold)!important;color:var(--gold)!important}
-.dc-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
-.dc-dot.online{background:#3ba55c}.dc-dot.offline{background:#747f8d}
-.discord-nav-badge{display:none;align-items:center;gap:5px;font-size:10px;color:#7289da;text-decoration:none;border:1px solid rgba(88,101,242,.3);border-radius:3px;padding:4px 9px;background:rgba(88,101,242,.08);transition:background .2s}
+.lang-btn.active { border-color:var(--gold); color:var(--gold); }
 
-/* mobile nav */
-.mobile-nav-bar{display:none;position:fixed;top:52px;left:0;right:0;z-index:198;background:rgba(5,4,7,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(8px);flex-direction:column}
-.mobile-discord-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 16px;background:rgba(88,101,242,.07);border-bottom:1px solid rgba(88,101,242,.15);font-size:11px;color:#7289da;text-decoration:none;letter-spacing:.3px}
-.mobile-nav-links{display:flex;overflow-x:auto;gap:0;scrollbar-width:none;-ms-overflow-style:none}
-.mobile-nav-links::-webkit-scrollbar{display:none}
-.mobile-nav-links a{flex-shrink:0;padding:10px 16px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;border-right:1px solid var(--border);white-space:nowrap;transition:color .2s,background .2s}
-.mobile-nav-links a:hover{color:var(--gold);background:rgba(200,144,32,.06)}
-.mobile-nav-links a.nav-cta{color:var(--gold2)}
+/* ── HERO ── */
+.hero {
+  max-width:1180px; margin:0 auto;
+  padding:110px 22px 42px;
+  display:grid; grid-template-columns:1fr 400px; gap:42px; align-items:center;
+}
+.eyebrow { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(42px,7vw,76px); line-height:.95;
+  color:var(--gold-light); letter-spacing:2px; margin-bottom:18px;
+}
+.hero-desc { font-size:16px; line-height:1.8; color:var(--text-body); max-width:700px; margin-bottom:20px; }
+.hero-note {
+  border:1px solid var(--border); background:rgba(13,11,14,.82);
+  padding:14px 16px; color:var(--text-muted); font-size:13px; line-height:1.6; max-width:720px;
+}
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+.hero-btn {
+  display:inline-flex; align-items:center; justify-content:center; min-height:40px;
+  padding:0 16px; border:1px solid var(--gold); color:var(--gold-light);
+  background:rgba(255,255,255,0.04); font-size:12px; text-transform:uppercase; letter-spacing:1.5px;
+  transition: background .2s, border-color .2s;
+}
+.hero-btn:hover { background:rgba(233,185,73,.14); }
+.hero-btn.secondary { border-color:var(--border); color:var(--text-body); background:rgba(13,11,14,.82); }
+.hero-btn.secondary:hover { border-color:rgba(255,255,255,0.14); }
+.hero-panel {
+  border:1px solid rgba(255,255,255,0.14); background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(3,3,6,.98));
+  padding:22px; box-shadow:0 28px 70px rgba(0,0,0,.42); position:relative; overflow:hidden;
+}
+.hero-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.35),transparent);
+}
+.hero-panel-title { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); margin-bottom:16px; }
+.hero-stat {
+  display:flex; align-items:baseline; justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.06); padding:13px 0;
+}
+.hero-stat strong { font-size:30px; color:var(--gold-light); font-weight:700; }
+.hero-stat span { color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; text-align:right; }
+
+/* ── PAGE CONTENT ── */
+.page { max-width:1180px; margin:0 auto; padding:26px 22px 82px; }
+.quick-nav { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 26px; }
+.quick-nav a {
+  min-height:36px; display:inline-flex; align-items:center; padding:0 13px;
+  border:1px solid var(--border); background:rgba(13,11,14,.88);
+  font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted);
+  transition: color .2s, border-color .2s;
+}
+.quick-nav a:hover { color:var(--gold-light); border-color:rgba(255,255,255,0.14); }
+.section-head { display:flex; justify-content:space-between; gap:22px; align-items:flex-end; margin:48px 0 18px; }
+.section-title {
+  font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold-light); line-height:1.1; letter-spacing:1px;
+}
+.section-copy { font-size:14px; line-height:1.7; color:var(--text-muted); max-width:760px; margin-top:8px; }
+.cat-count {
+  font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:var(--text-muted);
+  border:1px solid var(--border); padding:7px 10px; background:rgba(13,11,14,.75); white-space:nowrap;
+}
+
+/* ── INFO GRID ── */
+.info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:36px; }
+.info-card {
+  border:1px solid var(--border); background:rgba(13,11,14,.84);
+  padding:20px; position:relative; overflow:hidden;
+}
+.info-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.info-title { font-size:12px; text-transform:uppercase; letter-spacing:1.4px; color:var(--gold-light); font-weight:700; margin-bottom:8px; }
+.info-card p { font-size:13px; line-height:1.65; color:var(--text-muted); }
+
+/* ── ACHIEVEMENT GRID ── */
+.achievement-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.ach-card {
+  background:linear-gradient(180deg,rgba(18,16,20,.96),rgba(9,8,11,.98));
+  border:1px solid rgba(255,255,255,0.1); padding:18px;
+  position:relative; overflow:hidden; min-height:238px;
+  transition: border-color .2s;
+}
+.ach-card:hover { border-color:rgba(255,255,255,0.175); }
+.ach-card::before {
+  content:""; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--cat-color,var(--gold)),transparent);
+}
+.ach-top { display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; }
+.ach-icon {
+  width:44px; height:44px; display:grid; place-items:center;
+  border:1px solid rgba(255,255,255,0.15); background:var(--dark);
+  color:var(--gold-light); font-size:22px; flex:0 0 auto;
+}
+.ach-title { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--gold-light); line-height:1.2; margin-bottom:4px; letter-spacing:.5px; }
+.ach-category { font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--cat-color,var(--gold)); font-weight:700; }
+.ach-desc { font-size:13px; line-height:1.65; color:var(--text-body); margin-bottom:14px; }
+.ach-detail { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; }
+.detail-box { border:1px solid var(--border); background:rgba(5,4,7,.42); padding:10px; }
+.detail-label { font-size:10px; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-muted); margin-bottom:5px; }
+.detail-value { font-size:13px; line-height:1.45; color:var(--text-body); }
+.reward { color:#92e28f; font-weight:700; }
+.cat-duels { --cat-color:var(--cobre); }
+.cat-story { --cat-color:var(--roxo); }
+.cat-collection { --cat-color:var(--azul); }
+.cat-combat { --cat-color:var(--gold-light); }
+
+/* ── TICKETS ── */
+.tickets {
+  margin-top:36px; border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.025); padding:24px;
+  display:grid; grid-template-columns:220px 1fr; gap:22px; align-items:center;
+  position:relative; overflow:hidden;
+}
+.tickets::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,185,73,.4),transparent);
+}
+.ticket-number { font-family:'Bebas Neue',sans-serif; font-size:48px; line-height:1; color:var(--gold-light); }
+.ticket-label { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--gold); }
+.tickets p { font-size:14px; line-height:1.75; color:var(--text-body); }
+
+/* ── FOOTER ── */
+footer { background:#04050d; border-top:1px solid var(--border); padding:40px; }
+.footer-top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:32px; margin-bottom:32px; }
+.footer-brand .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--gold); margin-bottom:6px; letter-spacing:2px; }
+.footer-brand p { font-size:11px; color:var(--text-muted); max-width:240px; line-height:1.6; }
+.footer-col h4 { font-size:10px; letter-spacing:2px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:12px; }
+.footer-col a { display:block; font-size:12px; color:var(--text-muted); margin-bottom:6px; transition:color .2s; }
+.footer-col a:hover { color:var(--gold); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.footer-bottom span { font-size:11px; color:#5f5b55; }
+
+@media(max-width:940px){
+  .hero { grid-template-columns:1fr; }
+  .hero-panel { max-width:520px; }
+  .achievement-grid { grid-template-columns:1fr; }
+  .info-grid { grid-template-columns:1fr; }
+  .tickets { grid-template-columns:1fr; }
+}
 @media(max-width:700px){
-  nav#nav{padding:12px 20px}
-  .nav-links,nav#nav .nav-cta{display:none!important}
-  .mobile-nav-bar{display:flex}
-  main,section.hero,section{padding-top:96px!important}
+  nav { padding:12px 20px; }
+  .nav-links { display:none; }
+  .hero { padding-top:80px; }
+  .hero h1 { font-size:40px; }
+  .section-head { align-items:flex-start; flex-direction:column; }
+  .ach-detail { grid-template-columns:1fr; }
+  footer { padding:32px 20px; }
+}
+
+/* ── STARS ── */
+.stars {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.stars::before, .stars::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(233,185,73,.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 28% 55%, rgba(233,185,73,.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 48% 30%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 68% 12%, rgba(233,185,73,.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 82% 50%, rgba(255,255,255,.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 18% 78%, rgba(233,185,73,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 72%, rgba(255,255,255,.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 36% 88%, rgba(233,185,73,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 28%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 52% 6%, rgba(233,185,73,.75) 0%, transparent 100%),
+    radial-gradient(1px 1px at 76% 85%, rgba(233,185,73,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 40%, rgba(233,185,73,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 94% 65%, rgba(233,185,73,.3) 0%, transparent 100%);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+.stars::after {
+  background-image:
+    radial-gradient(1px 1px at 7% 32%, rgba(233,185,73,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 32% 15%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 40%, rgba(233,185,73,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 20%, rgba(255,255,255,.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 44% 62%, rgba(233,185,73,.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 65%, rgba(255,255,255,.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 48%, rgba(233,185,73,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 91% 10%, rgba(233,185,73,.5) 0%, transparent 100%);
+  animation: twinkle 3.5s ease-in-out infinite alternate-reverse;
+}
+@keyframes twinkle { 0%{opacity:.45} 100%{opacity:1} }
+
+/* ── DISCORD NAV BADGE ── */
+.discord-nav-badge { display:none; align-items:center; gap:5px; font-size:10px; color:#7289da; text-decoration:none; border:1px solid rgba(88,101,242,0.3); border-radius:3px; padding:4px 9px; background:rgba(88,101,242,0.08); transition:background .2s; }
+.discord-nav-badge:hover { background:rgba(88,101,242,0.18); color:#99aaf5; }
+.discord-nav-badge .dc-dot { width:6px; height:6px; border-radius:50%; display:inline-block; }
+.discord-nav-badge .dc-dot.online  { background:#3ba55c; }
+.discord-nav-badge .dc-dot.offline { background:#747f8d; }
+
+/* ── MOBILE NAV BAR ── */
+.mobile-nav-bar {
+  display: none;
+  position: fixed; top: 52px; left: 0; right: 0; z-index: 198;
+  background: rgba(5,4,7,0.97); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px); flex-direction: column;
+}
+.mobile-discord-bar {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 5px 16px; background: rgba(88,101,242,0.07);
+  border-bottom: 1px solid rgba(88,101,242,0.15);
+  font-size: 11px; color: #7289da; text-decoration: none;
+  letter-spacing: .3px;
+}
+.mobile-discord-bar .dc-dot { width:6px; height:6px; border-radius:50%; display:inline-block; }
+.mobile-discord-bar .dc-dot.online  { background:#3ba55c; }
+.mobile-discord-bar .dc-dot.offline { background:#747f8d; }
+.mobile-nav-links {
+  display: flex; overflow-x: auto; gap: 0;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.mobile-nav-links::-webkit-scrollbar { display: none; }
+.mobile-nav-links a {
+  flex-shrink: 0; padding: 10px 16px;
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none;
+  border-right: 1px solid var(--border); white-space: nowrap;
+  transition: color .2s, background .2s;
+}
+.mobile-nav-links a:hover, .mobile-nav-links a:active { color: var(--gold); background: rgba(200,144,32,0.06); }
+.mobile-nav-links a.nav-cta { color: var(--gold-light); background: rgba(200,144,32,0.05); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px) {
+  nav#nav { padding: 12px 20px; }
+  .nav-links, nav#nav .nav-cta { display: none !important; }
+  .mobile-nav-bar { display: flex; }
+  .page-hero, .hero { padding-top: 96px; }
 }
 /* -- Barra do topo: menus agrupados (2026-09-23) -----------------
    Antes eram 12 links soltos e a barra precisava de ~1500px: em tela de
@@ -234,7 +436,7 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 @media(max-width:1000px){
   .nav-links,nav#nav .nav-cta,.discord-nav-badge{display:none!important}
   .mobile-nav-bar{display:flex}
-  main,section.hero,section{padding-top:96px!important}
+  .page-hero, .hero { padding-top: 96px; }
 }
 
 
@@ -242,43 +444,38 @@ nav#nav .nav-cta{flex-shrink:0;white-space:nowrap}
 
 
 
-
-.field{margin-bottom:18px}
-.field label{
-  display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;
-  color:var(--gold-dim);margin-bottom:8px;font-weight:600;
-}
-.field input,.field select{
-  width:100%;
-  background:rgba(4,4,6,.9);
-  border:1px solid rgba(255,255,255,0.06);
-  border-bottom:1px solid rgba(255,255,255,0.1);
-  color:#bcb6aa;padding:13px 14px;font-size:14px;
-  outline:none;font-family:'Inter',sans-serif;
-  transition:border-color .2s,box-shadow .2s;
-  border-radius:0;
-  appearance:none;
-}
-.field input:focus,.field select:focus{
-  border-color:rgba(233,185,73,.4);
-  box-shadow:0 4px 20px rgba(233,185,73,.06),inset 0 0 0 0;
-  background:rgba(8,7,10,.95);
-}
-.field input::placeholder{color:rgba(233,185,73,.2)}
-.field select option{background:#09090c;color:#bcb6aa}
-.fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* ── Fixed nav clearance ── */
+body > nav#nav ~ * .quick-nav,
+.quick-nav { position: relative !important; top: auto !important; }
+.page { padding-top: 0; }
 
 
-/* ═══════ FOOTER ═══════ */
-footer.fl-footer{background:#04050d;border-top:1px solid var(--border);padding:40px;font-family:'Inter',sans-serif}
-footer.fl-footer .footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:32px}
-footer.fl-footer .footer-brand .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold);margin-bottom:6px}
-footer.fl-footer .footer-brand p{font-size:11px;color:#8b867d;max-width:240px;line-height:1.6}
-footer.fl-footer .footer-col h4{font-size:10px;letter-spacing:2px;color:var(--gold-dim);text-transform:uppercase;margin-bottom:12px}
-footer.fl-footer .footer-col a{display:block;font-size:12px;color:#8b867d;margin-bottom:6px;transition:color .2s;text-decoration:none}
-footer.fl-footer .footer-col a:hover{color:var(--gold)}
-footer.fl-footer .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
+/* ── BILINGUAL SHOW/HIDE RULES ── */
+
+
+
+/* ── PISO DE LEITURA NO CELULAR ─────────────────────────────────
+   Medido em 390px: a home tinha 331 textos abaixo de 12px, o menor
+   em 9px. Abaixo disso o texto vira ruído no celular, e a maior
+   parte do público chega pelo Discord no telefone. Só eleva o piso
+   no mobile — o desktop continua exatamente como estava. */
+@media (max-width:768px){
+  html .nav-links a{font-size:11px}
+  html .lang-btn{font-size:12px}
+  html .eyebrow{font-size:11px}
+  html .hero-panel-title{font-size:11px}
+  html .quick-nav a{font-size:12px}
+  html .cat-count{font-size:12px}
+  html .ach-category{font-size:11px}
+  html .detail-label{font-size:11px}
+  html .ticket-label{font-size:12px}
+  html .footer-brand p{font-size:12px}
+  html .footer-col h4{font-size:11px}
+  html .footer-bottom span{font-size:12px}
+  html /* ── DISCORD NAV BADGE ── */ .discord-nav-badge{font-size:11px}
+  html .mobile-discord-bar{font-size:12px}
+  html .mobile-nav-links a{font-size:12px}
+}
 
 /* ═══ BARRA DE ROLAGEM — padrao do site ══════════════════════════════
    Vale para a pagina e para qualquer area rolavel (listas, cofre,
@@ -296,165 +493,21 @@ footer.fl-footer .footer-bottom span{font-size:11px;color:#5f5b55}
   background: linear-gradient(180deg, var(--gold, #e9b949), var(--gold-dim, #b8862a));
 }
 ::-webkit-scrollbar-corner { background: transparent; }
-
-</style>
-<style>
-/* ═══════ ATIVAR OUTRO DISPOSITIVO ═══════ */
-nav#nav{background:rgba(7,8,15,.97);border-bottom-color:var(--border)}
-.flp-pagina{max-width:1060px;margin:0 auto;padding:128px 24px 88px}
-.flp-topo{text-align:center;margin-bottom:34px}
-.flp-eyebrow{font-family:'Marcellus SC',serif;font-size:13px;letter-spacing:3px;color:var(--gold);opacity:.8;margin-bottom:10px}
-.flp-titulo{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(40px,6vw,66px);letter-spacing:3px;line-height:1;color:var(--gold2);text-wrap:balance;text-shadow:0 0 34px rgba(233,185,73,.18)}
-.flp-sub{margin:14px auto 0;max-width:58ch;color:#bcb6aa;font-size:15px;line-height:1.65;text-wrap:balance}
-
-.flp-passos{list-style:none;display:flex;align-items:center;max-width:620px;margin:0 auto 26px}
-.flp-passo{display:flex;align-items:center;gap:10px;flex:1;color:var(--muted);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600}
-.flp-passo:last-child{flex:0 0 auto}
-.flp-passo:not(:last-child)::after{content:'';flex:1;height:1px;background:rgba(233,185,73,.16);margin:0 12px}
-.flp-passo .n{width:24px;height:24px;flex-shrink:0;display:grid;place-items:center;transform:rotate(45deg);border:1px solid var(--gold-dim)}
-.flp-passo .n i{transform:rotate(-45deg);font-style:normal;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:0;color:var(--gold-dim)}
-.flp-passo.feito{color:#8b867d}
-.flp-passo.feito .n{border-color:var(--gold)}
-.flp-passo.feito .n i{color:var(--gold)}
-.flp-passo.atual{color:var(--gold2)}
-.flp-passo.atual .n{background:var(--gold);border-color:var(--gold)}
-.flp-passo.atual .n i{color:var(--dark)}
-.flp-passo.alerta .n{background:#8a3a2a;border-color:#c0503a}
-.flp-passo.alerta .n i{color:#f3d6cc}
-
-.flp-grade{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2px;background:rgba(255,255,255,0.03)}
-.flp-card,.flp-lado{position:relative}
-.flp-card{background:var(--dark2);padding:36px}
-.flp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold-dim))}
-.flp-lado{background:rgba(10,9,12,.97);padding:32px 28px}
-.flp-lado::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.flp-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:24px;letter-spacing:2px;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:12px}
-.flp-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(233,185,73,.2),transparent)}
-.flp-texto{color:#bcb6aa;font-size:14px;line-height:1.65;margin-bottom:20px}
-.flp-texto b,.flp-dica b,.flp-regras b,.flp-ok-passos b{color:#f4f1ea;font-weight:600}
-
-.field input.invalido{border-color:rgba(192,80,58,.6)}
-.flp-aviso{margin:-6px 0 18px;padding:12px 14px;border-left:2px solid #c0503a;background:rgba(192,80,58,.08);color:#e8ad99;font-size:13.5px;line-height:1.55}
-.flp-aviso.ok{border-left-color:#5aa36b;background:rgba(90,163,107,.08);color:#a9d8b3}
-.flp-aviso b{color:inherit}
-/* A regra .field input,.field select (copiada da loja) usa o atalho `background`
-   e apaga a seta que o seletor de idioma ganha antes. Devolve a seta aqui. */
-.flp-card .field select{cursor:pointer;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23c8973a'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:10px 6px}
-.flp-dica{font-size:12.5px;color:#8b867d;margin-top:8px;line-height:1.55}
-.flp-erro-campo{font-size:12.5px;color:#e3a48f;margin-top:8px}
-.flp-codigo input{font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;font-variant-numeric:tabular-nums}
-.flp-otp input{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:16px;text-align:center;padding:10px 14px}
-
-.flp-btn{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;margin-top:6px;padding:14px 18px;border:0;cursor:pointer;
-  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--dark);background:linear-gradient(180deg,var(--gold2),var(--gold));transition:filter .2s}
-.flp-btn:hover{filter:brightness(1.08)}
-.flp-btn:focus-visible,.flp-link:focus-visible,.flp-btn-sec:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
-.flp-btn[disabled]{opacity:.55;cursor:default;filter:none}
-.flp-btn-sec{display:flex;width:100%;justify-content:center;align-items:center;gap:10px;margin-top:10px;padding:12px 18px;cursor:pointer;
-  background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--gold2);font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px}
-.flp-btn-sec:hover{background:rgba(255,255,255,0.035)}
-.flp-btn-sec.discord{border-color:rgba(88,101,242,.45);color:#9aa5f5}
-.flp-btn-sec.discord:hover{background:rgba(88,101,242,.1)}
-.flp-acoes-sec{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}
-.flp-link{background:none;border:0;padding:0;color:var(--gold);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:'Inter',sans-serif}
-.flp-link[disabled]{color:var(--muted);text-decoration:none;cursor:default}
-
-.flp-selo{width:54px;height:54px;display:grid;place-items:center;transform:rotate(45deg);margin:4px 0 22px 4px;border:1px solid var(--gold);background:rgba(255,255,255,0.04)}
-.flp-selo span{transform:rotate(-45deg);font-size:24px;color:var(--gold2);line-height:1}
-.flp-selo.alerta{border-color:#c0503a;background:rgba(192,80,58,.1)}
-.flp-selo.alerta span{color:#e8a08b}
-.flp-resultado-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:32px;letter-spacing:2px;line-height:1.05;color:var(--gold2);margin-bottom:10px;text-wrap:balance}
-.flp-resultado-h.alerta{color:#eaa58f}
-.flp-ok-passos{list-style:none;counter-reset:ok;margin:6px 0 4px}
-.flp-ok-passos li{counter-increment:ok;position:relative;padding:12px 0 12px 40px;border-top:1px solid var(--border);color:#bcb6aa;font-size:14px;line-height:1.55}
-.flp-ok-passos li::before{content:counter(ok);position:absolute;left:0;top:11px;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--gold-dim);font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--gold)}
-.flp-nota{font-size:12.5px;color:#8b867d;margin-top:14px;line-height:1.55}
-
-.flp-lado-h{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dim);font-weight:600;margin-bottom:14px}
-.flp-regras{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
-.flp-regras li{position:relative;padding-left:20px;font-size:13.5px;line-height:1.55;color:#8b867d}
-.flp-regras li::before{content:'';position:absolute;left:2px;top:7px;width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
-.flp-onde{border:1px solid rgba(255,255,255,0.06);background:rgba(5,4,7,.6);padding:16px}
-.flp-caminho{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.flp-caminho span{font-size:12px;color:#f4f1ea;border:1px solid rgba(255,255,255,0.11);padding:4px 8px;background:rgba(255,255,255,0.025)}
-.flp-caminho i{font-style:normal;color:var(--gold-dim)}
-
-.flp-vagas{display:flex;gap:6px;margin:4px 0 8px}
-.flp-vaga{flex:1;height:10px;border:1px solid var(--gold-dim)}
-.flp-vaga.usada{background:var(--gold-dim);border-color:var(--gold-dim)}
-.flp-vaga.nova{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 14px rgba(232,184,64,.45)}
-.flp-vagas-legenda{font-size:12.5px;color:#8b867d;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.flp-disp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:13.5px;color:#bcb6aa;font-variant-numeric:tabular-nums}
-.flp-disp small{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);border:1px solid rgba(255,255,255,0.09);padding:2px 6px}
-.flp-disp small.novo{color:var(--dark);background:var(--gold2);border-color:var(--gold2)}
-
-.flp-previa{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:400;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:calc(100% - 32px);
-  padding:8px 10px;background:rgba(20,18,22,.96);border:1px dashed var(--gold-dim);font-size:11px;color:var(--muted)}
-.flp-previa button{background:transparent;border:1px solid rgba(255,255,255,0.125);color:var(--gold2);padding:4px 8px;font-size:11px;cursor:pointer}
-
-@media (max-width:860px){.flp-grade{grid-template-columns:1fr}}
-@media (max-width:700px){main.flp-pagina{padding-top:140px!important}}
-@media (max-width:560px){
-  .flp-card{padding:26px 20px}.flp-lado{padding:26px 20px}
-  .flp-passo span:not(.n){display:none}
-  .flp-passo.atual span:not(.n){display:inline}
-  .flp-otp input{font-size:28px;letter-spacing:10px}
-}
-@media (prefers-reduced-motion:reduce){.flp-pagina *{transition:none!important}}
-
-/* ═══════ GUIA DO JOGO (2026-11-18) ═══════
-   Mesmo texto do botão ? do jogo: data/guia.json, gerado pelo
-   Tools/exportar_guia_site.py do repo do jogo. */
-.gj-grade{grid-template-columns:320px minmax(0,1fr)}
-.gj-busca{position:relative;margin-bottom:16px}
-.gj-busca input{width:100%;background:rgba(4,4,6,.9);border:1px solid rgba(255,255,255,0.08);color:#f4f1ea;padding:12px 14px 12px 38px;font:14px 'Inter',sans-serif;outline:none;border-radius:0}
-.gj-busca input:focus{border-color:rgba(233,185,73,.45)}
-.gj-busca input::placeholder{color:#6f6a62}
-.gj-busca svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);stroke:var(--gold-dim);fill:none;stroke-width:2}
-.gj-lista{list-style:none;display:flex;flex-direction:column;gap:2px}
-.gj-item{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;background:transparent;border:0;border-left:2px solid transparent;cursor:pointer;text-align:left;color:#bcb6aa;font:500 14px 'Inter',sans-serif;transition:background .15s,color .15s,border-color .15s}
-.gj-item img{width:30px;height:30px;flex-shrink:0;object-fit:contain}
-.gj-item:hover{background:rgba(233,185,73,.07);color:var(--gold2)}
-.gj-item[aria-current="true"]{background:rgba(233,185,73,.12);color:var(--gold2);border-left-color:var(--gold)}
-.gj-item:focus-visible{outline:2px solid var(--gold3);outline-offset:-2px}
-.gj-vazio{color:#8b867d;font-size:13.5px;line-height:1.55;padding:6px 2px}
-.gj-ajuda{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
-.gj-topico + .gj-topico{margin-top:34px;padding-top:30px;border-top:1px solid var(--border)}
-.gj-cab{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.gj-cab img{width:46px;height:46px;object-fit:contain;flex-shrink:0}
-.gj-cab h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:32px;letter-spacing:2px;line-height:1.05;color:var(--gold2)}
-.gj-corpo h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:21px;letter-spacing:1.5px;color:var(--gold);margin:22px 0 8px}
-.gj-corpo h3:first-child{margin-top:0}
-.gj-corpo p{color:#bcb6aa;font-size:15px;line-height:1.7;margin-bottom:10px}
-.gj-corpo ol{list-style:none;counter-reset:gj;margin:4px 0 12px}
-.gj-corpo ol li{counter-increment:gj;position:relative;padding:8px 0 8px 40px;color:#bcb6aa;font-size:15px;line-height:1.6}
-.gj-corpo ol li::before{content:counter(gj);position:absolute;left:0;top:8px;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--gold-dim);font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--gold)}
-.gj-corpo mark{background:rgba(233,185,73,.28);color:#fff3cf;padding:0 2px}
-.gj-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.gj-acoes .flp-btn-sec{width:auto;margin:0;padding:10px 18px;text-decoration:none}
-@media (max-width:860px){
-  .gj-grade{grid-template-columns:1fr}
-  .gj-lista{flex-direction:row;flex-wrap:wrap;gap:6px}
-  .gj-item{width:auto;padding:7px 10px;border:1px solid rgba(255,255,255,0.1);font-size:13px;gap:8px}
-  .gj-item img{width:22px;height:22px}
-  .gj-item[aria-current="true"]{border-color:var(--gold)}
-  .gj-ajuda{display:none}
-}
 </style>
 <link rel="stylesheet" href="css/site-fx.css?v=20261112a">
 <link rel="stylesheet" href="css/site-v2.css?v=20261224bb">
 <link rel="stylesheet" href="css/site-v3.css?v=20261224c">
+<link rel="stylesheet" href="css/ajuda-v3.css?v=20261224i">
 </head>
 <body class="fl2">
 
-<!-- NAV -->
 <nav id="nav">
   <a class="nav-logo" href="/" aria-label="Forbidden Legacy — página inicial">
     <img src="/img/logo-nav.webp" alt="FL" width="36" height="36" decoding="async" onerror="this.style.display='none'">
     <div class="nav-logo-fallback">Forbidden Legacy</div>
   </a>
   <div class="nav-links"><!-- menu gerado por js/site-nav.js (fonte unica) --></div>
-  <div style="display:flex;align-items:center;gap:12px">
+  <div style="display:flex; align-items:center; gap:12px;">
     <a href="https://discord.gg/forbidden-legacy" target="_blank" class="discord-nav-badge" id="discord-nav-badge">
       <span class="dc-dot online"></span><span id="discord-online-nav">—</span> <span data-lang="pt">online</span><span data-lang="en">online</span><span data-lang="es">en línea</span><span data-lang="vi">trực tuyến</span>
       <span style="opacity:.4;margin:0 3px">·</span>
@@ -482,20 +535,13 @@ nav#nav{background:rgba(7,8,15,.97);border-bottom-color:var(--border)}
   <a href="https://discord.gg/forbidden-legacy" target="_blank" class="mobile-discord-bar">💬 Discord</a>
 </div>
 
-<main class="flp-pagina" id="top">
-  <header class="flp-topo">
-    <div class="flp-eyebrow" data-t="eyebrow"></div>
-    <h1 class="flp-titulo" data-t="titulo"></h1>
-    <p class="flp-sub" data-t="sub"></p>
-  </header>
-
-  <div class="flp-grade gj-grade">
-    <aside class="flp-lado" id="gj-lado"></aside>
-    <div class="flp-card" id="gj-principal"></div>
-  </div>
+<header class="ph ph-aj ph-guia"><div class="ph-bg" aria-hidden="true"></div><div class="ph-in"><h1 data-lang="pt">Guia do jogo</h1><h1 data-lang="en">Game guide</h1><h1 data-lang="es">Guía del juego</h1><h1 data-lang="vi">Hướng dẫn trò chơi</h1><p data-lang="pt">O mesmo guia do botão ? do jogo. Procure sua dúvida ou escolha um assunto.</p><p data-lang="en">The same guide as the ? button in the game. Search your question or pick a topic.</p><p data-lang="es">La misma guía del botón ? del juego. Busca tu duda o elige un tema.</p><p data-lang="vi">Cùng hướng dẫn như nút ? trong trò chơi. Tìm câu hỏi hoặc chọn một chủ đề.</p><form class="aj-busca" role="search"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z"/></svg><input type="search" id="gj-q" autocomplete="off" spellcheck="false" enterkeyhint="search"></form></div></header>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="aj-chevron-forward" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M184 112l144 144-144 144"/></symbol><symbol id="aj-chevron-down" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M112 184l144 144 144-144"/></symbol><symbol id="aj-arrow-back" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></symbol><symbol id="aj-close" viewBox="0 0 512 512"><path d="M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z"/></symbol><symbol id="aj-albums" viewBox="0 0 512 512"><path d="M368 96H144a16 16 0 010-32h224a16 16 0 010 32zM400 144H112a16 16 0 010-32h288a16 16 0 010 32zM419.13 448H92.87A44.92 44.92 0 0148 403.13V204.87A44.92 44.92 0 0192.87 160h326.26A44.92 44.92 0 01464 204.87v198.26A44.92 44.92 0 01419.13 448z"/></symbol><symbol id="aj-cube" viewBox="0 0 512 512"><path d="M440.9 136.3a4 4 0 000-6.91L288.16 40.65a64.14 64.14 0 00-64.33 0L71.12 129.39a4 4 0 000 6.91L254 243.88a4 4 0 004.06 0zM54 163.51a4 4 0 00-6 3.49v173.89a48 48 0 0023.84 41.39L234 479.51a4 4 0 006-3.46V274.3a4 4 0 00-2-3.46zM272 275v201a4 4 0 006 3.46l162.15-97.23A48 48 0 00464 340.89V167a4 4 0 00-6-3.45l-184 108a4 4 0 00-2 3.45z"/></symbol><symbol id="aj-ban" viewBox="0 0 512 512"><circle fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="48" cx="256" cy="256" r="200"/><path stroke="currentColor" stroke-miterlimit="10" stroke-width="48" d="M114.58 114.58l282.84 282.84"/></symbol><symbol id="aj-phone-portrait" viewBox="0 0 512 512"><path d="M336 0H176a64 64 0 00-64 64v384a64 64 0 0064 64h160a64 64 0 0064-64V64a64 64 0 00-64-64zm32 448a32 32 0 01-32 32H176a32 32 0 01-32-32V64a32 32 0 0132-32h11.35a7.94 7.94 0 017.3 4.75A32 32 0 00224 56h64a32 32 0 0029.35-19.25 7.94 7.94 0 017.3-4.75H336a32 32 0 0132 32z"/><path d="M336 48a11.88 11.88 0 00-9.53 4.69A48 48 0 01288 72h-64a48 48 0 01-38.47-19.31A11.88 11.88 0 00176 48a16 16 0 00-16 16v384a16 16 0 0016 16h160a16 16 0 0016-16V64a16 16 0 00-16-16z"/><path d="M336 0H176a64 64 0 00-64 64v384a64 64 0 0064 64h160a64 64 0 0064-64V64a64 64 0 00-64-64zm32 448a32 32 0 01-32 32H176a32 32 0 01-32-32V64a32 32 0 0132-32h11.35a7.94 7.94 0 017.3 4.75A32 32 0 00224 56h64a32 32 0 0029.35-19.25 7.94 7.94 0 017.3-4.75H336a32 32 0 0132 32z"/></symbol><symbol id="aj-download" viewBox="0 0 512 512"><path d="M376 160H272v153.37l52.69-52.68a16 16 0 0122.62 22.62l-80 80a16 16 0 01-22.62 0l-80-80a16 16 0 0122.62-22.62L240 313.37V160H136a56.06 56.06 0 00-56 56v208a56.06 56.06 0 0056 56h240a56.06 56.06 0 0056-56V216a56.06 56.06 0 00-56-56zM272 48a16 16 0 00-32 0v112h32z"/></symbol><symbol id="aj-trophy" viewBox="0 0 512 512"><path d="M464 80h-60.1a4 4 0 01-4-4V63.92a32 32 0 00-32-31.92l-223.79.26a32 32 0 00-31.94 31.93V76a4 4 0 01-4 4H48a16 16 0 00-16 16v16c0 54.53 30 112.45 76.52 125.35a7.82 7.82 0 015.55 5.9c5.77 26.89 23.52 52.5 51.41 73.61 20.91 15.83 45.85 27.5 68.27 32.48a8 8 0 016.25 7.8V444a4 4 0 01-4 4h-59.55c-8.61 0-16 6.62-16.43 15.23A16 16 0 00176 480h159.55c8.61 0 16-6.62 16.43-15.23A16 16 0 00336 448h-60a4 4 0 01-4-4v-86.86a8 8 0 016.25-7.8c22.42-5 47.36-16.65 68.27-32.48 27.89-21.11 45.64-46.72 51.41-73.61a7.82 7.82 0 015.55-5.9C450 224.45 480 166.53 480 112V96a16 16 0 00-16-16zM112 198.22a4 4 0 01-6 3.45c-10.26-6.11-17.75-15.37-22.14-21.89-11.91-17.69-19-40.67-19.79-63.63a4 4 0 014-4.15h40a4 4 0 014 4c-.02 27.45-.07 58.87-.07 82.22zm316.13-18.44c-4.39 6.52-11.87 15.78-22.13 21.89a4 4 0 01-6-3.46c0-26.51 0-56.63-.05-82.21a4 4 0 014-4h40a4 4 0 014 4.15c-.79 22.96-7.9 45.94-19.81 63.63z"/></symbol><symbol id="aj-flash" viewBox="0 0 512 512"><path d="M194.82 496a18.36 18.36 0 01-18.1-21.53v-.11L204.83 320H96a16 16 0 01-12.44-26.06L302.73 23a18.45 18.45 0 0132.8 13.71c0 .3-.08.59-.13.89L307.19 192H416a16 16 0 0112.44 26.06L209.24 489a18.45 18.45 0 01-14.42 7z"/></symbol><symbol id="aj-storefront" viewBox="0 0 512 512"><path d="M480 448h-12a4 4 0 01-4-4V273.51a4 4 0 00-5.24-3.86 104.92 104.92 0 01-28.32 4.78c-1.18 0-2.3.05-3.4.05a108.22 108.22 0 01-52.85-13.64 8.23 8.23 0 00-8 0 108.18 108.18 0 01-52.84 13.64 106.11 106.11 0 01-52.46-13.79 8.21 8.21 0 00-8.09 0 108.14 108.14 0 01-53.16 13.8 106.19 106.19 0 01-52.77-14 8.25 8.25 0 00-8.16 0 106.19 106.19 0 01-52.77 14c-1.09 0-2.19 0-3.37-.05h-.06a104.91 104.91 0 01-29.28-5.09 4 4 0 00-5.23 3.8V444a4 4 0 01-4 4H32.5c-8.64 0-16.1 6.64-16.48 15.28A16 16 0 0032 480h447.5c8.64 0 16.1-6.64 16.48-15.28A16 16 0 00480 448zm-256-68a4 4 0 01-4 4h-88a4 4 0 01-4-4v-64a12 12 0 0112-12h72a12 12 0 0112 12zm156 68h-72a4 4 0 01-4-4V316a12 12 0 0112-12h56a12 12 0 0112 12v128a4 4 0 01-4 4zM492.57 170.28l-42.92-98.49C438.41 47.62 412.74 32 384.25 32H127.7c-28.49 0-54.16 15.62-65.4 39.79l-42.92 98.49c-9 19.41 2.89 39.34 2.9 39.35l.28.45c.49.78 1.36 2 1.89 2.78.05.06.09.13.14.2l5 6.05a7.45 7.45 0 00.6.65l5 4.83.42.36a69.65 69.65 0 009.39 6.78v.05a74 74 0 0036 10.67h2.47a76.08 76.08 0 0051.89-20.31l.33-.31a7.94 7.94 0 0110.89 0l.33.31a77.3 77.3 0 00104.46 0 8 8 0 0110.87 0 77.31 77.31 0 00104.21.23 7.88 7.88 0 0110.71 0 76.81 76.81 0 0052.31 20.08h2.49a71.35 71.35 0 0035-10.7c.95-.57 1.86-1.17 2.78-1.77A71.33 71.33 0 00488 212.17l1.74-2.63q.26-.4.48-.84c1.66-3.38 10.56-20.76 2.35-38.42z"/></symbol><symbol id="aj-key" viewBox="0 0 512 512"><path d="M218.1 167.17c0 13 0 25.6 4.1 37.4-43.1 50.6-156.9 184.3-167.5 194.5a20.17 20.17 0 00-6.7 15c0 8.5 5.2 16.7 9.6 21.3 6.6 6.9 34.8 33 40 28 15.4-15 18.5-19 24.8-25.2 9.5-9.3-1-28.3 2.3-36s6.8-9.2 12.5-10.4 15.8 2.9 23.7 3c8.3.1 12.8-3.4 19-9.2 5-4.6 8.6-8.9 8.7-15.6.2-9-12.8-20.9-3.1-30.4s23.7 6.2 34 5 22.8-15.5 24.1-21.6-11.7-21.8-9.7-30.7c.7-3 6.8-10 11.4-11s25 6.9 29.6 5.9c5.6-1.2 12.1-7.1 17.4-10.4 15.5 6.7 29.6 9.4 47.7 9.4 68.5 0 124-53.4 124-119.2S408.5 48 340 48s-121.9 53.37-121.9 119.17zM400 144a32 32 0 11-32-32 32 32 0 0132 32z"/></symbol></svg><div class="aj"><div id="gj-tela"></div><section class="aj-faixa"><div><h2 data-lang="pt">Não achou a resposta?</h2><h2 data-lang="en">Did not find the answer?</h2><h2 data-lang="es">¿No encontraste la respuesta?</h2><h2 data-lang="vi">Chưa tìm thấy câu trả lời?</h2><p data-lang="pt">Mande sua dúvida para a equipe. A resposta chega no seu e-mail.</p><p data-lang="en">Send your question to the team. The answer arrives in your email.</p><p data-lang="es">Envía tu duda al equipo. La respuesta llega a tu correo.</p><p data-lang="vi">Gửi câu hỏi cho đội ngũ. Câu trả lời sẽ đến email của bạn.</p></div><div class="aj-bts"><a class="bt bt-o" href="suporte.html"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M424 80H88a56.06 56.06 0 00-56 56v240a56.06 56.06 0 0056 56h336a56.06 56.06 0 0056-56V136a56.06 56.06 0 00-56-56zm-14.18 92.63l-144 112a16 16 0 01-19.64 0l-144-112a16 16 0 1119.64-25.26L256 251.73l134.18-104.36a16 16 0 0119.64 25.26z"/></svg><span data-lang="pt">Falar com o suporte</span><span data-lang="en">Contact support</span><span data-lang="es">Hablar con soporte</span><span data-lang="vi">Liên hệ hỗ trợ</span></a><a class="bt bt-n" href="https://discord.gg/forbidden-legacy" target="_blank" rel="noopener"><svg class="nv-i" viewBox="0 0 512 512" aria-hidden="true"><path d="M464 66.52A50 50 0 00414.12 17L97.64 16A49.65 49.65 0 0048 65.52V392c0 27.3 22.28 48 49.64 48H368l-13-44 109 100zM324.65 329.81s-8.72-10.39-16-19.32C340.39 301.55 352.5 282 352.5 282a139 139 0 01-27.85 14.25 173.31 173.31 0 01-35.11 10.39 170.05 170.05 0 01-62.72-.24 184.45 184.45 0 01-35.59-10.4 141.46 141.46 0 01-17.68-8.21c-.73-.48-1.45-.72-2.18-1.21-.49-.24-.73-.48-1-.48-4.36-2.42-6.78-4.11-6.78-4.11s11.62 19.09 42.38 28.26c-7.27 9.18-16.23 19.81-16.23 19.81-53.51-1.69-73.85-36.47-73.85-36.47 0-77.06 34.87-139.62 34.87-139.62 34.87-25.85 67.8-25.12 67.8-25.12l2.42 2.9c-43.59 12.32-63.44 31.4-63.44 31.4s5.32-2.9 14.28-6.77c25.91-11.35 46.5-14.25 55-15.21a24 24 0 014.12-.49 205.62 205.62 0 0148.91-.48 201.62 201.62 0 0172.89 22.95s-19.13-18.15-60.3-30.45l3.39-3.86s33.17-.73 67.81 25.16c0 0 34.87 62.56 34.87 139.62 0-.28-20.35 34.5-73.86 36.19z"/><path d="M212.05 218c-13.8 0-24.7 11.84-24.7 26.57s11.14 26.57 24.7 26.57c13.8 0 24.7-11.83 24.7-26.57.25-14.76-10.9-26.57-24.7-26.57zM300.43 218c-13.8 0-24.7 11.84-24.7 26.57s11.14 26.57 24.7 26.57c13.81 0 24.7-11.83 24.7-26.57S314 218 300.43 218z"/></svg><span data-lang="pt">Perguntar no Discord</span><span data-lang="en">Ask on Discord</span><span data-lang="es">Preguntar en Discord</span><span data-lang="vi">Hỏi trên Discord</span></a></div></section></div>
 </main>
 
-<footer class="fl-footer">
+<!-- FOOTER -->
+<footer>
   <div class="footer-top">
     <div class="footer-brand">
       <div class="footer-logo">☥ Forbidden Legacy</div>
@@ -523,7 +569,6 @@ nav#nav{background:rgba(7,8,15,.97);border-bottom-color:var(--border)}
       <a href="https://www.youtube.com/@tragergames" target="_blank">YouTube</a>
       <a href="index.html#comprar" data-lang="pt">Versão Founder</a><a href="index.html#comprar" data-lang="en">Founder Version</a><a href="index.html#comprar" data-lang="es">Versión Founder</a><a href="index.html#comprar" data-lang="vi">Phiên bản Founder</a>
       <a href="ativar_dispositivo.html" data-lang="pt">Ativar outro dispositivo</a><a href="ativar_dispositivo.html" data-lang="en">Activate another device</a><a href="ativar_dispositivo.html" data-lang="es">Activar otro dispositivo</a><a href="ativar_dispositivo.html" data-lang="vi">Kích hoạt thiết bị khác</a>
-      <a href="guia.html" data-lang="pt">Guia do jogo</a><a href="guia.html" data-lang="en">Game guide</a><a href="guia.html" data-lang="es">Guía del juego</a><a href="guia.html" data-lang="vi">Hướng dẫn trò chơi</a>
       <a href="suporte.html" data-lang="pt">Fale com o suporte</a><a href="suporte.html" data-lang="en">Contact support</a><a href="suporte.html" data-lang="es">Contactar soporte</a><a href="suporte.html" data-lang="vi">Liên hệ hỗ trợ</a>
       <a href="termos.html" data-lang="pt">Termos de Uso</a><a href="termos.html" data-lang="en">Terms of Use</a><a href="termos.html" data-lang="es">Términos de Uso</a><a href="termos.html" data-lang="vi">Điều khoản sử dụng</a>
     </div>
@@ -535,222 +580,17 @@ nav#nav{background:rgba(7,8,15,.97);border-bottom-color:var(--border)}
 </footer>
 
 <script>
-/* ═══════ GUIA DO JOGO (2026-11-18, pedido do Trager) ═══════
-   O mesmo guia do botão ? do menu inicial do jogo, para a pessoa conferir
-   antes de mandar mensagem ao suporte. Texto em data/guia.json, gerado pelo
-   Tools/exportar_guia_site.py do repo do jogo (fonte única:
-   Scripts/UI/guia_inicial_conteudo.gd). Não editar o texto aqui.
-   Link direto para um tópico: guia.html#nuvem, guia.html#founder... */
-var GJ_TXT = {
-  pt: { eyebrow: '☥ Suporte', titulo: 'Guia do jogo', sub: 'O mesmo guia do botão ? do jogo. Confira aqui antes de mandar mensagem: muita dúvida já tem resposta.',
-        busca: 'Buscar no guia (ex.: save, código, Founder)', topicos: 'Tópicos', vazio: 'Nada encontrado para "{q}". Tente outra palavra ou fale com o suporte.',
-        achados: '{n} tópico(s) com "{q}"', ajuda_h: 'Não achou a resposta?', ajuda_txt: 'Mande sua dúvida para a equipe. Respondemos no seu e-mail.',
-        btn_suporte: 'Fale com o suporte', btn_discord: 'Perguntar no Discord', erro: 'Não foi possível carregar o guia agora. Recarregue a página.' },
-  en: { eyebrow: '☥ Support', titulo: 'Game guide', sub: 'The same guide as the ? button in the game. Check it before sending a message: many questions are answered here.',
-        busca: 'Search the guide (e.g. save, code, Founder)', topicos: 'Topics', vazio: 'Nothing found for "{q}". Try another word or contact support.',
-        achados: '{n} topic(s) with "{q}"', ajuda_h: 'Did not find the answer?', ajuda_txt: 'Send your question to the team. We reply to your email.',
-        btn_suporte: 'Contact support', btn_discord: 'Ask on Discord', erro: 'The guide could not be loaded right now. Please reload the page.' },
-  es: { eyebrow: '☥ Soporte', titulo: 'Guía del juego', sub: 'La misma guía del botón ? del juego. Revísala antes de enviar un mensaje: muchas dudas ya tienen respuesta.',
-        busca: 'Buscar en la guía (ej.: partida, código, Founder)', topicos: 'Temas', vazio: 'No se encontró nada para "{q}". Prueba otra palabra o contacta al soporte.',
-        achados: '{n} tema(s) con "{q}"', ajuda_h: '¿No encontraste la respuesta?', ajuda_txt: 'Envía tu duda al equipo. Te respondemos por correo.',
-        btn_suporte: 'Contactar soporte', btn_discord: 'Preguntar en Discord', erro: 'No se pudo cargar la guía ahora. Recarga la página.' },
-  vi: { eyebrow: '☥ Hỗ trợ', titulo: 'Hướng dẫn trò chơi', sub: 'Cùng hướng dẫn như nút ? trong game. Hãy xem ở đây trước khi gửi tin nhắn: nhiều câu hỏi đã có lời giải đáp.',
-        busca: 'Tìm trong hướng dẫn (vd: lưu, mã, Founder)', topicos: 'Chủ đề', vazio: 'Không tìm thấy "{q}". Hãy thử từ khác hoặc liên hệ hỗ trợ.',
-        achados: '{n} chủ đề có "{q}"', ajuda_h: 'Chưa tìm thấy câu trả lời?', ajuda_txt: 'Gửi câu hỏi cho đội ngũ. Chúng tôi trả lời qua email của bạn.',
-        btn_suporte: 'Liên hệ hỗ trợ', btn_discord: 'Hỏi trên Discord', erro: 'Chưa tải được hướng dẫn. Hãy tải lại trang.' }
-};
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
 
-var GJ = { topicos: [], atual: '', busca: '', erro: false };
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-function gjTx(k, vars) {
-  var l = (typeof langAtual === 'function') ? langAtual() : 'pt';
-  var s = (GJ_TXT[l] && GJ_TXT[l][k]) || GJ_TXT.en[k] || k;
-  if (vars) Object.keys(vars).forEach(function (a) { s = s.split('{' + a + '}').join(vars[a]); });
-  return s;
-}
-function gjEsc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function gjLang(obj) { var l = langAtual(); return gjHorarios((obj && (obj[l] || obj.en || obj.pt)) || '', l); }
-/* Horarios de Brasilia do guia no fuso de quem le (igual ao jogo, horario_local.gd):
-   {RESET_BR} = proxima meia-noite de Brasilia; {FECHA_SEMANA_BR} = segunda 00:00 de
-   Brasilia, com o dia. Os dois saem "as HH:MM (em 6h12)". */
-function gjHorarios(s, l) {
-  s = String(s);
-  if (s.indexOf('{RESET_BR}') < 0 && s.indexOf('{FECHA_SEMANA_BR}') < 0) return s;
-  var agora = Date.now(), DIA = 86400000, BR = -3 * 3600000, d = new Date(agora);
-  var reset = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 3, 0, 0);
-  if (reset <= agora) reset += DIA;
-  var fecha = reset;
-  while (new Date(fecha + BR).getUTCDay() !== 1) fecha += DIA;
-  function hora(t) {
-    var x = new Date(t), h = x.getHours(), m = ('0' + x.getMinutes()).slice(-2);
-    if (l === 'en') return (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM');
-    return ('0' + h).slice(-2) + ':' + m;
-  }
-  function falta(t) {
-    var sg = Math.max(0, Math.floor((t - agora) / 1000));
-    if (sg >= 86400) return Math.floor(sg / 86400) + 'd ' + Math.floor((sg % 86400) / 3600) + 'h';
-    if (sg >= 3600) return Math.floor(sg / 3600) + 'h' + ('0' + Math.floor((sg % 3600) / 60)).slice(-2);
-    if (sg >= 60) return Math.floor(sg / 60) + ' min';
-    return sg + ' s';
-  }
-  function frase(t) {
-    var a = hora(t), b = falta(t);
-    if (l === 'en') return 'at ' + a + ' (in ' + b + ')';
-    if (l === 'vi') return 'lúc ' + a + ' (còn ' + b + ')';
-    if (l === 'es') return 'a las ' + a + ' (en ' + b + ')';
-    return 'às ' + a + ' (em ' + b + ')';
-  }
-  var dias = {
-    pt: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
-    en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    vi: ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'],
-    es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
-  };
-  var dia = (dias[l] || dias.pt)[new Date(fecha).getDay()];
-  return s.split('{RESET_BR}').join(frase(reset)).split('{FECHA_SEMANA_BR}').join(dia + ' ' + frase(fecha));
-}
-/* Busca sem acento e sem maiuscula: "codigo" acha "Código". */
-function gjNorm(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-
-function gjMarcar(raw, q) {
-  var alvo = gjNorm(q || '');
-  if (!alvo) return gjEsc(raw);
-  var chars = Array.from(String(raw)), norms = chars.map(gjNorm), out = '', i = 0;
-  while (i < chars.length) {
-    var acc = '', j = i;
-    while (j < chars.length && acc.length < alvo.length) { acc += norms[j]; j++; }
-    if (acc === alvo) { out += '<mark>' + gjEsc(chars.slice(i, j).join('')) + '</mark>'; i = j; }
-    else { out += gjEsc(chars[i]); i++; }
-  }
-  return out;
-}
-
-function gjCorpoHtml(corpo, q) {
-  var html = '', lista = '';
-  function fechaLista() { if (lista) { html += '<ol>' + lista + '</ol>'; lista = ''; } }
-  corpo.split('\n').forEach(function (linha) {
-    linha = linha.trim();
-    if (!linha) return;
-    var m;
-    if (linha.charAt(0) === '#') { fechaLista(); html += '<h3>' + gjMarcar(linha.replace(/^#+\s*/, ''), q) + '</h3>'; }
-    else if ((m = linha.match(/^\d+\.\s*(.*)$/))) { lista += '<li>' + gjMarcar(m[1], q) + '</li>'; }
-    else { fechaLista(); html += '<p>' + gjMarcar(linha, q) + '</p>'; }
-  });
-  fechaLista();
-  return html;
-}
-
-function gjAchados() {
-  var q = gjNorm(GJ.busca.trim());
-  if (!q) return null;
-  return GJ.topicos.filter(function (t) { return gjNorm(gjLang(t.titulo) + '\n' + gjLang(t.corpo)).indexOf(q) >= 0; });
-}
-
-function gjTopicoHtml(t, q) {
-  return '<article class="gj-topico" id="topico-' + gjEsc(t.id) + '">' +
-    '<div class="gj-cab"><img src="img/guia/' + gjEsc(t.icone) + '.webp" alt="" width="46" height="46"><h2>' + gjMarcar(gjLang(t.titulo), q) + '</h2></div>' +
-    '<div class="gj-corpo">' + gjCorpoHtml(gjLang(t.corpo), q) + '</div></article>';
-}
-
-function gjAcoes() {
-  return '<div class="gj-acoes"><a class="flp-btn-sec" href="suporte.html">' + gjTx('btn_suporte') + '</a>' +
-    '<a class="flp-btn-sec discord" href="https://discord.gg/forbidden-legacy" target="_blank" rel="noopener">' + gjTx('btn_discord') + '</a></div>';
-}
-
-function gjRender() {
-  var principal = document.getElementById('gj-principal');
-  var lado = document.getElementById('gj-lado');
-  if (!principal || !lado) return;
-  if (GJ.erro) { principal.innerHTML = '<p class="flp-texto">' + gjTx('erro') + '</p>' + gjAcoes(); return; }
-  if (!GJ.topicos.length) return;
-  var achados = gjAchados();
-  var visiveis = achados || GJ.topicos;
-  var q = GJ.busca.trim();
-
-  var itens = visiveis.map(function (t) {
-    var atual = !achados && t.id === GJ.atual;
-    return '<li><button type="button" class="gj-item" data-id="' + gjEsc(t.id) + '"' + (atual ? ' aria-current="true"' : '') + '>' +
-      '<img src="img/guia/' + gjEsc(t.icone) + '.webp" alt="" width="30" height="30" loading="lazy"><span>' + gjEsc(gjLang(t.titulo)) + '</span></button></li>';
-  }).join('');
-  var lista = document.getElementById('gj-lista');
-  var info = document.getElementById('gj-info');
-  if (lista) lista.innerHTML = itens;
-  if (info) info.textContent = achados ? gjTx('achados', { n: achados.length, q: q }) : gjTx('topicos');
-
-  if (achados && !achados.length) {
-    principal.innerHTML = '<p class="gj-vazio">' + gjEsc(gjTx('vazio', { q: q })) + '</p>' + gjAcoes();
-  } else if (achados) {
-    principal.innerHTML = achados.map(function (t) { return gjTopicoHtml(t, q); }).join('') + gjAcoes();
-  } else {
-    var t = GJ.topicos.filter(function (x) { return x.id === GJ.atual; })[0] || GJ.topicos[0];
-    principal.innerHTML = gjTopicoHtml(t, '') + gjAcoes();
-  }
-}
-
-function gjMontarLado() {
-  var lado = document.getElementById('gj-lado');
-  if (!lado) return;
-  lado.innerHTML =
-    '<div class="gj-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>' +
-      '<input id="gj-q" type="search" autocomplete="off" placeholder="' + gjEsc(gjTx('busca')) + '" aria-label="' + gjEsc(gjTx('busca')) + '" value="' + gjEsc(GJ.busca) + '"></div>' +
-    '<div class="flp-lado-h" id="gj-info"></div>' +
-    '<ul class="gj-lista" id="gj-lista"></ul>' +
-    '<div class="gj-ajuda"><div class="flp-lado-h">' + gjTx('ajuda_h') + '</div>' +
-      '<p class="flp-texto" style="font-size:13.5px;margin-bottom:12px">' + gjTx('ajuda_txt') + '</p>' +
-      '<a class="flp-btn-sec" style="text-decoration:none;margin:0" href="suporte.html">' + gjTx('btn_suporte') + '</a></div>';
-  var q = document.getElementById('gj-q');
-  q.addEventListener('input', function () { GJ.busca = q.value; gjRender(); });
-  document.getElementById('gj-lista').addEventListener('click', function (ev) {
-    var b = ev.target.closest('.gj-item');
-    if (!b) return;
-    gjAbrir(b.dataset.id, true);
-  });
-}
-
-function gjAbrir(id, rolar) {
-  GJ.atual = id; GJ.busca = '';
-  var q = document.getElementById('gj-q'); if (q) q.value = '';
-  try { history.replaceState(null, '', '#' + id); } catch (e) {}
-  gjRender();
-  if (rolar) {
-    var alvo = document.getElementById('gj-principal');
-    if (alvo && (alvo.getBoundingClientRect().top < 0 || window.innerWidth <= 860)) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-/* Chamado pelo setLang do site: troca de idioma redesenha tudo. */
-function flRedesenhar() {
-  document.querySelectorAll('[data-t]').forEach(function (el) { el.innerHTML = gjTx(el.dataset.t); });
-  gjMontarLado();
-  gjRender();
-}
-
-window.addEventListener('hashchange', function () {
-  var id = location.hash.slice(1);
-  if (GJ.topicos.some(function (t) { return t.id === id; }) && id !== GJ.atual) gjAbrir(id, true);
-});
-
-fetch('data/guia.json?v=20261212', { cache: 'no-cache' })
-  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function (d) {
-    GJ.topicos = (d && d.topicos) || [];
-    var pedido = location.hash.slice(1);
-    GJ.atual = GJ.topicos.some(function (t) { return t.id === pedido; }) ? pedido : (GJ.topicos[0] || {}).id;
-    gjRender();
-    if (pedido && GJ.atual === pedido) {
-      var alvo = document.getElementById('gj-principal');
-      if (alvo && window.innerWidth <= 860) alvo.scrollIntoView({ block: 'start' });
-    }
-  })
-  .catch(function () { GJ.erro = true; gjRender(); });
-</script>
-<script>
 function langAtual(){ return document.documentElement.getAttribute('data-lang-ativo') || 'pt'; }
-function t4(pt,en,es,vi){
-  var l=langAtual();
-  return l==='en' ? en : l==='es' ? es : l==='vi' ? vi : pt;
-}
-
 var FL_IDIOMAS = {
   pt: { nome: 'Português', locale: 'pt-BR', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009b3a"/><path d="M15 2.4 27.6 10.5 15 18.6 2.4 10.5Z" fill="#fedf00"/><circle cx="15" cy="10.5" r="4.5" fill="#002776"/></svg>' },
   en: { nome: 'English', locale: 'en', flag: '<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.62"/><rect y="3.23" width="30" height="1.62"/><rect y="6.46" width="30" height="1.62"/><rect y="9.69" width="30" height="1.62"/><rect y="12.92" width="30" height="1.62"/><rect y="16.15" width="30" height="1.62"/><rect y="19.38" width="30" height="1.62"/></g><rect width="13" height="11.3" fill="#3c3b6e"/></svg>' },
@@ -849,6 +689,31 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fech
   setLang(lang, false);
 })();
 </script>
+
+<script>
+/* Contador do Discord da barra superior. Vive em cada pagina porque a
+   barra existe em todas — antes so o index buscava, e nas outras dez os
+   numeros ficavam em "—" para sempre. Falha de rede e silenciosa: a
+   barra some em vez de anunciar um erro que nao interessa ao visitante. */
+(function () {
+  fetch('/discord_counter.php', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var online = d.online || 0, total = d.total || 0;
+      if (!total) return;
+      var fmt = function (n) { return Number(n).toLocaleString(); };
+      var o = document.getElementById('discord-online-nav');
+      var t = document.getElementById('discord-total-nav');
+      if (o) o.textContent = fmt(online);
+      if (t) t.textContent = fmt(total);
+      /* 'flex', nao '': o CSS da barra e display:none por padrao,
+         entao string vazia a deixaria invisivel com os dados na mao. */
+      var badge = document.getElementById('discord-nav-badge');
+      if (badge) badge.style.display = 'flex';
+    })
+    .catch(function () {});
+})();
+</script>
 <script>
 /* Menus da barra: quem tem mouse abre por hover (CSS). Aqui entra o toque e o
    teclado, com Esc e clique fora fechando. */
@@ -872,6 +737,8 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fech
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaTodos(); });
 })();
 </script>
+<script src="js/ajuda-v3.js?v=20261224i"></script>
+<script src="js/guia-v3.js?v=20261224i"></script>
 <script src="js/site-fx.js?v=20261105a" defer></script>
 </body>
 </html>
