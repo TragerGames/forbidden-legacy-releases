@@ -27,6 +27,14 @@
   }
   function esc(t) { return t.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 
+  /* relogio da promocao em casas (dias, horas, minutos, segundos), nos 4 idiomas */
+  var CASAS = { pt: ['dias', 'horas', 'min', 'seg'], en: ['days', 'hours', 'min', 'sec'], es: ['días', 'horas', 'min', 'seg'], vi: ['ngày', 'giờ', 'phút', 'giây'] };
+  function casas(f) {
+    var n = CASAS[document.documentElement.getAttribute('data-lang-ativo') || 'pt'] || CASAS.pt;
+    var v = [Math.floor(f / 86400), Math.floor(f % 86400 / 3600), Math.floor(f % 3600 / 60), f % 60];
+    return v.map(function (x, i) { return i === 0 && !x ? '' : '<em>' + (x < 10 ? '0' : '') + x + '<small>' + n[i] + '</small></em>'; }).join('');
+  }
+
   function agora() { return Math.floor(Date.now() / 1000) + dif; }
   function noAr() {
     if (!bf || !bf.founder || !(bf.pct > 0)) return false;
@@ -68,6 +76,13 @@
       selo.className = 'fl-bf-selo';
       preco.parentNode.insertBefore(selo, preco);
     }
+    /* selos marcados na pagina: <div class="fl-bf-selo" data-bf-selo hidden> */
+    document.querySelectorAll('[data-bf-selo]').forEach(function (el) {
+      if (!on) { if (!el.hidden) el.hidden = true; return; }
+      var x = '<b>' + esc(nomePromo()) + '</b><i>-' + bf.pct + '%</i>' + (bf.fim_utc ? '<span>' + casas(Math.max(0, bf.fim_utc - agora())) + '</span>' : '');
+      if (el.dataset.html !== x) { el.dataset.html = x; el.innerHTML = x; }
+      if (el.hidden) el.hidden = false;
+    });
     if (selo) {
       if (!on) { selo.remove(); }
       else {
@@ -148,7 +163,7 @@
     banner.querySelector('.fl-bfb-caixa').innerHTML =
       '<button type="button" class="fl-bfb-x" aria-label="' + x.fechar + '">✕</button>' +
       (bannerImg ? '<img class="fl-bfb-img" src="' + bannerImg + '" alt="" width="600" height="760">' : '') +
-      '<div class="fl-bfb-corpo"><div class="fl-bfb-selo">' + esc(nomePromo().toUpperCase()) + '</div>' +
+      '<div class="fl-bfb-corpo"><div class="fl-bfb-selo">' + esc(nomePromo()) + '</div>' +
       '<div class="fl-bfb-tit"><b>-' + bf.pct + '%</b> ' + x.t + '</div>' +
       '<p>' + x.s.replace('{O}', oQue(l)).replace('{P}', bf.pct).replace('{D}', dataFim(l)) + '</p>' +
       '<div class="fl-bfb-relogio"><small>' + x.fim + '</small><span></span></div>' +
@@ -165,33 +180,35 @@
     if (!bfAtiva()) { fecharBanner(); return; }
     var el = banner.querySelector('.fl-bfb-relogio span');
     if (!el || !bf.fim_utc) return;
-    var f = Math.max(0, bf.fim_utc - agora()), d = Math.floor(f / 86400), h = Math.floor(f % 86400 / 3600), m = Math.floor(f % 3600 / 60), sg = f % 60;
-    var dd = function (n) { return (n < 10 ? '0' : '') + n; };
-    el.textContent = (d > 0 ? d + 'd ' : '') + dd(h) + ':' + dd(m) + ':' + dd(sg);
+    el.innerHTML = casas(Math.max(0, bf.fim_utc - agora()));
   }
   function abrirBanner() {
     if (banner || !bfAtiva()) return;
     try { if (sessionStorage.getItem(chaveFechado())) return; } catch (e) {}
     var css2 = document.createElement('style');
     css2.textContent =
-      '.fl-bfb{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72);opacity:0;transition:opacity .25s}' +
-      '.fl-bfb.on{opacity:1}' +
-      '.fl-bfb-caixa{position:relative;display:flex;gap:18px;align-items:center;max-width:720px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:18px;border-radius:16px;' +
-        'background:linear-gradient(160deg,#17110a,#0b0b0d 60%);border:1px solid #f0c35a;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(240,195,90,.18);color:#f3e9d2;font-family:Inter,system-ui,sans-serif}' +
-      '.fl-bfb-img{width:240px;height:auto;border-radius:10px;flex-shrink:0}' +
-      '.fl-bfb-corpo{flex:1;min-width:0}' +
-      '.fl-bfb-selo{display:inline-block;font:22px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;color:#0b0b0d;background:linear-gradient(90deg,#f0c35a,#ffe8a8);padding:6px 10px 4px;border-radius:6px}' +
-      '.fl-bfb-tit{margin:10px 0 6px;font:30px/1.05 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:#ffe8a8}' +
-      '.fl-bfb-tit b{font-weight:400;font-size:48px;color:#ff5a4e;margin-right:4px}' +
-      '.fl-bfb p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:#e9dcc0}' +
-      '.fl-bfb-relogio{margin-bottom:14px;font:24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;color:#ffe8a8;font-variant-numeric:tabular-nums}' +
-      '.fl-bfb-relogio small{display:block;margin-bottom:3px;font:10px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9a77e}' +
-      '.fl-bfb-bts{display:flex;gap:8px;flex-wrap:wrap}' +
-      '.fl-bfb-bt{display:inline-block;text-decoration:none;border-radius:10px;padding:11px 16px;font:700 14px/1 Inter,system-ui,sans-serif;color:#111;background:linear-gradient(180deg,#ffe8a8,#e0a63a)}' +
-      '.fl-bfb-bt2{background:transparent;color:#ffe8a8;border:1px solid #f0c35a}' +
-      '.fl-bfb-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(240,195,90,.5);background:rgba(0,0,0,.55);color:#ffe8a8;font-size:16px;cursor:pointer;z-index:1}' +
-      '@media (max-width:640px){.fl-bfb-caixa{flex-direction:column;text-align:center;padding:16px 14px}.fl-bfb-img{width:min(150px,40vw)}.fl-bfb-bts{justify-content:center}.fl-bfb-tit{font-size:26px}.fl-bfb-tit b{font-size:40px}}' +
-      '@media (prefers-reduced-motion:reduce){.fl-bfb{transition:none}}';
+      ".fl-bfb{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(5,3,6,.8);opacity:0;transition:opacity .25s;color-scheme:dark}" +
+      ".fl-bfb.on{opacity:1}" +
+      ".fl-bfb-caixa{position:relative;display:flex;align-items:stretch;max-width:820px;width:100%;max-height:calc(100vh - 32px);overflow:auto;border-radius:22px;background:linear-gradient(150deg,#231014,#110c10 55%);border:1px solid rgba(240,195,90,.7);box-shadow:0 30px 90px rgba(0,0,0,.75);color:#f4f1ea;font-family:Manrope,system-ui,sans-serif}" +
+      ".fl-bfb-img{width:330px;height:auto;min-height:430px;object-fit:cover;object-position:50% 40%;flex-shrink:0;clip-path:inset(7px 0 7px 7px round 15px 0 0 15px);margin:-7px 0 -7px -7px}" +
+      ".fl-bfb-corpo{flex:1;min-width:0;padding:38px 36px 34px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}" +
+      ".fl-bfb-selo{font:600 17px/1.2 Sora,system-ui,sans-serif;color:#ffd98a}" +
+      ".fl-bfb-tit{margin:4px 0 12px;font:700 27px/1.08 Sora,system-ui,sans-serif;letter-spacing:-.02em;color:#fff}" +
+      ".fl-bfb-tit b{display:block;font-weight:800;font-size:76px;line-height:1;letter-spacing:-.05em;color:#fff}" +
+      ".fl-bfb p{margin:0 0 18px;font-size:15.5px;line-height:1.55;color:#ddd3c4}" +
+      ".fl-bfb-relogio{margin-bottom:22px;color:#fff}" +
+      ".fl-bfb-relogio>small{display:block;margin-bottom:7px;font-size:13.5px;color:#c9bda8}" +
+      ".fl-bfb-relogio span{display:flex;gap:7px}" +
+      ".fl-bfb-relogio em{font:700 22px/1 Sora,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;text-align:center;min-width:56px;padding:9px 6px 7px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}" +
+      ".fl-bfb-relogio em small{display:block;margin-top:4px;font:500 12px/1 Manrope,system-ui,sans-serif;color:#c9bda8}" +
+      ".fl-bfb-bts{display:flex;gap:10px;flex-wrap:wrap;align-self:stretch}" +
+      ".fl-bfb-bt{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;text-decoration:none;font:700 16px/1.2 Sora,system-ui,sans-serif;color:#1c1204;background:linear-gradient(180deg,#ffe7ae,#e9b949 58%,#cf9a2e);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}" +
+      ".fl-bfb-bt:hover{filter:brightness(1.08)}" +
+      ".fl-bfb-bt2{order:-1;color:#fff;background:linear-gradient(180deg,#d8323a,#a3141f 60%,#7d0d17)}" +
+      ".fl-bfb-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:17px;cursor:pointer;z-index:2}" +
+      ".fl-bfb-x:hover{background:rgba(255,255,255,.16)}" +
+      "@media (max-width:700px){.fl-bfb-caixa{flex-direction:column}.fl-bfb-img{width:calc(100% + 14px);min-height:0;height:236px;object-position:50% 12%;margin:-7px -7px 0;clip-path:inset(7px 7px 0 7px round 15px 15px 0 0)}.fl-bfb-corpo{padding:18px 18px 18px;align-items:stretch}.fl-bfb-tit{font-size:21px}.fl-bfb-tit b{font-size:54px}.fl-bfb p{font-size:14.5px;margin-bottom:14px}.fl-bfb-relogio{margin-bottom:16px}.fl-bfb-relogio em{flex:1;min-width:0}.fl-bfb-bts{flex-direction:column}.fl-bfb-bt{flex:none}}" +
+      "@media (prefers-reduced-motion:reduce){.fl-bfb{transition:none}}";
     document.head.appendChild(css2);
     banner = document.createElement('div');
     banner.className = 'fl-bfb';
@@ -235,7 +252,7 @@
        site e Solomon do tema enquanto a promocao estiver no ar. */
     if (bfAtiva() && bf.tema) {
       var ts = document.createElement('script');
-      ts.src = 'js/site-tema-promo.js?v=20261220a'; /* v muda junto com o arquivo do tema; o deploy (lftp --ignore-time) so' troca arquivo de tamanho diferente */
+      ts.src = 'js/site-tema-promo.js?v=20261224a'; /* v muda junto com o arquivo do tema; o deploy (lftp --ignore-time) so' troca arquivo de tamanho diferente */
       ts.onload = function () { if (window.flTemaPromo && bfAtiva()) window.flTemaPromo(bf.tema); };
       document.head.appendChild(ts);
     }

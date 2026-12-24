@@ -113,7 +113,7 @@
      liga o desconto (todas as paginas com esta barra carregam o script). */
   if (!window.__flBfFounder) {
     var bfs = document.createElement('script');
-    bfs.src = 'js/site-bf.js?v=20261215b';
+    bfs.src = 'js/site-bf.js?v=20261224a';
     bfs.defer = true;
     document.head.appendChild(bfs);
   }
