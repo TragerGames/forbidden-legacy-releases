@@ -21,13 +21,25 @@
   }
   function nome(v) { return v.id === 'base' ? 'v' + D.versao : t('patch') + parseInt(v.id.slice(1), 10); }
   function dia(v) { return new Date(v.data + 'T12:00:00').toLocaleDateString(LOC[FLG.lang()], { day: 'numeric', month: 'long', year: 'numeric' }); }
+  /* O topo e os 3 destaques foram feitos para a 4.2. Numa build nova o numero acompanha o
+     data/novidades.json sozinho e os destaques dela saem, ate alguem montar os novos
+     (textos no HTML + a versao em DESTAQUES_DE). */
+  var DESTAQUES_DE = '4.2';
+  var SUB = { pt: 'Tudo o que chegou e o que foi corrigido nesta versão.', en: 'Everything new and everything fixed in this version.', es: 'Todo lo que llegó y todo lo que se corrigió en esta versión.', vi: 'Mọi điểm mới và mọi lỗi đã sửa trong phiên bản này.' };
+  function topo() {
+    if (D.versao === DESTAQUES_DE) return;
+    document.querySelectorAll('.ph-nov h1, .ph-nov .bt-o [data-lang]').forEach(function (e) { e.textContent = e.textContent.replace(DESTAQUES_DE, D.versao); });
+    document.querySelectorAll('.ph-nov .ph-in > p[data-lang]').forEach(function (e) { e.textContent = SUB[e.getAttribute('data-lang')]; });
+    var d = document.querySelector('.nv-dest'); if (d) d.hidden = true;
+    document.title = document.title.replace(DESTAQUES_DE, D.versao);
+  }
   window.flRedesenhar = function () {
     if (erro) { tela.innerHTML = '<p class="gj-nada">' + t('erro') + '</p>'; return; }
     if (!D) return;
     tela.innerHTML = '<div class="nv-abas">' + D.versoes.map(function (v, k) { return '<a href="#' + v.id + '"' + (v.id === aberta ? ' aria-current="true"' : '') + '><b>' + nome(v) + '</b><small>' + (k ? dia(v) : t('ja')) + '</small></a>'; }).join('') + '</div><div class="nv-lista">' + D.versoes.map(function (v, k) {
       if (v.id !== aberta) return '';
       var n = v.itens.filter(function (x) { return x.tipo === 'novo'; }), c = v.itens.filter(function (x) { return x.tipo !== 'novo'; });
-      return '<section class="nv-v" id="' + v.id + '"><div class="nv-cab"><h2>' + (v.id === 'base' ? nome(v) : 'v' + D.versao + ' · ' + nome(v)) + '</h2>' + (k ? '' : '<em>' + t('ja') + '</em>') + '<p>' + dia(v) + ' · ' + t('conta')(n.length, c.length) + '</p></div>' +
+      return '<section class="nv-v" id="' + v.id + '"><div class="nv-cab"><h2>' + (v.id === 'base' ? nome(v) : 'v' + D.versao + ' · ' + nome(v)) + '</h2>' + (k ? '' : '<em>' + t('ja') + '</em>') + '<p>' + dia(v) + ' · ' + t('conta')(n.length, c.length).replace(/^0 .*? (e|and|y|và) /, '').replace(/ (e|and|y|và) 0 .*$/, '') + '</p></div>' +
         (n.length ? '<h3>' + t('novo') + '</h3><ul class="nv-n">' + n.map(item).join('') + '</ul>' : '') + (c.length ? '<h3>' + t('correcao') + '</h3><ul class="nv-c">' + c.map(item).join('') + '</ul>' : '') + '</section>';
     }).join('') + '</div>';
   };
@@ -39,7 +51,7 @@
   }
   window.addEventListener('hashchange', function () { if (D && D.versoes.some(function (x) { return '#' + x.id === location.hash; })) abre(true); });
   fetch('data/novidades.json?v=20261224i').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
-    FLG.guarda(d.numeros); D = d; abre();
+    FLG.guarda(d.numeros); D = d; topo(); abre();
     FLG.doServidor().then(function (ok) { if (ok) flRedesenhar(); });
   }).catch(function () { erro = true; flRedesenhar(); });
 })();
